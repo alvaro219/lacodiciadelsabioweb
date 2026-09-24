@@ -16,7 +16,9 @@ export function slugify(name: string): string {
  */
 export function gameImage(appPath: string | null | undefined): string | null {
   if (!appPath) return null;
-  return appPath.replace(/^assets\//, 'assets/game/').replace(/\.png$/i, '.webp');
+  // La app pasó sus dibujos a WebP en la 4ª Temporada, pero los datos de
+  // temporadas anteriores aún nombran el PNG: valen los dos.
+  return appPath.replace(/^assets\//, 'assets/game/').replace(/\.(png|webp)$/i, '.webp');
 }
 
 export interface AbilityText {

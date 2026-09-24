@@ -33,12 +33,12 @@ const PLACEHOLDER_COPIES = 3;
 
 // Fondos de las páginas (no vienen en los datos).
 const EXTRA = [
-  'assets/wallpaper.png',
-  'assets/battlegrounds/game_background_3.png',
+  'assets/wallpaper.webp',
+  'assets/battlegrounds/game_background_3.webp',
   // Moneda de los precios (la web no usa el emoji 🪙: Windows 10 no lo dibuja).
-  'assets/accessories/gold_loot_04.png',
+  'assets/accessories/gold_loot_04.webp',
   // Pixel art pequeño (576×324): se guarda sin pérdida y la web lo escala con image-rendering: pixelated.
-  ...[6, 7, 12, 13, 18, 58, 76].map((n) => `assets/backgrounds/background ${n}.png`),
+  ...[6, 7, 12, 13, 18, 58, 76].map((n) => `assets/backgrounds/background ${n}.webp`),
 ];
 
 const images = new Set(EXTRA);
@@ -49,7 +49,7 @@ for (const e of read('enemies')) if (e.image) images.add(e.image);
 for (const a of read('accessories')) if (a.imagen) images.add(a.imagen);
 for (const w of Object.values(read('weapons'))) if (w) images.add(w);
 // Omnimek no tiene avatares propios en la app: la web usa el de su personaje preparado.
-images.add('assets/avatars/sticker_noble_unknow_man_01.png');
+images.add('assets/avatars/sticker_noble_unknow_man_01.webp');
 
 // Archivos que existen, con el hash de su contenido.
 const hashes = new Map();
@@ -72,11 +72,11 @@ for (const path of [...hashes.keys()].sort()) {
   if (placeholders.includes(path)) continue;
   const folder = path.split('/')[1];
   const width = WIDTHS[folder] ?? 1600;
-  const dest = join(outDir, path.replace(/^assets\//, '').replace(/\.png$/i, '.webp'));
+  const dest = join(outDir, path.replace(/^assets\//, '').replace(/\.(png|webp)$/i, '.webp'));
   mkdirSync(dirname(dest), { recursive: true });
   const info = await sharp(join(appRoot, path))
     .resize({ width, height: width, fit: 'inside', withoutEnlargement: true })
-    .webp(folder === 'backgrounds' ? { lossless: true } : { quality: folder === 'battlegrounds' || path.endsWith('wallpaper.png') ? 72 : 80 })
+    .webp(folder === 'backgrounds' ? { lossless: true } : { quality: folder === 'battlegrounds' || path.endsWith('wallpaper.webp') ? 72 : 80 })
     .toFile(dest);
   total += info.size;
   count++;
