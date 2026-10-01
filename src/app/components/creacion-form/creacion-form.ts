@@ -444,6 +444,20 @@ export class CreacionForm implements OnInit {
 
   constructor(private social: SocialService) {}
 
+  /** De «+1 FUE» y «-1 DES» a los dos selectores de rasgos. */
+  private rasgosDe(d: Record<string, any>): { bono: string; pena: string } {
+    const rasgos = (d['rasgos'] ?? []) as string[];
+    const buscar = (signo: string) =>
+      (rasgos.find(r => r.trim().startsWith(signo)) ?? '').replace(signo, '').trim();
+    return { bono: buscar('+1'), pena: buscar('-1') };
+  }
+
+  /** Una habilidad guardada de la subclase, o un hueco vacío si no está. */
+  private habilidadDe(d: Record<string, any>, clave: string): Record<string, any> {
+    const habs = (d['habilidades'] ?? {}) as Record<string, any>;
+    return (habs[clave] ?? {}) as Record<string, any>;
+  }
+
   ngOnInit() {
     const p = this.editPost;
     if (!p) return;
@@ -468,12 +482,20 @@ export class CreacionForm implements OnInit {
       this.rPasiva.set(d['pasiva'] ?? '');
       this.rTamanyo.set(d['tamano'] ?? 'mediano');
       this.rVelocidad.set(d['velocidad'] ?? 30);
+      const { bono, pena } = this.rasgosDe(d);
+      this.rBono.set(bono);
+      this.rPena.set(pena);
     }
     if (p.creation_type === 'subraza') {
       this.srNombre.set(d['nombre'] ?? p.title);
       this.srDefinicion.set(d['definicion'] ?? p.description ?? '');
       this.srPasiva.set(d['pasiva'] ?? '');
       this.srRazaPadre.set(d['razaPadre'] ?? '');
+      const { bono, pena } = this.rasgosDe(d);
+      this.srBono.set(bono);
+      this.srPena.set(pena);
+      this.srVelOverride.set(d['velocidadOverride'] ?? null);
+      this.srTamOverride.set(d['tamanoOverride'] ?? null);
     }
     if (p.creation_type === 'clase') {
       this.clNombre.set(d['nombre'] ?? p.title);
@@ -484,6 +506,10 @@ export class CreacionForm implements OnInit {
       this.clPh.set(d['ph'] ?? 5);
       this.clEsMagica.set(d['esMagica'] ?? false);
       this.clPasiva.set(d['pasiva'] ?? '');
+      this.clHb1Nombre.set(d['hb1Nombre'] ?? '');
+      this.clHb1Desc.set(d['hb1'] ?? '');
+      this.clHb2Nombre.set(d['hb2Nombre'] ?? '');
+      this.clHb2Desc.set(d['hb2'] ?? '');
     }
     if (p.creation_type === 'campana') {
       this.caId = d['id'] ?? '';
@@ -516,6 +542,53 @@ export class CreacionForm implements OnInit {
       this.scAp_dado.set(ap['dado'] ?? 8);
       this.scAp_ataques.set(ap['ataques'] ?? 1);
       this.scAp_mod.set(ap['modificador'] ?? 'Fuerza');
+
+      const as = d['armaSecundaria'] as Record<string, any> | null | undefined;
+      if (as) {
+        this.scAs_tipo.set(as['tipo'] ?? 'Daga');
+        this.scAs_nombre.set(as['nombre'] ?? '');
+        this.scAs_dado.set(as['dado'] ?? 4);
+        this.scAs_ataques.set(as['ataques'] ?? 1);
+        this.scAs_mod.set(as['modificador'] ?? 'Destreza');
+      }
+
+      // Se recuperan las que haya: una subclase de dos manos guarda hap3 y
+      // hap4, y una de dos armas, has1 y has2.
+      const hap1 = this.habilidadDe(d, 'hap1');
+      this.scHap1Nombre.set(hap1['nombre'] ?? '');
+      this.scHap1Desc.set(hap1['descripcion'] ?? '');
+      this.scHap1Coste.set(hap1['coste'] ?? 1);
+      this.scHap1Acc.set(hap1['acciones'] ?? 1);
+
+      const hap2 = this.habilidadDe(d, 'hap2');
+      this.scHap2Nombre.set(hap2['nombre'] ?? '');
+      this.scHap2Desc.set(hap2['descripcion'] ?? '');
+      this.scHap2Coste.set(hap2['coste'] ?? 1);
+      this.scHap2Acc.set(hap2['acciones'] ?? 1);
+
+      const hap3 = this.habilidadDe(d, 'hap3');
+      this.scHap3Nombre.set(hap3['nombre'] ?? '');
+      this.scHap3Desc.set(hap3['descripcion'] ?? '');
+      this.scHap3Coste.set(hap3['coste'] ?? 1);
+      this.scHap3Acc.set(hap3['acciones'] ?? 1);
+
+      const hap4 = this.habilidadDe(d, 'hap4');
+      this.scHap4Nombre.set(hap4['nombre'] ?? '');
+      this.scHap4Desc.set(hap4['descripcion'] ?? '');
+
+      const has1 = this.habilidadDe(d, 'has1');
+      this.scHas1Nombre.set(has1['nombre'] ?? '');
+      this.scHas1Desc.set(has1['descripcion'] ?? '');
+      this.scHas1Coste.set(has1['coste'] ?? 1);
+      this.scHas1Acc.set(has1['acciones'] ?? 1);
+
+      const has2 = this.habilidadDe(d, 'has2');
+      this.scHas2Nombre.set(has2['nombre'] ?? '');
+      this.scHas2Desc.set(has2['descripcion'] ?? '');
+
+      const had = this.habilidadDe(d, 'had');
+      this.scHadNombre.set(had['nombre'] ?? '');
+      this.scHadDesc.set(had['descripcion'] ?? '');
     }
   }
 }
