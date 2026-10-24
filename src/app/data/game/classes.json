@@ -1879,7 +1879,7 @@
         "armas": {
           "armaPrincipal": {
             "tipo": "Bastón",
-            "nombre": "Bastón de madera",
+            "nombre": "Bastón",
             "dado": 6,
             "ataques": 1,
             "modificador": "Inteligencia",
