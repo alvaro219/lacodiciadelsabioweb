@@ -383,6 +383,29 @@ export class CreacionForm implements OnInit {
     return {};
   }
 
+  /**
+   * Lo que se guarda: lo del formulario encima de lo que ya tenía.
+   *
+   * Al editar algo publicado desde la app, sus datos traen cosas que este
+   * formulario no conoce: lo que hacen sus habilidades y pasivas para el
+   * motor (efectos, efectosDeLaPasiva, efecto). Reconstruirlo solo con lo del
+   * formulario las borraba, y la creación dejaba de funcionar sola en la mesa
+   * de quien la descargara.
+   */
+  private datosAGuardar(): Record<string, unknown> {
+    const antes = (this.editPost?.data ?? {}) as Record<string, unknown>;
+    return { ...antes, ...this.buildData() };
+  }
+
+  /** Si lo que se edita trae efectos declarados en la app, que se conservan. */
+  protected get conEfectosDeLaApp(): boolean {
+    const d = (this.editPost?.data ?? {}) as Record<string, unknown>;
+    return ['efectos', 'efectosDeLaPasiva', 'efecto'].some(k => {
+      const v = d[k];
+      return Array.isArray(v) ? v.length > 0 : !!v && typeof v === 'object' && Object.keys(v).length > 0;
+    });
+  }
+
   // ── Listas de la campaña ──────────────────────────────────
   /** Lo que se publicará: sin los elementos que se han dejado vacíos. */
   protected secciones()  { return this.caSecciones().filter(x => x.title.trim()); }
@@ -428,7 +451,7 @@ export class CreacionForm implements OnInit {
         title: this.previewTitle,
         description: this.previewDesc,
         image_url: this.imageUrl() || null,
-        data: this.buildData(),
+        data: this.datosAGuardar(),
         tags: tagList
       };
       if (this.editPost) {

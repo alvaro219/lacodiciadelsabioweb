@@ -632,6 +632,9 @@
         </div>
       }
 
+      @if (conEfectosDeLaApp) {
+        <div class="cf-nota">⚙️ Tiene efectos declarados en la app: se conservan al guardar, aunque aquí no se vean.</div>
+      }
       @if (error()) { <div class="cf-error">⚠️ {{ error() }}</div> }
 
       <!-- NAVEGACIÓN -->
