@@ -122,6 +122,7 @@ export interface AppCampana {
   temporadaNumero: number | null;
   estilos: string[];
   encuentros: number;
+  nivel?: { desde: number; hasta: number } | null;
 }
 
 export interface AppRelato {

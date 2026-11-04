@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { SocialService } from '../../services/social.service';
 import { CreationType } from '../../models/social.model';
 import { MAGIC_CLASSES, MARTIAL_CLASSES, RACE_ITEMS } from '../../data/catalog.data';
+import { FRANJAS_DE_NIVEL, NIVEL_MAXIMO, NIVEL_MINIMO, NivelRecomendado, leerNivel, textoDeNivel } from '../../models/nivel-recomendado';
 
 const ATTRS = ['FUE','DES','CON','INT','PER','CAR'];
 const DADOS = [4,6,8,10,12];
@@ -139,6 +140,10 @@ export class CreacionForm implements OnInit {
   protected readonly caResumen      = signal('');   // shortDescription
   protected readonly caJugadores    = signal(4);
   protected readonly caSesiones     = signal(1);
+  /** El nivel recomendado; vacío los dos es «sin indicar». */
+  protected readonly caNivelDesde   = signal<number | ''>('');
+  protected readonly caNivelHasta   = signal<number | ''>('');
+  protected readonly franjasDeNivel = FRANJAS_DE_NIVEL;
   protected readonly caSinopsis     = signal('');   // fullDescription
   protected readonly caAmbientacion = signal('');   // setting
   protected readonly caTono         = signal('');   // toneAndStyle
@@ -245,6 +250,7 @@ export class CreacionForm implements OnInit {
         return 'El nombre y el resumen son obligatorios.';
       if (p === 0 && (this.caJugadores() < 1 || this.caJugadores() > 10 || this.caSesiones() < 1 || this.caSesiones() > 100))
         return 'Jugadores entre 1 y 10; sesiones entre 1 y 100.';
+      if (p === 0 && this.errorDeNivel()) return this.errorDeNivel()!;
       if (p === 2 && !this.caSecciones().some(x => x.title.trim()))
         return 'Añade al menos una sección de la historia con su título.';
       if (p === 2 && this.caSecciones().some(x => !x.title.trim() && x.content.trim()))
@@ -357,6 +363,7 @@ export class CreacionForm implements OnInit {
         notes: this.caNotas().trim(),
         recommendedPlayers: Math.round(+this.caJugadores()),
         estimatedSessions: Math.round(+this.caSesiones()),
+        ...(this.nivelElegido() ? { nivelRecomendado: this.nivelElegido() } : {}),
         tags: this.tags().split(',').map(x => x.trim()).filter(Boolean),
         sections: this.caSecciones().filter(x => x.title.trim())
           .map((x, order) => ({ id: x.id, title: x.title.trim(), content: x.content.trim(), order })),
@@ -518,6 +525,9 @@ export class CreacionForm implements OnInit {
       this.caResumen.set(d['shortDescription'] ?? p.description ?? '');
       this.caJugadores.set(d['recommendedPlayers'] ?? 4);
       this.caSesiones.set(d['estimatedSessions'] ?? 1);
+      const nivel = leerNivel(d['nivelRecomendado']);
+      this.caNivelDesde.set(nivel?.desde ?? '');
+      this.caNivelHasta.set(nivel?.hasta ?? '');
       this.caSinopsis.set(d['fullDescription'] ?? '');
       this.caAmbientacion.set(d['setting'] ?? '');
       this.caTono.set(d['toneAndStyle'] ?? '');
@@ -591,4 +601,30 @@ export class CreacionForm implements OnInit {
       this.scHadDesc.set(had['descripcion'] ?? '');
     }
   }
+
+  /** El nivel tal y como se guardará, o null si no se ha indicado. */
+  protected nivelElegido(): NivelRecomendado | null {
+    const a = this.caNivelDesde();
+    const b = this.caNivelHasta();
+    if (a === '' && b === '') return null;
+    const desde = a === '' ? +b : +a;
+    const hasta = b === '' ? desde : +b;
+    return { desde, hasta };
+  }
+
+  private errorDeNivel(): string | null {
+    const n = this.nivelElegido();
+    if (!n) return null;
+    const vale = (x: number) => Number.isInteger(x) && x >= NIVEL_MINIMO && x <= NIVEL_MAXIMO;
+    if (!vale(n.desde) || !vale(n.hasta)) return `El nivel va de ${NIVEL_MINIMO} a ${NIVEL_MAXIMO}.`;
+    if (n.desde > n.hasta) return 'El nivel «desde» no puede ser mayor que el «hasta».';
+    return null;
+  }
+
+  protected ponerFranja(n: NivelRecomendado | null) {
+    this.caNivelDesde.set(n?.desde ?? '');
+    this.caNivelHasta.set(n?.hasta ?? '');
+  }
+
+  protected textoDeNivel = textoDeNivel;
 }

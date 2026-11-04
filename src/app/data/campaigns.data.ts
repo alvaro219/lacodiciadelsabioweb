@@ -4,6 +4,7 @@
 
 import appCampaigns from './game/campaigns.json';
 import { AppCampana } from '../models/app-data.model';
+import { leerNivel, textoDeNivel } from '../models/nivel-recomendado';
 
 export interface Campaign {
   id: string;
@@ -15,6 +16,8 @@ export interface Campaign {
   premium: boolean;
   styles: string[];
   encounters: number;
+  /** «Nivel 1–3», o null si no lo dice. */
+  level: string | null;
   /** Capítulo de la campaña larga «La Codicia del Sabio» (si no, es un oneshot). */
   chapter: boolean;
 }
@@ -45,6 +48,7 @@ export const CAMPAIGN_SEASONS: CampaignSeason[] = [...new Set(campaigns.map((c) 
         premium: c.premium,
         styles: c.estilos,
         encounters: c.encuentros,
+        level: textoDeNivel(leerNivel(c.nivel)),
         chapter: c.nombre.startsWith('Capítulo'),
       }))
       .sort((a, b) => Number(b.chapter) - Number(a.chapter)),

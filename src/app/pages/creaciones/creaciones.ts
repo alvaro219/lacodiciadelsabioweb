@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { SocialService } from '../../services/social.service';
 import { SocialPost, SocialComment, CreationType } from '../../models/social.model';
 import { CreacionForm } from '../../components/creacion-form/creacion-form';
+import { leerNivel, textoDeNivel } from '../../models/nivel-recomendado';
 
 @Component({
   selector: 'app-creaciones',
@@ -370,6 +371,11 @@ export class Creaciones implements OnInit {
   closeDetail() { this.detailPost.set(null); }
 
   /** Returns data field or fallback */
+  /** El nivel recomendado de una campaña publicada, en texto. */
+  nivelDe(json: unknown): string | null {
+    return textoDeNivel(leerNivel(json));
+  }
+
   d(key: string): any {
     return this.detailPost()?.data?.[key] ?? null;
   }

@@ -13,7 +13,11 @@
       "Exploración",
       "Combate"
     ],
-    "encuentros": 2
+    "encuentros": 2,
+    "nivel": {
+      "desde": 1,
+      "hasta": 1
+    }
   },
   {
     "id": "cripta_olvidada",
@@ -28,7 +32,11 @@
     "estilos": [
       "Exploración"
     ],
-    "encuentros": 2
+    "encuentros": 2,
+    "nivel": {
+      "desde": 1,
+      "hasta": 1
+    }
   },
   {
     "id": "nido_bandidos",
@@ -43,7 +51,11 @@
     "estilos": [
       "Combate"
     ],
-    "encuentros": 2
+    "encuentros": 2,
+    "nivel": {
+      "desde": 1,
+      "hasta": 1
+    }
   },
   {
     "id": "asedio_raiz_verde",
@@ -58,7 +70,11 @@
     "estilos": [
       "Rol"
     ],
-    "encuentros": 3
+    "encuentros": 3,
+    "nivel": {
+      "desde": 1,
+      "hasta": 1
+    }
   },
   {
     "id": "raices_negras_cap1",
@@ -73,7 +89,11 @@
     "estilos": [
       "Aventura"
     ],
-    "encuentros": 4
+    "encuentros": 4,
+    "nivel": {
+      "desde": 1,
+      "hasta": 1
+    }
   },
   {
     "id": "barco_escamafiera",
@@ -88,7 +108,11 @@
     "estilos": [
       "Rol"
     ],
-    "encuentros": 2
+    "encuentros": 2,
+    "nivel": {
+      "desde": 2,
+      "hasta": 2
+    }
   },
   {
     "id": "torneo_sinemo",
@@ -103,7 +127,11 @@
     "estilos": [
       "Combate"
     ],
-    "encuentros": 3
+    "encuentros": 3,
+    "nivel": {
+      "desde": 2,
+      "hasta": 2
+    }
   },
   {
     "id": "carnicero_xantharas",
@@ -119,7 +147,11 @@
       "Exploración",
       "Rol"
     ],
-    "encuentros": 2
+    "encuentros": 2,
+    "nivel": {
+      "desde": 2,
+      "hasta": 2
+    }
   },
   {
     "id": "iluminacion_hojacero_cap2",
@@ -134,7 +166,11 @@
     "estilos": [
       "Aventura"
     ],
-    "encuentros": 4
+    "encuentros": 4,
+    "nivel": {
+      "desde": 2,
+      "hasta": 2
+    }
   },
   {
     "id": "aliados_inesperados",
@@ -149,7 +185,11 @@
     "estilos": [
       "Combate"
     ],
-    "encuentros": 4
+    "encuentros": 4,
+    "nivel": {
+      "desde": 3,
+      "hasta": 3
+    }
   },
   {
     "id": "luz_apagada_punta_escarpada",
@@ -164,7 +204,11 @@
     "estilos": [
       "Rol"
     ],
-    "encuentros": 2
+    "encuentros": 2,
+    "nivel": {
+      "desde": 3,
+      "hasta": 3
+    }
   },
   {
     "id": "insignias_de_valor_claro_amapola",
@@ -179,7 +223,11 @@
     "estilos": [
       "Exploración"
     ],
-    "encuentros": 3
+    "encuentros": 3,
+    "nivel": {
+      "desde": 0,
+      "hasta": 0
+    }
   },
   {
     "id": "aguas_turquesas_cap3",
@@ -194,6 +242,10 @@
     "estilos": [
       "Aventura"
     ],
-    "encuentros": 7
+    "encuentros": 7,
+    "nivel": {
+      "desde": 3,
+      "hasta": 3
+    }
   }
 ]

@@ -553,6 +553,12 @@
           @if (detailPost()!.creation_type === 'campana') {
             <div class="detail-section">
               <div class="detail-row">
+                @if (nivelDe(d('nivelRecomendado')); as nivel) {
+                  <div class="detail-field">
+                    <span class="detail-label">Nivel recomendado</span>
+                    <span class="detail-value">{{ nivel }}</span>
+                  </div>
+                }
                 <div class="detail-field">
                   <span class="detail-label">Jugadores</span>
                   <span class="detail-value">{{ d('recommendedPlayers') ?? '—' }}</span>

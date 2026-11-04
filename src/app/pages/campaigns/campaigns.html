@@ -48,6 +48,9 @@
               <button class="campaign-card__more" (click)="reading.set(c)">Leer la presentación →</button>
             }
             <div class="campaign-card__meta">
+              @if (c.level) {
+                <span title="Nivel recomendado">🎖️ {{ c.level }}</span>
+              }
               <span title="Jugadores recomendados">👥 {{ c.players }} jugadores</span>
               <span title="Sesiones estimadas">⏱️ {{ c.sessions }} {{ c.sessions === 1 ? 'sesión' : 'sesiones' }}</span>
               <span title="Encuentros">⚔️ {{ c.encounters }} encuentros</span>
@@ -73,6 +76,9 @@
       <h2>{{ c.name }}</h2>
       <p class="reading-modal__subtitle">{{ c.summary }}</p>
       <div class="campaign-card__meta">
+        @if (c.level) {
+          <span>🎖️ {{ c.level }}</span>
+        }
         <span>👥 {{ c.players }} jugadores</span>
         <span>⏱️ {{ c.sessions }} {{ c.sessions === 1 ? 'sesión' : 'sesiones' }}</span>
         <span>⚔️ {{ c.encounters }} encuentros</span>
