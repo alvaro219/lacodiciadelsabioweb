@@ -113,6 +113,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/admin/admin-events').then(m => m.AdminEvents)
   },
   {
+    path: 'admin/alertas',
+    title: 'Admin Alertas — La Codicia del Sabio',
+    loadComponent: () => import('./pages/admin/admin-alertas').then(m => m.AdminAlertas)
+  },
+  {
     path: 'admin/creaciones',
     title: 'Admin Creaciones — La Codicia del Sabio',
     loadComponent: () => import('./pages/admin/admin-creaciones').then(m => m.AdminCreaciones)

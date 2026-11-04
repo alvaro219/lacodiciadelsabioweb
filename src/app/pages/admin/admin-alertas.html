@@ -1,0 +1,210 @@
+<section class="admin">
+  <div class="container">
+    <a routerLink="/" class="admin__back">← Volver al inicio</a>
+    <h1 class="admin__title">Admin — <span class="gradient-text">Alertas de la app</span></h1>
+
+    <!-- LOGIN -->
+    @if (!isAuthenticated()) {
+      <div class="admin__login card">
+        <h2>Iniciar Sesión</h2>
+        <p>Accede con tu cuenta de administrador para mandar alertas a la app.</p>
+        <form (ngSubmit)="login()" class="admin__login-form">
+          <div class="admin__field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="admin@email.com"
+              [ngModel]="loginEmail()" (ngModelChange)="loginEmail.set($event)" name="email" />
+          </div>
+          <div class="admin__field">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" placeholder="••••••••"
+              [ngModel]="loginPassword()" (ngModelChange)="loginPassword.set($event)" name="password" />
+          </div>
+          @if (loginError()) {
+            <div class="admin__error">{{ loginError() }}</div>
+          }
+          @if (accessDenied()) {
+            <div class="admin__error">No tienes permisos de administrador.</div>
+          }
+          <button type="submit" class="btn btn--primary">Entrar</button>
+        </form>
+      </div>
+    } @else {
+      <!-- HEADER -->
+      <div class="admin__header">
+        <h2>Alertas de la app</h2>
+        <div class="admin__header-actions">
+          <button class="btn btn--primary" (click)="openCreateForm()">+ Nueva Alerta</button>
+          <button class="btn btn--outline btn--sm" (click)="logout()">Cerrar Sesión</button>
+        </div>
+      </div>
+      <p style="color: var(--color-text-muted); margin-bottom: 1.5rem;">
+        Salen en la campana del menú principal de la app, a la izquierda del perfil. Quien no la ha
+        abierto desde que salió una alerta ve el contador en rojo.
+      </p>
+
+      <!-- ADMIN NAV -->
+      <div class="admin__nav">
+        <a routerLink="/admin" class="admin__nav-card">
+          <span class="admin__nav-card__icon">📅</span>
+          <div>
+            <div class="admin__nav-card__title">Eventos</div>
+            <div class="admin__nav-card__desc">Gestionar eventos y plazas</div>
+          </div>
+        </a>
+        <a routerLink="/admin/novedades" class="admin__nav-card">
+          <span class="admin__nav-card__icon">📰</span>
+          <div>
+            <div class="admin__nav-card__title">Novedades</div>
+            <div class="admin__nav-card__desc">Crear y editar noticias</div>
+          </div>
+        </a>
+        <a routerLink="/admin/creaciones" class="admin__nav-card">
+          <span class="admin__nav-card__icon">🎨</span>
+          <div>
+            <div class="admin__nav-card__title">Creaciones</div>
+            <div class="admin__nav-card__desc">Moderar publicaciones y reportes</div>
+          </div>
+        </a>
+        <a routerLink="/admin/alertas" class="admin__nav-card admin__nav-card--active">
+          <span class="admin__nav-card__icon">🔔</span>
+          <div>
+            <div class="admin__nav-card__title">Alertas</div>
+            <div class="admin__nav-card__desc">Avisos en la campana de la app</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- FORM MODAL -->
+      @if (showForm()) {
+        <div class="admin__overlay" (click)="closeForm()"></div>
+        <div class="admin__modal card" style="max-width: 560px;">
+          <h3>{{ editing() ? 'Editar Alerta' : 'Nueva Alerta' }}</h3>
+          <form (ngSubmit)="guardar()">
+
+            <div class="admin__field">
+              <label>Título * <span style="font-weight:400;color:var(--color-text-muted)">({{ formTitle().length }}/120)</span></label>
+              <input type="text" maxlength="120" placeholder="Ej: ¡Ya está aquí la 4ª Temporada!"
+                [ngModel]="formTitle()" (ngModelChange)="formTitle.set($event)" name="title" />
+            </div>
+
+            <div class="admin__field">
+              <label>Texto <span style="font-weight:400;color:var(--color-text-muted)">({{ formBody().length }}/2000)</span></label>
+              <textarea rows="5" maxlength="2000" placeholder="Lo que se lee al abrir la campana..."
+                [ngModel]="formBody()" (ngModelChange)="formBody.set($event)" name="body"></textarea>
+            </div>
+
+            <div class="admin__row">
+              <div class="admin__field">
+                <label>Tipo</label>
+                <select [ngModel]="formKind()" (ngModelChange)="formKind.set($event)" name="kind">
+                  @for (t of tipos; track t.valor) {
+                    <option [value]="t.valor">{{ t.icono }} {{ t.etiqueta }}</option>
+                  }
+                </select>
+              </div>
+              <div class="admin__field">
+                <label>Enlace (opcional)</label>
+                <input type="url" placeholder="https://..."
+                  [ngModel]="formLink()" (ngModelChange)="formLink.set($event)" name="link" />
+              </div>
+            </div>
+
+            <div class="admin__row">
+              <div class="admin__field">
+                <label>Sale <span style="font-weight:400;color:var(--color-text-muted)">(vacío: ya)</span></label>
+                <input type="datetime-local"
+                  [ngModel]="formPublishedAt()" (ngModelChange)="formPublishedAt.set($event)" name="publishedAt" />
+              </div>
+              <div class="admin__field">
+                <label>Caduca <span style="font-weight:400;color:var(--color-text-muted)">(vacío: nunca)</span></label>
+                <input type="datetime-local"
+                  [ngModel]="formExpiresAt()" (ngModelChange)="formExpiresAt.set($event)" name="expiresAt" />
+              </div>
+            </div>
+
+            @if (formError()) {
+              <div class="admin__error">{{ formError() }}</div>
+            }
+            <div class="admin__form-actions">
+              <button type="button" class="btn btn--outline" (click)="closeForm()">Cancelar</button>
+              <button type="submit" class="btn btn--primary" [disabled]="saving()">
+                {{ saving() ? 'Guardando...' : (editing() ? 'Guardar Cambios' : 'Mandar') }}
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- LIST -->
+      @if (listError()) {
+        <div class="admin__error">{{ listError() }}</div>
+      }
+      @if (loading()) {
+        <p class="admin__loading">Cargando...</p>
+      } @else if (alertas().length === 0) {
+        <div class="admin__empty card">
+          <p>No hay alertas. Manda la primera con el botón de arriba.</p>
+        </div>
+      } @else {
+        <div class="admin__table-wrapper">
+          <table class="admin__table">
+            <thead>
+              <tr>
+                <th>Alerta</th>
+                <th>Estado</th>
+                <th>Sale</th>
+                <th>Caduca</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (a of alertas(); track a.id) {
+                <tr>
+                  <td class="admin__table-title">{{ icono(a.kind) }} {{ a.title }}</td>
+                  <td>
+                    @switch (estado(a)) {
+                      @case ('programada') { ⏳ Programada }
+                      @case ('visible') { 🟢 En la app }
+                      @case ('caducada') { <span style="color: var(--color-text-muted)">Caducada</span> }
+                    }
+                  </td>
+                  <td>{{ a.published_at | date:'dd/MM/yyyy HH:mm' }}</td>
+                  <td>
+                    @if (a.expires_at) {
+                      {{ a.expires_at | date:'dd/MM/yyyy HH:mm' }}
+                    } @else {
+                      <span style="color: var(--color-text-muted)">—</span>
+                    }
+                  </td>
+                  <td class="admin__table-actions">
+                    <button class="admin__btn admin__btn--edit" (click)="openEditForm(a)" title="Editar">✏️</button>
+                    @if (estado(a) === 'visible') {
+                      <button class="admin__btn" (click)="caducarYa(a)" title="Quitar de la app ya">⏹️</button>
+                    }
+                    <button class="admin__btn admin__btn--delete" (click)="borrar(a)" title="Eliminar">🗑️</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      <!-- CONFIRM MODAL -->
+      @if (showConfirm()) {
+        <div class="admin__overlay" (click)="closeConfirm()"></div>
+        <div class="admin__confirm card">
+          <div class="admin__confirm-icon">⚠️</div>
+          <h3 class="admin__confirm-title">{{ confirmTitle() }}</h3>
+          <p class="admin__confirm-message">{{ confirmMessage() }}</p>
+          <div class="admin__confirm-actions">
+            <button class="btn btn--outline" (click)="closeConfirm()" [disabled]="confirmLoading()">Cancelar</button>
+            <button class="btn btn--danger" (click)="executeConfirm()" [disabled]="confirmLoading()">
+              {{ confirmLoading() ? 'Eliminando...' : 'Eliminar' }}
+            </button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</section>
