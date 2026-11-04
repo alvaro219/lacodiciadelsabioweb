@@ -16,7 +16,7 @@
     "encuentros": 2,
     "nivel": {
       "desde": 1,
-      "hasta": 1
+      "hasta": 3
     }
   },
   {
@@ -35,7 +35,7 @@
     "encuentros": 2,
     "nivel": {
       "desde": 1,
-      "hasta": 1
+      "hasta": 3
     }
   },
   {
@@ -54,7 +54,7 @@
     "encuentros": 2,
     "nivel": {
       "desde": 1,
-      "hasta": 1
+      "hasta": 3
     }
   },
   {
@@ -73,7 +73,7 @@
     "encuentros": 3,
     "nivel": {
       "desde": 1,
-      "hasta": 1
+      "hasta": 3
     }
   },
   {
@@ -111,7 +111,7 @@
     "encuentros": 2,
     "nivel": {
       "desde": 2,
-      "hasta": 2
+      "hasta": 4
     }
   },
   {
@@ -130,7 +130,7 @@
     "encuentros": 3,
     "nivel": {
       "desde": 2,
-      "hasta": 2
+      "hasta": 4
     }
   },
   {
@@ -150,7 +150,7 @@
     "encuentros": 2,
     "nivel": {
       "desde": 2,
-      "hasta": 2
+      "hasta": 4
     }
   },
   {
@@ -188,7 +188,7 @@
     "encuentros": 4,
     "nivel": {
       "desde": 3,
-      "hasta": 3
+      "hasta": 5
     }
   },
   {
@@ -207,7 +207,7 @@
     "encuentros": 2,
     "nivel": {
       "desde": 3,
-      "hasta": 3
+      "hasta": 5
     }
   },
   {
