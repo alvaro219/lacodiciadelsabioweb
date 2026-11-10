@@ -30,6 +30,7 @@ const SECTION_ICONS = {
   table_chart_rounded: '📋', theater_comedy_rounded: '🎭', schedule_rounded: '🗓️', campaign_rounded: '📣',
   sports_kabaddi_rounded: '⚔️', warning_amber_rounded: '⚠️', design_services_rounded: '🗺️',
   emoji_events_rounded: '🏆', explore_rounded: '🧭', people_outline_rounded: '🗣️', tips_and_updates_rounded: '💡',
+  local_fire_department_rounded: '🔥', heart_broken_rounded: '💔', gavel_rounded: '🗡️',
 };
 
 // Cabeceras de las tablas y cómo se lee cada fila. `cols` son los índices de
