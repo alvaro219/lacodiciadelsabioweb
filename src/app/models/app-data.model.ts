@@ -159,6 +159,7 @@ export interface AppStats {
   subrazas: number;
   condiciones: number;
   accesorios: number;
+  armas: number;
   enemigos: number;
   campanas: number;
   temporadas: number;
