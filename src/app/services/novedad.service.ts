@@ -9,24 +9,53 @@ export class NovedadService {
 
   constructor(private supabase: SupabaseService) {}
 
+  /**
+   * Las novedades que ya se pueden leer: las programadas no salen hasta su
+   * fecha de publicación. La base de datos también las esconde
+   * (novedades_scheduled.sql); el filtro de aquí es por si la política aún no
+   * está puesta.
+   */
   async loadNovedades(): Promise<void> {
     const { data, error } = await this.supabase.anonClient
       .from('novedades')
       .select('*, novedad_comments(id)')
+      .lte('published_at', new Date().toISOString())
       .order('pinned', { ascending: false })
       .order('published_at', { ascending: false });
 
     if (error) {
       console.error('[NovedadService] loadNovedades error:', error);
     }
-    const list = (data ?? []).map((n: any) => ({
+    this.novedades.set(this.withCommentCount(data));
+  }
+
+  /** Todas, también las programadas: para el panel de administración. */
+  async loadForAdmin(): Promise<void> {
+    const { data, error } = await this.supabase.authClient
+      .from('novedades')
+      .select('*, novedad_comments(id)')
+      .order('published_at', { ascending: false });
+
+    if (error) {
+      console.error('[NovedadService] loadForAdmin error:', error);
+    }
+    this.novedades.set(this.withCommentCount(data));
+  }
+
+  /** Si una novedad está programada para más adelante. */
+  static isScheduled(novedad: Novedad, now: Date = new Date()): boolean {
+    return !!novedad.published_at && new Date(novedad.published_at).getTime() > now.getTime();
+  }
+
+  private withCommentCount(data: any[] | null): Novedad[] {
+    return (data ?? []).map((n: any) => ({
       ...n,
       novedad_comments: undefined,
       comments_count: Array.isArray(n.novedad_comments) ? n.novedad_comments.length : 0
     })) as Novedad[];
-    this.novedades.set(list);
   }
 
+  /** Crea una novedad. Sin published_at sale ya; con una fecha futura, se programa. */
   async create(novedad: Omit<Novedad, 'id' | 'created_at'>): Promise<{ error: string | null }> {
     const { error } = await this.supabase.authClient
       .from('novedades')
@@ -37,13 +66,13 @@ export class NovedadService {
         image_url: novedad.image_url ?? null,
         tags: novedad.tags ?? [],
         pinned: novedad.pinned ?? false,
-        published_at: new Date().toISOString()
+        published_at: novedad.published_at ?? new Date().toISOString()
       });
     if (error) {
       if (error.code === '42501') return { error: 'Sin permisos. Ejecuta en Supabase: GRANT ALL ON novedades TO authenticated;' };
       return { error: error.message };
     }
-    await this.loadNovedades();
+    await this.loadForAdmin();
     return { error: null };
   }
 
@@ -53,7 +82,7 @@ export class NovedadService {
       .update(changes)
       .eq('id', id);
     if (error) return { error: error.message };
-    await this.loadNovedades();
+    await this.loadForAdmin();
     return { error: null };
   }
 
@@ -63,7 +92,7 @@ export class NovedadService {
       .delete()
       .eq('id', id);
     if (error) return { error: error.message };
-    await this.loadNovedades();
+    await this.loadForAdmin();
     return { error: null };
   }
 

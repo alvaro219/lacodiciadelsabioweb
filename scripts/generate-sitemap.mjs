@@ -53,7 +53,7 @@ const novedadSlug = (title, id) => `${slugify(title)}-${id.slice(0, 8)}`;
 async function fetchNovedades() {
   try {
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const { data, error } = await supabase.from('novedades').select('id, title, published_at').order('published_at', { ascending: false });
+    const { data, error } = await supabase.from('novedades').select('id, title, published_at').lte('published_at', new Date().toISOString()).order('published_at', { ascending: false });
     if (error) throw error;
     return data ?? [];
   } catch (e) {

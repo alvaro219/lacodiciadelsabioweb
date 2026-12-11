@@ -584,3 +584,16 @@
     display: block;
   }
 }
+
+// Novedad programada: aún no es visible para nadie más que el admin.
+.admin__scheduled {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--app-gold);
+  border: 1.5px solid color-mix(in srgb, var(--app-gold) 60%, black);
+}

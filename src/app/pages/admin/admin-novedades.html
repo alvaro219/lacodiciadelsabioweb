@@ -138,13 +138,31 @@
               </div>
             </div>
 
+            <div class="admin__row">
+              <div class="admin__field">
+                <label for="form-publish-at">Publicar el (tu hora local)</label>
+                <input id="form-publish-at" type="datetime-local" required
+                  [ngModel]="formPublishAt()" (ngModelChange)="formPublishAt.set($event)" name="publishAt" />
+                <small style="color: var(--color-text-muted)">
+                  @if (formIsScheduled()) {
+                    🕒 Programada: nadie la verá hasta esa fecha y hora.
+                  } @else {
+                    Sale en cuanto la guardes. Pon una fecha futura para programarla.
+                  }
+                </small>
+              </div>
+              <div class="admin__field" style="justify-content: flex-end; padding-bottom: 0.25rem;">
+                <button type="button" class="btn btn--outline btn--sm" (click)="publishNow()">Publicar ya</button>
+              </div>
+            </div>
+
             @if (formError()) {
               <div class="admin__error">{{ formError() }}</div>
             }
             <div class="admin__form-actions">
               <button type="button" class="btn btn--outline" (click)="closeForm()">Cancelar</button>
               <button type="submit" class="btn btn--primary" [disabled]="saving() || uploadingImage()">
-                {{ saving() ? 'Guardando...' : (editingNovedad() ? 'Guardar Cambios' : 'Publicar') }}
+                {{ saving() ? 'Guardando...' : (editingNovedad() ? 'Guardar Cambios' : (formIsScheduled() ? 'Programar' : 'Publicar')) }}
               </button>
             </div>
           </form>
@@ -181,7 +199,12 @@
                       <span style="color: var(--color-text-muted)">—</span>
                     }
                   </td>
-                  <td>{{ nov.published_at | date:'dd/MM/yyyy' }}</td>
+                  <td>
+                    {{ nov.published_at | date:'dd/MM/yyyy HH:mm' }}
+                    @if (isScheduled(nov)) {
+                      <span class="admin__scheduled" title="Aún no es visible">🕒 Programada</span>
+                    }
+                  </td>
                   <td>{{ nov.pinned ? '📌' : '' }}</td>
                   <td class="admin__table-actions">
                     <button class="admin__btn admin__btn--edit" (click)="openEditForm(nov)" title="Editar">✏️</button>

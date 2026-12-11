@@ -33,6 +33,10 @@ export class AdminNovedades implements OnInit {
   protected readonly formImageUrl = signal('');
   protected readonly formTags = signal('');
   protected readonly formPinned = signal(false);
+  /** Cuándo se publica, en hora local (input datetime-local). Ahora = sale ya. */
+  protected readonly formPublishAt = signal('');
+
+  protected readonly isScheduled = (nov: Novedad) => NovedadService.isScheduled(nov);
 
   protected readonly showConfirm = signal(false);
   protected readonly confirmTitle = signal('');
@@ -95,7 +99,7 @@ export class AdminNovedades implements OnInit {
 
   private async loadNovedades() {
     this.loading.set(true);
-    await this.novedadService.loadNovedades();
+    await this.novedadService.loadForAdmin();
     this.novedades.set(this.novedadService.novedades());
     this.loading.set(false);
   }
@@ -108,6 +112,7 @@ export class AdminNovedades implements OnInit {
     this.formImageUrl.set('');
     this.formTags.set('');
     this.formPinned.set(false);
+    this.formPublishAt.set(toLocalInput(new Date()));
     this.formError.set('');
     this.showForm.set(true);
   }
@@ -120,11 +125,21 @@ export class AdminNovedades implements OnInit {
     this.formImageUrl.set(nov.image_url ?? '');
     this.formTags.set(nov.tags?.join(', ') ?? '');
     this.formPinned.set(nov.pinned ?? false);
+    this.formPublishAt.set(toLocalInput(nov.published_at ? new Date(nov.published_at) : new Date()));
     this.formError.set('');
     this.showForm.set(true);
   }
 
   closeForm() { this.showForm.set(false); }
+
+  /** «Publicar ya»: pone la fecha de ahora. */
+  publishNow() { this.formPublishAt.set(toLocalInput(new Date())); }
+
+  /** Si la fecha elegida en el formulario es futura. */
+  protected formIsScheduled(): boolean {
+    const date = new Date(this.formPublishAt());
+    return !isNaN(date.getTime()) && date.getTime() > Date.now() + 60_000;
+  }
 
   insertFormat(type: 'h1' | 'h2' | 'h3' | 'bold' | 'italic') {
     const textarea = document.getElementById('form-body') as HTMLTextAreaElement;
@@ -173,13 +188,19 @@ export class AdminNovedades implements OnInit {
     this.formError.set('');
     try {
       const tags = this.formTags().split(',').map(t => t.trim()).filter(Boolean);
+      const publishAt = new Date(this.formPublishAt());
+      if (isNaN(publishAt.getTime())) {
+        this.formError.set('La fecha de publicación no es válida.');
+        return;
+      }
       const payload: Omit<Novedad, 'id' | 'created_at'> = {
         title: this.formTitle().trim(),
         synopsis: this.formSynopsis().trim() || null,
         body: this.formBody().trim(),
         image_url: this.formImageUrl() || null,
         tags,
-        pinned: this.formPinned()
+        pinned: this.formPinned(),
+        published_at: publishAt.toISOString()
       };
       const editing = this.editingNovedad();
       const result = editing
@@ -219,4 +240,10 @@ export class AdminNovedades implements OnInit {
     this.showConfirm.set(false);
     this.confirmAction = null;
   }
+}
+
+/** Una fecha en el formato de un input datetime-local, en la hora del navegador. */
+function toLocalInput(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
