@@ -468,7 +468,9 @@
         ]
       }
     ],
-    "avatares": []
+    "avatares": [
+      "assets/avatars/lagarliz/dracanido/sticker_deity_man_01.webp"
+    ]
   },
   {
     "nombre": "Bestani",
@@ -496,7 +498,15 @@
         ]
       }
     ],
-    "avatares": []
+    "avatares": [
+      "assets/avatars/bestani/kenku/sticker_circus_avian_woman_01.webp",
+      "assets/avatars/bestani/kenku/sticker_resident_avian_man_01.webp",
+      "assets/avatars/bestani/kenku/sticker_resident_avian_woman_01.webp",
+      "assets/avatars/bestani/kenku/sticker_warrior_avian_man_01_A.webp",
+      "assets/avatars/bestani/kenku/sticker_warrior_avian_man_01_B.webp",
+      "assets/avatars/bestani/kenku/sticker_wizard_avian_man_01.webp",
+      "assets/avatars/bestani/kenku/sticker_warrior_avian_man_02.webp"
+    ]
   },
   {
     "nombre": "Omnimek",
