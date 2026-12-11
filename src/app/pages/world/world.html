@@ -20,7 +20,17 @@
   <div class="container">
     <div class="world-map__layout">
       <div class="world-map__canvas">
-        <svg [attr.viewBox]="viewBox()" [style.--zoom]="zoom()" role="img" aria-label="Mapamundi de Magna">
+        <!-- Acercar: rueda, pellizco o los botones; moverse: arrastrar -->
+        <div class="map-zoom">
+          <button type="button" (click)="acercar(1.6)" [disabled]="zoom() >= zoomMaximo" aria-label="Acercar" title="Acercar">+</button>
+          <button type="button" (click)="acercar(1 / 1.6)" [disabled]="zoom() <= 1.001" aria-label="Alejar" title="Alejar">−</button>
+          @if (zoom() > 1.001) {
+            <button type="button" (click)="reiniciarVista()" aria-label="Ver todo el mapa" title="Ver todo el mapa">⤢</button>
+          }
+        </div>
+        <svg [attr.viewBox]="viewBox()" [style.--zoom]="zoom()" [class.dragging]="arrastrando()" role="img" aria-label="Mapamundi de Magna"
+          (wheel)="onWheel($event)" (pointerdown)="onPointerDown($event)" (pointermove)="onPointerMove($event)"
+          (pointerup)="onPointerUp($event)" (pointercancel)="onPointerUp($event)" (dblclick)="onDoubleClick($event)">
           <defs>
             <radialGradient id="sea" cx="50%" cy="45%" r="75%">
               <stop offset="0%" stop-color="#1d3450" />
@@ -37,7 +47,7 @@
           <!-- Pulsar el mar vuelve a ver todas las islas -->
           <rect [attr.x]="-world.ancho" [attr.y]="-world.alto" [attr.width]="world.ancho * 3" [attr.height]="world.alto * 3"
             fill="url(#sea)" (click)="verTodo()" />
-          @for (c of countries; track c.id) {
+          @for (c of ordenados(); track c.id) {
             <path
               class="country"
               [class.country--selected]="selectedId() === c.id"

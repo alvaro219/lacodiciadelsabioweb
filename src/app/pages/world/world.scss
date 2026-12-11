@@ -11,6 +11,7 @@
 }
 
 .world-map__canvas {
+  position: relative;
   border: 1px solid rgba(240, 192, 64, 0.25);
   border-radius: var(--radius-xl);
   overflow: hidden;
@@ -20,6 +21,47 @@
     display: block;
     width: 100%;
     height: auto;
+    // El arrastre y el pellizco son del mapa, no de la página.
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+
+    &.dragging {
+      cursor: grabbing;
+    }
+  }
+}
+
+.map-zoom {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  button {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid color-mix(in srgb, var(--app-violet) 60%, black);
+    background: var(--app-violet);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+
+    &:hover:not(:disabled) {
+      filter: brightness(1.15);
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
   }
 }
 
@@ -34,10 +76,18 @@
     filter var(--transition-fast),
     stroke var(--transition-fast);
 
+  // Sin el recuadro del navegador al pulsar: con el teclado se marca el borde.
+  &:focus {
+    outline: none;
+  }
+
   &:hover,
   &:focus-visible {
     filter: brightness(1.15);
-    outline: none;
+  }
+
+  &:focus-visible {
+    stroke: var(--color-gold-light);
   }
 
   &--selected {
