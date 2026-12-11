@@ -135,7 +135,7 @@ export const CLASS_EXTRAS: Record<string, ClassExtras> = {
   elementalista: {
     // El mismo azul que la clase en la app (class_visual_data.dart).
     color: '#2e86c1',
-    role: 'Soporte / Daño elemental',
+    role: 'Versatilidad / Daño elemental',
     passiveName: 'Afinidad Primordial',
     description: 'Tenaces e impasibles. Los Elementalistas son una constante corriente del cambio y la superación. Colmados de pruebas, estos sintientes conectan en profundo con los poderes primordiales que forjaron el mundo, canalizando allá donde van la viva imagen de los más grandes y antiguos dioses de Magna.',
     lore: '',
