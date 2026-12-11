@@ -297,6 +297,221 @@
           </div>
         </div>
       }
+
+      <!-- ───────────────────────── HABILIDAD ───────────────────────── -->
+      @case ('abilities') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre</label>
+          <input id="ec-nombre" maxlength="60" [(ngModel)]="habilidad.nombre" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-desc">Qué dice</label>
+          <textarea id="ec-desc" rows="3" [(ngModel)]="habilidad.descripcion"></textarea>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-familia">Familia</label>
+            <select id="ec-familia" [(ngModel)]="habilidad.familia">
+              @for (f of R.familiasDeEnemigo; track f) { <option [ngValue]="f">{{ f }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-nivel">Nivel (1 a 4)</label>
+            <input id="ec-nivel" type="number" min="1" max="4" [(ngModel)]="habilidad.nivel" />
+          </div>
+          <div class="cf-field">
+            <label for="ec-limite">Cada cuánto</label>
+            <select id="ec-limite" [(ngModel)]="habilidad.limite">
+              @for (l of R.cadaCuanto; track l.valor) { <option [ngValue]="l.valor">{{ l.nombre }}</option> }
+            </select>
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Lo que cuesta: {{ costeEscrito(habilidad) }}</span>
+          <div class="cf-row">
+            <div class="cf-field"><label for="ec-acc">Acciones 🟢</label>
+              <input id="ec-acc" type="number" min="0" [(ngModel)]="habilidad.acciones" /></div>
+            <div class="cf-field"><label for="ec-rea">Reacción 🔶</label>
+              <input id="ec-rea" type="number" min="0" [(ngModel)]="habilidad.reaccion" /></div>
+            <div class="cf-field"><label for="ec-ene">Energía ⚡</label>
+              <input id="ec-ene" type="number" min="0" [(ngModel)]="habilidad.energia" /></div>
+            <div class="cf-field"><label for="ec-mana">Maná 💧</label>
+              <input id="ec-mana" type="number" min="0" [(ngModel)]="habilidad.mana" /></div>
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Alcance (a quién puede apuntar)</span>
+          <div class="ec-chips">
+            @for (a of R.alcances; track a.valor) {
+              <button type="button" class="ec-chip" [class.active]="habilidad.alcances.includes(a.valor)"
+                (click)="habilidad.alcances = alternar(habilidad.alcances, a.valor)">{{ a.nombre }}</button>
+            }
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Con qué pega</span>
+          <div class="ec-chips">
+            @for (a of R.formasDePegar; track a.valor) {
+              <button type="button" class="ec-chip" [class.active]="habilidad.formas.includes(a.valor)"
+                (click)="habilidad.formas = alternar(habilidad.formas, a.valor)">{{ a.nombre }}</button>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- ────────────────────────── PASIVA ────────────────────────── -->
+      @case ('passives') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre</label>
+          <input id="ec-nombre" maxlength="60" [(ngModel)]="pasiva.nombre" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-desc">Qué dice</label>
+          <textarea id="ec-desc" rows="3" [(ngModel)]="pasiva.descripcion"></textarea>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-familia">Familia</label>
+            <select id="ec-familia" [(ngModel)]="pasiva.familia">
+              @for (f of R.familiasDeEnemigo; track f) { <option [ngValue]="f">{{ f }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-nivel">Nivel (1 a 4)</label>
+            <input id="ec-nivel" type="number" min="1" max="4" [(ngModel)]="pasiva.nivel" />
+          </div>
+        </div>
+      }
+
+      <!-- ────────────────────── ARMA DE ENEMIGO ────────────────────── -->
+      @case ('enemyWeapons') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre</label>
+          <input id="ec-nombre" maxlength="60" [(ngModel)]="armaDeEnemigo.nombre" />
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-cat">Categoría</label>
+            <select id="ec-cat" [(ngModel)]="armaDeEnemigo.categoria">
+              @for (a of R.armamentos; track a.valor) { <option [ngValue]="a.valor">{{ a.nombre }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-mod">Atributo con el que pega</label>
+            <select id="ec-mod" [(ngModel)]="armaDeEnemigo.modificador">
+              @for (m of R.modificadores; track m) { <option [ngValue]="m">{{ m }}</option> }
+            </select>
+          </div>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field"><label for="ec-dado">Caras del dado</label>
+            <input id="ec-dado" type="number" min="2" [(ngModel)]="armaDeEnemigo.dado" /></div>
+          <div class="cf-field"><label for="ec-ataques">Número de ataques</label>
+            <input id="ec-ataques" type="number" min="1" [(ngModel)]="armaDeEnemigo.ataques" /></div>
+          <div class="cf-field"><label for="ec-nivel">Nivel (lo que cuesta al generar)</label>
+            <input id="ec-nivel" type="number" min="1" [(ngModel)]="armaDeEnemigo.nivel" /></div>
+        </div>
+        <div class="cf-field">
+          <label for="ec-elem">Elemento de su daño</label>
+          <select id="ec-elem" [(ngModel)]="armaDeEnemigo.elemento">
+            @for (e of R.todosLosElementos; track e.valor) { <option [ngValue]="e.valor">{{ e.nombre }}</option> }
+          </select>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Propiedades</span>
+          <div class="ec-chips">
+            @for (p of propiedades; track p.valor) {
+              <button type="button" class="ec-chip" [class.active]="armaDeEnemigo.propiedades.includes(p.valor)"
+                [style.--chip]="p.color" [title]="p.descripcion"
+                (click)="armaDeEnemigo.propiedades = alternar(armaDeEnemigo.propiedades, p.valor)">{{ p.nombre }}</button>
+            }
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Pasivas que concede (de las tuyas)</span>
+          <div class="ec-chips">
+            @for (n of nombresDe('passives'); track n) {
+              <button type="button" class="ec-chip" [class.active]="armaDeEnemigo.pasivas.includes(n)"
+                (click)="armaDeEnemigo.pasivas = alternar(armaDeEnemigo.pasivas, n)">{{ n }}</button>
+            }
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Habilidades que concede (de las tuyas)</span>
+          <div class="ec-chips">
+            @for (n of nombresDe('abilities'); track n) {
+              <button type="button" class="ec-chip" [class.active]="armaDeEnemigo.habilidades.includes(n)"
+                (click)="armaDeEnemigo.habilidades = alternar(armaDeEnemigo.habilidades, n)">{{ n }}</button>
+            }
+          </div>
+          @if (!nombresDe('passives').length && !nombresDe('abilities').length) {
+            <span class="cf-field__hint">Para que un arma conceda algo, créalo antes en Pasivas o en Habilidades.</span>
+          }
+        </div>
+      }
+
+      <!-- ────────────────────── TIPO DE ENEMIGO ────────────────────── -->
+      @case ('enemyTypes') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre</label>
+          <input id="ec-nombre" maxlength="60" [(ngModel)]="tipoDeEnemigo.nombre" />
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-tier">Tier</label>
+            <select id="ec-tier" [(ngModel)]="tipoDeEnemigo.tier">
+              @for (t of R.tiers; track t.valor) { <option [ngValue]="t.valor">{{ t.nombre }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-vel">Velocidad</label>
+            <input id="ec-vel" type="number" min="0" step="5" [(ngModel)]="tipoDeEnemigo.velocidad" />
+          </div>
+          <div class="cf-field">
+            <label for="ec-armam">Con qué pelea</label>
+            <select id="ec-armam" [(ngModel)]="tipoDeEnemigo.armamento">
+              <option [ngValue]="null">Con cualquier cosa</option>
+              @for (a of R.armamentos; track a.valor) { <option [ngValue]="a.valor">{{ a.nombre }}</option> }
+            </select>
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Atributos</span>
+          <div class="cf-row">
+            @for (a of atributosDeEnemigo; track a.clave) {
+              <div class="cf-field"><label [for]="'ec-at-' + a.clave">{{ a.nombre }}</label>
+                <input [id]="'ec-at-' + a.clave" type="number" [(ngModel)]="tipoDeEnemigo.atributos[a.clave]" /></div>
+            }
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Familias</span>
+          <div class="ec-chips">
+            @for (f of R.familiasDeEnemigo; track f) {
+              <button type="button" class="ec-chip" [class.active]="tipoDeEnemigo.familias.includes(f)"
+                (click)="tipoDeEnemigo.familias = alternar(tipoDeEnemigo.familias, f)">{{ f }}</button>
+            }
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Facciones</span>
+          <div class="ec-chips">
+            @for (f of R.facciones; track f.valor) {
+              <button type="button" class="ec-chip" [class.active]="tipoDeEnemigo.facciones.includes(f.valor)"
+                (click)="tipoDeEnemigo.facciones = alternar(tipoDeEnemigo.facciones, f.valor)">{{ f.nombre }}</button>
+            }
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Dónde vive</span>
+          <div class="ec-chips">
+            @for (e of R.entornos; track e.valor) {
+              <button type="button" class="ec-chip" [class.active]="tipoDeEnemigo.entornos.includes(e.valor)"
+                (click)="tipoDeEnemigo.entornos = alternar(tipoDeEnemigo.entornos, e.valor)">{{ e.nombre }}</button>
+            }
+          </div>
+        </div>
+      }
     }
 
     @if (loQueHaceParaElMotor().length) {

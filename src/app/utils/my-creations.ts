@@ -15,7 +15,9 @@ export type Json = Record<string, any>;
 export type Copia = Record<string, Json[]>;
 
 /** Los tipos que se pueden crear desde la web, con su clave en la copia. */
-export type TipoEditable = 'races' | 'subrazas' | 'accessories' | 'weapons' | 'conditions';
+export type TipoEditable =
+  | 'races' | 'subrazas' | 'accessories' | 'weapons' | 'conditions'
+  | 'abilities' | 'passives' | 'enemyWeapons' | 'enemyTypes';
 
 export const TIPOS_EDITABLES: { tipo: TipoEditable; nombre: string; plural: string; icono: string }[] = [
   { tipo: 'races', nombre: 'raza', plural: 'Razas', icono: '🌍' },
@@ -23,6 +25,10 @@ export const TIPOS_EDITABLES: { tipo: TipoEditable; nombre: string; plural: stri
   { tipo: 'accessories', nombre: 'accesorio', plural: 'Accesorios', icono: '💍' },
   { tipo: 'weapons', nombre: 'arma', plural: 'Armas', icono: '⚔️' },
   { tipo: 'conditions', nombre: 'condición', plural: 'Condiciones', icono: '🌀' },
+  { tipo: 'abilities', nombre: 'habilidad', plural: 'Habilidades', icono: '✨' },
+  { tipo: 'passives', nombre: 'pasiva', plural: 'Pasivas', icono: '🔮' },
+  { tipo: 'enemyWeapons', nombre: 'arma de enemigo', plural: 'Armas de enemigo', icono: '🗡️' },
+  { tipo: 'enemyTypes', nombre: 'tipo de enemigo', plural: 'Tipos de enemigo', icono: '🐉' },
 ];
 
 /** Todo lo que puede llevar la copia, en el orden en que se enseña. */
@@ -30,11 +36,7 @@ export const TIPOS_DE_LA_COPIA: { tipo: string; plural: string; icono: string }[
   ...TIPOS_EDITABLES,
   { tipo: 'classes', plural: 'Clases', icono: '🎯' },
   { tipo: 'subclasses', plural: 'Subclases', icono: '⚡' },
-  { tipo: 'abilities', plural: 'Habilidades', icono: '✨' },
-  { tipo: 'passives', plural: 'Pasivas', icono: '🔮' },
   { tipo: 'enemies', plural: 'Enemigos', icono: '👹' },
-  { tipo: 'enemyTypes', plural: 'Tipos de enemigo', icono: '🐉' },
-  { tipo: 'enemyWeapons', plural: 'Armas de enemigo', icono: '🗡️' },
   { tipo: 'campaigns', plural: 'Campañas', icono: '📜' },
 ];
 
@@ -72,11 +74,21 @@ export function cuantas(copia: Copia): number {
 }
 
 /**
+ * Los tipos con límite sin Premium: los de «Crear Contenido» de la app. Las
+ * armas y los tipos de enemigo se hacen en el Generador (modo Completa), que
+ * no tiene límite.
+ */
+const CON_LIMITE = new Set<string>([
+  'races', 'subrazas', 'classes', 'subclasses', 'accessories', 'weapons', 'abilities', 'passives',
+  'conditions',
+]);
+
+/**
  * Si se puede crear otra de ese tipo. Como en la app: sin Premium, una de
- * cada tipo; con Premium, las que quieras.
+ * cada tipo de los de «Crear Contenido»; con Premium, las que quieras.
  */
 export function puedeCrear(copia: Copia, tipo: TipoEditable, premium: boolean): boolean {
-  return premium || (copia[tipo]?.length ?? 0) < 1;
+  return premium || !CON_LIMITE.has(tipo) || (copia[tipo]?.length ?? 0) < 1;
 }
 
 /**
@@ -428,4 +440,239 @@ export function condicionDesdeForm(f: FormCondicion, anterior?: Json | null): Js
 export function esCondicionOficial(nombre: string): boolean {
   const n = nombre.trim().toLowerCase();
   return REGLAS.condicionesOficiales.some((c) => c.toLowerCase() === n);
+}
+
+// ───────────────────────────────────────── PIEZAS DE ENEMIGO: HABILIDADES
+
+export interface FormHabilidad {
+  nombre: string;
+  descripcion: string;
+  familia: string;
+  nivel: number;
+  acciones: number;
+  reaccion: number;
+  energia: number;
+  mana: number;
+  limite: string;
+  alcances: string[];
+  formas: string[];
+}
+
+const valores = (l: { valor: string }[]) => new Set(l.map((x) => x.valor));
+
+export function formDeHabilidad(h?: Json | null): FormHabilidad {
+  const props: string[] = h?.['properties'] ?? [];
+  const alcances = valores(REGLAS.alcances);
+  const formas = valores(REGLAS.formasDePegar);
+  return {
+    nombre: h?.['nombre'] ?? '',
+    descripcion: h?.['descripcion'] ?? '',
+    familia: REGLAS.familiasDeEnemigo.includes(h?.['tipo']) ? h!['tipo'] : REGLAS.familiasDeEnemigo[0],
+    nivel: h?.['nivel'] ?? 1,
+    acciones: h?.['actionCost'] ?? 1,
+    reaccion: h?.['reactionCost'] ?? 0,
+    energia: h?.['energyCost'] ?? 0,
+    mana: h?.['manaCost'] ?? 0,
+    limite: h?.['restriction'] ?? 'none',
+    alcances: props.filter((p) => alcances.has(p)),
+    formas: props.filter((p) => formas.has(p)),
+  };
+}
+
+/** El coste como se lee en una ficha: «🟢, 💧💧» (como _costeEscrito en la app). */
+export function costeEscrito(f: FormHabilidad): string {
+  const n = (v: unknown) => Math.max(0, Math.round(Number(v) || 0));
+  const partes = [
+    ...(n(f.acciones) > 0 ? ['🟢'.repeat(n(f.acciones))] : []),
+    ...(n(f.reaccion) > 0 ? ['🔶'] : []),
+    ...(n(f.energia) > 0 ? ['⚡'.repeat(n(f.energia))] : []),
+    ...(n(f.mana) > 0 ? ['💧'.repeat(n(f.mana))] : []),
+  ];
+  return partes.length ? partes.join(', ') : '—';
+}
+
+/** La habilidad como la guarda la app (EnemyAbility.toJson). */
+export function habilidadDesdeForm(f: FormHabilidad, anterior?: Json | null): Json {
+  // Un cero es un cero (una reacción no cuesta acciones): el valor por defecto solo si no es un número.
+  const n = (v: unknown, def = 0) => {
+    const x = Number(v);
+    return v === '' || v == null || !Number.isFinite(x) ? def : Math.max(0, Math.round(x));
+  };
+  const alcances = valores(REGLAS.alcances);
+  const formas = valores(REGLAS.formasDePegar);
+  // Las propiedades que el formulario no enseña se quedan como estaban.
+  const otras = ((anterior?.['properties'] ?? []) as string[]).filter((p) => !alcances.has(p) && !formas.has(p));
+  const j = sinVacios({
+    ...anterior,
+    nombre: texto(f.nombre),
+    descripcion: texto(f.descripcion),
+    tipo: f.familia,
+    coste: costeEscrito(f),
+    nivel: Math.max(1, n(f.nivel, 1)),
+    actionCost: n(f.acciones, 1),
+    reactionCost: n(f.reaccion),
+    energyCost: n(f.energia) || null,
+    manaCost: n(f.mana) || null,
+    restriction: f.limite,
+    properties: [...otras, ...f.alcances, ...f.formas],
+  });
+  // Los costes de acción y reacción van siempre, también a cero.
+  j['actionCost'] = n(f.acciones, 1);
+  j['reactionCost'] = n(f.reaccion);
+  return j;
+}
+
+// ─────────────────────────────────────────────── PIEZAS DE ENEMIGO: PASIVAS
+
+export interface FormPasiva {
+  nombre: string;
+  descripcion: string;
+  familia: string;
+  nivel: number;
+}
+
+export function formDePasiva(p?: Json | null): FormPasiva {
+  return {
+    nombre: p?.['nombre'] ?? '',
+    descripcion: p?.['descripcion'] ?? '',
+    familia: REGLAS.familiasDeEnemigo.includes(p?.['tipo']) ? p!['tipo'] : REGLAS.familiasDeEnemigo[0],
+    nivel: p?.['nivel'] ?? 1,
+  };
+}
+
+/** La pasiva como la guarda la app (EnemyPassive.toJson). */
+export function pasivaDesdeForm(f: FormPasiva, anterior?: Json | null): Json {
+  return sinVacios({
+    ...anterior,
+    nombre: texto(f.nombre),
+    descripcion: texto(f.descripcion),
+    nivel: Math.max(1, Math.round(Number(f.nivel) || 1)),
+    tipo: f.familia,
+  });
+}
+
+// ─────────────────────────────────────────────── PIEZAS DE ENEMIGO: ARMAS
+
+export interface FormArmaDeEnemigo {
+  nombre: string;
+  /** La categoría (Armamento), por su valor. */
+  categoria: string;
+  dado: number;
+  ataques: number;
+  modificador: string;
+  nivel: number;
+  elemento: string;
+  propiedades: string[];
+  /** Lo que concede, por el nombre de tus pasivas y habilidades. */
+  pasivas: string[];
+  habilidades: string[];
+}
+
+export function formDeArmaDeEnemigo(a?: Json | null): FormArmaDeEnemigo {
+  // La categoría se guarda por su etiqueta («Mediana»); se acepta también su valor.
+  const cat = REGLAS.armamentos.find((x) => x.nombre === a?.['tipo'] || x.valor === a?.['tipo'])
+    ?? REGLAS.armamentos.find((x) => x.valor === 'mediana') ?? REGLAS.armamentos[0];
+  return {
+    nombre: a?.['nombre'] ?? '',
+    categoria: cat.valor,
+    dado: a?.['dado'] ?? 6,
+    ataques: a?.['ataques'] ?? 1,
+    modificador: REGLAS.modificadores.includes(a?.['modificador']) ? a!['modificador'] : REGLAS.modificadores[0],
+    nivel: a?.['nivel'] ?? 1,
+    elemento: a?.['elemento'] ?? 'neutral',
+    propiedades: [...(a?.['propiedades'] ?? [])],
+    pasivas: ((a?.['pasivas'] ?? []) as Json[]).map((p) => `${p['nombre']}`),
+    habilidades: ((a?.['habilidades'] ?? []) as Json[]).map((h) => `${h['nombre']}`),
+  };
+}
+
+/**
+ * El arma de enemigo como la guarda la app (EnemyWeapon.toJson). Lo que
+ * concede va entero, copiado de tus pasivas y habilidades, como en la app.
+ */
+export function armaDeEnemigoDesdeForm(f: FormArmaDeEnemigo, copia: Copia, anterior?: Json | null): Json {
+  const entero = (v: unknown, def: number) => Math.round(Number(v)) || def;
+  const cat = REGLAS.armamentos.find((x) => x.valor === f.categoria) ?? REGLAS.armamentos[0];
+  const deLaCopia = (tipo: string, nombres: string[], antes: Json[]) =>
+    nombres
+      .map((n) => (copia[tipo] ?? []).find((x) => x['nombre'] === n) ?? antes.find((x) => x['nombre'] === n))
+      .filter((x): x is Json => !!x);
+  return sinVacios({
+    ...anterior,
+    nombre: texto(f.nombre),
+    tipo: cat.nombre,
+    dado: entero(f.dado, 6),
+    ataques: Math.max(1, entero(f.ataques, 1)),
+    modificador: f.modificador,
+    nivel: Math.max(1, entero(f.nivel, 1)),
+    propiedades: f.propiedades.length ? [...f.propiedades] : null,
+    elemento: f.elemento === 'neutral' ? null : f.elemento,
+    pasivas: deLaCopia('passives', f.pasivas, anterior?.['pasivas'] ?? []),
+    habilidades: deLaCopia('abilities', f.habilidades, anterior?.['habilidades'] ?? []),
+  });
+}
+
+// ─────────────────────────────────────────────── PIEZAS DE ENEMIGO: TIPOS
+
+export const ATRIBUTOS_DE_ENEMIGO: { clave: string; nombre: string }[] = [
+  { clave: 'fuerza', nombre: 'Fuerza' },
+  { clave: 'destreza', nombre: 'Destreza' },
+  { clave: 'inteligencia', nombre: 'Inteligencia' },
+  { clave: 'percepcion', nombre: 'Percepción' },
+  { clave: 'constitucion', nombre: 'Constitución' },
+  { clave: 'carisma', nombre: 'Carisma' },
+];
+
+const VELOCIDAD_DE_ENEMIGO = 30;
+
+export interface FormTipoDeEnemigo {
+  nombre: string;
+  tier: string;
+  atributos: Record<string, number>;
+  armamento: string | null;
+  familias: string[];
+  facciones: string[];
+  entornos: string[];
+  velocidad: number;
+}
+
+export function formDeTipoDeEnemigo(t?: Json | null): FormTipoDeEnemigo {
+  return {
+    nombre: t?.['nombre'] ?? '',
+    tier: t?.['tier'] ?? 'normal',
+    atributos: Object.fromEntries(ATRIBUTOS_DE_ENEMIGO.map((a) => [a.clave, t?.['atributos']?.[a.clave] ?? 10])),
+    armamento: t?.['armamento'] ?? null,
+    familias: [...(t?.['familias'] ?? [])],
+    // Uno nuevo sale en cualquier facción, como en la app.
+    facciones: [...(t?.['facciones'] ?? ['todos'])],
+    entornos: [...(t?.['entornos'] ?? [])],
+    velocidad: t?.['velocidad'] ?? VELOCIDAD_DE_ENEMIGO,
+  };
+}
+
+/** El tipo como lo guarda la app (TipoDeEnemigo.toJson). */
+export function tipoDeEnemigoDesdeForm(f: FormTipoDeEnemigo, anterior?: Json | null): Json {
+  const velocidad = Math.round(Number(f.velocidad)) || VELOCIDAD_DE_ENEMIGO;
+  return sinVacios({
+    ...anterior,
+    nombre: texto(f.nombre),
+    tier: f.tier,
+    atributos: Object.fromEntries(
+      ATRIBUTOS_DE_ENEMIGO.map((a) => {
+        const x = Number(f.atributos[a.clave]);
+        return [a.clave, f.atributos[a.clave] == null || !Number.isFinite(x) ? 10 : Math.round(x)];
+      }),
+    ),
+    armamento: f.armamento,
+    familias: f.familias,
+    facciones: f.facciones,
+    entornos: f.entornos,
+    velocidad: velocidad === VELOCIDAD_DE_ENEMIGO ? null : velocidad,
+    deUsuario: true,
+  });
+}
+
+/** Marca o desmarca [valor] en una lista. */
+export function alternar(lista: string[], valor: string): string[] {
+  return lista.includes(valor) ? lista.filter((x) => x !== valor) : [...lista, valor];
 }

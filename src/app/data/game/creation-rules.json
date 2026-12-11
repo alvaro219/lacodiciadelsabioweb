@@ -441,5 +441,224 @@
     "Quemadura",
     "Hemorragia",
     "Rabia"
+  ],
+  "familiasDeEnemigo": [
+    "Luchador",
+    "Apoyo",
+    "Disruptor",
+    "Tirador",
+    "Hechicero"
+  ],
+  "modificadores": [
+    "Fuerza",
+    "Destreza",
+    "Inteligencia",
+    "Percepción",
+    "Constitución",
+    "Carisma"
+  ],
+  "tiers": [
+    {
+      "valor": "minion",
+      "nombre": "Minion"
+    },
+    {
+      "valor": "normal",
+      "nombre": "Normal"
+    },
+    {
+      "valor": "miniBoss",
+      "nombre": "Mini Boss"
+    },
+    {
+      "valor": "boss",
+      "nombre": "Boss"
+    }
+  ],
+  "armamentos": [
+    {
+      "valor": "natural",
+      "nombre": "Naturales"
+    },
+    {
+      "valor": "ligera",
+      "nombre": "Ligeras"
+    },
+    {
+      "valor": "mediana",
+      "nombre": "Medianas"
+    },
+    {
+      "valor": "pesada",
+      "nombre": "Pesadas"
+    },
+    {
+      "valor": "distancia",
+      "nombre": "A distancia"
+    },
+    {
+      "valor": "magica",
+      "nombre": "Mágicas"
+    }
+  ],
+  "facciones": [
+    {
+      "valor": "todos",
+      "nombre": "Todos"
+    },
+    {
+      "valor": "orden",
+      "nombre": "Orden"
+    },
+    {
+      "valor": "naturaleza",
+      "nombre": "Naturaleza"
+    },
+    {
+      "valor": "caos",
+      "nombre": "Caos"
+    }
+  ],
+  "entornos": [
+    {
+      "valor": "agua",
+      "nombre": "Acuático"
+    },
+    {
+      "valor": "arena",
+      "nombre": "Arenoso"
+    },
+    {
+      "valor": "colonia",
+      "nombre": "De colonia"
+    },
+    {
+      "valor": "barco",
+      "nombre": "Marinero"
+    }
+  ],
+  "todosLosElementos": [
+    {
+      "valor": "neutral",
+      "nombre": "Neutro"
+    },
+    {
+      "valor": "fuego",
+      "nombre": "Fuego"
+    },
+    {
+      "valor": "agua",
+      "nombre": "Agua"
+    },
+    {
+      "valor": "rayo",
+      "nombre": "Rayo"
+    },
+    {
+      "valor": "aire",
+      "nombre": "Aire"
+    },
+    {
+      "valor": "natural",
+      "nombre": "Natural"
+    },
+    {
+      "valor": "artificial",
+      "nombre": "Artificial"
+    },
+    {
+      "valor": "luz",
+      "nombre": "Luz"
+    },
+    {
+      "valor": "oscuridad",
+      "nombre": "Oscuridad"
+    },
+    {
+      "valor": "espacio",
+      "nombre": "Espacio"
+    },
+    {
+      "valor": "tiempo",
+      "nombre": "Tiempo"
+    },
+    {
+      "valor": "realidad",
+      "nombre": "Realidad"
+    }
+  ],
+  "alcances": [
+    {
+      "valor": "range5",
+      "nombre": "5 pies"
+    },
+    {
+      "valor": "range10",
+      "nombre": "10 pies"
+    },
+    {
+      "valor": "range15",
+      "nombre": "15 pies"
+    },
+    {
+      "valor": "range20",
+      "nombre": "20 pies"
+    },
+    {
+      "valor": "range30",
+      "nombre": "30 pies"
+    },
+    {
+      "valor": "range60",
+      "nombre": "60 pies"
+    },
+    {
+      "valor": "cone15",
+      "nombre": "Cono de 15"
+    },
+    {
+      "valor": "cone30",
+      "nombre": "Cono de 30"
+    }
+  ],
+  "formasDePegar": [
+    {
+      "valor": "melee",
+      "nombre": "Cuerpo a cuerpo"
+    },
+    {
+      "valor": "ranged",
+      "nombre": "A distancia"
+    },
+    {
+      "valor": "fullAttack",
+      "nombre": "Ataque completo"
+    },
+    {
+      "valor": "mainAttack",
+      "nombre": "Ataque principal"
+    },
+    {
+      "valor": "area",
+      "nombre": "Área"
+    }
+  ],
+  "cadaCuanto": [
+    {
+      "valor": "none",
+      "nombre": "Sin límite"
+    },
+    {
+      "valor": "oncePerTurn",
+      "nombre": "1/Turno"
+    },
+    {
+      "valor": "oncePerCombat",
+      "nombre": "1/Combate"
+    },
+    {
+      "valor": "oncePerDay",
+      "nombre": "1/Día"
+    }
   ]
 }

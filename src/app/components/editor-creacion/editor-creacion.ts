@@ -12,6 +12,9 @@ import {
   accesorioDesdeForm, armaDesdeForm, claseDeArma, claveDe, condicionDesdeForm, esCondicionOficial,
   formDeAccesorio, formDeArma, formDeCondicion, formDeRaza, formDeSubraza, guardarEn, loQueLleva,
   puedeCrear, razaDesdeForm, rarezaDeArma, subrazaDesdeForm,
+  ATRIBUTOS_DE_ENEMIGO, FormArmaDeEnemigo, FormHabilidad, FormPasiva, FormTipoDeEnemigo, alternar,
+  armaDeEnemigoDesdeForm, costeEscrito, formDeArmaDeEnemigo, formDeHabilidad, formDePasiva, formDeTipoDeEnemigo,
+  habilidadDesdeForm, pasivaDesdeForm, tipoDeEnemigoDesdeForm,
 } from '../../utils/my-creations';
 
 /**
@@ -47,6 +50,14 @@ export class EditorCreacion implements OnInit {
   protected accesorio!: FormAccesorio;
   protected arma!: FormArma;
   protected condicion!: FormCondicion;
+  protected habilidad!: FormHabilidad;
+  protected pasiva!: FormPasiva;
+  protected armaDeEnemigo!: FormArmaDeEnemigo;
+  protected tipoDeEnemigo!: FormTipoDeEnemigo;
+
+  protected readonly atributosDeEnemigo = ATRIBUTOS_DE_ENEMIGO;
+  protected readonly alternar = alternar;
+  protected readonly costeEscrito = costeEscrito;
 
   protected readonly guardando = signal(false);
   protected readonly error = signal('');
@@ -59,6 +70,10 @@ export class EditorCreacion implements OnInit {
     this.accesorio = formDeAccesorio(this.tipo === 'accessories' ? this.item : null);
     this.arma = formDeArma(this.tipo === 'weapons' ? this.item : null);
     this.condicion = formDeCondicion(this.tipo === 'conditions' ? this.item : null);
+    this.habilidad = formDeHabilidad(this.tipo === 'abilities' ? this.item : null);
+    this.pasiva = formDePasiva(this.tipo === 'passives' ? this.item : null);
+    this.armaDeEnemigo = formDeArmaDeEnemigo(this.tipo === 'enemyWeapons' ? this.item : null);
+    this.tipoDeEnemigo = formDeTipoDeEnemigo(this.tipo === 'enemyTypes' ? this.item : null);
     if (!this.subraza.padre) this.subraza.padre = this.razasPadre()[0] ?? '';
   }
 
@@ -76,6 +91,11 @@ export class EditorCreacion implements OnInit {
     return [...new Set([...tuyas, ...RACES.map((r) => r.name)])];
   }
 
+  /** Los nombres de tus pasivas o habilidades, para lo que concede un arma de enemigo. */
+  protected nombresDe(tipo: 'passives' | 'abilities'): string[] {
+    return (this.copia[tipo] ?? []).map((x) => `${x['nombre']}`);
+  }
+
   // ─── Lo que la web no edita, dicho para que se sepa que sigue ahí ───
 
   protected loQueHaceParaElMotor(): string[] {
@@ -90,6 +110,13 @@ export class EditorCreacion implements OnInit {
         return [efectosEnPalabras(i['efecto'])].filter(Boolean);
       case 'conditions':
         return condicionEnPalabras(i);
+      case 'abilities':
+      case 'passives':
+        return [efectosEnPalabras(i['efecto'])].filter(Boolean);
+      case 'enemyWeapons':
+        return [efectosEnPalabras(i['efectos'])].filter(Boolean);
+      case 'enemyTypes':
+        return [];
       case 'weapons': {
         const otros = ((i['efectos'] ?? []) as Json[]).filter(
           (e) => !(e['tipo'] === 'MejoraAtaque' && e['aQuien'] === 'quienLaUsa'),
@@ -159,6 +186,10 @@ export class EditorCreacion implements OnInit {
       case 'accessories': return accesorioDesdeForm(this.accesorio, this.item);
       case 'weapons': return armaDesdeForm(this.arma, this.item);
       case 'conditions': return condicionDesdeForm(this.condicion, this.item);
+      case 'abilities': return habilidadDesdeForm(this.habilidad, this.item);
+      case 'passives': return pasivaDesdeForm(this.pasiva, this.item);
+      case 'enemyWeapons': return armaDeEnemigoDesdeForm(this.armaDeEnemigo, this.copia, this.item);
+      case 'enemyTypes': return tipoDeEnemigoDesdeForm(this.tipoDeEnemigo, this.item);
     }
   }
 
@@ -194,6 +225,12 @@ export class EditorCreacion implements OnInit {
         if (!t(j['description'])) return 'Falta qué le pasa a quien la lleva.';
         return '';
       }
+      // Las piezas de enemigo solo piden el nombre, que es por donde se reconocen (como en la app).
+      case 'abilities':
+      case 'passives':
+      case 'enemyWeapons':
+      case 'enemyTypes':
+        return t(j['nombre']) ? '' : 'Le falta el nombre, que es por donde se le reconoce.';
     }
   }
 

@@ -46,6 +46,16 @@ export interface ReglasDeCreacion {
   coloresDeCondicion: number[];
   iconoDeCondicion: number;
   condicionesOficiales: string[];
+  familiasDeEnemigo: string[];
+  modificadores: string[];
+  tiers: Opcion[];
+  armamentos: Opcion[];
+  facciones: Opcion[];
+  entornos: Opcion[];
+  todosLosElementos: Opcion[];
+  alcances: Opcion[];
+  formasDePegar: Opcion[];
+  cadaCuanto: Opcion[];
 }
 
 export const REGLAS = rules as ReglasDeCreacion;
