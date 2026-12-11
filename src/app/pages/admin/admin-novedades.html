@@ -74,102 +74,158 @@
       <!-- FORM MODAL -->
       @if (showForm()) {
         <div class="admin__overlay" (click)="closeForm()"></div>
-        <div class="admin__modal card" style="max-width: 640px;">
-          <h3>{{ editingNovedad() ? 'Editar Novedad' : 'Nueva Novedad' }}</h3>
+        <div class="admin__modal card nf" (paste)="onPaste($event)">
+          <div class="nf__head">
+            <h3>{{ editingNovedad() ? 'Editar novedad' : 'Nueva novedad' }}</h3>
+            <button type="button" class="nf__close" (click)="closeForm()" aria-label="Cerrar">✕</button>
+          </div>
+
+          @if (draftRestored()) {
+            <div class="nf__draft">
+              📝 Seguías con este borrador.
+              <button type="button" (click)="discardDraft()">Empezar de cero</button>
+            </div>
+          }
+
           <form (ngSubmit)="saveNovedad()">
-
             <div class="admin__field">
-              <label>Título *</label>
-              <input type="text" placeholder="Título de la novedad"
-                [ngModel]="formTitle()" (ngModelChange)="formTitle.set($event)" name="title" />
+              <label for="form-title">Título</label>
+              <input id="form-title" type="text" class="nf__title-input" maxlength="120" placeholder="Título de la novedad"
+                [ngModel]="formTitle()" (ngModelChange)="formTitle.set($event); onChange()" name="title" />
             </div>
 
             <div class="admin__field">
-              <label>Sinopsis <span style="font-weight:400;color:var(--color-text-muted)">(resumen breve para el índice)</span></label>
-              <input type="text" placeholder="Breve descripción que aparece en la lista de novedades..."
-                [ngModel]="formSynopsis()" (ngModelChange)="formSynopsis.set($event)" name="synopsis" />
+              <label for="form-synopsis">Resumen <span class="nf__hint">· opcional, sale en la lista. Si no, el principio del texto.</span></label>
+              <input id="form-synopsis" type="text" maxlength="200" placeholder="Una frase que invite a leerla"
+                [ngModel]="formSynopsis()" (ngModelChange)="formSynopsis.set($event); onChange()" name="synopsis" />
+              @if (formSynopsis().length > 150) {
+                <span class="nf__count">{{ formSynopsis().length }}/200</span>
+              }
             </div>
 
             <div class="admin__field">
-              <label>Contenido *</label>
-              <div class="admin__format-bar">
-                <button type="button" class="admin__fmt-btn" title="Título grande" (click)="insertFormat('h1')">H1</button>
-                <button type="button" class="admin__fmt-btn" title="Título mediano" (click)="insertFormat('h2')">H2</button>
-                <button type="button" class="admin__fmt-btn" title="Título pequeño" (click)="insertFormat('h3')">H3</button>
-                <span class="admin__fmt-sep"></span>
-                <button type="button" class="admin__fmt-btn admin__fmt-btn--bold" title="Negrita: **texto**" (click)="insertFormat('bold')"><strong>B</strong></button>
-                <button type="button" class="admin__fmt-btn admin__fmt-btn--italic" title="Cursiva: *texto*" (click)="insertFormat('italic')"><em>I</em></button>
-                <span class="admin__fmt-hint">Selecciona texto y pulsa un botón para aplicar formato</span>
-              </div>
-              <textarea id="form-body" rows="10" placeholder="Escribe el contenido aquí...&#10;&#10;Usa # para títulos, **negrita**, *cursiva*"
-                [ngModel]="formBody()" (ngModelChange)="formBody.set($event)" name="body"></textarea>
-            </div>
-
-            <div class="admin__field">
-              <label>Imagen (opcional)</label>
-              <div class="admin__image-upload">
-                <input type="file" id="img-upload" accept="image/*" (change)="onImageFileChange($event)" />
-                <label for="img-upload" class="btn btn--outline btn--sm">
-                  {{ uploadingImage() ? 'Subiendo...' : '📷 Subir imagen' }}
-                </label>
-                @if (formImageUrl()) {
-                  <div class="admin__image-preview">
-                    <img [src]="formImageUrl()" alt="preview" />
-                    <button type="button" class="admin__btn admin__btn--delete"
-                      (click)="formImageUrl.set('')" title="Quitar imagen">✕</button>
+              <label for="form-body">Texto</label>
+              <div>
+                <div class="nf__tabs">
+                  <button type="button" class="nf__tab" [class.nf__tab--active]="!preview()" (click)="preview.set(false)">Escribir</button>
+                  <button type="button" class="nf__tab" [class.nf__tab--active]="preview()" (click)="preview.set(true)">Vista previa</button>
+                  @if (!preview()) {
+                    <div class="nf__tools">
+                      <button type="button" class="admin__fmt-btn" title="Título" (click)="insertFormat('h2')">T</button>
+                      <button type="button" class="admin__fmt-btn" title="Subtítulo" (click)="insertFormat('h3')">t</button>
+                      <span class="admin__fmt-sep"></span>
+                      <button type="button" class="admin__fmt-btn admin__fmt-btn--bold" title="Negrita (Ctrl+B)" (click)="insertFormat('bold')"><strong>B</strong></button>
+                      <button type="button" class="admin__fmt-btn admin__fmt-btn--italic" title="Cursiva (Ctrl+I)" (click)="insertFormat('italic')"><em>I</em></button>
+                      <button type="button" class="admin__fmt-btn" title="Lista" (click)="insertFormat('list')">• Lista</button>
+                      <button type="button" class="admin__fmt-btn" title="Enlace (Ctrl+K)" (click)="insertFormat('link')">🔗</button>
+                    </div>
+                  }
+                </div>
+                @if (preview()) {
+                  <div class="nf__preview">
+                    @if (formBody().trim()) {
+                      <div [innerHTML]="formBody() | markdown"></div>
+                    } @else {
+                      <p class="nf__empty">Aún no hay texto.</p>
+                    }
                   </div>
+                } @else {
+                  <textarea id="form-body" class="nf__body" placeholder="Escribe aquí la novedad. Selecciona texto y usa los botones de arriba para darle formato."
+                    [ngModel]="formBody()" (ngModelChange)="formBody.set($event); onChange()" (keydown)="onBodyKey($event)" name="body"></textarea>
                 }
               </div>
-              <input type="text" placeholder="O pega una URL de imagen"
-                [ngModel]="formImageUrl()" (ngModelChange)="formImageUrl.set($event)" name="imageUrl" />
             </div>
 
-            <div class="admin__row">
-              <div class="admin__field">
-                <label>Etiquetas (separadas por comas)</label>
-                <input type="text" placeholder="ej: App, Actualización, Evento"
-                  [ngModel]="formTags()" (ngModelChange)="formTags.set($event)" name="tags" />
-              </div>
-              <div class="admin__field admin__field--checkbox" style="justify-content: flex-end; padding-bottom: 0.25rem;">
-                <label>
-                  <input type="checkbox" [ngModel]="formPinned()" (ngModelChange)="formPinned.set($event)" name="pinned" />
-                  📌 Destacar
-                </label>
-              </div>
-            </div>
-
-            <div class="admin__row">
-              <div class="admin__field">
-                <label for="form-publish-at">Publicar el (tu hora local)</label>
-                <input id="form-publish-at" type="datetime-local" required
-                  [ngModel]="formPublishAt()" (ngModelChange)="formPublishAt.set($event)" name="publishAt" />
-                <small style="color: var(--color-text-muted)">
-                  @if (formIsScheduled()) {
-                    🕒 Programada: nadie la verá hasta esa fecha y hora.
+            <div class="admin__field">
+              <label>Imagen <span class="nf__hint">· opcional</span></label>
+              @if (formImageUrl()) {
+                <div class="nf__image">
+                  <img [src]="formImageUrl()" alt="Imagen de la novedad" />
+                  <div>
+                    <label class="btn btn--outline btn--sm" for="img-upload">Cambiar</label>
+                    <button type="button" class="btn btn--outline btn--sm" (click)="removeImage()">Quitar</button>
+                  </div>
+                </div>
+              } @else {
+                <label class="nf__drop" for="img-upload" [class.nf__drop--over]="dragging()" [class.nf__drop--busy]="uploadingImage()"
+                  (dragover)="onDragOver($event)" (dragleave)="dragging.set(false)" (drop)="onDrop($event)">
+                  @if (uploadingImage()) {
+                    <span>Subiendo…</span>
                   } @else {
-                    Sale en cuanto la guardes. Pon una fecha futura para programarla.
+                    <span>📷 Pulsa, arrastra una imagen aquí o pégala con Ctrl+V</span>
+                    <small>Se convierte a WebP para que pese poco</small>
                   }
-                </small>
+                </label>
+              }
+              <input type="file" id="img-upload" accept="image/*" hidden (change)="onImageFileChange($event)" />
+              @if (showImageUrl()) {
+                <input type="url" placeholder="https://… dirección de la imagen"
+                  [ngModel]="formImageUrl()" (ngModelChange)="formImageUrl.set($event); onChange()" name="imageUrl" />
+              } @else if (!formImageUrl()) {
+                <button type="button" class="nf__link" (click)="showImageUrl.set(true)">o usa la dirección de una imagen</button>
+              }
+            </div>
+
+            <div class="admin__field">
+              <label for="form-tags">Etiquetas <span class="nf__hint">· separadas por comas</span></label>
+              <input id="form-tags" type="text" placeholder="App, Actualización, Evento"
+                [ngModel]="formTags()" (ngModelChange)="formTags.set($event); onChange()" name="tags" />
+              @if (knownTags().length) {
+                <div class="nf__chips">
+                  @for (tag of knownTags(); track tag) {
+                    <button type="button" class="nf__chip" [class.nf__chip--on]="tagList().includes(tag)" (click)="toggleTag(tag)">{{ tag }}</button>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="admin__field">
+              <label>Cuándo sale</label>
+              <div class="nf__when">
+                @if (editingNovedad() && !isScheduled(editingNovedad()!)) {
+                  <button type="button" class="nf__option" [class.nf__option--on]="formCuando() === 'mantener'" (click)="formCuando.set('mantener')">
+                    Como está ({{ editingNovedad()!.published_at | date:'dd/MM/yyyy' }})
+                  </button>
+                }
+                <button type="button" class="nf__option" [class.nf__option--on]="formCuando() === 'ahora'" (click)="formCuando.set('ahora')">
+                  {{ editingNovedad() ? 'Volver a publicar ahora' : 'Ahora' }}
+                </button>
+                <button type="button" class="nf__option" [class.nf__option--on]="formCuando() === 'programar'" (click)="formCuando.set('programar')">
+                  🕒 Programar
+                </button>
               </div>
-              <div class="admin__field" style="justify-content: flex-end; padding-bottom: 0.25rem;">
-                <button type="button" class="btn btn--outline btn--sm" (click)="publishNow()">Publicar ya</button>
-              </div>
+              @if (formCuando() === 'programar') {
+                <div class="nf__schedule">
+                  <input type="datetime-local" aria-label="Fecha y hora de publicación"
+                    [ngModel]="formPublishAt()" (ngModelChange)="formPublishAt.set($event)" name="publishAt" />
+                  <small>Nadie la verá hasta el {{ scheduledLabel() }} (tu hora).</small>
+                </div>
+              }
+            </div>
+
+            <div class="admin__field admin__field--checkbox">
+              <label>
+                <input type="checkbox" [ngModel]="formPinned()" (ngModelChange)="formPinned.set($event); onChange()" name="pinned" />
+                📌 Destacarla: sale la primera de la lista
+              </label>
             </div>
 
             @if (formError()) {
               <div class="admin__error">{{ formError() }}</div>
             }
-            <div class="admin__form-actions">
+            <div class="nf__footer">
+              <small>Ctrl+Enter para guardar</small>
               <button type="button" class="btn btn--outline" (click)="closeForm()">Cancelar</button>
-              <button type="submit" class="btn btn--primary" [disabled]="saving() || uploadingImage()">
-                {{ saving() ? 'Guardando...' : (editingNovedad() ? 'Guardar Cambios' : (formIsScheduled() ? 'Programar' : 'Publicar')) }}
-              </button>
+              <button type="submit" class="btn btn--primary" [disabled]="saving() || uploadingImage()">{{ saveLabel() }}</button>
             </div>
           </form>
         </div>
       }
 
       <!-- LIST -->
+      @if (listError()) {
+        <div class="admin__error">{{ listError() }}</div>
+      }
       @if (loading()) {
         <p class="admin__loading">Cargando...</p>
       } @else if (novedades().length === 0) {
@@ -181,17 +237,28 @@
           <table class="admin__table">
             <thead>
               <tr>
-                <th>Título</th>
+                <th>Novedad</th>
+                <th>Estado</th>
                 <th>Etiquetas</th>
-                <th>Fecha</th>
-                <th>Destacado</th>
+                <th title="Destacada">📌</th>
                 <th>Acciones</th>
               </tr>
             </thead>
             <tbody>
               @for (nov of novedades(); track nov.id) {
                 <tr>
-                  <td class="admin__table-title">{{ nov.title }}</td>
+                  <td class="admin__table-title">
+                    {{ nov.title }}
+                    @if (nov.synopsis) { <span class="nl__synopsis">{{ nov.synopsis }}</span> }
+                  </td>
+                  <td>
+                    @if (isScheduled(nov)) {
+                      <span class="admin__scheduled" style="margin-left: 0" title="Aún no es visible">🕒 {{ nov.published_at | date:'dd/MM HH:mm' }}</span>
+                    } @else {
+                      <span class="nl__status">Publicada</span>
+                      <span class="nl__synopsis">{{ nov.published_at | date:'dd/MM/yyyy' }} · 💬 {{ nov.comments_count ?? 0 }}</span>
+                    }
+                  </td>
                   <td>
                     @if (nov.tags && nov.tags.length > 0) {
                       {{ nov.tags.join(', ') }}
@@ -200,13 +267,13 @@
                     }
                   </td>
                   <td>
-                    {{ nov.published_at | date:'dd/MM/yyyy HH:mm' }}
-                    @if (isScheduled(nov)) {
-                      <span class="admin__scheduled" title="Aún no es visible">🕒 Programada</span>
-                    }
+                    <button class="nl__pin" [class.nl__pin--on]="nov.pinned" (click)="togglePin(nov)"
+                      [title]="nov.pinned ? 'Quitar de destacadas' : 'Destacar'">📌</button>
                   </td>
-                  <td>{{ nov.pinned ? '📌' : '' }}</td>
                   <td class="admin__table-actions">
+                    @if (!isScheduled(nov)) {
+                      <a class="admin__btn" [routerLink]="['/novedades', slug(nov)]" target="_blank" title="Verla en la web">👁️</a>
+                    }
                     <button class="admin__btn admin__btn--edit" (click)="openEditForm(nov)" title="Editar">✏️</button>
                     <button class="admin__btn admin__btn--delete" (click)="deleteNovedad(nov)" title="Eliminar">🗑️</button>
                   </td>

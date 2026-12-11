@@ -728,3 +728,12 @@ img.coin {
 [style*='backgrounds/'] {
   image-rendering: pixelated;
 }
+
+// Listas y enlaces del texto de las novedades (pipes/markdown.pipe.ts).
+.md-list {
+  margin: 0.4em 0 0.6em;
+  padding-left: 1.4em;
+  list-style: disc;
+
+  li { margin: 0.15em 0; }
+}

@@ -1,0 +1,307 @@
+// El formulario de novedades: lo justo a la vista y lo demás plegado.
+
+.nf {
+  width: min(760px, 94vw) !important;
+  max-width: none !important;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0 !important;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+
+    h3 { margin: 0 !important; }
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+
+    &:hover { color: var(--color-text-primary); }
+  }
+
+  &__draft {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: rgba(139, 95, 191, 0.15);
+    border: 1px solid rgba(139, 95, 191, 0.4);
+    font-size: 0.82rem;
+
+    button {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: var(--color-gold);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+  }
+
+  &__title-input {
+    font-family: var(--font-heading) !important;
+    font-size: 1.25rem !important;
+  }
+
+  &__count {
+    align-self: flex-end;
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+  }
+
+  &__hint {
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  // Escribir / Vista previa
+  &__tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    padding: 0.35rem 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: none;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+
+  &__tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    cursor: pointer;
+
+    &--active {
+      color: var(--color-text-primary);
+      border-bottom-color: var(--color-gold);
+    }
+  }
+
+  &__tools {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  &__body {
+    min-height: 260px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    font-family: var(--font-body);
+    line-height: 1.55;
+  }
+
+  &__preview {
+    min-height: 260px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background: rgba(0, 0, 0, 0.25);
+    line-height: 1.6;
+
+    .md-h1, .md-h2 {
+      font-family: var(--font-display);
+      margin: 0.8em 0 0.3em;
+      line-height: 1.25;
+    }
+
+    .md-h2 { color: var(--color-gold); }
+    .md-h3 { font-weight: 700; margin: 0.7em 0 0.2em; }
+    a { color: var(--color-gold); }
+  }
+
+  &__empty {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  // La imagen: una sola zona para pulsar, soltar o pegar.
+  &__drop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 110px;
+    padding: var(--space-md);
+    border: 2px dashed rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-text-secondary);
+    font-size: 0.88rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    input[type='file'] { display: none; }
+    small { color: var(--color-text-muted); }
+
+    &:hover, &--over {
+      border-color: var(--color-gold);
+      background: rgba(240, 192, 64, 0.06);
+    }
+
+    &--busy { cursor: progress; opacity: 0.7; }
+  }
+
+  &__image {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+
+    img {
+      width: 220px;
+      max-height: 140px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+  }
+
+  &__link {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover { color: var(--color-text-primary); }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  &__chip {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text-secondary);
+    font-size: 0.78rem;
+    cursor: pointer;
+
+    &--on {
+      border-color: var(--app-violet);
+      background: rgba(139, 95, 191, 0.3);
+      color: var(--color-text-primary);
+    }
+  }
+
+  // Cuándo sale
+  &__when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  &__option {
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--on {
+      border-color: var(--color-gold);
+      background: rgba(240, 192, 64, 0.12);
+      color: var(--color-gold);
+    }
+  }
+
+  &__schedule {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-sm);
+
+    input { max-width: 240px; }
+    small { color: var(--color-text-muted); }
+  }
+
+  // Los botones, siempre a la vista al final de la ventana.
+  &__footer {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin: 0 calc(-1 * var(--space-xl));
+    padding: var(--space-md) var(--space-xl);
+    background: var(--color-bg-card);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    small {
+      margin-right: auto;
+      color: var(--color-text-muted);
+      font-size: 0.72rem;
+    }
+  }
+}
+
+// La lista
+.nl {
+  &__status {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--app-green);
+  }
+
+  &__synopsis {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    max-width: 380px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__pin {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+    opacity: 0.3;
+
+    &--on { opacity: 1; }
+    &:hover { opacity: 0.8; }
+  }
+}
