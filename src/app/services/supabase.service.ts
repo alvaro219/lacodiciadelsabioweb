@@ -62,4 +62,28 @@ export class SupabaseService {
   get authClient(): SupabaseClient {
     return this.writeClient;
   }
+
+  /**
+   * Si la sesión es de un admin. Es la comprobación de todas las páginas del
+   * panel de administración.
+   *
+   * Pasa antes la sesión al cliente de escritura, para que guardar funcione
+   * también al volver a una página ya con la sesión iniciada. El rol se lee
+   * con la sesión (get_my_profile): sin ella, la base de datos no deja leer el
+   * rol de nadie desde profiles_privacy_after_update.sql, y por eso Novedades
+   * y Alertas creían que el admin no lo era y le cerraban la sesión.
+   */
+  async isAdmin(session: Session): Promise<boolean> {
+    await this.setWriteSession(session);
+    const rpc = await this.writeClient.rpc('get_my_profile');
+    if (!rpc.error && Array.isArray(rpc.data) && rpc.data.length > 0) {
+      return rpc.data[0].role === 'admin';
+    }
+    const { data } = await this.supabase
+      .from('user_profiles')
+      .select('role')
+      .eq('id', session.user.id)
+      .maybeSingle();
+    return data?.role === 'admin';
+  }
 }

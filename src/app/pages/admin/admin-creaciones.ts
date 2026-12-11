@@ -44,7 +44,7 @@ export class AdminCreaciones implements OnInit {
   async ngOnInit() {
     const { data: { session } } = await this.supabase.client.auth.getSession();
     if (session?.user) {
-      const isAdmin = await this.checkAdminRole(session.user.id);
+      const isAdmin = await this.supabase.isAdmin(session);
       if (isAdmin) {
         this.isAuthenticated.set(true);
         await this.loadAll();
@@ -55,11 +55,6 @@ export class AdminCreaciones implements OnInit {
     this.loading.set(false);
   }
 
-  private async checkAdminRole(userId: string): Promise<boolean> {
-    const { data } = await this.supabase.client
-      .from('user_profiles').select('role').eq('id', userId).single();
-    return data?.role === 'admin';
-  }
 
   async login() {
     this.loginError.set('');
@@ -68,7 +63,7 @@ export class AdminCreaciones implements OnInit {
       email: this.loginEmail(), password: this.loginPassword()
     });
     if (error) { this.loginError.set(error.message); return; }
-    const isAdmin = await this.checkAdminRole(data.session!.user.id);
+    const isAdmin = await this.supabase.isAdmin(data.session!);
     if (!isAdmin) {
       this.accessDenied.set(true);
       await this.supabase.client.auth.signOut();

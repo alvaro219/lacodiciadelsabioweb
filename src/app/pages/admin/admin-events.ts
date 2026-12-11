@@ -54,7 +54,7 @@ export class AdminEvents implements OnInit {
   async ngOnInit() {
     const { data } = await this.supabase.client.auth.getSession();
     if (data.session) {
-      const isAdmin = await this.checkAdminRole(data.session.user.id);
+      const isAdmin = await this.supabase.isAdmin(data.session);
       if (isAdmin) {
         this.isAuthenticated.set(true);
         await this.loadEvents();
@@ -78,7 +78,7 @@ export class AdminEvents implements OnInit {
       return;
     }
 
-    const isAdmin = await this.checkAdminRole(data.session!.user.id);
+    const isAdmin = await this.supabase.isAdmin(data.session!);
     if (!isAdmin) {
       this.accessDenied.set(true);
       await this.supabase.client.auth.signOut();
@@ -89,16 +89,6 @@ export class AdminEvents implements OnInit {
     await this.loadEvents();
   }
 
-  private async checkAdminRole(userId: string): Promise<boolean> {
-    const { data, error } = await this.supabase.client
-      .from('user_profiles')
-      .select('role')
-      .eq('id', userId)
-      .single();
-
-    if (error || !data) return false;
-    return data.role === 'admin';
-  }
 
   async logout() {
     await this.supabase.client.auth.signOut();
