@@ -47,11 +47,13 @@
 
 .ec-extra {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-sm);
   font-size: 0.85rem;
 
-  select { width: auto; }
+  select, input:not([type='checkbox']) { width: auto; }
+  input:not([type='checkbox']) { flex: 1; min-width: 10rem; }
 }
 
 .ec-motor {

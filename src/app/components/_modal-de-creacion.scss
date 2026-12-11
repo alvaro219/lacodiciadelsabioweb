@@ -22,6 +22,39 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
+  // Los desplegables y casillas nativos, en oscuro: si no, el navegador abre
+  // la lista en blanco con la letra clara del tema y no se lee.
+  color-scheme: dark;
+
+  // Todos los campos igual, estén o no dentro de un .cf-field (los de las
+  // habilidades de una subclase, los encuentros de una campaña…).
+  input:not([type='checkbox']):not([type='radio']), textarea, select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+    width: 100%;
+    transition: border-color var(--transition-fast);
+
+    &::placeholder { color: var(--color-text-muted); }
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-gold);
+    }
+  }
+
+  textarea { resize: vertical; min-height: 70px; }
+
+  option, optgroup {
+    background: var(--color-bg-medium);
+    color: var(--color-text-primary);
+  }
+
+  input[type='checkbox'] { accent-color: var(--color-purple); }
 }
 
 .cf-close {
@@ -70,25 +103,6 @@
     font-weight: 600;
     color: var(--color-text-secondary);
   }
-
-  input, textarea, select {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: var(--radius-sm);
-    color: var(--color-text-primary);
-    padding: 0.5rem 0.75rem;
-    font-size: 0.9rem;
-    font-family: var(--font-body);
-    width: 100%;
-    transition: border-color var(--transition-fast);
-
-    &:focus {
-      outline: none;
-      border-color: var(--color-gold);
-    }
-  }
-
-  textarea { resize: vertical; min-height: 70px; }
 
   &__hint {
     font-size: 0.72rem;
