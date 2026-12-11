@@ -6,6 +6,136 @@
   <div class="cf-fields">
     @switch (tipo) {
 
+      <!-- ────────────────────────── CAMPAÑA ────────────────────────── -->
+      @case ('campaigns') {
+        @let c = campana;
+        <div class="ec-chips" role="tablist">
+          @for (p of pestanasDeCampana; track p) {
+            <button type="button" role="tab" class="ec-chip" [class.active]="pestanaDeCampana() === p"
+              [attr.aria-selected]="pestanaDeCampana() === p" (click)="pestanaDeCampana.set(p)">{{ p }}</button>
+          }
+        </div>
+
+        @switch (pestanaDeCampana()) {
+          @case ('General') {
+            <div class="cf-field"><label for="ec-cnombre">Nombre de la campaña *</label>
+              <input id="ec-cnombre" maxlength="100" [(ngModel)]="c.name" /></div>
+            <div class="cf-field"><label for="ec-ccorta">Descripción corta (tagline)</label>
+              <textarea id="ec-ccorta" rows="2" [(ngModel)]="c.shortDescription"></textarea></div>
+            <div class="cf-field"><label for="ec-csinopsis">Sinopsis / Prólogo</label>
+              <textarea id="ec-csinopsis" rows="6" [(ngModel)]="c.fullDescription"></textarea></div>
+            <div class="cf-field"><label for="ec-cmundo">Mundo y ambientación</label>
+              <textarea id="ec-cmundo" rows="3" [(ngModel)]="c.setting"></textarea></div>
+            <div class="cf-field"><label for="ec-ctono">Tono y estilo narrativo</label>
+              <textarea id="ec-ctono" rows="2" placeholder="Ej: Oscuro y político, épico y de acción..."
+                [(ngModel)]="c.toneAndStyle"></textarea></div>
+            <div class="cf-row">
+              <div class="cf-field"><label for="ec-cjug">Jugadores recomendados</label>
+                <input id="ec-cjug" type="number" min="1" max="10" [(ngModel)]="c.recommendedPlayers" /></div>
+              <div class="cf-field"><label for="ec-cses">Sesiones estimadas</label>
+                <input id="ec-cses" type="number" min="1" max="99" [(ngModel)]="c.estimatedSessions" /></div>
+            </div>
+            <div class="cf-row">
+              <div class="cf-field"><label for="ec-cnivel">Nivel recomendado</label>
+                <select id="ec-cnivel" [ngModel]="franjaDeNivel()" (ngModelChange)="elegirFranja($event)">
+                  <option value="">Sin indicar</option>
+                  @for (f of franjas; track f.nombre) { <option [value]="f.nombre">{{ f.nombre }} ({{ f.desde }}-{{ f.hasta }})</option> }
+                  <option value="mano">Otro rango</option>
+                </select></div>
+              @if (franjaDeNivel() === 'mano' && c.nivel) {
+                <div class="cf-field"><label for="ec-cdesde">Desde</label>
+                  <input id="ec-cdesde" type="number" [min]="nivelMin" [max]="nivelMax" [(ngModel)]="c.nivel.desde" /></div>
+                <div class="cf-field"><label for="ec-chasta">Hasta</label>
+                  <input id="ec-chasta" type="number" [min]="nivelMin" [max]="nivelMax" [(ngModel)]="c.nivel.hasta" /></div>
+              }
+            </div>
+            <div class="cf-field">
+              <span class="ec-label">Etiquetas</span>
+              <div class="ec-chips">
+                @for (t of c.tags; track t) {
+                  <button type="button" class="ec-chip active" [attr.aria-label]="'Quitar ' + t" (click)="quitarEtiqueta(t)">
+                    {{ t }} ✕</button>
+                }
+              </div>
+              <div class="ec-extra">
+                <input maxlength="40" placeholder="Ej: Dungeon, Político..." aria-label="Etiqueta nueva"
+                  [(ngModel)]="etiquetaNueva" (keydown.enter)="anadirEtiqueta()" />
+                <button type="button" class="btn btn--outline btn--sm" (click)="anadirEtiqueta()">Añadir</button>
+              </div>
+            </div>
+            <div class="cf-field"><label for="ec-cnotas">Notas privadas del máster</label>
+              <textarea id="ec-cnotas" rows="5" [(ngModel)]="c.notes"></textarea></div>
+          }
+
+          @case ('Historia') {
+            @for (x of c.sections; track x.id; let i = $index, ultimo = $last) {
+              <fieldset class="ec-grupo">
+                <legend>Sección {{ i + 1 }}</legend>
+                <input maxlength="100" placeholder="Título de la sección" aria-label="Título de la sección" [(ngModel)]="x.title" />
+                <textarea rows="8" placeholder="Contenido narrativo" aria-label="Contenido narrativo" [(ngModel)]="x.content"></textarea>
+                <div class="ec-extra">
+                  <button type="button" class="btn btn--outline btn--sm" [disabled]="i === 0" (click)="moverEnCampana('sections', i, -1)">↑</button>
+                  <button type="button" class="btn btn--outline btn--sm" [disabled]="ultimo" (click)="moverEnCampana('sections', i, 1)">↓</button>
+                  <button type="button" class="btn btn--danger btn--sm" (click)="quitarDeCampana('sections', i)">Quitar</button>
+                </div>
+              </fieldset>
+            } @empty { <p class="mc-muted">Aún no hay secciones: capítulos, actos o sesiones.</p> }
+            <button type="button" class="btn btn--outline btn--sm" (click)="anadirEnCampana('sections')">+ Añadir sección</button>
+          }
+
+          @case ('Encuentros') {
+            @for (x of c.encounters; track x.id; let i = $index, ultimo = $last) {
+              <fieldset class="ec-grupo">
+                <legend>Encuentro {{ i + 1 }}</legend>
+                <input maxlength="100" placeholder="Nombre del encuentro *" aria-label="Nombre del encuentro" [(ngModel)]="x.name" />
+                <input maxlength="100" placeholder="Localización" aria-label="Localización" [(ngModel)]="x.location" />
+                <textarea rows="4" placeholder="Descripción de la escena" aria-label="Descripción de la escena" [(ngModel)]="x.description"></textarea>
+                <textarea rows="3" placeholder="Objetivos" aria-label="Objetivos" [(ngModel)]="x.objectives"></textarea>
+                <textarea rows="2" placeholder="Recompensas" aria-label="Recompensas" [(ngModel)]="x.rewards"></textarea>
+                <input placeholder="Enemigos, separados por coma (Ej: Goblin x3, Orco Líder)" aria-label="Enemigos" [(ngModel)]="x.enemigos" />
+                <input placeholder="Aliados, separados por coma (Ej: Capitán Aldric)" aria-label="Aliados" [(ngModel)]="x.aliados" />
+                <div class="ec-extra">
+                  <button type="button" class="btn btn--outline btn--sm" [disabled]="i === 0" (click)="moverEnCampana('encounters', i, -1)">↑</button>
+                  <button type="button" class="btn btn--outline btn--sm" [disabled]="ultimo" (click)="moverEnCampana('encounters', i, 1)">↓</button>
+                  <button type="button" class="btn btn--danger btn--sm" (click)="quitarDeCampana('encounters', i)">Quitar</button>
+                </div>
+              </fieldset>
+            } @empty { <p class="mc-muted">Aún no hay encuentros.</p> }
+            <button type="button" class="btn btn--outline btn--sm" (click)="anadirEnCampana('encounters')">+ Añadir encuentro</button>
+          }
+
+          @case ('NPCs') {
+            @for (x of c.npcs; track x.id; let i = $index) {
+              <fieldset class="ec-grupo">
+                <legend>NPC {{ i + 1 }}</legend>
+                <input maxlength="80" placeholder="Nombre del NPC *" aria-label="Nombre del NPC" [(ngModel)]="x.name" />
+                <input maxlength="80" placeholder="Rol / Arquetipo (Ej: Villano principal, Aliado, Comerciante...)"
+                  aria-label="Rol" [(ngModel)]="x.role" />
+                <textarea rows="4" placeholder="Descripción y personalidad" aria-label="Descripción" [(ngModel)]="x.description"></textarea>
+                <textarea rows="3" placeholder="Notas del máster sobre este NPC" aria-label="Notas" [(ngModel)]="x.notes"></textarea>
+                <div class="ec-extra">
+                  <button type="button" class="btn btn--danger btn--sm" (click)="quitarDeCampana('npcs', i)">Quitar</button>
+                </div>
+              </fieldset>
+            } @empty { <p class="mc-muted">Aún no hay NPCs.</p> }
+            <button type="button" class="btn btn--outline btn--sm" (click)="anadirEnCampana('npcs')">+ Añadir NPC</button>
+          }
+
+          @case ('Finales') {
+            @for (x of c.possibleEndings; track $index; let i = $index) {
+              <div class="ec-pieza">
+                <textarea rows="3" [attr.aria-label]="'Final ' + (i + 1)" placeholder="Describe un posible final..."
+                  [ngModel]="x" (ngModelChange)="cambiarFinal(i, $event)"></textarea>
+                <button type="button" class="btn btn--danger btn--sm" [attr.aria-label]="'Quitar el final ' + (i + 1)"
+                  (click)="quitarDeCampana('possibleEndings', i)">✕</button>
+              </div>
+            } @empty { <p class="mc-muted">Aún no hay finales posibles.</p> }
+            <button type="button" class="btn btn--outline btn--sm" (click)="anadirEnCampana('possibleEndings')">+ Añadir final</button>
+          }
+        }
+        <p class="mc-muted">Lo que no tenga nombre o título no se guarda, como en la app.</p>
+      }
+
       <!-- ────────────────────────── ENEMIGO ────────────────────────── -->
       @case ('enemies') {
         @if (piezas() && enemigo; as e) {

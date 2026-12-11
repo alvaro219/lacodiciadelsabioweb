@@ -19,7 +19,7 @@ export type Copia = Record<string, Json[]>;
 export type TipoEditable =
   | 'races' | 'subrazas' | 'accessories' | 'weapons' | 'conditions'
   | 'abilities' | 'passives' | 'enemyWeapons' | 'enemyTypes' | 'classes' | 'subclasses'
-  | 'enemies';
+  | 'enemies' | 'campaigns';
 
 export const TIPOS_EDITABLES: { tipo: TipoEditable; nombre: string; plural: string; icono: string }[] = [
   { tipo: 'classes', nombre: 'clase', plural: 'Clases', icono: '🎯' },
@@ -34,12 +34,12 @@ export const TIPOS_EDITABLES: { tipo: TipoEditable; nombre: string; plural: stri
   { tipo: 'enemyWeapons', nombre: 'arma de enemigo', plural: 'Armas de enemigo', icono: '🗡️' },
   { tipo: 'enemyTypes', nombre: 'tipo de enemigo', plural: 'Tipos de enemigo', icono: '🐉' },
   { tipo: 'enemies', nombre: 'enemigo', plural: 'Enemigos', icono: '👹' },
+  { tipo: 'campaigns', nombre: 'campaña', plural: 'Campañas', icono: '📜' },
 ];
 
 /** Todo lo que puede llevar la copia, en el orden en que se enseña. */
 export const TIPOS_DE_LA_COPIA: { tipo: string; plural: string; icono: string }[] = [
   ...TIPOS_EDITABLES,
-  { tipo: 'campaigns', plural: 'Campañas', icono: '📜' },
 ];
 
 export function esEditable(tipo: string): tipo is TipoEditable {
@@ -1116,4 +1116,155 @@ export function enemigoDesdeForm(
     // Va siempre, aunque sea null: toJson la escribe así.
     image,
   };
+}
+
+// ──────────────────────────────────────────────────────────── CAMPAÑAS
+
+export interface SeccionDeCampana { id: string; title: string; content: string }
+export interface EncuentroDeCampana {
+  id: string;
+  name: string;
+  location: string;
+  description: string;
+  objectives: string;
+  rewards: string;
+  /** Separados por comas, como en la app. */
+  enemigos: string;
+  aliados: string;
+}
+export interface NpcDeCampana { id: string; name: string; role: string; description: string; notes: string }
+
+export interface FormCampana {
+  name: string;
+  shortDescription: string;
+  fullDescription: string;
+  setting: string;
+  toneAndStyle: string;
+  notes: string;
+  recommendedPlayers: number;
+  estimatedSessions: number;
+  nivel: { desde: number; hasta: number } | null;
+  tags: string[];
+  sections: SeccionDeCampana[];
+  encounters: EncuentroDeCampana[];
+  npcs: NpcDeCampana[];
+  possibleEndings: string[];
+}
+
+/** Las franjas de nivel de un toque (NivelRecomendado.franjas); también se puede poner a mano, de 0 a 12. */
+export const FRANJAS_DE_NIVEL = [
+  { nombre: 'Bajo', desde: 1, hasta: 3 },
+  { nombre: 'Medio', desde: 4, hasta: 8 },
+  { nombre: 'Alto', desde: 9, hasta: 12 },
+];
+export const NIVEL_MIN = 0;
+export const NIVEL_MAX = 12;
+
+/** Un id como los de la app para lo que va dentro de una campaña. */
+export function idNuevo(ahora = Date.now()): string {
+  return `${ahora}_${Math.floor(Math.random() * 9999)}`;
+}
+
+export function formDeCampana(c?: Json | null): FormCampana {
+  const nivel = c?.['nivelRecomendado'];
+  return {
+    name: c?.['name'] ?? '',
+    shortDescription: c?.['shortDescription'] ?? '',
+    fullDescription: c?.['fullDescription'] ?? '',
+    setting: c?.['setting'] ?? '',
+    toneAndStyle: c?.['toneAndStyle'] ?? '',
+    notes: c?.['notes'] ?? '',
+    recommendedPlayers: c?.['recommendedPlayers'] ?? 4,
+    estimatedSessions: c?.['estimatedSessions'] ?? 1,
+    nivel: nivel && typeof nivel['desde'] === 'number'
+      ? { desde: nivel['desde'], hasta: typeof nivel['hasta'] === 'number' ? nivel['hasta'] : nivel['desde'] }
+      : null,
+    tags: [...(c?.['tags'] ?? [])],
+    sections: [...(c?.['sections'] ?? [])]
+      .sort((a, b) => (a['order'] ?? 0) - (b['order'] ?? 0))
+      .map((x) => ({ id: x['id'], title: x['title'] ?? '', content: x['content'] ?? '' })),
+    encounters: [...(c?.['encounters'] ?? [])]
+      .sort((a, b) => (a['order'] ?? 0) - (b['order'] ?? 0))
+      .map((x) => ({
+        id: x['id'], name: x['name'] ?? '', location: x['location'] ?? '', description: x['description'] ?? '',
+        objectives: x['objectives'] ?? '', rewards: x['rewards'] ?? '',
+        enemigos: (x['enemyNames'] ?? []).join(', '), aliados: (x['allyNames'] ?? []).join(', '),
+      })),
+    npcs: (c?.['npcs'] ?? []).map((x: Json) => ({
+      id: x['id'], name: x['name'] ?? '', role: x['role'] ?? '', description: x['description'] ?? '',
+      notes: x['notes'] ?? '',
+    })),
+    possibleEndings: [...(c?.['possibleEndings'] ?? [])],
+  };
+}
+
+/** La fecha como la escribe Dart (toIso8601String de una hora local): sin zona y con milisegundos. */
+export function fechaComoDart(d: Date): string {
+  const n = (v: number, l = 2) => `${v}`.padStart(l, '0');
+  return `${d.getFullYear()}-${n(d.getMonth() + 1)}-${n(d.getDate())}T${n(d.getHours())}:${n(d.getMinutes())}:`
+    + `${n(d.getSeconds())}.${n(d.getMilliseconds(), 3)}`;
+}
+
+const entre = (v: unknown, min: number, max: number, def: number) => {
+  const x = Math.round(Number(v));
+  return Number.isFinite(x) ? Math.min(max, Math.max(min, x)) : def;
+};
+
+const lista = (v: string) => v.split(',').map((x) => x.trim()).filter(Boolean);
+
+/**
+ * La campaña como la guarda la app (UserCampaign.toJson). Lo que no tiene
+ * nombre o título se queda fuera, como en sus diálogos; el orden se vuelve a
+ * numerar y la fecha de cambio es la de ahora. El banner se conserva.
+ */
+export function campanaDesdeForm(f: FormCampana, anterior?: Json | null, ahora = new Date()): Json {
+  const c: Json = {
+    ...anterior,
+    id: anterior?.['id'] ?? `${ahora.getTime()}`,
+    name: texto(f.name),
+    shortDescription: texto(f.shortDescription),
+    fullDescription: texto(f.fullDescription),
+    setting: texto(f.setting),
+    toneAndStyle: texto(f.toneAndStyle),
+    notes: texto(f.notes),
+    recommendedPlayers: entre(f.recommendedPlayers, 1, 10, 4),
+    estimatedSessions: entre(f.estimatedSessions, 1, 99, 1),
+    tags: f.tags.map(texto).filter(Boolean),
+    sections: f.sections
+      .filter((x) => texto(x.title))
+      .map((x, i) => ({ id: x.id || idNuevo(), title: texto(x.title), content: texto(x.content), order: i })),
+    encounters: f.encounters
+      .filter((x) => texto(x.name))
+      .map((x, i) => ({
+        id: x.id || idNuevo(), name: texto(x.name), location: texto(x.location), description: texto(x.description),
+        objectives: texto(x.objectives), rewards: texto(x.rewards),
+        enemyNames: lista(x.enemigos), allyNames: lista(x.aliados), order: i,
+      })),
+    npcs: f.npcs
+      .filter((x) => texto(x.name))
+      .map((x) => ({
+        id: x.id || idNuevo(), name: texto(x.name), role: texto(x.role), description: texto(x.description),
+        notes: texto(x.notes),
+      })),
+    possibleEndings: f.possibleEndings.map(texto).filter(Boolean),
+    createdAt: anterior?.['createdAt'] ?? fechaComoDart(ahora),
+    updatedAt: fechaComoDart(ahora),
+  };
+  if (f.nivel) {
+    const desde = entre(f.nivel.desde, NIVEL_MIN, NIVEL_MAX, NIVEL_MIN);
+    const hasta = entre(f.nivel.hasta, NIVEL_MIN, NIVEL_MAX, desde);
+    c['nivelRecomendado'] = { desde: Math.min(desde, hasta), hasta: Math.max(desde, hasta) };
+  } else {
+    delete c['nivelRecomendado'];
+  }
+  return c;
+}
+
+/** Sube o baja un elemento de una lista. */
+export function mover<T>(l: T[], i: number, paso: -1 | 1): T[] {
+  const j = i + paso;
+  if (j < 0 || j >= l.length) return l;
+  const copia = [...l];
+  [copia[i], copia[j]] = [copia[j], copia[i]];
+  return copia;
 }

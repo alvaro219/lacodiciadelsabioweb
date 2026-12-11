@@ -19,6 +19,7 @@ import {
   huecosEnUso, subclaseDesdeForm,
   ATRIBUTO_MAX, ATRIBUTO_MIN, FormEnemigo, PiezasDeEnemigo, avisoDeLimite, baseDelTipo, enemigoDesdeForm, formDeEnemigo,
   piezasConLasTuyas, presupuestoDe, puntosDe, reparoDe, vidaYEscudo,
+  FRANJAS_DE_NIVEL, FormCampana, NIVEL_MAX, NIVEL_MIN, campanaDesdeForm, formDeCampana, idNuevo, mover,
 } from '../../utils/my-creations';
 
 /**
@@ -62,6 +63,14 @@ export class EditorCreacion implements OnInit {
   protected clase!: FormClase;
   protected subclase!: FormSubclase;
   protected enemigo: FormEnemigo | null = null;
+  protected campana!: FormCampana;
+
+  protected readonly franjas = FRANJAS_DE_NIVEL;
+  protected readonly nivelMin = NIVEL_MIN;
+  protected readonly nivelMax = NIVEL_MAX;
+  protected readonly pestanasDeCampana = ['General', 'Historia', 'Encuentros', 'NPCs', 'Finales'] as const;
+  protected readonly pestanaDeCampana = signal<(typeof this.pestanasDeCampana)[number]>('General');
+  protected etiquetaNueva = '';
 
   /** Lo que se puede elegir para un enemigo; se carga al abrirlo, que pesa. */
   protected readonly piezas = signal<PiezasDeEnemigo | null>(null);
@@ -96,6 +105,7 @@ export class EditorCreacion implements OnInit {
     this.pasiva = formDePasiva(this.tipo === 'passives' ? this.item : null);
     this.armaDeEnemigo = formDeArmaDeEnemigo(this.tipo === 'enemyWeapons' ? this.item : null);
     this.tipoDeEnemigo = formDeTipoDeEnemigo(this.tipo === 'enemyTypes' ? this.item : null);
+    this.campana = formDeCampana(this.tipo === 'campaigns' ? this.item : null);
     this.clase = formDeClase(this.tipo === 'classes' ? this.item : null);
     this.subclase = formDeSubclase(this.tipo === 'subclasses' ? this.item : null);
     if (!this.subraza.padre) this.subraza.padre = this.razasPadre()[0] ?? '';
@@ -246,6 +256,65 @@ export class EditorCreacion implements OnInit {
     this.enemigo![cual] = this.enemigo![cual].filter((_, j) => j !== i);
   }
 
+  // ─── Campañas ───
+
+  /** La franja que coincide con el nivel puesto, «mano» si es otro rango o «» sin indicar. */
+  protected franjaDeNivel(): string {
+    const n = this.campana.nivel;
+    if (!n) return '';
+    return FRANJAS_DE_NIVEL.find((x) => x.desde === n.desde && x.hasta === n.hasta)?.nombre ?? 'mano';
+  }
+
+  protected elegirFranja(valor: string) {
+    const franja = FRANJAS_DE_NIVEL.find((x) => x.nombre === valor);
+    if (franja) this.campana.nivel = { desde: franja.desde, hasta: franja.hasta };
+    else if (valor === 'mano') this.campana.nivel = this.campana.nivel ?? { desde: 1, hasta: 3 };
+    else this.campana.nivel = null;
+  }
+
+  protected anadirEtiqueta() {
+    const t = this.etiquetaNueva.trim();
+    if (t && !this.campana.tags.includes(t)) this.campana.tags = [...this.campana.tags, t];
+    this.etiquetaNueva = '';
+  }
+
+  protected quitarEtiqueta(t: string) {
+    this.campana.tags = this.campana.tags.filter((x) => x !== t);
+  }
+
+  protected anadirEnCampana(cual: 'sections' | 'encounters' | 'npcs' | 'possibleEndings') {
+    const c = this.campana;
+    switch (cual) {
+      case 'sections':
+        c.sections = [...c.sections, { id: idNuevo(), title: '', content: '' }];
+        break;
+      case 'encounters':
+        c.encounters = [...c.encounters, {
+          id: idNuevo(), name: '', location: '', description: '', objectives: '', rewards: '', enemigos: '', aliados: '',
+        }];
+        break;
+      case 'npcs':
+        c.npcs = [...c.npcs, { id: idNuevo(), name: '', role: '', description: '', notes: '' }];
+        break;
+      case 'possibleEndings':
+        c.possibleEndings = [...c.possibleEndings, ''];
+        break;
+    }
+  }
+
+  protected quitarDeCampana(cual: 'sections' | 'encounters' | 'npcs' | 'possibleEndings', i: number) {
+    (this.campana[cual] as unknown[]) = (this.campana[cual] as unknown[]).filter((_, j) => j !== i);
+  }
+
+  protected moverEnCampana(cual: 'sections' | 'encounters', i: number, paso: -1 | 1) {
+    (this.campana[cual] as unknown[]) = mover(this.campana[cual] as unknown[], i, paso);
+  }
+
+  /** Los finales son textos sueltos: se editan por posición para no perder el foco al escribir. */
+  protected cambiarFinal(i: number, v: string) {
+    this.campana.possibleEndings[i] = v;
+  }
+
   /** Los nombres de tus pasivas o habilidades, para lo que concede un arma de enemigo. */
   protected nombresDe(tipo: 'passives' | 'abilities'): string[] {
     return (this.copia[tipo] ?? []).map((x) => `${x['nombre']}`);
@@ -282,6 +351,7 @@ export class EditorCreacion implements OnInit {
         return [efectosEnPalabras(i['efectos'])].filter(Boolean);
       case 'enemyTypes':
       case 'enemies':
+      case 'campaigns':
         return [];
       case 'weapons': {
         const otros = ((i['efectos'] ?? []) as Json[]).filter(
@@ -347,6 +417,7 @@ export class EditorCreacion implements OnInit {
   /** La creación como quedaría, en el json de la app. */
   private comoQueda(): Json {
     switch (this.tipo) {
+      case 'campaigns': return campanaDesdeForm(this.campana, this.item);
       case 'enemies': return enemigoDesdeForm(this.enemigo!, this.piezas()!, this.item);
       case 'classes': return claseDesdeForm(this.clase, this.item);
       case 'subclasses': return subclaseDesdeForm(this.subclase, this.padreEsMagica(), this.item);
@@ -366,6 +437,8 @@ export class EditorCreacion implements OnInit {
   private queFalta(j: Json): string {
     const t = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
     switch (this.tipo) {
+      case 'campaigns':
+        return t(j['name']) ? '' : 'El nombre de la campaña no puede estar vacío.';
       case 'enemies':
         if (!t(j['nombre'])) return 'Ponle un nombre al enemigo.';
         if (!j['arma']) return 'Elige un arma: de ella depende lo demás.';
