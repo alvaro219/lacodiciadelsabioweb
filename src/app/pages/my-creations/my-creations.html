@@ -93,11 +93,11 @@
 
 <!-- EDIT FORM -->
 @if (editingPost()) {
-  <app-creacion-form
+  <app-publicar-creacion
     [editPost]="editingPost()"
     (closed)="editingPost.set(null)"
     (published)="onEdited()">
-  </app-creacion-form>
+  </app-publicar-creacion>
 }
 
 <!-- Modal confirmación borrado -->

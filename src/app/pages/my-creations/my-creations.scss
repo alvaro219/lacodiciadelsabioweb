@@ -175,6 +175,12 @@
   &[data-type='raza']      { background: rgba(99,222,74,0.15);   color: #86efac; border: 1px solid rgba(99,222,74,0.3); }
   &[data-type='subraza']   { background: rgba(99,222,74,0.10);   color: #6ee7b7; border: 1px solid rgba(99,222,74,0.2); }
   &[data-type='accesorio'] { background: rgba(240,192,64,0.15);  color: var(--color-gold); border: 1px solid rgba(240,192,64,0.3); }
+  &[data-type='arma']      { background: rgba(239,68,68,0.15);   color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+  &[data-type='enemigo']   { background: rgba(124,58,237,0.15);  color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
+  &[data-type='habilidad'] { background: rgba(249,115,22,0.15);  color: #fb923c; border: 1px solid rgba(249,115,22,0.3); }
+  &[data-type='pasiva']    { background: rgba(100,116,139,0.2);  color: #cbd5e1; border: 1px solid rgba(100,116,139,0.35); }
+  &[data-type='condicion'] { background: rgba(6,182,212,0.15);   color: #22d3ee; border: 1px solid rgba(6,182,212,0.3); }
+  &[data-type='coleccion'] { background: rgba(99,102,241,0.15);  color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
 }
 
 .mc-confirm-overlay {

@@ -4,11 +4,11 @@
   <div class="crea-hero__content container">
     <a routerLink="/" class="crea-hero__back">← Volver al inicio</a>
     <h1 class="crea-hero__title">Galería de <span class="gradient-text">Creaciones</span></h1>
-    <p class="crea-hero__subtitle">Descubre y comparte creaciones de la comunidad: clases, razas, subclases, accesorios y campañas.</p>
+    <p class="crea-hero__subtitle">Descubre y comparte creaciones de la comunidad: clases, razas, armas, enemigos, campañas y colecciones.</p>
     <div class="crea-hero__actions">
       <a routerLink="/eventos" class="btn btn--outline btn--lg">Ver Eventos</a>
       @if (currentUser()) {
-        <button class="btn btn--primary btn--lg" (click)="showCreacionForm.set(true)">+ Publicar Creación</button>
+        <button class="btn btn--primary btn--lg" (click)="showCreacionForm.set(true)">+ Publicar</button>
       } @else {
         <button class="btn btn--primary btn--lg" (click)="showLoginForm.set(true)">🔑 Acceder para publicar</button>
       }
@@ -21,14 +21,27 @@
   <div class="container">
 
     <!-- TIPO FILTERS -->
+    <!-- Como en la app: las familias y, si la familia tiene varios tipos, sus tipos debajo -->
     <div class="crea-filters">
-      <button class="crea-filter-btn" [class.active]="activeTipo() === null" (click)="setTipoFilter(null)">Todos</button>
-      @for (t of tiposFiltro; track t.value) {
-        <button class="crea-filter-btn" [class.active]="activeTipo() === t.value" (click)="setTipoFilter(t.value)">
-          {{ t.icon }} {{ t.label }}
+      <button class="crea-filter-btn" [class.active]="activeFamily() === null" (click)="setFamilyFilter(null)">Todos</button>
+      @for (f of families; track f.label) {
+        <button class="crea-filter-btn" [class.active]="activeFamily() === f" (click)="setFamilyFilter(f)">
+          {{ f.icon }} {{ f.label }}
         </button>
       }
     </div>
+    @if (activeFamily(); as f) {
+      @if (f.types.length > 1) {
+        <div class="crea-filters crea-filters--sub">
+          <button class="crea-filter-btn" [class.active]="activeTipo() === null" (click)="setTipoFilter(null)">{{ f.todo }}</button>
+          @for (t of f.types; track t) {
+            <button class="crea-filter-btn" [class.active]="activeTipo() === t" (click)="setTipoFilter(t)">
+              {{ typeInfo[t].icon }} {{ typeInfo[t].plural }}
+            </button>
+          }
+        </div>
+      }
+    }
 
     <!-- SEARCH -->
     <div class="crea-search">
@@ -532,6 +545,12 @@
           <!-- ═══ ACCESORIO ═══ -->
           @if (detailPost()!.creation_type === 'accesorio') {
             <div class="detail-section">
+              @if (d('descripcion')) {
+                <div class="detail-field">
+                  <span class="detail-label">Descripción</span>
+                  <span class="detail-value">{{ d('descripcion') }}</span>
+                </div>
+              }
               <div class="detail-row">
                 @if (d('rareza')) {
                   <div class="detail-field">
@@ -546,6 +565,202 @@
                   </div>
                 }
               </div>
+            </div>
+          }
+
+          <!-- ═══ ARMA ═══ -->
+          @if (detailPost()!.creation_type === 'arma') {
+            <div class="detail-section">
+              <div class="detail-row">
+                <div class="detail-field">
+                  <span class="detail-label">Clase</span>
+                  <span class="detail-value">{{ d('tipo') ?? '—' }}</span>
+                </div>
+                <div class="detail-field">
+                  <span class="detail-label">Daño</span>
+                  <span class="detail-value">{{ d('ataques') ?? 1 }}d{{ d('dado') ?? 6 }}</span>
+                </div>
+                @if (d('modificador')) {
+                <div class="detail-field">
+                  <span class="detail-label">Modificador</span>
+                  <span class="detail-value">{{ d('modificador') }}</span>
+                </div>
+                }
+                <div class="detail-field">
+                  <span class="detail-label">Manos</span>
+                  <span class="detail-value">{{ d('dosManos') ? 'Dos' : 'Una' }}</span>
+                </div>
+                @if (d('rareza')) {
+                  <div class="detail-field">
+                    <span class="detail-label">Rareza</span>
+                    <span class="detail-value detail-rarity" [attr.data-rarity]="d('rareza')">{{ capitalize(d('rareza')) }}</span>
+                  </div>
+                }
+                @if (d('precio')) {
+                  <div class="detail-field">
+                    <span class="detail-label">Precio</span>
+                    <span class="detail-value">{{ d('precio') }} <img class="coin" src="assets/game/accessories/gold_loot_04.webp" alt="monedas" width="16" height="16" /></span>
+                  </div>
+                }
+              </div>
+              @if (lista('pasivas').length || lista('habilidades').length) {
+                <div class="detail-field">
+                  <span class="detail-label">Lo que concede</span>
+                </div>
+                @for (x of lista('pasivas'); track $index) {
+                  <div class="detail-ability">
+                    <span class="detail-ability__name">🛡️ {{ x.nombre ?? 'Pasiva' }}</span>
+                    @if (x.descripcion) { <p class="detail-ability__desc">{{ x.descripcion }}</p> }
+                  </div>
+                }
+                @for (x of lista('habilidades'); track $index) {
+                  <div class="detail-ability">
+                    <span class="detail-ability__name">💥 {{ x.nombre ?? 'Habilidad' }}</span>
+                    @if (x.descripcion) { <p class="detail-ability__desc">{{ x.descripcion }}</p> }
+                  </div>
+                }
+              }
+            </div>
+          }
+
+          <!-- ═══ ENEMIGO ═══ -->
+          @if (detailPost()!.creation_type === 'enemigo') {
+            <div class="detail-section">
+              <div class="detail-row">
+                <div class="detail-field">
+                  <span class="detail-label">Familia</span>
+                  <span class="detail-value">{{ d('tipo') ?? '—' }}</span>
+                </div>
+                <div class="detail-field">
+                  <span class="detail-label">Rango</span>
+                  <span class="detail-value">{{ capitalize(d('tier')) || '—' }}</span>
+                </div>
+                <div class="detail-field">
+                  <span class="detail-label">Vida</span>
+                  <span class="detail-value">{{ d('pv') ?? '—' }}</span>
+                </div>
+                <div class="detail-field">
+                  <span class="detail-label">Escudo</span>
+                  <span class="detail-value">{{ d('escudo') ?? '—' }}</span>
+                </div>
+              </div>
+              @if (stats().length) {
+                <div class="detail-field">
+                  <span class="detail-label">Atributos</span>
+                </div>
+                <div class="detail-row">
+                  @for (s of stats(); track s.nombre) {
+                    <div class="detail-field">
+                      <span class="detail-label">{{ s.nombre }}</span>
+                      <span class="detail-value">{{ s.valor }}</span>
+                    </div>
+                  }
+                </div>
+              }
+              @if (d('arma')) {
+                <div class="detail-weapon">
+                  <span class="detail-weapon__title">Arma</span>
+                  <div class="detail-row">
+                    <div class="detail-field"><span class="detail-label">Nombre</span><span class="detail-value">{{ d('arma').nombre ?? '—' }}</span></div>
+                    <div class="detail-field"><span class="detail-label">Daño</span><span class="detail-value">{{ d('arma').ataques ?? 1 }}d{{ d('arma').dado ?? 6 }}</span></div>
+                  </div>
+                </div>
+              }
+              @if (lista('habilidades').length || lista('pasivas').length) {
+                <div class="detail-field">
+                  <span class="detail-label">Lo que sabe hacer</span>
+                </div>
+                @for (x of lista('habilidades'); track $index) {
+                  <div class="detail-ability">
+                    <span class="detail-ability__name">💥 {{ x.nombre ?? 'Habilidad' }}</span>
+                    @if (x.descripcion) { <p class="detail-ability__desc">{{ x.descripcion }}</p> }
+                  </div>
+                }
+                @for (x of lista('pasivas'); track $index) {
+                  <div class="detail-ability">
+                    <span class="detail-ability__name">🛡️ {{ x.nombre ?? 'Pasiva' }}</span>
+                    @if (x.descripcion) { <p class="detail-ability__desc">{{ x.descripcion }}</p> }
+                  </div>
+                }
+              }
+            </div>
+          }
+
+          <!-- ═══ HABILIDAD / PASIVA ═══ -->
+          @if (detailPost()!.creation_type === 'habilidad' || detailPost()!.creation_type === 'pasiva') {
+            <div class="detail-section">
+              <div class="detail-row">
+                <div class="detail-field">
+                  <span class="detail-label">Familia</span>
+                  <span class="detail-value">{{ d('tipo') ?? '—' }}</span>
+                </div>
+                <div class="detail-field">
+                  <span class="detail-label">Nivel</span>
+                  <span class="detail-value">{{ d('nivel') ?? '—' }}</span>
+                </div>
+                @if (d('coste')) {
+                <div class="detail-field">
+                  <span class="detail-label">Coste</span>
+                  <span class="detail-value">{{ d('coste') }}</span>
+                </div>
+                }
+              </div>
+              @if (d('descripcion')) {
+                <div class="detail-field">
+                  <span class="detail-label">Lo que hace</span>
+                  <span class="detail-value pre-line">{{ d('descripcion') }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- ═══ CONDICIÓN ═══ -->
+          @if (detailPost()!.creation_type === 'condicion') {
+            <div class="detail-section">
+              <div class="detail-row">
+                <div class="detail-field">
+                  <span class="detail-label">Familia</span>
+                  <span class="detail-value">{{ tiposDeCondicion[d('type')] ?? '—' }}</span>
+                </div>
+                <div class="detail-field">
+                  <span class="detail-label">Dura</span>
+                  <span class="detail-value">{{ duraciones[d('duration')] ?? '—' }}</span>
+                </div>
+                @if (d('save')) {
+                <div class="detail-field">
+                  <span class="detail-label">Se salva con</span>
+                  <span class="detail-value">{{ salvaguardas[d('save')] ?? capitalize(d('save')) }}</span>
+                </div>
+                }
+                @if (d('exitCondition')) {
+                <div class="detail-field">
+                  <span class="detail-label">Se sale</span>
+                  <span class="detail-value">{{ d('exitCondition') }}</span>
+                </div>
+                }
+              </div>
+              @if (d('description')) {
+                <div class="detail-field">
+                  <span class="detail-label">Lo que hace</span>
+                  <span class="detail-value pre-line">{{ d('description') }}</span>
+                </div>
+              }
+            </div>
+          }
+
+          <!-- ═══ COLECCIÓN ═══ -->
+          @if (detailPost()!.creation_type === 'coleccion') {
+            <div class="detail-section">
+              @for (g of coleccion(); track g.tipo) {
+                <div class="detail-field">
+                  <span class="detail-label">{{ g.icon }} {{ g.tipo }} ({{ g.piezas.length }})</span>
+                  <div class="detail-chips">
+                    @for (p of g.piezas; track $index) { <span class="detail-chip">{{ p }}</span> }
+                  </div>
+                </div>
+              } @empty {
+                <p class="detail-muted">Esta colección no trae nada.</p>
+              }
             </div>
           }
 
@@ -646,10 +861,10 @@
   </div>
 }
 
-<!-- CREACION FORM -->
+<!-- PUBLICAR: como en la app, una creación ya hecha de tu copia en la nube -->
 @if (showCreacionForm()) {
-  <app-creacion-form
+  <app-publicar-creacion
     (closed)="showCreacionForm.set(false)"
     (published)="onCreacionPublished()">
-  </app-creacion-form>
+  </app-publicar-creacion>
 }

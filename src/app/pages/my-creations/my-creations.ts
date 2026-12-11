@@ -1,16 +1,14 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SocialService } from '../../services/social.service';
-import { SocialPost } from '../../models/social.model';
-import { CreacionForm } from '../../components/creacion-form/creacion-form';
+import { CREATION_TYPES, SocialPost } from '../../models/social.model';
+import { PublicarCreacion } from '../../components/publicar-creacion/publicar-creacion';
 
-const TYPE_LABELS: Record<string, string> = {
-  clase: 'Clase', subclase: 'Subclase', raza: 'Raza', subraza: 'Subraza', accesorio: 'Accesorio', campana: 'Campaña'
-};
+const TYPE_LABELS: Record<string, string> = Object.fromEntries(CREATION_TYPES.map((t) => [t.value, t.label]));
 
 @Component({
   selector: 'app-my-creations',
-  imports: [RouterLink, CreacionForm],
+  imports: [RouterLink, PublicarCreacion],
   templateUrl: './my-creations.html',
   styleUrl: './my-creations.scss'
 })

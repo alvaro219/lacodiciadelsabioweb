@@ -59,6 +59,17 @@
   margin-bottom: var(--space-lg);
   padding-bottom: var(--space-md);
   border-bottom: 1px solid rgba(255,255,255,0.05);
+
+  // La segunda fila: los tipos de la familia elegida.
+  &--sub {
+    margin-top: calc(-1 * var(--space-md));
+    border-bottom: none;
+
+    .crea-filter-btn {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.8rem;
+    }
+  }
 }
 
 .crea-filter-btn {
@@ -246,6 +257,12 @@
     &[data-type="subraza"] { background: rgba(240, 192, 64, 0.15); color: var(--color-gold); }
     &[data-type="accesorio"] { background: rgba(236, 72, 153, 0.15); color: #f472b6; }
     &[data-type="campana"] { background: rgba(212, 163, 115, 0.15); color: #e0b48a; }
+    &[data-type="arma"] { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+    &[data-type="enemigo"] { background: rgba(124, 58, 237, 0.15); color: #a78bfa; }
+    &[data-type="habilidad"] { background: rgba(249, 115, 22, 0.15); color: #fb923c; }
+    &[data-type="pasiva"] { background: rgba(100, 116, 139, 0.2); color: #cbd5e1; }
+    &[data-type="condicion"] { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
+    &[data-type="coleccion"] { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
   }
 
   &__date {

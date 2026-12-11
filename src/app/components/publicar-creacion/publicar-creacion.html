@@ -1,0 +1,139 @@
+<div class="cf-overlay" (click)="closed.emit()"></div>
+<div class="cf-modal card" role="dialog" aria-modal="true">
+  <button class="cf-close" (click)="closed.emit()" aria-label="Cerrar">✕</button>
+  <h3 class="cf-title">
+    @if (editando) {
+      Editar la publicación
+    } @else if (tipo(); as t) {
+      Publicar {{ info[t].label.toLowerCase() }}
+    } @else {
+      Publicar en la Comunidad
+    }
+  </h3>
+
+  @if (cargando()) {
+    <p class="pc-muted">Leyendo tu copia en la nube…</p>
+  } @else {
+
+    <!-- PASO 0: QUÉ TIPO -->
+    @if (paso() === 0) {
+      <p class="pc-intro">¿Qué tipo de creación quieres publicar?</p>
+      <div class="cf-tipo-grid">
+        @for (t of tipos; track t.value) {
+          <button class="cf-tipo-card" (click)="elegirTipo(t.value)">
+            <span class="cf-tipo-card__icon">{{ t.icon }}</span>
+            <span class="cf-tipo-card__name">{{ t.label }}</span>
+            <span class="cf-tipo-card__desc">{{ t.desc }}</span>
+          </button>
+        }
+      </div>
+      <p class="pc-muted">
+        Se publica lo que tienes creado en la app, desde tu copia en la nube.
+        @if (actualizada()) { Última copia: {{ fecha(actualizada()) }}. }
+      </p>
+    }
+
+    <!-- PASO 1: QUÉ CREACIÓN -->
+    @if (paso() === 1 && tipo(); as t) {
+      @if (sinCopia()) {
+        <div class="cf-nota">
+          No tienes copia en la nube todavía. En la app, entra en tu perfil y sube la copia de tus creaciones:
+          después podrás publicarlas desde aquí.
+        </div>
+      } @else if (t === 'coleccion') {
+        <p class="pc-intro">Marca todo lo que va en la colección.</p>
+        @for (g of tiposQueCaben; track g.value) {
+          @if (piezas(g.value).length) {
+            <div class="pc-grupo">
+              <h4>{{ g.icon }} {{ g.plural }} <span class="pc-muted">({{ piezas(g.value).length }})</span></h4>
+              @for (p of piezas(g.value); track $index) {
+                <label class="pc-item pc-item--check" [class.active]="marcada(g.value, p.name)">
+                  <input type="checkbox" [checked]="marcada(g.value, p.name)" (change)="alternar(g.value, p.name)" />
+                  <span class="pc-item__text">
+                    <span class="pc-item__name">{{ p.name }}</span>
+                    @if (p.subtitle) { <span class="pc-item__sub">{{ p.subtitle }}</span> }
+                  </span>
+                </label>
+              }
+            </div>
+          }
+        }
+        @if (!cuantasPiezas() && !editando) {
+          <p class="pc-muted">Aún no has marcado nada.</p>
+        }
+      } @else {
+        @if (piezas(t).length) {
+          <div class="pc-lista">
+            @for (p of piezas(t); track $index) {
+              <button class="pc-item" (click)="elegir(p)">
+                <span class="pc-item__text">
+                  <span class="pc-item__name">{{ p.name }}</span>
+                  @if (p.subtitle) { <span class="pc-item__sub">{{ p.subtitle }}</span> }
+                </span>
+                <span class="pc-item__arrow">›</span>
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="pc-vacio">
+            <span>📭</span>
+            <p>No tienes {{ info[t].plural.toLowerCase() }} personalizadas en tu copia.</p>
+            <p class="pc-muted">Crea una primero en el apartado «Crear Contenido» de la app.</p>
+          </div>
+        }
+      }
+    }
+
+    <!-- PASO 2: EL TEXTO -->
+    @if (paso() === 2 && tipo(); as t) {
+      <div class="cf-fields">
+        @if (esColeccion()) {
+          <div class="cf-field">
+            <label for="pc-nombre">Nombre de la colección</label>
+            <input id="pc-nombre" maxlength="80" placeholder="Ej: El Cazador de Sombras y sus subclases"
+              [ngModel]="nombre()" (ngModelChange)="nombre.set($event)" />
+          </div>
+          <div class="pc-elegido">
+            <span>{{ info[t].icon }}</span>
+            <span>{{ cuantasPiezas() ? loQueLleva() : (editando ? 'Lo que ya llevaba' : 'Nada marcado') }}</span>
+            @if (editando) {
+              <button class="btn btn--outline btn--sm" (click)="cambiarContenido()">Cambiar lo que lleva</button>
+            }
+          </div>
+        } @else if (elegido(); as e) {
+          <div class="pc-elegido">
+            <span>{{ info[t].icon }}</span>
+            <span class="pc-elegido__name">{{ e.name }}</span>
+            @if (editando) {
+              <button class="btn btn--outline btn--sm" (click)="cambiarContenido()">Cambiar el contenido</button>
+            }
+          </div>
+        }
+        <div class="cf-field">
+          <label for="pc-desc">Descripción (opcional)</label>
+          <textarea id="pc-desc" rows="4" maxlength="1000" placeholder="Describe tu creación para que otros la entiendan..."
+            [ngModel]="descripcion()" (ngModelChange)="descripcion.set($event)"></textarea>
+        </div>
+        <div class="cf-field">
+          <label for="pc-tags">Tags (separados por coma)</label>
+          <input id="pc-tags" placeholder="Ej: tanque, guerrero, homebrew"
+            [ngModel]="tags()" (ngModelChange)="tags.set($event)" />
+        </div>
+      </div>
+    }
+  }
+
+  @if (error()) { <div class="cf-error">⚠️ {{ error() }}</div> }
+
+  <div class="cf-actions">
+    <button class="btn btn--outline" (click)="atras()">{{ paso() === 0 || (editando && paso() === 2) ? 'Cancelar' : '← Atrás' }}</button>
+    @if (paso() === 1 && esColeccion() && !sinCopia()) {
+      <button class="btn btn--primary" [disabled]="!cuantasPiezas()" (click)="paso.set(2)">Continuar</button>
+    }
+    @if (paso() === 2) {
+      <button class="btn btn--primary" [disabled]="publicando()" (click)="publicar()">
+        {{ publicando() ? 'Guardando…' : (editando ? 'Guardar cambios' : 'Publicar') }}
+      </button>
+    }
+  </div>
+</div>

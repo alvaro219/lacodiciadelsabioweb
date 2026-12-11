@@ -1,6 +1,8 @@
 import { Injectable, signal } from '@angular/core';
 import { SupabaseService } from './supabase.service';
-import { SocialPost, SocialComment, SocialReport, AppUser, CreationType } from '../models/social.model';
+import {
+  SocialPost, SocialComment, SocialReport, AppUser, CreationType, CREATION_TYPE_INFO
+} from '../models/social.model';
 import { compressImage } from '../utils/image.utils';
 
 @Injectable({
@@ -136,7 +138,8 @@ export class SocialService {
     this.currentUser.set(null);
   }
 
-  async getPosts(page = 0, limit = 12, tipo?: CreationType, query?: string): Promise<SocialPost[]> {
+  /** Las publicaciones, de las más nuevas a las más viejas. Con tipos, solo las de esos tipos. */
+  async getPosts(page = 0, limit = 12, tipos?: CreationType[], query?: string): Promise<SocialPost[]> {
     const userId = this.currentUser()?.id;
     const from = page * limit;
     const to = from + limit - 1;
@@ -148,7 +151,8 @@ export class SocialService {
       .order('created_at', { ascending: false })
       .range(from, to);
 
-    if (tipo) q = (q as any).eq('creation_type', tipo);
+    if (tipos?.length === 1) q = (q as any).eq('creation_type', tipos[0]);
+    else if (tipos?.length) q = (q as any).in('creation_type', tipos);
     if (query?.trim()) q = (q as any).ilike('title', `%${query.trim()}%`);
 
     const { data, error } = await q;
@@ -293,20 +297,20 @@ export class SocialService {
   }
 
   async downloadPost(post: SocialPost): Promise<void> {
-    const TYPE_MAP: Record<string, string> = {
-      clase: 'classes', subclase: 'subclasses',
-      raza: 'races', subraza: 'subrazas', accesorio: 'accessories'
-    };
-
     // Mismo formato que la app (SocialService.buildDownloadPayload): la campaña
-    // va como un único objeto y el resto de creaciones en una lista.
-    const isCampaign = post.creation_type === 'campana';
+    // va como un único objeto, la colección tal cual (ya lleva dentro la clave
+    // de cada tipo) y el resto de creaciones en una lista.
+    const tipo = post.creation_type;
     const payload = {
-      type: isCampaign ? 'campaign' : TYPE_MAP[post.creation_type] ?? post.creation_type,
+      type: tipo === 'campana' ? 'campaign' : CREATION_TYPE_INFO[tipo]?.exportKey ?? tipo,
       version: '1.0',
-      data: isCampaign ? { ...post.data, name: post.title } : [{ ...post.data, nombre: post.title }],
+      data: tipo === 'campana'
+        ? { ...post.data, name: post.title }
+        : tipo === 'coleccion'
+          ? (post.data ?? {})
+          : [{ ...post.data, nombre: post.title }],
       metadata: {
-        source: 'web_social',
+        source: 'community',
         author: post.username,
         downloadDate: new Date().toISOString(),
         webId: post.id,
@@ -344,7 +348,7 @@ export class SocialService {
   }): Promise<void> {
     const user = this.currentUser();
     if (!user) throw new Error('NOT_LOGGED_IN');
-    const { error } = await this.supabase.authClient
+    const { data, error } = await this.supabase.authClient
       .from('social_posts')
       .update({
         title: patch.title,
@@ -354,8 +358,10 @@ export class SocialService {
         tags: patch.tags ?? []
       })
       .eq('id', postId)
-      .eq('user_id', user.id);
+      .eq('user_id', user.id)
+      .select('id');
     if (error) throw new Error(`${error.message} (code: ${error.code})`);
+    if (!data?.length) throw new Error('No se ha podido guardar: la publicación ya no está o no es tuya.');
   }
 
   async deletePost(postId: string): Promise<void> {
@@ -367,6 +373,33 @@ export class SocialService {
       .eq('id', postId)
       .eq('user_id', user.id);
     if (error) throw error;
+  }
+
+  /**
+   * Lo que el usuario tiene creado en la app, de su copia en la nube
+   * (creator_backups, la que la app sube sola). Es lo único que se puede
+   * publicar: como en la app, se publica una creación ya hecha, no se hace
+   * aquí. Por tipo de exportación: races, classes, subclasses… Null si no
+   * tiene copia.
+   */
+  async getMyBackup(): Promise<{ contenido: Record<string, unknown[]>; actualizada: string | null } | null> {
+    const user = this.currentUser();
+    if (!user) throw new Error('NOT_LOGGED_IN');
+    const { data, error } = await this.supabase.authClient
+      .from('creator_backups')
+      .select('data, updated_at')
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data?.data) return null;
+    const dentro = (data.data as { data?: unknown }).data;
+    const contenido: Record<string, unknown[]> = {};
+    if (dentro && typeof dentro === 'object') {
+      for (const [clave, lista] of Object.entries(dentro as Record<string, unknown>)) {
+        if (Array.isArray(lista)) contenido[clave] = lista;
+      }
+    }
+    return { contenido, actualizada: (data as { updated_at?: string }).updated_at ?? null };
   }
 
   async getMyPosts(): Promise<SocialPost[]> {

@@ -2,13 +2,16 @@ import { Component, OnInit, signal, computed, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { SocialService } from '../../services/social.service';
-import { SocialPost, SocialComment, CreationType } from '../../models/social.model';
-import { CreacionForm } from '../../components/creacion-form/creacion-form';
+import {
+  SocialPost, SocialComment, CreationType, CreationFamily,
+  CREATION_FAMILIES, CREATION_TYPES, CREATION_TYPE_INFO, nombreDe
+} from '../../models/social.model';
+import { PublicarCreacion } from '../../components/publicar-creacion/publicar-creacion';
 import { leerNivel, textoDeNivel } from '../../models/nivel-recomendado';
 
 @Component({
   selector: 'app-creaciones',
-  imports: [RouterLink, FormsModule, CreacionForm],
+  imports: [RouterLink, FormsModule, PublicarCreacion],
   templateUrl: './creaciones.html',
   styleUrl: './creaciones.scss'
 })
@@ -33,6 +36,8 @@ export class Creaciones implements OnInit {
   protected readonly loginLoading = signal(false);
   protected readonly showLoginForm = signal(false);
   protected readonly showCreacionForm = signal(false);
+  // Filtro como el de la app: «Todos», una familia entera o un tipo de ella.
+  protected readonly activeFamily = signal<CreationFamily | null>(null);
   protected readonly activeTipo = signal<CreationType | null>(null);
 
   protected readonly searchQuery = signal('');
@@ -67,14 +72,8 @@ export class Creaciones implements OnInit {
   protected readonly currentUser = computed(() => this.social.currentUser());
   protected readonly authLoading = computed(() => this.social.authLoading());
 
-  readonly tiposFiltro: { value: CreationType; icon: string; label: string }[] = [
-    { value: 'clase',     icon: '🎯', label: 'Clases' },
-    { value: 'subclase',  icon: '⚡',  label: 'Subclases' },
-    { value: 'raza',      icon: '🌍', label: 'Razas' },
-    { value: 'subraza',   icon: '🧬', label: 'Subrazas' },
-    { value: 'accesorio', icon: '💍', label: 'Accesorios' },
-    { value: 'campana',   icon: '📜', label: 'Campañas' }
-  ];
+  readonly families = CREATION_FAMILIES;
+  readonly typeInfo = CREATION_TYPE_INFO;
 
   private authResolved = false;
 
@@ -139,9 +138,10 @@ export class Creaciones implements OnInit {
     this.startLoadTimeout();
 
     try {
+      const tipo = this.activeTipo();
       const newPosts = await this.social.getPosts(
         this.currentPage(), 12,
-        this.activeTipo() ?? undefined
+        tipo ? [tipo] : this.activeFamily()?.types
       );
       if (reset) {
         this.posts.set(newPosts);
@@ -161,6 +161,12 @@ export class Creaciones implements OnInit {
 
   async retryLoadPosts() {
     this.postsError.set('');
+    await this.loadPosts(true);
+  }
+
+  async setFamilyFilter(family: CreationFamily | null) {
+    this.activeFamily.set(family);
+    this.activeTipo.set(null);
     await this.loadPosts(true);
   }
 
@@ -259,19 +265,11 @@ export class Creaciones implements OnInit {
   }
 
   getTypeIcon(type: string): string {
-    const icons: Record<string, string> = {
-      clase: '🎯', subclase: '⚡',
-      raza: '🌍', subraza: '🧬', accesorio: '💍', campana: '📜'
-    };
-    return icons[type] ?? '📜';
+    return CREATION_TYPE_INFO[type as CreationType]?.icon ?? '📜';
   }
 
   getTypeLabel(type: string): string {
-    const labels: Record<string, string> = {
-      clase: 'Clase', subclase: 'Subclase',
-      raza: 'Raza', subraza: 'Subraza', accesorio: 'Accesorio', campana: 'Campaña'
-    };
-    return labels[type] ?? type;
+    return CREATION_TYPE_INFO[type as CreationType]?.label ?? type;
   }
 
   formatDate(dateStr: string): string {
@@ -409,5 +407,41 @@ export class Creaciones implements OnInit {
   capitalize(s: string | null): string {
     if (!s) return '';
     return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  /** Las listas de un dato (habilidades, pasivas…), solo con lo que es un objeto. */
+  lista(key: string): any[] {
+    const l = this.d(key);
+    return Array.isArray(l) ? l.filter((x) => x && typeof x === 'object') : [];
+  }
+
+  /** Los atributos de un enemigo, en el orden de la ficha. */
+  stats(): { nombre: string; valor: unknown }[] {
+    const s = this.d('stats');
+    return s && typeof s === 'object'
+      ? Object.entries(s).map(([k, v]) => ({ nombre: this.capitalize(k), valor: v }))
+      : [];
+  }
+
+  readonly tiposDeCondicion: Partial<Record<string, string>> = {
+    restriction: 'Restricción', debilitation: 'Debilitación', potentiation: 'Potenciación', harmful: 'Dañino',
+  };
+  readonly duraciones: Partial<Record<string, string>> = {
+    momentary: 'Momentánea', temporal: 'Temporal', persistent: 'Persistente',
+  };
+  readonly salvaguardas: Partial<Record<string, string>> = {
+    fortaleza: 'Fortaleza', agilidad: 'Agilidad', voluntad: 'Voluntad',
+  };
+
+  /** Lo que lleva una colección, por tipos y en el orden de los tipos, como en la app. */
+  coleccion(): { tipo: string; icon: string; piezas: string[] }[] {
+    const data = (this.detailPost()?.data ?? {}) as Record<string, unknown>;
+    return CREATION_TYPES.filter((t) => t.value !== 'coleccion' && Array.isArray(data[t.exportKey]))
+      .map((t) => ({
+        tipo: t.plural,
+        icon: t.icon,
+        piezas: (data[t.exportKey] as unknown[]).map((p) => nombreDe(p) ?? 'Sin nombre'),
+      }))
+      .filter((g) => g.piezas.length);
   }
 }
