@@ -25,7 +25,9 @@
 
 .country {
   stroke: #3b2a1a;
-  stroke-width: 1.2;
+  // Los bordes y los textos se dividen por el zoom para verse igual de finos
+  // de cerca que de lejos.
+  stroke-width: calc(1.2px / var(--zoom, 1));
   stroke-linejoin: round;
   cursor: pointer;
   transition:
@@ -40,24 +42,34 @@
 
   &--selected {
     stroke: var(--color-gold);
-    stroke-width: 3;
-    filter: brightness(1.2) drop-shadow(0 0 6px rgba(240, 192, 64, 0.8));
+    stroke-width: calc(3px / var(--zoom, 1));
+    filter: brightness(1.12);
+  }
+
+  // Con un país elegido, los demás se apagan un poco.
+  &--dimmed {
+    opacity: 0.45;
   }
 }
 
 .country-label {
   font-family: var(--font-heading);
-  font-size: 13px;
+  font-size: calc(13px / var(--zoom, 1));
   font-weight: 700;
   fill: #2b1d10;
   paint-order: stroke;
   stroke: rgba(255, 245, 220, 0.75);
-  stroke-width: 3px;
+  stroke-width: calc(3px / var(--zoom, 1));
   pointer-events: none;
 
   &--selected {
-    font-size: 16px;
+    font-size: calc(16px / var(--zoom, 1));
     fill: #1a1006;
+  }
+
+  // Si el país tiene mapa de detalle, su nombre estorbaría a los lugares.
+  &--hidden {
+    display: none !important;
   }
 
   // En pantallas pequeñas solo se lee el nombre del país elegido.
@@ -66,7 +78,7 @@
 
     &--selected {
       display: inline;
-      font-size: 26px;
+      font-size: calc(26px / var(--zoom, 1));
     }
   }
 }
@@ -217,5 +229,84 @@
     font-size: 0.85rem;
     font-weight: 700;
     color: var(--color-purple-light);
+  }
+}
+
+// ===== DETALLE DE UN PAÍS (hoy solo Numa) =====
+.region {
+  pointer-events: none;
+}
+
+.region-neighbour {
+  font-family: var(--font-heading);
+  font-size: calc(12px / var(--zoom, 1));
+  font-style: italic;
+  fill: #3b2e22;
+  opacity: 0.75;
+  paint-order: stroke;
+  stroke: rgba(255, 245, 220, 0.6);
+  stroke-width: calc(2px / var(--zoom, 1));
+}
+
+.place {
+  cursor: pointer;
+  outline: none;
+
+  &__dot {
+    fill: #fff6dc;
+    stroke: #4a3b2a;
+    stroke-width: calc(2px / var(--zoom, 1));
+    transition: fill var(--transition-fast);
+  }
+
+  &__name {
+    font-family: var(--font-heading);
+    font-size: calc(12px / var(--zoom, 1));
+    font-weight: 700;
+    fill: #2b1d10;
+    paint-order: stroke;
+    stroke: rgba(255, 245, 220, 0.85);
+    stroke-width: calc(3px / var(--zoom, 1));
+  }
+
+  &:hover .place__dot,
+  &:focus-visible .place__dot,
+  &--selected .place__dot {
+    fill: var(--color-gold-light);
+    stroke: var(--color-gold-dark);
+  }
+}
+
+.country-panel__lore--active {
+  border-color: var(--color-gold);
+}
+
+.place-card {
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: rgba(240, 192, 64, 0.08);
+  border: 1px solid rgba(240, 192, 64, 0.3);
+
+  &__type {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-gold);
+  }
+
+  h4 {
+    margin: 0.2rem 0 0.4rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+
+  &__sources {
+    margin-top: var(--space-sm);
+    font-size: 0.8rem !important;
+    color: var(--color-text-muted);
   }
 }

@@ -1,0 +1,753 @@
+{
+  "numa": {
+    "nota": "En Numa no hay más templos: lo dicen las inscripciones del Templo de Naturaleza.",
+    "lugares": [
+      {
+        "nombre": "Pala-Fica",
+        "tipo": "capital",
+        "etiqueta": "Capital",
+        "punto": [
+          436.0,
+          188.0
+        ],
+        "descripcion": "La capital del reino. En los grandes salones de su castillo real, la Archimaga Silica reunió a entre 150 y 200 aventureros para investigar las raíces negras, y allí recibe a quienes vuelven con la Gema de Naturaleza.",
+        "fuentes": [
+          "Capítulo I - Las raíces negras"
+        ],
+        "aproximado": false
+      },
+      {
+        "nombre": "Pueblo del noroeste",
+        "tipo": "pueblo",
+        "etiqueta": "Pueblo",
+        "punto": [
+          412.0,
+          166.0
+        ],
+        "descripcion": "Un asentamiento humilde al noroeste de Pala-Fica, entre campos de cultivo y bosques densos. En su taberna pasa las tardes un viejo erudito obsesionado con los templos olvidados, y allí irrumpieron los aventureros rivales. Las campañas no le dan nombre.",
+        "fuentes": [
+          "Capítulo I - Las raíces negras"
+        ],
+        "aproximado": false
+      },
+      {
+        "nombre": "Casita de la alquimista",
+        "tipo": "sitio",
+        "etiqueta": "Lugar",
+        "punto": [
+          434.5,
+          153.0
+        ],
+        "descripcion": "Una casita solitaria apartada del camino al Yggdrasil, llena de tarros bien etiquetados. La «herbolaria retirada» que ofrece cobijo en la tormenta es una alquimista que duerme a los viajeros para robarles.",
+        "fuentes": [
+          "Capítulo I - Las raíces negras"
+        ],
+        "aproximado": true
+      },
+      {
+        "nombre": "Yggdrasil y Raíz Verde",
+        "tipo": "templo",
+        "etiqueta": "Templo",
+        "punto": [
+          445.5,
+          143.0
+        ],
+        "descripcion": "Un árbol colosal de unos 500 metros, Ascendido de la Naturaleza, a dos días a pie del pueblo del noroeste. Entre sus raíces vive Raíz Verde, una aldea de elfos, druidas y criaturas del bosque. Dentro, el Templo de Naturaleza, donde el centinela F0-RT-1 custodiaba la Gema de Naturaleza. Nadie entraba desde hacía siglos.",
+        "fuentes": [
+          "Capítulo I - Las raíces negras",
+          "El Asedio de Raíz Verde",
+          "F0-RT-1",
+          "Los Ascendidos"
+        ],
+        "aproximado": false
+      },
+      {
+        "nombre": "Pala-Nel",
+        "tipo": "ciudad",
+        "etiqueta": "Ciudad",
+        "punto": [
+          429.0,
+          209.5
+        ],
+        "descripcion": "Una ciudad de calles duras, con mercado, prisión y túneles olvidados bajo ella: restos de antiguas alcantarillas y bodegas derrumbadas. Allí creció Connor, que cuidaba de los niños de la calle.",
+        "fuentes": [
+          "Honor entre ladrones"
+        ],
+        "aproximado": false
+      }
+    ],
+    "terreno": [
+      {
+        "nombre": "Gran bosque del norte",
+        "tipo": "bosque",
+        "etiqueta": "Bosque",
+        "ancho": 1.0,
+        "puntos": [
+          412.5,
+          159.5,
+          413.5,
+          152.5,
+          420.0,
+          146.5,
+          430.0,
+          141.5,
+          441.0,
+          137.5,
+          451.0,
+          135.0,
+          460.0,
+          135.0,
+          461.5,
+          140.0,
+          460.0,
+          146.5,
+          450.0,
+          149.5,
+          439.0,
+          152.0,
+          432.0,
+          156.5,
+          424.0,
+          160.0,
+          417.0,
+          161.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Bosque del centro",
+        "tipo": "bosque",
+        "etiqueta": "Bosque",
+        "ancho": 1.0,
+        "puntos": [
+          438.5,
+          172.5,
+          442.5,
+          170.0,
+          445.0,
+          173.0,
+          444.5,
+          178.5,
+          440.0,
+          180.0,
+          438.0,
+          176.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Bosque del este",
+        "tipo": "bosque",
+        "etiqueta": "Bosque",
+        "ancho": 1.0,
+        "puntos": [
+          460.5,
+          179.0,
+          463.5,
+          177.0,
+          465.0,
+          181.5,
+          463.5,
+          188.0,
+          461.0,
+          188.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Bosque del este",
+        "tipo": "bosque",
+        "etiqueta": "Bosque",
+        "ancho": 1.0,
+        "puntos": [
+          461.5,
+          193.0,
+          464.5,
+          192.5,
+          465.0,
+          197.5,
+          462.5,
+          199.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Bosques del suroeste",
+        "tipo": "bosque",
+        "etiqueta": "Bosque",
+        "ancho": 1.0,
+        "puntos": [
+          413.5,
+          192.5,
+          430.0,
+          193.0,
+          430.0,
+          195.5,
+          414.0,
+          195.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Bosques del suroeste",
+        "tipo": "bosque",
+        "etiqueta": "Bosque",
+        "ancho": 1.0,
+        "puntos": [
+          434.5,
+          194.5,
+          444.5,
+          192.5,
+          448.0,
+          196.5,
+          444.0,
+          202.5,
+          439.0,
+          204.5,
+          436.0,
+          202.0,
+          441.0,
+          197.5,
+          436.0,
+          196.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Bosques del suroeste",
+        "tipo": "bosque",
+        "etiqueta": "Bosque",
+        "ancho": 1.0,
+        "puntos": [
+          417.5,
+          208.5,
+          426.0,
+          203.0,
+          430.0,
+          204.5,
+          428.0,
+          207.5,
+          419.5,
+          211.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Campos",
+        "tipo": "campos",
+        "etiqueta": "Campos de cultivo",
+        "ancho": 1.0,
+        "puntos": [
+          416.5,
+          164.0,
+          420.0,
+          164.5,
+          419.5,
+          167.0,
+          416.0,
+          166.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Campos",
+        "tipo": "campos",
+        "etiqueta": "Campos de cultivo",
+        "ancho": 1.0,
+        "puntos": [
+          413.5,
+          169.5,
+          421.0,
+          171.0,
+          421.0,
+          173.5,
+          414.0,
+          172.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Campos",
+        "tipo": "campos",
+        "etiqueta": "Campos de cultivo",
+        "ancho": 1.0,
+        "puntos": [
+          452.5,
+          167.0,
+          456.5,
+          165.5,
+          457.5,
+          172.0,
+          454.5,
+          175.0,
+          452.5,
+          172.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Campos",
+        "tipo": "campos",
+        "etiqueta": "Campos de cultivo",
+        "ancho": 1.0,
+        "puntos": [
+          430.0,
+          179.5,
+          433.0,
+          179.5,
+          433.0,
+          183.0,
+          430.0,
+          183.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Campos",
+        "tipo": "campos",
+        "etiqueta": "Campos de cultivo",
+        "ancho": 1.0,
+        "puntos": [
+          423.0,
+          188.5,
+          431.0,
+          189.0,
+          431.0,
+          192.0,
+          423.0,
+          191.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Campos",
+        "tipo": "campos",
+        "etiqueta": "Campos de cultivo",
+        "ancho": 1.0,
+        "puntos": [
+          461.5,
+          203.0,
+          465.0,
+          203.0,
+          465.0,
+          209.0,
+          461.5,
+          209.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Campos",
+        "tipo": "campos",
+        "etiqueta": "Campos de cultivo",
+        "ancho": 1.0,
+        "puntos": [
+          420.0,
+          212.5,
+          435.0,
+          207.5,
+          436.5,
+          210.5,
+          421.5,
+          215.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Campos",
+        "tipo": "campos",
+        "etiqueta": "Campos de cultivo",
+        "ancho": 1.0,
+        "puntos": [
+          446.5,
+          224.0,
+          450.0,
+          224.0,
+          450.0,
+          227.0,
+          446.5,
+          227.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Montes del noreste",
+        "tipo": "montanas",
+        "etiqueta": "Montañas",
+        "ancho": 1.0,
+        "puntos": [
+          438.0,
+          155.0,
+          448.0,
+          152.0,
+          458.0,
+          150.0,
+          466.0,
+          147.5,
+          472.0,
+          149.5,
+          475.0,
+          154.5,
+          475.0,
+          161.5,
+          473.0,
+          167.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Montes del este",
+        "tipo": "montanas",
+        "etiqueta": "Montañas",
+        "ancho": 1.0,
+        "puntos": [
+          466.0,
+          175.5,
+          466.0,
+          182.0,
+          465.0,
+          189.0,
+          461.0,
+          194.5,
+          459.0,
+          198.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Sierra del oeste",
+        "tipo": "montanas",
+        "etiqueta": "Montañas",
+        "ancho": 1.0,
+        "puntos": [
+          406.0,
+          194.5,
+          414.0,
+          197.5,
+          424.0,
+          198.5,
+          434.0,
+          197.5,
+          442.0,
+          196.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Sierra del oeste",
+        "tipo": "montanas",
+        "etiqueta": "Montañas",
+        "ancho": 1.0,
+        "puntos": [
+          412.5,
+          201.0,
+          414.5,
+          205.0,
+          416.0,
+          207.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Montes del sureste",
+        "tipo": "montanas",
+        "etiqueta": "Montañas",
+        "ancho": 1.0,
+        "puntos": [
+          470.0,
+          204.5,
+          475.5,
+          208.5,
+          474.0,
+          213.5,
+          469.0,
+          216.5,
+          465.5,
+          219.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Montes del sur",
+        "tipo": "montanas",
+        "etiqueta": "Montañas",
+        "ancho": 1.0,
+        "puntos": [
+          445.0,
+          229.0,
+          448.0,
+          222.5,
+          454.0,
+          220.5,
+          460.0,
+          223.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Río grande",
+        "tipo": "rio",
+        "etiqueta": "Río",
+        "ancho": 1.0,
+        "puntos": [
+          469.5,
+          152.5,
+          462.0,
+          157.5,
+          455.0,
+          161.5,
+          450.0,
+          165.5,
+          448.0,
+          172.0,
+          451.0,
+          179.0,
+          453.5,
+          185.0,
+          454.0,
+          193.0,
+          453.5,
+          200.5,
+          451.0,
+          208.5,
+          445.0,
+          215.5,
+          437.0,
+          220.0,
+          430.0,
+          225.0,
+          425.0,
+          229.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Río del oeste",
+        "tipo": "rio",
+        "etiqueta": "Río",
+        "ancho": 0.7,
+        "puntos": [
+          404.0,
+          186.5,
+          422.0,
+          186.5,
+          434.0,
+          187.0,
+          442.0,
+          186.5,
+          446.5,
+          185.0,
+          449.5,
+          182.5,
+          451.3,
+          179.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Camino del norte",
+        "tipo": "camino",
+        "etiqueta": "Camino",
+        "ancho": 1.0,
+        "puntos": [
+          445.5,
+          143.0,
+          439.0,
+          147.5,
+          435.0,
+          153.0,
+          433.0,
+          161.5,
+          434.0,
+          169.5,
+          435.0,
+          173.5,
+          436.0,
+          181.0,
+          436.0,
+          188.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Camino del noroeste",
+        "tipo": "camino",
+        "etiqueta": "Camino",
+        "ancho": 1.0,
+        "puntos": [
+          412.0,
+          166.0,
+          419.0,
+          168.5,
+          428.0,
+          170.0,
+          435.0,
+          173.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Camino del noreste",
+        "tipo": "camino",
+        "etiqueta": "Camino",
+        "ancho": 1.0,
+        "puntos": [
+          435.0,
+          173.5,
+          443.0,
+          165.5,
+          452.0,
+          159.5,
+          463.5,
+          157.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Camino del centro",
+        "tipo": "camino",
+        "etiqueta": "Camino",
+        "ancho": 1.0,
+        "puntos": [
+          436.0,
+          188.0,
+          444.0,
+          190.5,
+          450.0,
+          190.5,
+          456.5,
+          189.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Camino del este",
+        "tipo": "camino",
+        "etiqueta": "Camino",
+        "ancho": 1.0,
+        "puntos": [
+          460.0,
+          161.5,
+          456.5,
+          169.5,
+          455.5,
+          179.5,
+          456.5,
+          189.0,
+          458.0,
+          198.5,
+          460.5,
+          208.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Camino del este",
+        "tipo": "camino",
+        "etiqueta": "Camino",
+        "ancho": 1.0,
+        "puntos": [
+          460.5,
+          208.5,
+          465.0,
+          206.0,
+          469.0,
+          203.5
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Camino del sur",
+        "tipo": "camino",
+        "etiqueta": "Camino",
+        "ancho": 1.0,
+        "puntos": [
+          460.5,
+          208.5,
+          456.0,
+          213.5,
+          453.0,
+          217.5,
+          452.0,
+          224.0,
+          451.5,
+          230.0
+        ],
+        "fuente": "Mapa del autor"
+      },
+      {
+        "nombre": "Camino del suroeste",
+        "tipo": "camino",
+        "etiqueta": "Camino",
+        "ancho": 1.0,
+        "puntos": [
+          436.0,
+          188.0,
+          434.5,
+          194.5,
+          432.0,
+          202.5,
+          429.0,
+          209.5
+        ],
+        "fuente": "Mapa del autor"
+      }
+    ],
+    "sinNombre": [
+      [
+        463.5,
+        157.0
+      ],
+      [
+        435.0,
+        173.5
+      ],
+      [
+        455.5,
+        179.5
+      ],
+      [
+        460.5,
+        208.5
+      ],
+      [
+        451.5,
+        230.0
+      ]
+    ],
+    "vecinos": [
+      {
+        "nombre": "Erynthal",
+        "punto": [
+          420.0,
+          122.0
+        ],
+        "nota": "al norte"
+      },
+      {
+        "nombre": "Tinkleburne",
+        "punto": [
+          486.0,
+          168.0
+        ],
+        "nota": "al este"
+      },
+      {
+        "nombre": "Veilborn",
+        "punto": [
+          474.0,
+          226.0
+        ],
+        "nota": "al sudeste"
+      },
+      {
+        "nombre": "Caelum",
+        "punto": [
+          398.0,
+          240.0
+        ],
+        "nota": "la ciudad en el cielo, al oeste"
+      }
+    ]
+  }
+}
