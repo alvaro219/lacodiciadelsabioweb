@@ -6,7 +6,9 @@ import { SocialService } from '../../services/social.service';
 import { REGLAS, colorCss } from '../../data/creation-rules.data';
 import { WEAPON_PROPERTIES } from '../../data/properties.data';
 import { RACES } from '../../data/races.data';
-import { condicionEnPalabras, efectosEnPalabras } from '../../utils/effect-words';
+import { efectosEnPalabras, mecanicaEnPalabras } from '../../utils/effect-words';
+import { DatosDeRecetas } from '../../utils/effect-recipes';
+import { EditorEfectos } from '../editor-efectos/editor-efectos';
 import {
   Copia, FormAccesorio, FormArma, FormCondicion, FormRaza, FormSubraza, Json, TIPOS_EDITABLES, TipoEditable,
   accesorioDesdeForm, armaDesdeForm, claseDeArma, claveDe, condicionDesdeForm, esCondicionOficial,
@@ -15,7 +17,7 @@ import {
   ATRIBUTOS_DE_ENEMIGO, FormArmaDeEnemigo, FormHabilidad, FormPasiva, FormTipoDeEnemigo, alternar,
   armaDeEnemigoDesdeForm, costeEscrito, formDeArmaDeEnemigo, formDeHabilidad, formDePasiva, formDeTipoDeEnemigo,
   habilidadDesdeForm, pasivaDesdeForm, tipoDeEnemigoDesdeForm,
-  FormClase, FormSubclase, HUECOS, Hueco, claseDesdeForm, clasesPadre, costeDeHueco, formDeClase, formDeSubclase,
+  conEfectosEditados, esMejoraDelArma, FormClase, FormSubclase, HUECOS, Hueco, claseDesdeForm, clasesPadre, costeDeHueco, formDeClase, formDeSubclase,
   huecosEnUso, subclaseDesdeForm,
   ATRIBUTO_MAX, ATRIBUTO_MIN, FormEnemigo, PiezasDeEnemigo, avisoDeLimite, baseDelTipo, enemigoDesdeForm, formDeEnemigo,
   piezasConLasTuyas, presupuestoDe, puntosDe, reparoDe, vidaYEscudo,
@@ -34,7 +36,7 @@ import {
  */
 @Component({
   selector: 'app-editor-creacion',
-  imports: [FormsModule, KeyValuePipe],
+  imports: [FormsModule, KeyValuePipe, EditorEfectos],
   templateUrl: './editor-creacion.html',
   styleUrl: './editor-creacion.scss',
 })
@@ -320,49 +322,108 @@ export class EditorCreacion implements OnInit {
     return (this.copia[tipo] ?? []).map((x) => `${x['nombre']}`);
   }
 
-  // ─── Lo que la web no edita, dicho para que se sepa que sigue ahí ───
+  // ─── Lo que hace para el motor (el editor de efectos) ───
 
-  protected loQueHaceParaElMotor(): string[] {
+  /** Las recetas del editor de efectos; se cargan la primera vez que se abre. */
+  protected readonly recetas = signal<DatosDeRecetas | null>(null);
+  /** Los «Qué hace» que se han tocado, por ranura. Lo que no se toca se queda como estaba. */
+  private efectosEditados: Record<string, Json[]> = {};
+  protected readonly ranuraAbierta = signal<{ clave: string; titulo: string } | null>(null);
+  protected readonly cargandoEfectos = signal(false);
+
+  /** Dónde se declara lo que hace, con el mismo título que el botón de la app. */
+  protected ranuras(): { clave: string; titulo: string }[] {
+    switch (this.tipo) {
+      case 'races':
+      case 'subrazas':
+      case 'classes':
+        return [{ clave: 'pasiva', titulo: 'Lo que hace su pasiva' }];
+      case 'subclasses':
+        return this.huecos().map((h) => ({ clave: h.hueco, titulo: `Qué hace · ${h.nombre}` }));
+      case 'accessories':
+        return [{ clave: 'efecto', titulo: 'Lo que hace el accesorio' }];
+      case 'weapons':
+        return [{ clave: 'efectos', titulo: 'Lo que mejora el arma (además de lo de arriba)' }];
+      case 'conditions':
+        return [{ clave: 'efecto', titulo: 'Lo que hace mientras la lleves' }];
+      case 'abilities':
+        return [{ clave: 'efecto', titulo: `Qué hace · ${this.habilidad.nombre || 'la habilidad'}` }];
+      case 'passives':
+        return [{ clave: 'efecto', titulo: `Qué hace · ${this.pasiva.nombre || 'la pasiva'}` }];
+      case 'enemyWeapons':
+        return [{ clave: 'efectos', titulo: 'Lo que mejora por llevarla' }];
+      default:
+        return [];
+    }
+  }
+
+  /** Lo declarado en una ranura: lo tocado aquí o, si no, lo que traía. */
+  protected efectosDe(clave: string): Json[] {
+    if (clave in this.efectosEditados) return this.efectosEditados[clave];
     const i = this.item;
     if (!i) return [];
     switch (this.tipo) {
-      case 'classes':
       case 'races':
-        return [efectosEnPalabras(i['efectosDeLaPasiva'])].filter(Boolean);
-      case 'subclasses': {
-        const efectos = (i['subclass']?.['efectos'] ?? {}) as Record<string, Json[]>;
-        return Object.entries(efectos)
-          .map(([hueco, e]) => {
-            const palabras = efectosEnPalabras(e);
-            return palabras ? `${HUECOS.find((h) => h.hueco === hueco)?.nombre ?? hueco}: ${palabras}` : '';
-          })
-          .filter(Boolean);
-      }
+      case 'classes':
+        return i['efectosDeLaPasiva'] ?? [];
       case 'subrazas':
-        return [efectosEnPalabras(i['subraza']?.['efectosDeLaPasiva'])].filter(Boolean);
-      case 'accessories':
-        return [efectosEnPalabras(i['efecto'])].filter(Boolean);
-      case 'conditions':
-        return condicionEnPalabras(i);
-      case 'abilities':
-      case 'passives':
-        return [efectosEnPalabras(i['efecto'])].filter(Boolean);
+        return i['subraza']?.['efectosDeLaPasiva'] ?? [];
+      case 'subclasses':
+        return i['subclass']?.['efectos']?.[clave] ?? [];
+      case 'weapons':
+        return ((i['efectos'] ?? []) as Json[]).filter((e) => !esMejoraDelArma(e));
       case 'enemyWeapons':
-        return [efectosEnPalabras(i['efectos'])].filter(Boolean);
-      case 'enemyTypes':
-      case 'enemies':
-      case 'campaigns':
-        return [];
-      case 'weapons': {
-        const otros = ((i['efectos'] ?? []) as Json[]).filter(
-          (e) => !(e['tipo'] === 'MejoraAtaque' && e['aQuien'] === 'quienLaUsa'),
-        );
+        return i['efectos'] ?? [];
+      default:
+        return i['efecto'] ?? [];
+    }
+  }
+
+  /** Lo declarado en palabras, una línea por pieza. */
+  protected lineasDe(clave: string): string[] {
+    return this.efectosDe(clave).map((e) => efectosEnPalabras([e]) || `${e['tipo']}`);
+  }
+
+  protected async abrirEfectos(ranura: { clave: string; titulo: string }) {
+    if (!this.recetas()) {
+      this.cargandoEfectos.set(true);
+      try {
+        const datos = (await import('../../data/game/effect-recipes.json')).default as unknown as DatosDeRecetas;
+        this.recetas.set(datos);
+      } catch {
+        this.error.set('No se pudo abrir el editor de efectos. Prueba otra vez.');
+        return;
+      } finally {
+        this.cargandoEfectos.set(false);
+      }
+    }
+    this.ranuraAbierta.set(ranura);
+  }
+
+  protected alCerrarEfectos(clave: string, efectos: Json[]) {
+    this.efectosEditados = { ...this.efectosEditados, [clave]: efectos };
+    this.ranuraAbierta.set(null);
+  }
+
+  /** La creación con lo tocado en el editor de efectos puesto en su sitio, como lo guarda la app. */
+  private conEfectos(j: Json): Json {
+    return conEfectosEditados(this.tipo, j, this.efectosEditados, huecosEnUso(this.subclase.dosManos));
+  }
+
+  /** Lo que aún no se edita desde la web, dicho para que se sepa que sigue ahí. */
+  protected loQueNoSeEdita(): string[] {
+    const i = this.item;
+    if (!i) return [];
+    switch (this.tipo) {
+      case 'conditions':
+        return mecanicaEnPalabras(i['mecanica']);
+      case 'weapons':
         return [
-          efectosEnPalabras(otros),
           ...((i['pasivas'] ?? []) as Json[]).map((p) => `Pasiva: ${p['nombre']}`),
           ...((i['habilidades'] ?? []) as Json[]).map((h) => `Habilidad: ${h['nombre']}`),
-        ].filter(Boolean);
-      }
+        ];
+      default:
+        return [];
     }
   }
 
@@ -416,6 +477,10 @@ export class EditorCreacion implements OnInit {
 
   /** La creación como quedaría, en el json de la app. */
   private comoQueda(): Json {
+    return this.conEfectos(this.sinEfectos());
+  }
+
+  private sinEfectos(): Json {
     switch (this.tipo) {
       case 'campaigns': return campanaDesdeForm(this.campana, this.item);
       case 'enemies': return enemigoDesdeForm(this.enemigo!, this.piezas()!, this.item);
@@ -436,6 +501,9 @@ export class EditorCreacion implements OnInit {
   /** Lo que falta para poder guardar, o vacío. */
   private queFalta(j: Json): string {
     const t = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+    // Lo que hace lo oficial se busca por su nombre: una tuya que se llame igual se guardaría sin lo suyo.
+    const delJuego = (nombre: string, oficiales: string[], que: string) =>
+      oficiales.some((o) => o.toLowerCase() === nombre.toLowerCase()) ? `«${nombre}» ya es ${que} del juego: ponle otro nombre.` : '';
     switch (this.tipo) {
       case 'campaigns':
         return t(j['name']) ? '' : 'El nombre de la campaña no puede estar vacío.';
@@ -454,6 +522,8 @@ export class EditorCreacion implements OnInit {
         const s = j['subclass'];
         if (!j['parentClassName']) return 'Elige la clase a la que pertenece.';
         if (!t(s['nombre'])) return 'Ponle un nombre.';
+        const oficial = delJuego(t(s['nombre']), REGLAS.subclasesOficiales, 'una subclase');
+        if (oficial) return oficial;
         const faltan = HUECOS.filter((h) => h.obligatoria && !t(this.subclase.huecos[h.hueco].texto));
         if (faltan.length) return `Falta ${faltan.map((h) => h.nombre).join(', ')}.`;
         return '';
@@ -471,6 +541,10 @@ export class EditorCreacion implements OnInit {
         return '';
       case 'accessories':
         if (!t(j['nombre'])) return 'Ponle un nombre.';
+        {
+          const oficial = delJuego(t(j['nombre']), REGLAS.accesoriosOficiales, 'un accesorio');
+          if (oficial) return oficial;
+        }
         if (!t(j['descripcion'])) return 'Falta la descripción.';
         return '';
       case 'weapons':
@@ -488,7 +562,11 @@ export class EditorCreacion implements OnInit {
       }
       // Las piezas de enemigo solo piden el nombre, que es por donde se reconocen (como en la app).
       case 'abilities':
+        return t(j['nombre']) ? delJuego(t(j['nombre']), REGLAS.habilidadesOficiales, 'una habilidad')
+          : 'Le falta el nombre, que es por donde se le reconoce.';
       case 'passives':
+        return t(j['nombre']) ? delJuego(t(j['nombre']), REGLAS.pasivasOficiales, 'una pasiva')
+          : 'Le falta el nombre, que es por donde se le reconoce.';
       case 'enemyWeapons':
       case 'enemyTypes':
         return t(j['nombre']) ? '' : 'Le falta el nombre, que es por donde se le reconoce.';

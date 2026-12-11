@@ -149,3 +149,33 @@
 }
 
 .ec-pieza textarea { flex: 1; }
+
+.ec-motor-boton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md, 10px);
+  border: 1px solid color-mix(in srgb, var(--color-purple-light) 70%, transparent);
+  background: color-mix(in srgb, var(--color-purple-light) 10%, transparent);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+
+  &.vacio {
+    border-color: color-mix(in srgb, var(--color-purple-light) 35%, transparent);
+    background: color-mix(in srgb, var(--color-purple-light) 5%, transparent);
+  }
+
+  &:hover:not(:disabled) { border-color: var(--color-gold); }
+}
+
+.ec-motor-boton__titulo {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-purple-light);
+}

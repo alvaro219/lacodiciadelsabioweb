@@ -337,7 +337,7 @@ export interface FormArma {
 }
 
 /** La mejora de quien la usa que guardan las del catálogo («+1 a impactar»). */
-function esMejoraDelArma(e: Json): boolean {
+export function esMejoraDelArma(e: Json): boolean {
   return e?.['tipo'] === 'MejoraAtaque' && e?.['aQuien'] === 'quienLaUsa';
 }
 
@@ -1267,4 +1267,67 @@ export function mover<T>(l: T[], i: number, paso: -1 | 1): T[] {
   const copia = [...l];
   [copia[i], copia[j]] = [copia[j], copia[i]];
   return copia;
+}
+
+// ───────────────────────────────────────────────── LO QUE HACE (EFECTOS)
+
+/**
+ * La creación con lo tocado en el editor de efectos puesto en su sitio, como
+ * lo guarda cada creador de la app. [editados] va por ranura: «pasiva» en
+ * razas, subrazas y clases; el hueco en subclases; «efecto» o «efectos» en lo
+ * demás. Una lista vacía quita la clave, que es como la escribe la app.
+ */
+export function conEfectosEditados(
+  tipo: TipoEditable, j: Json, editados: Record<string, Json[]>, enUso: string[] = [],
+): Json {
+  const tocados = Object.entries(editados);
+  if (!tocados.length) return j;
+  const poner = (o: Json, clave: string, l: Json[]) => {
+    if (l.length) o[clave] = l;
+    else delete o[clave];
+  };
+  for (const [clave, l] of tocados) {
+    switch (tipo) {
+      case 'races':
+        poner(j, 'efectosDeLaPasiva', l);
+        // La estándar es la raza misma, así que hace lo mismo (como en la app).
+        if (j['subrazas']?.[0]) {
+          j['subrazas'] = [{ ...j['subrazas'][0] }, ...j['subrazas'].slice(1)];
+          poner(j['subrazas'][0], 'efectosDeLaPasiva', l);
+        }
+        break;
+      case 'classes':
+        poner(j, 'efectosDeLaPasiva', l);
+        break;
+      case 'subrazas':
+        j['subraza'] = { ...j['subraza'] };
+        poner(j['subraza'], 'efectosDeLaPasiva', l);
+        break;
+      case 'subclasses': {
+        const sub = { ...j['subclass'] };
+        sub['efectos'] = { ...(sub['efectos'] ?? {}), [clave]: l };
+        j['subclass'] = sub;
+        break;
+      }
+      case 'weapons':
+        poner(j, 'efectos', [...((j['efectos'] ?? []) as Json[]).filter(esMejoraDelArma), ...l]);
+        break;
+      case 'enemyWeapons':
+        poner(j, 'efectos', l);
+        break;
+      default:
+        poner(j, 'efecto', l);
+    }
+  }
+  if (tipo === 'subclasses') {
+    // Solo de los huecos que se usan y con algo dentro, como _huecoEnUso en la app.
+    const sub = j['subclass'];
+    const usados = new Set<string>(enUso);
+    const quedan = Object.fromEntries(
+      Object.entries((sub['efectos'] ?? {}) as Record<string, Json[]>).filter(([k, l]) => usados.has(k) && l.length),
+    );
+    if (Object.keys(quedan).length) sub['efectos'] = quedan;
+    else delete sub['efectos'];
+  }
+  return j;
 }

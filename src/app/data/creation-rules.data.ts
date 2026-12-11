@@ -57,6 +57,10 @@ export interface ReglasDeCreacion {
   alcances: Opcion[];
   formasDePegar: Opcion[];
   cadaCuanto: Opcion[];
+  subclasesOficiales: string[];
+  habilidadesOficiales: string[];
+  pasivasOficiales: string[];
+  accesoriosOficiales: string[];
 }
 
 export const REGLAS = rules as ReglasDeCreacion;

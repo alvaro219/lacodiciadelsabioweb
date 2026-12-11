@@ -908,11 +908,31 @@
       }
     }
 
-    @if (loQueHaceParaElMotor().length) {
+    @if (ranuras().length) {
+      <div class="cf-field">
+        <span class="ec-label">Lo que hace para el motor</span>
+        <span class="cf-field__hint">Lo que el juego resuelve solo: daño, condiciones, curas… El texto de arriba es
+          para quien juega.</span>
+        @for (r of ranuras(); track r.clave) {
+          <button type="button" class="ec-motor-boton" [class.vacio]="!lineasDe(r.clave).length"
+            [disabled]="cargandoEfectos()" (click)="abrirEfectos(r)">
+            <span class="ec-motor-boton__titulo">✨ {{ r.titulo }}{{ lineasDe(r.clave).length ? ' · ' + lineasDe(r.clave).length : '' }}</span>
+            @if (lineasDe(r.clave).length) {
+              @for (l of lineasDe(r.clave).slice(0, 3); track $index) { <span>• {{ l }}</span> }
+              @if (lineasDe(r.clave).length > 3) { <span>y {{ lineasDe(r.clave).length - 3 }} más</span> }
+            } @else {
+              <span>Sin declarar. Toca para decir lo que hace.</span>
+            }
+          </button>
+        }
+      </div>
+    }
+
+    @if (loQueNoSeEdita().length) {
       <div class="cf-nota">
-        <strong>Lo que hace para el motor</strong> (se cambia desde la app y se conserva al guardar):
+        <strong>Lo que aún se cambia desde la app</strong> (se conserva al guardar):
         <ul class="ec-motor">
-          @for (l of loQueHaceParaElMotor(); track $index) { <li>{{ l }}</li> }
+          @for (l of loQueNoSeEdita(); track $index) { <li>{{ l }}</li> }
         </ul>
       </div>
     }
@@ -929,3 +949,11 @@
     </button>
   </div>
 </div>
+
+@if (ranuraAbierta(); as r) {
+  @if (recetas(); as datos) {
+    <app-editor-efectos [titulo]="r.titulo" [efectos]="efectosDe(r.clave)" [datos]="datos"
+      (listo)="alCerrarEfectos(r.clave, $event)">
+    </app-editor-efectos>
+  }
+}
