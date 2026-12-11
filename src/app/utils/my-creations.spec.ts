@@ -36,6 +36,11 @@ describe('crear desde la web', () => {
     expect(despues['pasiva']).toBe('nueva');
   });
 
+  it('una raza sin rasgos los escribe vacíos, como la app', () => {
+    const raza = razaDesdeForm({ ...formDeRaza(), nombre: 'A', definicion: 'b', pasiva: 'c' });
+    expect(raza['subrazas'][0]['rasgos']).toEqual([]);
+  });
+
   it('renombrar una raza lleva sus subrazas al nombre nuevo', () => {
     const copia: Copia = {
       races: [{ nombre: 'Elfo' }],

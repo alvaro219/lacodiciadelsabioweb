@@ -191,7 +191,8 @@ export function razaDesdeForm(f: FormRaza, anterior?: Json | null): Json {
     velocidad: f.velocidad,
     tamano: f.tamano,
     subrazas: [
-      sinVacios({ nombre, definicion, pasiva, rasgos: rasgosDe(f.mas, f.menos), efectosDeLaPasiva: efectos }),
+      // rasgos va siempre, aunque esté vacío: Subraza.toJson lo escribe así.
+      { ...sinVacios({ nombre, definicion, pasiva, efectosDeLaPasiva: efectos }), rasgos: rasgosDe(f.mas, f.menos) },
       ...otras,
     ],
     colorValue: f.color,
