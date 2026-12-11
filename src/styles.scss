@@ -33,6 +33,13 @@
   --color-text-muted: #7c6f8a;
   --color-text-accent: var(--color-gold);
 
+  // Los colores de los botones del menú de la app (4ª Temporada). Cada botón
+  // lleva un borde de su mismo color oscurecido, como en la app.
+  --app-violet: #8b5fbf;
+  --app-green: #2e7d32;
+  --app-red: #d32f2f;
+  --app-gold: #bf6b04;
+
   // Martial / Magic colors
   --color-martial: #fb923c;
   --color-magic: #60a5fa;
@@ -202,38 +209,36 @@ a {
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  border: 2px solid transparent;
-  border-radius: var(--radius-md);
+  border: 2.5px solid transparent;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: all var(--transition-normal);
   text-decoration: none;
 
-  &--primary {
-    background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
-    color: var(--color-bg-dark);
-    border-color: var(--color-gold);
-    box-shadow: var(--shadow-glow-gold);
+  // Como los botones de la app: color sólido, borde del mismo color
+  // oscurecido y texto blanco con sombra.
+  &--primary,
+  &--secondary,
+  &--danger,
+  &--success {
+    background: var(--btn-color);
+    border-color: color-mix(in srgb, var(--btn-color) 60%, black);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 
     &:hover {
-      background: linear-gradient(135deg, var(--color-gold), var(--color-gold-light));
+      background: color-mix(in srgb, var(--btn-color) 85%, white);
+      color: #fff;
       transform: translateY(-2px);
-      box-shadow: 0 0 30px rgba(240, 192, 64, 0.5);
-      color: var(--color-bg-dark);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
   }
 
-  &--secondary {
-    background: transparent;
-    color: var(--color-purple-light);
-    border-color: var(--color-purple);
-
-    &:hover {
-      background: var(--color-purple-dark);
-      color: white;
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-glow-purple);
-    }
-  }
+  &--primary { --btn-color: var(--app-violet); }
+  &--secondary { --btn-color: var(--app-gold); }
+  &--danger { --btn-color: var(--app-red); }
+  &--success { --btn-color: var(--app-green); }
 
   &--outline {
     background: transparent;
@@ -716,4 +721,10 @@ img.coin {
     line-height: 1.85;
     color: var(--color-text-primary);
   }
+}
+
+// --- Pixel art ---
+// Los fondos de la app son pixel art: se escalan sin suavizar, como en la app.
+[style*='backgrounds/'] {
+  image-rendering: pixelated;
 }

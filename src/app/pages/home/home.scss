@@ -13,21 +13,23 @@
     z-index: 0;
   }
 
+  // El fondo del menú de la app: pixel art, sin suavizar y bien visible.
   &__art {
     position: absolute;
     inset: 0;
     background-size: cover;
-    background-position: center 35%;
-    opacity: 0.55;
-    transform: scale(1.03);
+    background-position: 70% center;
+    image-rendering: pixelated;
+    opacity: 0.9;
   }
 
+  // Solo oscurece lo justo para leer el texto, y funde con la página por abajo.
   &__gradient {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse at 50% 35%, rgba(13, 11, 26, 0.35) 0%, rgba(13, 11, 26, 0.75) 60%),
-      linear-gradient(180deg, rgba(13, 11, 26, 0.5) 0%, rgba(13, 11, 26, 0.2) 40%, var(--color-bg-dark) 100%);
+      radial-gradient(ellipse at 50% 45%, rgba(13, 11, 26, 0.1) 0%, rgba(13, 11, 26, 0.55) 75%),
+      linear-gradient(180deg, rgba(13, 11, 26, 0.35) 0%, rgba(13, 11, 26, 0) 35%, var(--color-bg-dark) 100%);
   }
 
   &__content {
@@ -61,15 +63,7 @@
   }
 
   &__title {
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 900;
-    line-height: 1.05;
     margin-bottom: var(--space-xl);
-    letter-spacing: -0.02em;
-
-    .gradient-text {
-      font-size: inherit;
-    }
   }
 
   &__subtitle {

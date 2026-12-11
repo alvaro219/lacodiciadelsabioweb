@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ParchmentTitle } from '../../components/parchment-title/parchment-title';
 import { GameDataService } from '../../services/game-data.service';
 import { SeoService } from '../../services/seo.service';
 import { GAME_STATS } from '../../data/stats.data';
@@ -13,7 +14,7 @@ const SEASON_LAUNCH = new Date('2026-12-25T00:00:00+01:00');
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink],
+  imports: [RouterLink, ParchmentTitle],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
