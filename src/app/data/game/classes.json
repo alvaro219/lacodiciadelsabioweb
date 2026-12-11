@@ -101,7 +101,6 @@
             "modificador": "Destreza",
             "dosManos": false,
             "propiedades": [
-              "precisa",
               "agil"
             ]
           },
@@ -185,8 +184,7 @@
             "modificador": "Destreza",
             "dosManos": false,
             "propiedades": [
-              "precisa",
-              "agil"
+              "precisa"
             ]
           },
           "armaSecundaria": {
@@ -195,7 +193,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Destreza",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "agil"
+            ]
           },
           "dosManos": false
         },
@@ -261,9 +262,9 @@
       "nombre": "Yrinde Lunalbaz",
       "subclase": "Explorador",
       "raza": "Elfo",
-      "subraza": null,
+      "subraza": "Elfo",
       "descripcion": "Una superviviente de tierras salvajes, precisa con el arco y experta en rastrear presas. Domina el campo de tiro marcando objetivos y disparando flechas envenenadas.",
-      "avatar": "assets/avatars/sticker_doctor_sylvan_woman_01.png",
+      "avatar": "assets/avatars/elfo/elfo/sticker_doctor_sylvan_woman_01.webp",
       "puntosFuertes": [
         "Ataques a distancia",
         "Marcado de objetivos",
@@ -294,35 +295,44 @@
             "dado": 6,
             "ataques": 1,
             "modificador": "Inteligencia",
-            "dosManos": true,
+            "dosManos": false,
             "propiedades": [
-              "contundente",
-              "agil"
+              "flujo"
             ]
           },
-          "armaSecundaria": null,
-          "dosManos": true
+          "armaSecundaria": {
+            "tipo": "Tomo",
+            "nombre": "Tomo",
+            "dado": 4,
+            "ataques": 1,
+            "modificador": "Inteligencia",
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
+            ]
+          },
+          "dosManos": false
         },
-        "usaDosManos": true,
+        "usaDosManos": false,
         "hap1": "💧💧, 🟢🟢. \n\nLanzas 1d4 proyectiles mágicos que impactan automáticamente y que infligen cada uno 1d4 de daño mágico.",
-        "hap2": "💧, 🟢. 1 Vez por Combate. \n\nInvocas una mano mágica a la que puedes darle órdenes básicas y que cuenta con 🟢🟢 para si mismo. Tiene 10 DA y si sufre cualquier cantidad de daño se desconvoca.",
-        "hap3": "💧💧, 🟢🟢. \n\nIntentas encerrar a un objetivo en una cúpula de hielo, el objetivo debe hacer una tirada de salvación de fortaleza contra (CD 10 + Conocimiento). Si falla le provoca \"Parálisis\" y queda atrapado mientras la sufra, sin poder recibir daño.",
-        "hap4": "💧💧, 🔶. Eres objetivo de un hechizo enemigo. \n\nPuedes intentar forzar al objetivo a realizar una salvación de voluntad contra (CD 10 + Conocimiento). Si falla le provocas \"Confusión 2\".",
-        "has1": null,
-        "has2": null,
-        "had": "🚫💧, 🟢🟢🟢. 1 Vez por Día. \n\nConjuras una bola de fuego a un objetivo o a un lugar, todos los que se encuentran cerca del impacto del hechizo hacen una tirada de salvación de Agilidad contra (CD 10 + Conocimiento). Si consiguen salvarse, reciben 1d4 + 1d4 de daño de fuego por cada 💧 gastado a todos los que se encuentran a 15 pies del impacto del hechizo, si no el hechizo inflige 1d8 + 1d8 de daño de fuego por cada 💧 gastado en su lugar.",
+        "hap2": "💧, 🟢. 1 Vez por Combate. \n\nInvocas una mano mágica a la que puedes darle órdenes básicas y que cuenta con 🟢🟢 para si mismo. Tiene ❤️ y 10 DA y si sufre cualquier cantidad de daño se desconvoca.",
+        "hap3": null,
+        "hap4": null,
+        "has1": "💧💧, 🟢🟢. \n\nIntentas encerrar a un objetivo en una cúpula de hielo, el objetivo debe hacer una tirada de salvación de Fortaleza contra (CD 10 + tu Fuerza). Si falla le provoca \"Parálisis\" y queda atrapado mientras la sufra, sin poder recibir daño.",
+        "has2": "💧💧, 🔶. Eres objetivo de un hechizo enemigo. \n\nPuedes intentar forzar al objetivo a realizar una salvación de Voluntad contra (CD 10 + tu Carisma). Si falla le provocas \"Confusión 2\".",
+        "had": "🚫💧, 🟢🟢🟢. 1 Vez por Día. \n\nConjuras una bola de fuego a un objetivo o a un lugar, todos los que se encuentran cerca del impacto del hechizo hacen una tirada de salvación de Agilidad contra (CD 10 + tu Percepción). Si consiguen salvarse, reciben 1d4 + 1d4 de daño de fuego por cada 💧 gastado a todos los que se encuentran a 15 pies del impacto del hechizo, si no el hechizo inflige 1d8 + 1d8 de daño de fuego por cada 💧 gastado en su lugar.",
         "hap1Nombre": "Proyectiles Mágicos",
         "hap2Nombre": "Mano Mágica",
-        "hap3Nombre": "Prisión de Hielo",
-        "hap4Nombre": "Reflejo Mental",
+        "has1Nombre": "Prisión de Hielo",
+        "has2Nombre": "Reflejo Mental",
         "hadNombre": "Bola de Fuego",
         "hap1Mejorada": "💧, 🟢. \n\nLanzas 1d4 proyectiles mágicos que impactan automáticamente y que infligen cada uno 1d4 de daño mágico.",
-        "hap2Mejorada": "🟢. 1 Vez por Combate. \n\nInvocas una mano mágica a la que puedes darle órdenes básicas y que cuenta con 🟢🟢🟢 para si mismo. Tiene 12 DA y si sufre cualquier cantidad de daño se desconvoca.",
-        "hap3Mejorada": "💧💧, 🟢. \n\nIntentas encerrar a un objetivo en una cúpula de hielo, el objetivo debe hacer una tirada de salvación de fortaleza contra (CD 10 + Conocimiento). Si falla le provoca “Parálisis” y queda atrapado mientras la sufra, recibiendo la mitad de daño.",
-        "hap4Mejorada": "💧, 🔶. Eres objetivo de un hechizo enemigo. \n\nPuedes intentar forzar al objetivo a realizar una salvación de voluntad contra (CD 10 + Conocimiento). Si falla le provocas \"Confusión 2\" y \"Entumecido 2\".",
-        "has1Mejorada": null,
-        "has2Mejorada": null,
-        "hadMejorada": "🚫💧, 🟢🟢. 1 Vez por Combate. \n\nConjuras una bola de fuego a un objetivo o a un lugar, todos los que se encuentran cerca del impacto del hechizo hacen una tirada de salvación de Agilidad contra (CD 10 + Conocimiento). Si consiguen salvarse, reciben 1d6 + 1d6 de daño de fuego por cada 💧 gastado a todos los que se encuentran a 15 pies del impacto del hechizo, si no el hechizo inflige 1d10 + 1d10 de daño de fuego por cada 💧 gastado en su lugar.",
+        "hap2Mejorada": "🟢. 1 Vez por Combate. \n\nInvocas una mano mágica a la que puedes darle órdenes básicas y que cuenta con 🟢🟢🟢 para si mismo. Tiene ❤️ y 12 DA y si sufre cualquier cantidad de daño se desconvoca.",
+        "hap3Mejorada": null,
+        "hap4Mejorada": null,
+        "has1Mejorada": "💧💧, 🟢. \n\nIntentas encerrar a un objetivo en una cúpula de hielo, el objetivo debe hacer una tirada de salvación de Fortaleza contra (CD 10 + tu Fuerza). Si falla le provoca “Parálisis” y queda atrapado mientras la sufra, recibiendo la mitad de daño.",
+        "has2Mejorada": "💧, 🔶. Eres objetivo de un hechizo enemigo. \n\nPuedes intentar forzar al objetivo a realizar una salvación de Voluntad contra (CD 10 + tu Carisma). Si falla le provocas \"Confusión 2\" y \"Entumecido 2\".",
+        "hadMejorada": "🚫💧, 🟢🟢. 1 Vez por Combate. \n\nConjuras una bola de fuego a un objetivo o a un lugar, todos los que se encuentran cerca del impacto del hechizo hacen una tirada de salvación de Agilidad contra (CD 10 + tu Percepción). Si consiguen salvarse, reciben 1d6 + 1d6 de daño de fuego por cada 💧 gastado a todos los que se encuentran a 15 pies del impacto del hechizo, si no el hechizo inflige 1d10 + 1d10 de daño de fuego por cada 💧 gastado en su lugar.",
         "hap1Props": [
           "ranged",
           "autoHit",
@@ -335,13 +345,13 @@
           "summon",
           "oncePerCombat"
         ],
-        "hap3Props": [
+        "has1Props": [
           "ranged",
           "control",
           "debuff",
           "targetEnemy"
         ],
-        "hap4Props": [
+        "has2Props": [
           "reaction",
           "control",
           "debuff"
@@ -359,9 +369,17 @@
         "nombre": "Arcanista",
         "armas": {
           "armaPrincipal": {
+            "tipo": "Maza",
+            "nombre": "Maza",
+            "dado": 8,
+            "ataques": 1,
+            "modificador": "Fuerza",
+            "dosManos": false
+          },
+          "armaSecundaria": {
             "tipo": "Tomo",
             "nombre": "Tomo",
-            "dado": 6,
+            "dado": 4,
             "ataques": 1,
             "modificador": "Inteligencia",
             "dosManos": false,
@@ -369,19 +387,11 @@
               "flujo"
             ]
           },
-          "armaSecundaria": {
-            "tipo": "Maza",
-            "nombre": "Maza",
-            "dado": 4,
-            "ataques": 1,
-            "modificador": "Fuerza",
-            "dosManos": false
-          },
           "dosManos": false
         },
         "usaDosManos": false,
         "hap1": "💧💧, 🟢🟢. \n\nEnvuelves al objetivo en un sello de rayos que inflige 1d6 de daño de Elemento Rayo al comienzo del turno del objetivo a cualquier criatura hostil que acabe a 5 pies de dicho objetivo hasta el final del combate.",
-        "hap2": "💧, 🟢🟢. 1 Vez por Combate. \n\nCreas un sello en el suelo que se activa al ser pisado. Este emite una explosión que inflige 1d6 de daño de Elemento Hielo y provoca “Mudez” a todos los objetivos hostiles a 5 pies del sello al ser activado.",
+        "hap2": "💧, 🟢🟢. 1 Vez por Combate. \n\nCreas un sello en el suelo que se activa al ser pisado. Este emite una explosión que inflige 1d6 de daño de Elemento Agua y provoca “Mudez” a todos los objetivos hostiles a 5 pies del sello al ser activado.",
         "hap3": null,
         "hap4": null,
         "has1": "💧💧, 🟢🟢. \n\nGeneras un sello a tus pies que detona al instante y crea una barrera mágica al rededor que inflige 1d6 de daño a toda criatura hostil que lo cruce. La barrera dura hasta el final del combate.",
@@ -393,7 +403,7 @@
         "has2Nombre": "Reubicación de Sello",
         "hadNombre": "Agujero Oscuro",
         "hap1Mejorada": "💧, 🟢. \n\nEnvuelves al objetivo en un sello de rayos que inflige 1d6 de daño de Elemento Rayo al comienzo del turno del objetivo a cualquier criatura hostil que acabe a 5 pies de dicho objetivo hasta el final del combate.",
-        "hap2Mejorada": "💧, 🟢🟢. \n\nCreas un sello en el suelo que se activa al ser pisado. Este emite una explosión que inflige 1d8 de daño de Elemento Hielo y provoca “Mudez” a todos los objetivos hostiles a 5 pies del sello al ser activado.",
+        "hap2Mejorada": "💧, 🟢🟢. \n\nCreas un sello en el suelo que se activa al ser pisado. Este emite una explosión que inflige 1d8 de daño de Elemento Agua y provoca “Mudez” a todos los objetivos hostiles a 5 pies del sello al ser activado.",
         "hap3Mejorada": null,
         "hap4Mejorada": null,
         "has1Mejorada": "💧, 🟢🟢. \n\nGeneras un sello a tus pies que detona al instante y crea una barrera mágica al rededor que inflige 1d8 de daño a toda criatura hostil que lo cruce. La barrera dura hasta el final del combate.",
@@ -435,12 +445,17 @@
         "nombre": "Astrónomo",
         "armas": {
           "armaPrincipal": {
-            "tipo": "Guante Arcano",
-            "nombre": "Guante Arcano",
-            "dado": 6,
+            "tipo": "Cartas",
+            "nombre": "Cartas",
+            "dado": 4,
             "ataques": 1,
-            "modificador": "Inteligencia",
-            "dosManos": false
+            "modificador": "Destreza",
+            "dosManos": false,
+            "propiedades": [
+              "aDistancia",
+              "debilitante",
+              "ladrona"
+            ]
           },
           "armaSecundaria": {
             "tipo": "Tomo",
@@ -448,7 +463,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Inteligencia",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
+            ]
           },
           "dosManos": false
         },
@@ -510,6 +528,11 @@
         ]
       }
     ],
+    "efectosDeLaPasiva": [
+      {
+        "tipo": "PuedesNoGastarMana"
+      }
+    ],
     "maestria": {
       "nombre": "Maestro Arcano",
       "descripcion": "Tu conocimiento de la magia es supremo. Cuando lanzas un hechizo, puedes elegir un número de aliados igual a tu Mod. Inteligencia que no serán afectados por efectos de área. Además, tus hechizos ignoran resistencias mágicas."
@@ -520,7 +543,7 @@
       "raza": "Lagarliz",
       "subraza": "Dracánido",
       "descripcion": "Un erudito que domina los hechizos de área. Lanza bolas de fuego, proyectiles mágicos y encierra rivales en cúpulas de hielo.",
-      "avatar": "assets/avatars/sticker_deity_man_01.png",
+      "avatar": "assets/avatars/lagarliz/dracanido/sticker_deity_man_01.webp",
       "puntosFuertes": [
         "Hechizos de área",
         "Ahorro de PM pasivo",
@@ -623,9 +646,7 @@
             "modificador": "Fuerza",
             "dosManos": true,
             "propiedades": [
-              "contundente",
-              "agil",
-              "sorpresiva"
+              "contundente"
             ]
           },
           "armaSecundaria": null,
@@ -711,7 +732,7 @@
         },
         "usaDosManos": true,
         "hap1": "⚡⚡, 🟢. 1 Vez por Combate. \n\nUna ira homicida recorre tus venas provocándote “Rabia” y “Coraje 2”.",
-        "hap2": "⚡, 🟢🟢. Debes tener “Rabia” para usar esta habilidad. \n\nLevantas en alto tu gran arma cargando un ataque atronador que se realiza al comienzo de tu próximo turno al enemigo objetivo a rango o puedes mantenerte cargándolo durante tus turnos consiguientes. Este ataque acierta automáticamente y provoca 1d20 de daño más 1d12 adicional por cada acción omitida al mantenerlo cargado cada turno hasta 10d12 adicionales.",
+        "hap2": "⚡, 🟢🟢. 1 Vez por Combate. Debes tener “Rabia” para usar esta habilidad. \n\nLevantas en alto tu gran arma cargando un ataque atronador que se realiza al comienzo de tu próximo turno al enemigo objetivo a rango o puedes mantenerte cargándolo durante tus turnos consiguientes. Este ataque acierta automáticamente y provoca 1d20 de daño más 1d12 adicional por cada acción omitida al mantenerlo cargado cada turno hasta 10d12 adicionales.",
         "hap3": "⚡⚡, 🟢🟢. Debes tener “Rabia” para usar esta habilidad. \n\nRealizas un tajo giratorio con el que puedes impactar a todos los enemigos alrededor tuya. Obtienes 🛡️ por cada enemigo al que hieras de esta forma.",
         "hap4": "⚡, 🔶. Un enemigo a 15 pies o menos te inflige daño. \n\nRealizas un movimiento rápido para quedarte a melé de dicho enemigo en la trayectoria más cercana.",
         "has1": null,
@@ -723,7 +744,7 @@
         "hap4Nombre": "Sin Escapatoria",
         "hadNombre": "Atardecer Quebrantador",
         "hap1Mejorada": "⚡⚡, 🟢. \n\nUna ira homicida recorre tus venas provocándote “Rabia” y “Coraje 3”.",
-        "hap2Mejorada": "⚡, 🟢. Debes tener “Rabia” para usar esta habilidad. \n\nLevantas en alto tu gran arma cargando un ataque atronador que se realiza al comienzo de tu próximo turno al enemigo objetivo a rango o puedes mantenerte cargándolo durante tus turnos consiguientes. Este ataque acierta automáticamente y provoca 1d20 de daño más 1d12 adicional por cada acción omitida al mantenerlo cargado cada turno hasta 10d12 adicionales. Si hieres de esta forma, provocas “Derribado” al objetivo.",
+        "hap2Mejorada": "⚡, 🟢. 1 Vez por Combate. Debes tener “Rabia” para usar esta habilidad. \n\nLevantas en alto tu gran arma cargando un ataque atronador que se realiza al comienzo de tu próximo turno al enemigo objetivo a rango o puedes mantenerte cargándolo durante tus turnos consiguientes. Este ataque acierta automáticamente y provoca 1d20 de daño más 1d12 adicional por cada acción omitida al mantenerlo cargado cada turno hasta 10d12 adicionales. Si hieres de esta forma, provocas “Derribado” al objetivo.",
         "hap3Mejorada": "⚡⚡, 🟢. Debes tener “Rabia” para usar esta habilidad. \n\nRealizas un tajo giratorio con el que puedes impactar a todos los enemigos alrededor tuya. Obtienes 🛡️ por cada enemigo al que hieras de esta forma.",
         "hap4Mejorada": "⚡, 🔶. Un enemigo a 20 pies o menos te inflige daño. \n\nRealizas un movimiento rápido para quedarte a melé de dicho enemigo en la trayectoria más cercana y realizas un ataque contra él.",
         "has1Mejorada": null,
@@ -767,6 +788,20 @@
         ]
       }
     ],
+    "efectosDeLaPasiva": [
+      {
+        "tipo": "Disparador",
+        "cuando": "alDerribarA",
+        "hace": [
+          {
+            "tipo": "GanasAcciones"
+          }
+        ],
+        "repite": true,
+        "hastaElFinalDelCombate": true,
+        "unaVezPor": "ronda"
+      }
+    ],
     "maestria": {
       "nombre": "Furia Imparable",
       "descripcion": "Tu determinación en combate es legendaria. Cuando tu vida cae por debajo del 50%, obtienes +1d6 de daño adicional en todos tus ataques y Resistencia 1 a todo tipo de daño hasta que recuperes más del 50% de tu vida."
@@ -775,9 +810,9 @@
       "nombre": "Draxius Tormefilos",
       "subclase": "Guerrero",
       "raza": "Lazuri",
-      "subraza": null,
+      "subraza": "Lazuri",
       "descripcion": "Un combatiente implacable que aplasta a sus enemigos con un mandoble de dos manos. Carga, barres y golpea escudos con fuerza bruta.",
-      "avatar": "assets/avatars/sticker_warrior_ondin_man_01.png",
+      "avatar": "assets/avatars/lazuri/lazuri/sticker_warrior_ondin_man_01.webp",
       "puntosFuertes": [
         "Independiente",
         "Alta resistencia",
@@ -808,10 +843,7 @@
             "dado": 8,
             "ataques": 1,
             "modificador": "Fuerza",
-            "dosManos": false,
-            "propiedades": [
-              "contundente"
-            ]
+            "dosManos": false
           },
           "armaSecundaria": {
             "tipo": "Escudo",
@@ -819,13 +851,16 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Constitución",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "defensora"
+            ]
           },
           "dosManos": false
         },
         "usaDosManos": false,
         "hap1": "⚡⚡⚡, 🟢🟢. \n\nTe desplazas 15 pies y realizas un ataque al final del movimiento que causa “Aturdido 2” si impacta.",
-        "hap2": "⚡⚡, 🟢🟢. \n\nDeclaras a un enemigo y le acusas. Debe realizar una tirada de salvación de Voluntad contra una tirada tuya de Liderazgo. Si supera, obtiene un penalizador equivalente a tu Mod. Carisma a las tiradas de ataque contra cualquier objetivo que no seas tu hasta el comienzo de tu turno. Si no supera, queda “Provocado” contra ti.",
+        "hap2": "⚡⚡, 🟢🟢. \n\nDeclaras a un enemigo y le acusas. Debe realizar una tirada de salvación de Voluntad contra (CD 10 + tu Carisma). Si supera, obtiene un penalizador equivalente a tu Mod. Carisma a las tiradas de ataque contra cualquier objetivo que no seas tu hasta el comienzo de tu turno. Si no supera, queda “Provocado” contra ti.",
         "hap3": null,
         "hap4": null,
         "has1": "⚡⚡, 🟢. \n\nImbuyes de luz bendita tu escudo provocando 1d6 de daño sagrado si recibes un ataque hasta el comienzo de tu siguiente turno.",
@@ -837,7 +872,7 @@
         "has2Nombre": "Protección",
         "hadNombre": "Castigo Divino",
         "hap1Mejorada": "⚡⚡, 🟢. \n\nTe desplazas 15 pies y realizas un ataque al final del movimiento que causa “Aturdido 2” si impacta.",
-        "hap2Mejorada": "⚡, 🟢. \n\nDeclaras a un enemigo y le acusas. Debe realizar una tirada de salvación de Voluntad contra una tirada tuya de Liderazgo. Si supera, obtiene un penalizador equivalente a tu Mod. Carisma a las tiradas de ataque contra cualquier objetivo que no seas tu hasta el comienzo de tu turno. Si no supera, queda “Provocado” contra ti.",
+        "hap2Mejorada": "⚡, 🟢. \n\nDeclaras a un enemigo y le acusas. Debe realizar una tirada de salvación de Voluntad contra (CD 10 + tu Carisma). Si supera, obtiene un penalizador equivalente a tu Mod. Carisma a las tiradas de ataque contra cualquier objetivo que no seas tu hasta el comienzo de tu turno. Si no supera, queda “Provocado” contra ti.",
         "hap3Mejorada": null,
         "hap4Mejorada": null,
         "has1Mejorada": "⚡, 🟢. \n\nImbuyes de luz bendita tu escudo provocando 1d8 de daño sagrado si recibes un ataque hasta el comienzo de tu siguiente turno.",
@@ -1009,6 +1044,18 @@
         ]
       }
     ],
+    "efectosDeLaPasiva": [
+      {
+        "tipo": "SumaALaTirada",
+        "que": "Fortaleza",
+        "tuAtributo": "Carisma"
+      },
+      {
+        "tipo": "SumaALaTirada",
+        "que": "Voluntad",
+        "tuAtributo": "Carisma"
+      }
+    ],
     "maestria": {
       "nombre": "Guardián Inquebrantable",
       "descripcion": "Tu presencia protege a tus aliados. Todos los aliados dentro de 30 pies obtienen +2 a DA y puedes usar tu reacción para otorgar \"Égida\" a un aliado que vaya a recibir daño."
@@ -1017,9 +1064,9 @@
       "nombre": "Ariel Juramaneceres",
       "subclase": "Paladín",
       "raza": "Aasimar",
-      "subraza": null,
+      "subraza": "Aasimar",
       "descripcion": "Una justiciera devota que empuña espada y escudo. Detecta el mal, protege aliados y reparte justicia con golpes sagrados.",
-      "avatar": "assets/avatars/sticker_warrior_elve_woman_01.png",
+      "avatar": "assets/avatars/aasimar/aasimar/sticker_warrior_elve_woman_01.webp",
       "puntosFuertes": [
         "Gran resistencia",
         "Protección a aliados",
@@ -1060,7 +1107,7 @@
         },
         "usaDosManos": true,
         "hap1": "💧💧, 🟢🟢. \n\nInvocas un oso como compañero animal con ❤️❤️, 1d6 dado de daño y 11 DA. Puedes darle órdenes básicas a esta criatura. El oso se irá al finalizar el combate. El oso obtiene \"Armonía\".",
-        "hap2": "💧💧💧, 🟢. \n\nCreas una muralla delante tuya con ❤️. Dicha muralla mide 15 pies y solo puede crecer a 15 pies de distancia.",
+        "hap2": "💧💧💧, 🟢. \n\nCreas una muralla delante tuya con ❤️ y 9 DA. Dicha muralla mide 15 pies y solo puede crecer a 15 pies de distancia.",
         "hap3": "💧, 🟢🟢. \n\nTransmutas tus piernas a las de un conejo enorme. Das un brinco saltando hasta 20 pies, pudiendo moverte 30 pies y en la zona de aterrizaje puedes intentar un ataque en caída con tu dado de ataque al objetivo junto con 1d4 de dado de daño a objetivos a 5 pies.",
         "hap4": "🔶. Tu compañero animal va a sufrir un ataque y estás a rango de ataque. \n\nRealizas un ataque antes de que tu compañero sufra dicho ataque. Si vas a sufrir un ataque y tu compañero animal está a rango de ataque, realiza un ataque antes de que tu sufras dicho ataque. Solo uno de los dos puede atacar.",
         "has1": null,
@@ -1072,7 +1119,7 @@
         "hap4Nombre": "Vínculo Protector",
         "hadNombre": "Sobrecrecimiento",
         "hap1Mejorada": "💧, 🟢🟢. \n\nInvocas un oso como compañero animal con ❤️❤️❤️, 1d6 dado de daño y 12 DA. Puedes darle órdenes básicas a esta criatura. El oso se irá al finalizar el combate. El oso obtiene \"Armonía\".",
-        "hap2Mejorada": "💧💧💧, 🟢. \n\nCreas una muralla delante tuya con ❤️❤️. Dicha muralla mide 30 pies y puede crecer a 30 pies de distancia.",
+        "hap2Mejorada": "💧💧💧, 🟢. \n\nCreas una muralla delante tuya con ❤️❤️ y 9 DA. Dicha muralla mide 30 pies y puede crecer a 30 pies de distancia.",
         "hap3Mejorada": "💧, 🟢. \n\nTransmutas tus piernas a las de un conejo enorme. Das un brinco saltando hasta 35 pies, pudiendo moverte 30 pies y en la zona de aterrizaje puedes intentar un ataque en caída con tu dado de ataque al objetivo junto con 1d6 de dado de daño a objetivos a 5 pies.",
         "hap4Mejorada": "🔶. Tu compañero animal va a sufrir un ataque y estás a rango de ataque. \n\nRealizas un ataque con ventaja antes de que tu compañero sufra dicho ataque. Si vas a sufrir un ataque y tu compañero animal está a rango de ataque, realiza un ataque con ventaja antes de que tu sufras dicho ataque. Los dos podeis realizar la reacción en momentos separados.",
         "has1Mejorada": null,
@@ -1116,9 +1163,7 @@
             "modificador": "Fuerza",
             "dosManos": true,
             "propiedades": [
-              "contundente",
-              "agil",
-              "sorpresiva"
+              "contundente"
             ]
           },
           "armaSecundaria": null,
@@ -1183,10 +1228,7 @@
             "dado": 8,
             "ataques": 1,
             "modificador": "Fuerza",
-            "dosManos": false,
-            "propiedades": [
-              "contundente"
-            ]
+            "dosManos": false
           },
           "armaSecundaria": {
             "tipo": "Escudo",
@@ -1194,7 +1236,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Constitución",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "defensora"
+            ]
           },
           "dosManos": false
         },
@@ -1260,7 +1305,7 @@
       "raza": "Bestani",
       "subraza": "Kenku",
       "descripcion": "Un naturalista que convoca aliados de la naturaleza y criaturas mágicas. Sus invocaciones actúan de forma independiente aumentando la presión.",
-      "avatar": "assets/avatars/sticker_warrior_avian_man_01_A.png",
+      "avatar": "assets/avatars/bestani/kenku/sticker_warrior_avian_man_01_A.webp",
       "puntosFuertes": [
         "Invocaciones poderosas",
         "Presión conjunta",
@@ -1301,7 +1346,7 @@
         },
         "usaDosManos": true,
         "hap1": "⚡⚡⚡, 🟢🟢. \n\nDespliegas una torreta automática estática con ❤️, 1d6 dado de daño y 10 DA. Esta atacará 2 veces al enemigo más cercano dentro de 30 pies alrededor suya en su turno. La torreta se desmontará al finalizar el combate.",
-        "hap2": "⚡⚡⚡, 🟢. \n\nDespliegas un campo que dura 2 turnos cuyo rango es 15 pies. Dicho campo provocará una tirada de salvación CD 10(contra Agilidad) a cualquier enemigo que entre dentro de su rango. Si no superan les provocará “Inmóvil”. Si superan sufren “Ralentizado 1” hasta que salgan de su rango.",
+        "hap2": "⚡⚡⚡, 🟢. \n\nDespliegas un campo que dura 2 turnos cuyo rango es 15 pies. Dicho campo provocará una tirada de salvación de Fortaleza (CD 10 + tu Fuerza) a cualquier enemigo que entre dentro de su rango. Si no superan les provocará “Inmóvil”. Si superan sufren “Ralentizado 1” hasta que salgan de su rango.",
         "hap3": "⚡⚡, 🟢🟢. \n\nSobrecargas tu rifle, realizando un disparo que atraviesa a los enemigos alcanzados y que provocará “Aturdido 2” a los enemigos que inflijas daño.",
         "hap4": "⚡, 🔶. Algún enemigo intenta atacarte y falla. \n\nPuedes hacer que tu robot ayudante te desplace 15 pies. Este movimiento se considera con la condición de “Volar”.",
         "has1": null,
@@ -1313,7 +1358,7 @@
         "hap4Nombre": "Evasión Asistida",
         "hadNombre": "Protocolo de Sobrecarga Total",
         "hap1Mejorada": "⚡, 🟢🟢. \n\nDespliegas una torreta automática estática con ❤️❤️, 1d8 dado de daño y 11 DA. Esta atacará 2 veces al enemigo más cercano dentro de 30 pies alrededor suya en su turno. La torreta se desmontará al finalizar el combate.",
-        "hap2Mejorada": "⚡⚡, 🟢. \n\nDespliegas un campo que dura hasta el final del combate cuyo rango es 15 pies. Dicho campo provocará una tirada de salvación CD 11(contra Agilidad) a cualquier enemigo que entre dentro de su rango. Si no superan les provocará “Inmóvil”. Si superan sufren “Ralentizado 2” hasta que salgan de su rango.",
+        "hap2Mejorada": "⚡⚡, 🟢. \n\nDespliegas un campo que dura hasta el final del combate cuyo rango es 15 pies. Dicho campo provocará una tirada de salvación de Fortaleza (CD 10 + tu Fuerza) con desventaja a cualquier enemigo que entre dentro de su rango. Si no superan les provocará “Inmóvil”. Si superan sufren “Ralentizado 2” hasta que salgan de su rango.",
         "hap3Mejorada": "⚡, 🟢. \n\nSobrecargas tu rifle, realizando un disparo que atriviesa a los enemigos alcanzados y que provocará “Aturdido 2” a los enemigos que inflijas daño.",
         "hap4Mejorada": "🔶. Algún enemigo intenta atacarte o realiza una habilidad y falla. \n\nPuedes hacer que tu robot ayudante te desplace 15 pies. Este movimiento se considera con la condición de “Volar”.",
         "has1Mejorada": null,
@@ -1361,8 +1406,7 @@
             "modificador": "Percepción",
             "dosManos": false,
             "propiedades": [
-              "aDistancia",
-              "sorpresiva"
+              "aDistancia"
             ]
           },
           "armaSecundaria": {
@@ -1371,7 +1415,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Destreza",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "agil"
+            ]
           },
           "dosManos": false
         },
@@ -1426,24 +1473,23 @@
         "nombre": "Operador",
         "armas": {
           "armaPrincipal": {
+            "tipo": "Maza",
+            "nombre": "Maza",
+            "dado": 8,
+            "ataques": 1,
+            "modificador": "Fuerza",
+            "dosManos": false
+          },
+          "armaSecundaria": {
             "tipo": "Ballesta de Mano",
             "nombre": "Ballesta de Mano",
-            "dado": 6,
+            "dado": 4,
             "ataques": 1,
             "modificador": "Percepción",
             "dosManos": false,
             "propiedades": [
-              "aDistancia",
-              "sorpresiva"
+              "aDistancia"
             ]
-          },
-          "armaSecundaria": {
-            "tipo": "Maza",
-            "nombre": "Maza",
-            "dado": 4,
-            "ataques": 1,
-            "modificador": "Fuerza",
-            "dosManos": false
           },
           "dosManos": false
         },
@@ -1504,9 +1550,9 @@
       "nombre": "Vivien Barbabrava",
       "subclase": "Ingeniero",
       "raza": "Enano",
-      "subraza": null,
+      "subraza": "Enano",
       "descripcion": "Una estratega que construye torretas y campos energizados. Sus artefactos trabajan solos mientras ella mantiene la distancia.",
-      "avatar": "assets/avatars/sticker_warrior_human_girl_01_alt.png",
+      "avatar": "assets/avatars/humano/humano/sticker_warrior_human_girl_01_alt.webp",
       "puntosFuertes": [
         "Torretas automáticas",
         "Campos de daño",
@@ -1532,15 +1578,12 @@
         "nombre": "Clérigo",
         "armas": {
           "armaPrincipal": {
-            "tipo": "Sable",
-            "nombre": "Sable",
+            "tipo": "Maza",
+            "nombre": "Maza",
             "dado": 8,
             "ataques": 1,
-            "modificador": "Destreza",
-            "dosManos": false,
-            "propiedades": [
-              "precisa"
-            ]
+            "modificador": "Fuerza",
+            "dosManos": false
           },
           "armaSecundaria": {
             "tipo": "Tomo",
@@ -1548,7 +1591,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Inteligencia",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
+            ]
           },
           "dosManos": false
         },
@@ -1690,15 +1736,12 @@
         "nombre": "Restaurador",
         "armas": {
           "armaPrincipal": {
-            "tipo": "Maza",
-            "nombre": "Maza",
+            "tipo": "Sable",
+            "nombre": "Sable",
             "dado": 8,
             "ataques": 1,
-            "modificador": "Fuerza",
-            "dosManos": false,
-            "propiedades": [
-              "contundente"
-            ]
+            "modificador": "Destreza",
+            "dosManos": false
           },
           "armaSecundaria": {
             "tipo": "Escudo",
@@ -1706,7 +1749,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Constitución",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "defensora"
+            ]
           },
           "dosManos": false
         },
@@ -1767,6 +1813,11 @@
         ]
       }
     ],
+    "efectosDeLaPasiva": [
+      {
+        "tipo": "DadoDelDia"
+      }
+    ],
     "maestria": {
       "nombre": "Gracia Divina",
       "descripcion": "Tu conexión con lo divino es absoluta. Una vez por combate, cuando un aliado (incluido tú) caería a 0 de vida, automáticamente recupera la mitad de su vida máxima."
@@ -1775,9 +1826,9 @@
       "nombre": "F0-RT-UN-0",
       "subclase": "Clérigo",
       "raza": "Omnimek",
-      "subraza": null,
+      "subraza": "Omnimek",
       "descripcion": "Un sacerdote que canaliza luz divina. Otorga escudos en área, bendice aliados y en el momento crítico invoca una intervención divina total.",
-      "avatar": "assets/avatars/sticker_noble_unknow_man_01.png",
+      "avatar": "assets/avatars/omnimek/omnimek/sticker_noble_unknow_man_01.webp",
       "puntosFuertes": [
         "Recuperación de vida",
         "Escudos en área",
@@ -1810,8 +1861,7 @@
             "modificador": "Carisma",
             "dosManos": false,
             "propiedades": [
-              "flujo",
-              "agil"
+              "alentadora"
             ]
           },
           "armaSecundaria": {
@@ -1820,12 +1870,15 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Constitución",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "resguardante"
+            ]
           },
           "dosManos": false
         },
         "usaDosManos": false,
-        "hap1": "💧, 🟢🟢. \n\nEntonas una melodía armoniosa que exalta a tus aliados y a ti dentro de 30 pies confiriéndoles “Acelerado 2”.",
+        "hap1": "💧, 🟢🟢. \n\nEntonas una melodía armoniosa que exalta a un aliado dentro de 30 pies confiriéndole “Acelerado 2”.",
         "hap2": "💧, 🟢🟢. \n\nMarcas el ritmo de la batalla a tus aliados y a ti dentro de 15 pies haciendo que aumente su nivel de dado de daño en 1 hasta el comienzo de tu siguiente turno.",
         "hap3": null,
         "hap4": null,
@@ -1837,7 +1890,7 @@
         "has1Nombre": "Escudo Encantado",
         "has2Nombre": "Improvisación",
         "hadNombre": "Himno de Determinación",
-        "hap1Mejorada": "💧, 🟢. \n\nEntonas una melodía armoniosa que exalta a tus aliados y a ti dentro de 30 pies confiriéndoles “Acelerado 2”.",
+        "hap1Mejorada": "💧, 🟢. \n\nEntonas una melodía armoniosa que exalta a un aliado dentro de 30 pies confiriéndole “Acelerado 2”.",
         "hap2Mejorada": "💧, 🟢. \n\nMarcas el ritmo de la batalla a tus aliados y a ti dentro de 15 pies haciendo que aumente su nivel de dado de daño en 1 hasta el final de tu siguiente turno.",
         "hap3Mejorada": null,
         "hap4Mejorada": null,
@@ -1845,10 +1898,9 @@
         "has2Mejorada": "🔶. Sufres un ataque y lo esquivas. \n\nPuedes realizar una habilidad distinta a esta y a la definitiva gratis. Si dicha habilidad afecta a un aliado, recuperas 🔶",
         "hadMejorada": "🚫💧, 🟢🟢. 1 Vez por Combate. \n\nInfundes de determinación los corazones de tus aliados y el tuyo, obteniendo “Acelerado 2”. Si estabais sufriendo alguna condición perjudicial, cesa inmediatamente y tus aliados afectados actuan inmediatamente después de terminar tu turno en respectivo orden aunque hayan actuado.",
         "hap1Props": [
-          "area",
           "range30",
           "buff",
-          "targetAll"
+          "targetAlly"
         ],
         "hap2Props": [
           "area",
@@ -1878,15 +1930,16 @@
         "nombre": "Cartomante",
         "armas": {
           "armaPrincipal": {
-            "tipo": "Bastón",
-            "nombre": "Bastón",
-            "dado": 6,
+            "tipo": "Cartas",
+            "nombre": "Cartas",
+            "dado": 4,
             "ataques": 1,
-            "modificador": "Inteligencia",
-            "dosManos": true,
+            "modificador": "Destreza",
+            "dosManos": false,
             "propiedades": [
-              "contundente",
-              "agil"
+              "aDistancia",
+              "debilitante",
+              "ladrona"
             ]
           },
           "armaSecundaria": {
@@ -1895,7 +1948,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Inteligencia",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
+            ]
           },
           "dosManos": false
         },
@@ -1961,9 +2017,7 @@
             "modificador": "Fuerza",
             "dosManos": true,
             "propiedades": [
-              "contundente",
-              "agil",
-              "sorpresiva"
+              "contundente"
             ]
           },
           "armaSecundaria": null,
@@ -2035,7 +2089,7 @@
       "raza": "Orco",
       "subraza": "Goblin",
       "descripcion": "Un artista carismático que acelera a aliados, marca el ritmo de batalla y en el último momento infunde determinación para seguir luchando.",
-      "avatar": "assets/avatars/sticker_wizard_goblin_woman_01.png",
+      "avatar": "assets/avatars/orco/goblin/sticker_wizard_goblin_woman_01.webp",
       "puntosFuertes": [
         "Aceleración grupal",
         "Mejora de daño aliado",
@@ -2068,8 +2122,7 @@
             "modificador": "Destreza",
             "dosManos": false,
             "propiedades": [
-              "precisa",
-              "agil"
+              "precisa"
             ]
           },
           "armaSecundaria": {
@@ -2078,7 +2131,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Inteligencia",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
+            ]
           },
           "dosManos": false
         },
@@ -2088,7 +2144,7 @@
         "hap3": null,
         "hap4": null,
         "has1": "💧💧💧, 🟢🟢. \n\nQuebrantas el tiempo provocando \"Ralentizado 2\" a todos los enemigos dentro de 30 pies.",
-        "has2": "💧💧, 🔶. Un enemigo dentro de 30 pies fuera a conjurar un hechizo o a lanzar una habilidad. \n\nPuedes lanzarle un chorro de energía oscura. Tiene que hacer una tirada de salvación de voluntad contra CD(10+Mod.Percepción). Si supera lanza su hechizo con normalidad, si no, lo falla directamente.",
+        "has2": "💧💧, 🔶. Un enemigo dentro de 30 pies fuera a conjurar un hechizo o a lanzar una habilidad. \n\nPuedes lanzarle un chorro de energía oscura. Tiene que hacer una tirada de salvación de Voluntad contra (CD 10 + tu Carisma). Si supera lanza su hechizo con normalidad, si no, lo falla directamente.",
         "had": "🚫💧, 🟢🟢🟢. 1 Vez por Día. \n\nAuguras el final de tus rivales empoderando tu espada y descargando toda tu ira a través de su punta. Todos los enemigos dentro de 30 pies sufren \"Inmóvil\" y \"Aturdido 2\".",
         "hap1Nombre": "Espada Maldita",
         "hap2Nombre": "Lanzamiento Impuro",
@@ -2100,7 +2156,7 @@
         "hap3Mejorada": null,
         "hap4Mejorada": null,
         "has1Mejorada": "💧, 🟢🟢. \n\nQuebrantas el tiempo provocando “Ralentizado 2” a todos los enemigos dentro de 30 pies.",
-        "has2Mejorada": "💧, 🔶. Un enemigo dentro de 30 pies fuera a conjurar un hechizo o a lanzar una habilidad. \n\nPuedes lanzarle un chorro de energía oscura. Tiene que hacer una tirada de salvación de voluntad contra CD(11+Mod.Percepción). Si supera lanza su hechizo con normalidad, si no, lo falla directamente. En caso de fallar la salvación, recuperas 🔶.",
+        "has2Mejorada": "💧, 🔶. Un enemigo dentro de 30 pies fuera a conjurar un hechizo o a lanzar una habilidad. \n\nPuedes lanzarle un chorro de energía oscura. Tiene que hacer una tirada de salvación de Voluntad contra (CD 10 + tu Carisma) con desventaja. Si supera lanza su hechizo con normalidad, si no, lo falla directamente. En caso de fallar la salvación, recuperas 🔶.",
         "hadMejorada": "🚫💧, 🟢🟢. 1 Vez por Combate. \n\nAuguras el final de tus rivales empoderando tu espada y descargando toda tu ira a través de su punta. Todos los enemigos dentro de 30 pies sufren “Inmóvil”, “Aturdido 2” y sufren 1d4 de daño de elemento \"Oscuridad\" al comienzo de su turno hasta el final del Combate por cada condición perjudicial que estén sufriendo.",
         "hap1Props": [
           "targetSelf",
@@ -2147,10 +2203,7 @@
             "dado": 8,
             "ataques": 1,
             "modificador": "Fuerza",
-            "dosManos": false,
-            "propiedades": [
-              "precisa"
-            ]
+            "dosManos": false
           },
           "armaSecundaria": {
             "tipo": "Tomo",
@@ -2158,13 +2211,16 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Inteligencia",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
+            ]
           },
           "dosManos": false
         },
         "usaDosManos": false,
         "hap1": "💧, 🟢. \n\nAclamas un rito oscuro y te provocas “Frágil 2”. Si ya sufres un estado perjudicial, te aplicas también “Debilidad 2”.",
-        "hap2": "💧💧, 🟢. 1 Vez por Turno. \n\nTodos los enemigos dentro de 30 pies que sufrían una condición perjudicial deben de superar una tirada de salvación de Voluntad (CD 13) y si fallan reciben “Miedo 2”. Si ya sufrían “Miedo”, les infliges 1d6 de daño.",
+        "hap2": "💧💧, 🟢. 1 Vez por Turno. \n\nTodos los enemigos dentro de 30 pies que sufrían una condición perjudicial deben de superar una tirada de salvación de Voluntad (CD 10 + tu Carisma) y si fallan reciben “Miedo 2”. Si ya sufrían “Miedo”, les infliges 1d6 de daño.",
         "hap3": null,
         "hap4": null,
         "has1": "💧💧, 🟢🟢. \n\nRealizas un llamamiento al mal que esparce todos tus estados perjudiciales o los de un enemigo a 10 pies a todos los enemigos hasta 15 pies de ti.",
@@ -2176,7 +2232,7 @@
         "has2Nombre": "Extender el Sufrimiento",
         "hadNombre": "Llamada de la Parca",
         "hap1Mejorada": "💧, 🟢. \n\nAclamas un rito oscuro y te provocas “Frágil 2” y “Debilidad 2”.",
-        "hap2Mejorada": "💧, 🟢. \n\nTodos los enemigos dentro de 30 pies que sufrían una condición perjudicial deben de superar una tirada de salvación de Voluntad (CD 13) y si fallan reciben “Miedo 2”. Si ya sufrían “Miedo”, les infliges 1d6 de daño.",
+        "hap2Mejorada": "💧, 🟢. \n\nTodos los enemigos dentro de 30 pies que sufrían una condición perjudicial deben de superar una tirada de salvación de Voluntad (CD 10 + tu Carisma) y si fallan reciben “Miedo 2”. Si ya sufrían “Miedo”, les infliges 1d6 de daño.",
         "hap3Mejorada": null,
         "hap4Mejorada": null,
         "has1Mejorada": "💧, 🟢🟢. \n\nRealizas un llamamiento al mal que esparce todos tus estados perjudiciales o los de un enemigo a 10 pies a todos los enemigos hasta 30 pies de ti.",
@@ -2229,8 +2285,7 @@
             "modificador": "Percepción",
             "dosManos": false,
             "propiedades": [
-              "aDistancia",
-              "sorpresiva"
+              "aDistancia"
             ]
           },
           "armaSecundaria": {
@@ -2239,7 +2294,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Destreza",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "agil"
+            ]
           },
           "dosManos": false
         },
@@ -2309,7 +2367,7 @@
       "raza": "Mediano",
       "subraza": "Hada",
       "descripcion": "Una hechicera sombría que paraliza, aturde y quiebra el tiempo. Sus maldiciones y control mental dominan el ritmo de cualquier combate.",
-      "avatar": "assets/avatars/sticker_noble_elve_woman_01.png",
+      "avatar": "assets/avatars/mediano/hada/sticker_noble_elve_woman_01.webp",
       "puntosFuertes": [
         "CC masivo",
         "Parálisis y aturdimiento",
@@ -2335,25 +2393,25 @@
         "nombre": "Alquimista",
         "armas": {
           "armaPrincipal": {
-            "tipo": "Tomo",
-            "nombre": "Tomo",
-            "dado": 6,
-            "ataques": 1,
-            "modificador": "Inteligencia",
-            "dosManos": false,
-            "propiedades": [
-              "flujo"
-            ]
-          },
-          "armaSecundaria": {
             "tipo": "Ballesta de Mano",
             "nombre": "Ballesta de Mano",
-            "dado": 4,
+            "dado": 6,
             "ataques": 1,
             "modificador": "Percepción",
             "dosManos": false,
             "propiedades": [
               "aDistancia"
+            ]
+          },
+          "armaSecundaria": {
+            "tipo": "Tomo",
+            "nombre": "Tomo",
+            "dado": 4,
+            "ataques": 1,
+            "modificador": "Inteligencia",
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
             ]
           },
           "dosManos": false
@@ -2494,10 +2552,7 @@
             "dado": 8,
             "ataques": 1,
             "modificador": "Destreza",
-            "dosManos": false,
-            "propiedades": [
-              "precisa"
-            ]
+            "dosManos": false
           },
           "armaSecundaria": {
             "tipo": "Escudo",
@@ -2505,7 +2560,10 @@
             "dado": 4,
             "ataques": 1,
             "modificador": "Constitución",
-            "dosManos": false
+            "dosManos": false,
+            "propiedades": [
+              "defensora"
+            ]
           },
           "dosManos": false
         },
@@ -2581,13 +2639,302 @@
       "nombre": "Mirna de Hoja Verde",
       "subclase": "Alquimista",
       "raza": "Humano",
-      "subraza": null,
+      "subraza": "Humano",
       "descripcion": "Una adepta con fármacos cuyos resultados otorgan beneficios y perjuicios por igual. Sus frascos pueden tener un amplio abaníco de usos para aliados y enemigos por igual.",
-      "avatar": "assets/avatars/sticker_warrior_darkelve_woman_02_B.png",
+      "avatar": "assets/avatars/humano/humano/sticker_warrior_darkelve_woman_02_B.webp",
       "puntosFuertes": [
         "Adaptabilidad en combate",
         "Efectos variables",
         "Uso de frascos"
+      ]
+    }
+  },
+  {
+    "nombre": "Elementalista",
+    "rol": "Elementalista",
+    "definicion": "Tenaces e impasibles. Los Elementalistas son una constante corriente del cambio y la superación. Colmados de pruebas, estos sintientes conectan en profundo con los poderes primordiales que forjaron el mundo, canalizando allá donde van la viva imagen de los más grandes y antiguos dioses de Magna.",
+    "pv": 3,
+    "escudo": 2,
+    "ph": 5,
+    "pasiva": "Afinidad Primordial. Al terminar un descanso largo lanzas un d8 para determinar un elemento básico (Fuego, Agua, Rayo, Aire, Natural, Artificial, Luz u Oscuridad). Hasta el siguiente descanso largo, los hechizos que lances de dicho elemento son potenciados un nivel extra o +1 Extra.",
+    "hb1": "1 Vez por descanso corto. Puedes percibir qué elementos dominan el lugar en el que te encuentras y si alguno se ha alterado hace poco.",
+    "hb2": "1 Vez por descanso largo. Puedes moldear a pequeña escala un elemento que tengas cerca: avivar o apagar un fuego, desviar una corriente de agua o de aire, o guiar el crecimiento de una planta.",
+    "hb1Nombre": "Sentir los Elementos",
+    "hb2Nombre": "Moldear lo Primordial",
+    "esMagica": true,
+    "subclases": [
+      {
+        "nombre": "Forjador",
+        "armas": {
+          "armaPrincipal": {
+            "tipo": "Sable",
+            "nombre": "Sable",
+            "dado": 8,
+            "ataques": 1,
+            "modificador": "Destreza",
+            "dosManos": false
+          },
+          "armaSecundaria": {
+            "tipo": "Rodela",
+            "nombre": "Rodela",
+            "dado": 4,
+            "ataques": 1,
+            "modificador": "Constitución",
+            "dosManos": false,
+            "propiedades": [
+              "resguardante"
+            ]
+          },
+          "dosManos": false
+        },
+        "usaDosManos": false,
+        "hap1": "💧💧, 🟢. \n\nImbuyes el arma de un aliado a 15 pies de ti (o la tuya) con un elemento básico a tu elección. Sus ataques infligen 1d4 de daño adicional de ese elemento hasta el final del combate. Un arma lleva un solo imbuido: uno nuevo sustituye al anterior.",
+        "hap2": "💧💧, 🟢. \n\nRevistes a un aliado a 15 pies de ti (o a ti) de un elemento básico a tu elección: obtiene “Sintonía 1” con ese elemento hasta el final del combate. Cada aliado lleva un solo revestimiento.",
+        "hap3": null,
+        "hap4": null,
+        "has1": "💧, 🟢🟢. \n\nRompes los imbuidos y revestimientos que elijas de tus aliados a 15 pies de ti. Cada uno estalla: los enemigos a 10 pies de ese aliado hacen una tirada de salvación de Agilidad contra (CD 10 + tu Percepción). Si fallan sufren 2d6 de daño del elemento roto; si la superan, la mitad.",
+        "has2": "💧, 🔶. Un aliado a 15 pies de ti sufre daño de un elemento. \n\nImbuyes su arma con el elemento fuerte contra el que le ha dañado, o le otorgas “Sintonía 1” con el elemento que le ha dañado, como con Forjar el Poder o Revestir de Poder.",
+        "had": "🚫💧, 🟢🟢🟢. 1 Vez por Día. \n\nEliges un elemento básico. Tú y tus aliados a 15 pies de ti obtenéis “Sintonía 5” con ese elemento durante 2 turnos.",
+        "hap1Nombre": "Forjar el Poder",
+        "hap2Nombre": "Revestir de Poder",
+        "has1Nombre": "Estallar el Poder",
+        "has2Nombre": "Repartir el Poder",
+        "hadNombre": "Ven a mí, Poder",
+        "hap1Mejorada": "💧, 🟢. \n\nImbuyes el arma de un aliado a 15 pies de ti (o la tuya) con un elemento básico a tu elección. Sus ataques infligen 1d6 de daño adicional de ese elemento hasta el final del combate. Un arma lleva un solo imbuido: uno nuevo sustituye al anterior.",
+        "hap2Mejorada": "💧💧, 🟢. \n\nRevistes a dos aliados a 15 pies de ti (o a ti y a un aliado), del mismo elemento básico o de uno distinto cada uno: obtienen “Sintonía 1” con ese elemento hasta el final del combate. Cada aliado lleva un solo revestimiento.",
+        "hap3Mejorada": null,
+        "hap4Mejorada": null,
+        "has1Mejorada": "💧, 🟢. \n\nRompes los imbuidos y revestimientos que elijas de tus aliados a 15 pies de ti. Cada uno estalla: los enemigos a 10 pies de ese aliado hacen una tirada de salvación de Agilidad contra (CD 10 + tu Percepción). Si fallan sufren 2d8 de daño del elemento roto; si la superan, la mitad.",
+        "has2Mejorada": "💧, 🔶. Un aliado a 15 pies de ti sufre daño de un elemento. \n\nImbuyes su arma con el elemento fuerte contra el que le ha dañado y además le otorgas “Sintonía 1” con el elemento que le ha dañado, como con Forjar el Poder y Revestir de Poder.",
+        "hadMejorada": "🚫💧, 🟢🟢. 1 Vez por Combate. \n\nEliges un elemento básico. Tú y tus aliados a 20 pies de ti obtenéis “Sintonía 5” con ese elemento durante 3 turnos.",
+        "hap1Props": [
+          "buff",
+          "targetAlly",
+          "range15"
+        ],
+        "hap2Props": [
+          "buff",
+          "targetAlly",
+          "range15"
+        ],
+        "has1Props": [
+          "area",
+          "damage",
+          "targetEnemy",
+          "range15",
+          "damageDie6"
+        ],
+        "has2Props": [
+          "reaction",
+          "buff",
+          "targetAlly",
+          "range15"
+        ],
+        "hadProps": [
+          "ultimate",
+          "oncePerDay",
+          "area",
+          "buff",
+          "targetAlly",
+          "range15"
+        ],
+        "hadMejoradaProps": [
+          "ultimate",
+          "oncePerCombat",
+          "area",
+          "buff",
+          "targetAlly",
+          "range20"
+        ]
+      },
+      {
+        "nombre": "Prismático",
+        "armas": {
+          "armaPrincipal": {
+            "tipo": "Espada Corta",
+            "nombre": "Espada Corta",
+            "dado": 6,
+            "ataques": 1,
+            "modificador": "Destreza",
+            "dosManos": false,
+            "propiedades": [
+              "precisa"
+            ]
+          },
+          "armaSecundaria": {
+            "tipo": "Tomo",
+            "nombre": "Tomo",
+            "dado": 4,
+            "ataques": 1,
+            "modificador": "Inteligencia",
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
+            ]
+          },
+          "dosManos": false
+        },
+        "usaDosManos": false,
+        "hap1": "💧, 🟢. 1 Vez por Turno. \n\nImbuyes tu arma con el poder de la Luz o de la Oscuridad, a tu elección. Tus ataques infligen 1d6 de daño adicional de ese elemento. Un arma lleva un solo imbuido: uno nuevo sustituye al anterior.",
+        "hap2": "💧💧, 🟢. \n\nRealizas un tajo con tu espada a un enemigo. Si le causas daño elemental, le infliges “Erosión 1” con un elemento de la misma familia que el que le ha dañado, a tu elección:\n\n• Luz: Agua, Aire o Natural.\n• Oscuridad: Fuego, Rayo o Artificial.",
+        "hap3": null,
+        "hap4": null,
+        "has1": "💧💧💧, 🟢🟢. \n\nLanzas unas cadenas del elemento con el que tengas imbuida el arma a un enemigo a 15 pies de ti. Hace una tirada de salvación de Fortaleza contra (CD 10 + tu Fuerza).\n\n• Si falla: obtienes “Sintonía” con cada elemento al que tenga resistencia, de la mitad de su valor redondeando hacia abajo.\n• Si la supera: no tiene efecto.",
+        "has2": "💧, 🔶. Un aliado a 15 pies de ti va a sufrir daño de un elemento con el que tienes “Sintonía”. \n\nReduces ese daño en tu valor de Sintonía con ese elemento.",
+        "had": "🚫💧, 🟢🟢🟢. 1 Vez por Día. \n\nRealizas un tajo vertical a un enemigo a 15 pies de ti que fractura sus resistencias. Sufre 1d8 de daño por cada elemento al que sea débil.",
+        "hap1Nombre": "Polarizar",
+        "hap2Nombre": "Descomponer",
+        "has1Nombre": "Absorber",
+        "has2Nombre": "Reflejar",
+        "hadNombre": "Dispersar",
+        "hap1Mejorada": "💧, 🟢. 1 Vez por Turno. \n\nImbuyes tu arma con el poder de la Luz o de la Oscuridad, a tu elección. Tus ataques infligen 1d8 de daño adicional de ese elemento. Un arma lleva un solo imbuido: uno nuevo sustituye al anterior.",
+        "hap2Mejorada": "💧💧, 🟢. \n\nRealizas un tajo con tu espada a un enemigo. Si le causas daño elemental, le infliges “Erosión 2” con un elemento de la misma familia que el que le ha dañado, a tu elección:\n\n• Luz: Agua, Aire o Natural.\n• Oscuridad: Fuego, Rayo o Artificial.",
+        "hap3Mejorada": null,
+        "hap4Mejorada": null,
+        "has1Mejorada": "💧💧, 🟢🟢. \n\nLanzas unas cadenas del elemento con el que tengas imbuida el arma a un enemigo a 15 pies de ti. Hace una tirada de salvación de Fortaleza contra (CD 10 + tu Fuerza).\n\n• Si falla: obtienes “Sintonía” con cada elemento al que tenga resistencia, de la mitad de su valor redondeando hacia abajo.\n• Si la supera: no tiene efecto.",
+        "has2Mejorada": "💧, 🔶. Un aliado a 15 pies de ti va a sufrir daño de un elemento con el que tienes “Sintonía”. \n\nReduces ese daño en el doble de tu valor de Sintonía con ese elemento.",
+        "hadMejorada": "🚫💧, 🟢🟢. 1 Vez por Combate. \n\nRealizas un tajo vertical a un enemigo a 15 pies de ti que fractura sus resistencias. Sufre 1d10 de daño por cada elemento al que sea débil.",
+        "hap1Props": [
+          "oncePerTurn",
+          "buff",
+          "targetSelf"
+        ],
+        "hap2Props": [
+          "melee",
+          "mainAttack",
+          "debuff",
+          "targetEnemy"
+        ],
+        "has1Props": [
+          "ranged",
+          "range15",
+          "buff",
+          "targetEnemy"
+        ],
+        "has2Props": [
+          "reaction",
+          "targetAlly",
+          "range15"
+        ],
+        "hadProps": [
+          "ultimate",
+          "oncePerDay",
+          "damage",
+          "targetEnemy",
+          "range15",
+          "damageDie8"
+        ],
+        "hadMejoradaProps": [
+          "ultimate",
+          "oncePerCombat",
+          "damage",
+          "targetEnemy",
+          "range15",
+          "damageDie10"
+        ]
+      },
+      {
+        "nombre": "Convergente",
+        "armas": {
+          "armaPrincipal": {
+            "tipo": "Martillo de Guerra",
+            "nombre": "Martillo de Guerra",
+            "dado": 8,
+            "ataques": 1,
+            "modificador": "Fuerza",
+            "dosManos": false
+          },
+          "armaSecundaria": {
+            "tipo": "Guante Arcano",
+            "nombre": "Guante Arcano",
+            "dado": 4,
+            "ataques": 1,
+            "modificador": "Inteligencia",
+            "dosManos": false,
+            "propiedades": [
+              "flujo"
+            ]
+          },
+          "dosManos": false
+        },
+        "usaDosManos": false,
+        "hap1": "💧, 🟢. 1 Vez por Combate. \n\nLanzas 2 dados de 6 caras para elegir los dos elementos de tu mezcla, que te dura hasta el final del combate. Si sacas doble, repites.\n\n1 Agua · 2 Fuego · 3 Natural · 4 Artificial · 5 Aire · 6 Rayo\n\n• Armónica: los dos son de la misma familia (Agua, Natural y Aire, o Fuego, Artificial y Rayo).\n• Dominante: uno vence al otro y manda el que vence. Agua vence a Fuego, Fuego a Natural, Natural a Artificial, Artificial a Aire, Aire a Rayo y Rayo a Agua.\n• Disonante: el resto (Agua y Artificial, Aire y Fuego, Natural y Rayo).\n\nTus demás habilidades cambian según el tipo de mezcla.",
+        "hap2": "💧, 🟢🟢. \n\nLanzas dos esferas a un objetivo a 20 pies de ti. Según tu mezcla:\n\n• Armónica: sufre 1d6 de cada elemento.\n• Disonante: hace una tirada de salvación de Voluntad contra (CD 10 + tu Carisma). Si falla sufre 1d8 de cada elemento; si la supera, la mitad.\n• Dominante: sufre 1d10 del elemento dominante.",
+        "hap3": null,
+        "hap4": null,
+        "has1": "💧💧, 🟢🟢. \n\nExpulsas la mezcla sobre todos los que estén a 10 pies de ti. Según tu mezcla:\n\n• Armónica: tus aliados del área obtienen 🛡️🛡️.\n• Disonante: los enemigos hacen una tirada de salvación de Agilidad contra (CD 10 + tu Percepción). Si fallan sufren 1d6 de cada elemento; si la superan, la mitad.\n• Dominante: los enemigos sufren 1d8 del elemento dominante.",
+        "has2": "💧, 🔶. Un aliado a 20 pies de ti va a sufrir un ataque. \n\nAntes de que le llegue el daño, actúas. Según tu mezcla:\n\n• Armónica: el aliado obtiene “Sintonía 1” con los dos elementos.\n• Disonante: el atacante hace una tirada de salvación de Fortaleza contra (CD 10 + tu Fuerza). Si falla sufre 1d4 de cada elemento; si la supera, no sufre nada.\n• Dominante: el aliado obtiene “Sintonía 2” con el elemento dominante.",
+        "had": "🚫💧, 🟢🟢🟢. 1 Vez por Día. \n\nDesatas la mezcla sobre todos los que estén a 20 pies de ti. Según tu mezcla:\n\n• Armónica: tus aliados del área obtienen 🛡️ por cada 💧 gastado y “Sintonía 1” con los dos elementos hasta el final del combate.\n• Disonante: los enemigos hacen una tirada de salvación de Voluntad contra (CD 10 + tu Carisma). Si fallan sufren 1d4 de cada elemento por cada 💧 gastado; si la superan, la mitad.\n• Dominante: los enemigos sufren 1d6 del elemento dominante por cada 💧 gastado.",
+        "hap1Nombre": "Acorde",
+        "hap2Nombre": "Contrapunto",
+        "has1Nombre": "Crescendo",
+        "has2Nombre": "Contratiempo",
+        "hadNombre": "Sinfonía",
+        "hap1Mejorada": "💧, 🟢. 1 Vez por Combate. \n\nLanzas 3 dados de 6 caras y te quedas con dos para elegir los elementos de tu mezcla, que te dura hasta el final del combate. Si los dos son iguales, repites.\n\n1 Agua · 2 Fuego · 3 Natural · 4 Artificial · 5 Aire · 6 Rayo\n\n• Armónica: los dos son de la misma familia (Agua, Natural y Aire, o Fuego, Artificial y Rayo).\n• Dominante: uno vence al otro y manda el que vence. Agua vence a Fuego, Fuego a Natural, Natural a Artificial, Artificial a Aire, Aire a Rayo y Rayo a Agua.\n• Disonante: el resto (Agua y Artificial, Aire y Fuego, Natural y Rayo).\n\nTus demás habilidades cambian según el tipo de mezcla.",
+        "hap2Mejorada": "💧, 🟢🟢. \n\nLanzas dos esferas a un objetivo a 20 pies de ti. Según tu mezcla:\n\n• Armónica: sufre 1d8 de cada elemento.\n• Disonante: hace una tirada de salvación de Voluntad contra (CD 10 + tu Carisma). Si falla sufre 1d10 de cada elemento; si la supera, la mitad.\n• Dominante: sufre 1d12 del elemento dominante.",
+        "hap3Mejorada": null,
+        "hap4Mejorada": null,
+        "has1Mejorada": "💧, 🟢🟢. \n\nExpulsas la mezcla sobre todos los que estén a 15 pies de ti. Según tu mezcla:\n\n• Armónica: tus aliados del área obtienen 🛡️🛡️.\n• Disonante: los enemigos hacen una tirada de salvación de Agilidad contra (CD 10 + tu Percepción). Si fallan sufren 1d6 de cada elemento; si la superan, la mitad.\n• Dominante: los enemigos sufren 1d8 del elemento dominante.",
+        "has2Mejorada": "💧, 🔶. Un aliado a 20 pies de ti va a sufrir un ataque. \n\nAntes de que le llegue el daño, actúas. Según tu mezcla:\n\n• Armónica: el aliado obtiene “Sintonía 2” con los dos elementos.\n• Disonante: el atacante hace una tirada de salvación de Fortaleza contra (CD 10 + tu Fuerza). Si falla sufre 1d6 de cada elemento; si la supera, no sufre nada.\n• Dominante: el aliado obtiene “Sintonía 3” con el elemento dominante.",
+        "hadMejorada": "🚫💧, 🟢🟢. 1 Vez por Combate. \n\nDesatas la mezcla sobre todos los que estén a 30 pies de ti. Según tu mezcla:\n\n• Armónica: tus aliados del área obtienen 🛡️ por cada 💧 gastado y “Sintonía 1” con los dos elementos hasta el final del combate.\n• Disonante: los enemigos hacen una tirada de salvación de Voluntad contra (CD 10 + tu Carisma). Si fallan sufren 1d4 de cada elemento por cada 💧 gastado; si la superan, la mitad.\n• Dominante: los enemigos sufren 1d6 del elemento dominante por cada 💧 gastado.",
+        "hap1Props": [
+          "oncePerCombat",
+          "buff",
+          "targetSelf"
+        ],
+        "hap2Props": [
+          "ranged",
+          "range20",
+          "damage",
+          "targetEnemy",
+          "damageDie6"
+        ],
+        "has1Props": [
+          "area",
+          "damage",
+          "shield",
+          "targetArea",
+          "range10"
+        ],
+        "has2Props": [
+          "reaction",
+          "buff",
+          "targetAlly",
+          "range20"
+        ],
+        "hadProps": [
+          "ultimate",
+          "oncePerDay",
+          "area",
+          "damage",
+          "shield",
+          "range20"
+        ],
+        "hadMejoradaProps": [
+          "ultimate",
+          "oncePerCombat",
+          "area",
+          "damage",
+          "shield",
+          "range30"
+        ]
+      }
+    ],
+    "maestria": {
+      "nombre": "Afinidad Dominada",
+      "descripcion": "Tu vínculo con los elementos ya no depende del azar. Al terminar un descanso largo, eliges el elemento de tu Afinidad Primordial en lugar de tirar el d8."
+    },
+    "preparado": {
+      "nombre": "Kezrak Forjacolmena",
+      "subclase": "Forjador",
+      "raza": "Myridian",
+      "subraza": "Myridian",
+      "descripcion": "Un forjador de la colmena que reviste a los suyos de los poderes primordiales. Imbuye las armas de sus aliados, los protege del elemento que más les hiere y, en el momento justo, rompe lo que ha forjado para que estalle sobre los enemigos.",
+      "avatar": "assets/avatars/myridian/myridian/sticker_wizard_sylvan_boy_01_C.webp",
+      "puntosFuertes": [
+        "Armas imbuidas de elementos",
+        "Resistencias para el grupo",
+        "Absorción elemental en área"
       ]
     }
   }

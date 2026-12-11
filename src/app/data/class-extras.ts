@@ -132,4 +132,17 @@ export const CLASS_EXTRAS: Record<string, ClassExtras> = {
       hematurgo: { icon: '🩸', description: 'El Hematurgo carga su propia esencia en los viales para regenerarse, drena la vida de los enemigos cercanos y reparte escudo entre sus aliados a costa de su propia sangre.' },
     },
   },
+  elementalista: {
+    // El mismo azul que la clase en la app (class_visual_data.dart).
+    color: '#2e86c1',
+    role: 'Soporte / Daño elemental',
+    passiveName: 'Afinidad Primordial',
+    description: 'Tenaces e impasibles. Los Elementalistas son una constante corriente del cambio y la superación. Colmados de pruebas, estos sintientes conectan en profundo con los poderes primordiales que forjaron el mundo, canalizando allá donde van la viva imagen de los más grandes y antiguos dioses de Magna.',
+    lore: '',
+    subclasses: {
+      forjador: { icon: '🔨', description: 'El Forjador imbuye las armas de sus aliados y los reviste de elementos para que resistan lo que venga. Cuando hace falta, rompe esos imbuidos y revestimientos y los hace estallar sobre los enemigos.' },
+      prismatico: { icon: '🔆', description: 'El Prismático es un espadachín de la Luz y la Oscuridad. Descompone el elemento con el que golpea para erosionar las resistencias del enemigo, absorbe las suyas y termina rompiéndolas con un solo tajo.' },
+      convergente: { icon: '🎼', description: 'El Convergente tira dos elementos al empezar el combate y los mezcla. Según suenen juntos —armónicos, disonantes o con uno que domina al otro—, todas sus habilidades protegen, castigan o golpean con más fuerza.' },
+    },
+  },
 };

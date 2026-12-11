@@ -460,7 +460,9 @@
       "descripcion": "Reino humano diverso y expansivo, donde la historia se mezcla con la modernidad y la exploración de ruinas antiguas es parte de la vida cotidiana.",
       "lore": [
         "relato_liria",
-        "relato_connor_lance"
+        "relato_connor_lance",
+        "personaje_silica",
+        "personaje_ariel"
       ]
     },
     {
@@ -1860,8 +1862,20 @@
           392.0
         ]
       ],
-      "descripcion": "Dominio volcánico de lagarliz dracónidos, donde la vida se forja entre lava y fuego.",
-      "lore": []
+      "descripcion": "Dominio volcánico de lagarliz dracónidos, un país de arte y baile. Su pueblo dedica la vida a perfeccionar el arte elevado en todas sus formas, también en las que en otros lugares nadie llamaría arte: platos, ramos, salones, trajes, jardines y fuegos artificiales.",
+      "lore": [
+        "personaje_agatha",
+        "personaje_xaden",
+        "personaje_camelia",
+        "personaje_valerian_baccara",
+        "personaje_lucien_baccara",
+        "personaje_violante_lavandula",
+        "personaje_oristes_crisantemo",
+        "personaje_aldora_hortensia",
+        "personaje_manchego_sanchez",
+        "personaje_gisha",
+        "ascendida_agatha"
+      ]
     },
     {
       "id": "rahzan",
@@ -2208,7 +2222,8 @@
       ],
       "descripcion": "Una ciudad de mármol y luz suspendida entre las nubes, hogar de los aasimar.",
       "lore": [
-        "caelum_1"
+        "caelum_1",
+        "personaje_samael"
       ]
     },
     {
@@ -2846,7 +2861,8 @@
       ],
       "descripcion": "Frontera humana fortificada, vigilante ante cualquier amenaza.",
       "lore": [
-        "semilla_del_enemigo"
+        "semilla_del_enemigo",
+        "personaje_kaelen"
       ]
     },
     {
@@ -3235,7 +3251,9 @@
         ]
       ],
       "descripcion": "Llanuras habitadas por clanes lagarliz, expertos cazadores y rastreadores.",
-      "lore": []
+      "lore": [
+        "mano_huara_lung_pour"
+      ]
     },
     {
       "id": "drakewell",

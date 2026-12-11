@@ -1,6 +1,6 @@
 // generate-og-image.mjs
 // Crea la imagen que muestran las redes y los chats al compartir la web
-// (src/assets/og-image.jpg, 1200×630): la ilustración de la app con el icono,
+// (src/assets/og-image.jpg, 1200×630): el fondo del menú de la app con el icono,
 // el nombre del juego y sus cifras.
 //
 //   node scripts/generate-og-image.mjs [carpeta de la app]
@@ -19,8 +19,9 @@ const stats = JSON.parse(readFileSync(join(webRoot, 'src/app/data/game/stats.jso
 const W = 1200;
 const H = 630;
 
-const background = await sharp(join(appRoot, 'assets/wallpaper.png'))
-  .resize(W, H, { fit: 'cover', position: 'centre' })
+// Pixel art: se escala sin suavizar, como en la app.
+const background = await sharp(join(appRoot, 'assets/backgrounds/background 35.webp'))
+  .resize(W, H, { fit: 'cover', position: 'centre', kernel: 'nearest' })
   .toBuffer();
 
 const roundedCorners = Buffer.from('<svg width="132" height="132"><rect width="132" height="132" rx="28" fill="#fff"/></svg>');

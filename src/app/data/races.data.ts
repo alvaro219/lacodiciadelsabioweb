@@ -14,9 +14,9 @@ const MAX_RACE_AVATARS = 8;
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Los Omnimek no tienen avatares propios: se usa el de su personaje preparado. */
+/** Si una raza se queda sin avatares propios, se usa el de su personaje preparado. */
 const FALLBACK_AVATARS: Record<string, string[]> = {
-  omnimek: ['assets/avatars/sticker_noble_unknow_man_01.png'],
+  omnimek: ['assets/avatars/omnimek/omnimek/sticker_noble_unknow_man_01.webp'],
 };
 
 export const RACES: Race[] = (appRaces as unknown as AppRaza[]).map((r) => {

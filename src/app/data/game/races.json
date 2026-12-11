@@ -5,12 +5,48 @@
     "pasiva": "Los críticos te inspiran otorgándote ventaja en la siguiente tirada con un d20 que realices.",
     "velocidad": 30,
     "tamano": "mediano",
+    "efectosDeLaPasiva": [
+      {
+        "tipo": "Disparador",
+        "cuando": "alHacerCritico",
+        "hace": [
+          {
+            "tipo": "LeavesPending",
+            "roll": {
+              "mode": "advantage",
+              "uses": 1
+            },
+            "toSelf": true
+          }
+        ],
+        "repite": true,
+        "hastaElFinalDelCombate": true
+      }
+    ],
     "subrazas": [
       {
         "nombre": "Humano",
         "definicion": "Los humanos son comúnmente conocidos por su perseverancia y tenacidad ante los peligros. Pese a que no porten ninguna ventaja física con respecto a otras razas, están más que dispuestos a realizar cualquier tipo de tareas. Por esto, saben que sus esfuerzos merecen reconocimiento pues habrán sido ellos solos y sin ayuda de nada los que completen sus objetivos.",
         "pasiva": "Los críticos te inspiran otorgándote ventaja en la siguiente tirada con un d20 que realices.",
-        "rasgos": []
+        "rasgos": [],
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "Disparador",
+            "cuando": "alHacerCritico",
+            "hace": [
+              {
+                "tipo": "LeavesPending",
+                "roll": {
+                  "mode": "advantage",
+                  "uses": 1
+                },
+                "toSelf": true
+              }
+            ],
+            "repite": true,
+            "hastaElFinalDelCombate": true
+          }
+        ]
       },
       {
         "nombre": "Primalga",
@@ -23,88 +59,126 @@
       }
     ],
     "avatares": [
-      "assets/avatars/sticker_bard_human_man_01_A.png",
-      "assets/avatars/sticker_bard_human_man_01_B.png",
-      "assets/avatars/sticker_circus_human_woman_01.png",
-      "assets/avatars/sticker_highpriest_human_man_01.png",
-      "assets/avatars/sticker_highpriest_human_man_02.png",
-      "assets/avatars/sticker_highwizard_human_man_03.png",
-      "assets/avatars/sticker_highwizard_human_woman_01.png",
-      "assets/avatars/sticker_highwizard_human_woman_02.png",
-      "assets/avatars/sticker_knight_human_man_01.png",
-      "assets/avatars/sticker_knight_human_man_02.png",
-      "assets/avatars/sticker_knight_human_man_03.png",
-      "assets/avatars/sticker_knight_human_man_04_alt.png",
-      "assets/avatars/sticker_knight_human_man_05.png",
-      "assets/avatars/sticker_knight_human_man_06.png",
-      "assets/avatars/sticker_noble_human_man_01.png",
-      "assets/avatars/sticker_noble_human_man_02.png",
-      "assets/avatars/sticker_noble_human_woman_01.png",
-      "assets/avatars/sticker_noble_human_woman_02.png",
-      "assets/avatars/sticker_noble_human_woman_03.png",
-      "assets/avatars/sticker_noble_human_woman_05.png",
-      "assets/avatars/sticker_priest_human_woman_01.png",
-      "assets/avatars/sticker_resident_human_man_01.png",
-      "assets/avatars/sticker_resident_human_man_02.png",
-      "assets/avatars/sticker_resident_human_man_03.png",
-      "assets/avatars/sticker_resident_human_man_04.png",
-      "assets/avatars/sticker_resident_human_man_05.png",
-      "assets/avatars/sticker_resident_human_man_06_A.png",
-      "assets/avatars/sticker_resident_human_man_06_B.png",
-      "assets/avatars/sticker_resident_human_man_06_C.png",
-      "assets/avatars/sticker_resident_human_woman_01.png",
-      "assets/avatars/sticker_resident_human_woman_02.png",
-      "assets/avatars/sticker_resident_human_woman_03.png",
-      "assets/avatars/sticker_resident_human_woman_04.png",
-      "assets/avatars/sticker_resident_human_woman_05.png",
-      "assets/avatars/sticker_resident_human_woman_06.png",
-      "assets/avatars/sticker_scholar_human_man_01.png",
-      "assets/avatars/sticker_scholar_human_man_02.png",
-      "assets/avatars/sticker_scholar_human_woman_01.png",
-      "assets/avatars/sticker_warrior_human_girl_01.png",
-      "assets/avatars/sticker_warrior_human_girl_01_alt.png",
-      "assets/avatars/sticker_warrior_human_man_01.png",
-      "assets/avatars/sticker_warrior_human_man_02.png",
-      "assets/avatars/sticker_warrior_human_man_03.png",
-      "assets/avatars/sticker_warrior_human_man_04.png",
-      "assets/avatars/sticker_warrior_human_man_05.png",
-      "assets/avatars/sticker_warrior_human_man_06.png",
-      "assets/avatars/sticker_warrior_human_man_07.png",
-      "assets/avatars/sticker_warrior_human_man_08.png",
-      "assets/avatars/sticker_warrior_human_man_09.png",
-      "assets/avatars/sticker_warrior_human_man_10.png",
-      "assets/avatars/sticker_warrior_human_man_11.png",
-      "assets/avatars/sticker_warrior_human_woman_01.png",
-      "assets/avatars/sticker_warrior_human_woman_02.png",
-      "assets/avatars/sticker_warrior_human_woman_03.png",
-      "assets/avatars/sticker_warrior_human_woman_04.png",
-      "assets/avatars/sticker_warrior_human_woman_05.png",
-      "assets/avatars/sticker_warrior_human_woman_06.png",
-      "assets/avatars/sticker_warrior_human_woman_07.png",
-      "assets/avatars/sticker_wizard_human_man_01.png",
-      "assets/avatars/sticker_wizard_human_man_02.png",
-      "assets/avatars/sticker_wizard_human_man_03.png",
-      "assets/avatars/sticker_wizard_human_man_04.png",
-      "assets/avatars/sticker_wizard_human_man_05.png",
-      "assets/avatars/sticker_wizard_human_man_07.png",
-      "assets/avatars/sticker_wizard_human_woman_01.png",
-      "assets/avatars/sticker_wizard_human_woman_03.png",
-      "assets/avatars/sticker_wizard_human_woman_04.png",
-      "assets/avatars/sticker_wizard_human_woman_05.png",
-      "assets/avatars/sticker_deity_woman_03.png"
+      "assets/avatars/humano/humano/sticker_bard_human_man_01_A.webp",
+      "assets/avatars/humano/humano/sticker_bard_human_man_01_B.webp",
+      "assets/avatars/humano/humano/sticker_highpriest_human_man_01.webp",
+      "assets/avatars/humano/humano/sticker_highpriest_human_man_02.webp",
+      "assets/avatars/humano/humano/sticker_highwizard_human_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_highwizard_human_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_knight_human_man_01.webp",
+      "assets/avatars/humano/humano/sticker_knight_human_man_02.webp",
+      "assets/avatars/humano/humano/sticker_knight_human_man_03.webp",
+      "assets/avatars/humano/humano/sticker_knight_human_man_04_alt.webp",
+      "assets/avatars/humano/humano/sticker_knight_human_man_05.webp",
+      "assets/avatars/humano/humano/sticker_knight_human_man_06.webp",
+      "assets/avatars/humano/humano/sticker_noble_human_man_01.webp",
+      "assets/avatars/humano/humano/sticker_noble_human_man_02.webp",
+      "assets/avatars/humano/humano/sticker_noble_human_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_noble_human_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_noble_human_woman_03.webp",
+      "assets/avatars/humano/humano/sticker_noble_human_woman_05.webp",
+      "assets/avatars/humano/humano/sticker_priest_human_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_man_01.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_man_02.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_man_03.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_man_04.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_man_05.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_man_06_A.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_man_06_B.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_man_06_C.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_woman_03.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_woman_04.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_woman_05.webp",
+      "assets/avatars/humano/humano/sticker_resident_human_woman_06.webp",
+      "assets/avatars/humano/humano/sticker_scholar_human_man_01.webp",
+      "assets/avatars/humano/humano/sticker_scholar_human_man_02.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_girl_01.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_girl_01_alt.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_01.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_02.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_03.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_04.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_05.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_07.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_08.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_09.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_10.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_man_11.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_woman_03.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_woman_04.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_woman_05.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_woman_06.webp",
+      "assets/avatars/humano/humano/sticker_warrior_human_woman_07.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_man_01.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_man_02.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_man_03.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_man_04.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_man_05.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_man_07.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_woman_03.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_woman_04.webp",
+      "assets/avatars/humano/humano/sticker_bard_human_man_01_C.webp",
+      "assets/avatars/humano/humano/sticker_circus_darkelve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_noble_elve_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_noble_human_man_03.webp",
+      "assets/avatars/humano/humano/sticker_scholar_elve_woman_02_B.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_man_06.webp",
+      "assets/avatars/humano/humano/sticker_attorney_darkelve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_wizard_human_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_highwizard_darkelve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_highwizard_elve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_knight_elve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_knight_elve_man_02.webp",
+      "assets/avatars/humano/humano/sticker_noble_darkelve_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_noble_elve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_noble_elve_man_02.webp",
+      "assets/avatars/humano/humano/sticker_priest_elve_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_ranger_elve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_resident_darkelve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_resident_darkelve_man_02.webp",
+      "assets/avatars/humano/humano/sticker_resident_darkelve_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_resident_darkelve_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_resident_darkelve_woman_03.webp",
+      "assets/avatars/humano/humano/sticker_resident_darkelve_woman_04.webp",
+      "assets/avatars/humano/humano/sticker_resident_darkelve_woman_05.webp",
+      "assets/avatars/humano/humano/sticker_resident_elve_woman_04.webp",
+      "assets/avatars/humano/humano/sticker_scholar_elve_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_scholar_elve_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_warrior_darkelve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_warrior_darkelve_man_02.webp",
+      "assets/avatars/humano/humano/sticker_warrior_darkelve_woman_01.webp",
+      "assets/avatars/humano/humano/sticker_warrior_darkelve_woman_02_A.webp",
+      "assets/avatars/humano/humano/sticker_warrior_darkelve_woman_02_B.webp",
+      "assets/avatars/humano/humano/sticker_warrior_darkelve_woman_02_C.webp",
+      "assets/avatars/humano/humano/sticker_warrior_darkelve_woman_02_D.webp",
+      "assets/avatars/humano/humano/sticker_warrior_darkelve_woman_03.webp",
+      "assets/avatars/humano/humano/sticker_warrior_elve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_warrior_elve_man_02.webp",
+      "assets/avatars/humano/humano/sticker_warrior_elve_man_03.webp",
+      "assets/avatars/humano/humano/sticker_warrior_elve_man_04.webp",
+      "assets/avatars/humano/humano/sticker_warrior_elve_man_05.webp",
+      "assets/avatars/humano/humano/sticker_warrior_elve_woman_02.webp",
+      "assets/avatars/humano/humano/sticker_wizard_darkelve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_wizard_elve_man_01.webp",
+      "assets/avatars/humano/humano/sticker_wizard_elve_man_02.webp",
+      "assets/avatars/humano/humano/sticker_wizard_elve_woman_01.webp"
     ]
   },
   {
     "nombre": "Elfo",
     "definicion": "Los elfos son artistas natos, conocidos por su pasión por todas las formas de arte y su profundo interés en la biología. Estos seres orgánicos presentan una fusión única con la naturaleza, con características como cabello hecho de ramas y hojas. Su conexión con la naturaleza se refleja en su creatividad y habilidad para transformar el entorno en expresiones artísticas vivas.",
-    "pasiva": "Tienes \"visión en la oscuridad\" y eres resistente al elemento Naturaleza.",
+    "pasiva": "Tienes \"visión en la oscuridad\" y tienes Resistencia a Natural 2.",
     "velocidad": 30,
     "tamano": "mediano",
     "subrazas": [
       {
         "nombre": "Elfo",
         "definicion": "Los elfos son artistas natos, conocidos por su pasión por todas las formas de arte y su profundo interés en la biología. Estos seres orgánicos presentan una fusión única con la naturaleza, con características como cabello hecho de ramas y hojas. Su conexión con la naturaleza se refleja en su creatividad y habilidad para transformar el entorno en expresiones artísticas vivas.",
-        "pasiva": "Tienes \"visión en la oscuridad\" y eres resistente al elemento Naturaleza.",
+        "pasiva": "Tienes \"visión en la oscuridad\" y tienes Resistencia a Natural 2.",
         "rasgos": [
           "+1 INT",
           "-1 FUE"
@@ -117,29 +191,34 @@
         "rasgos": [
           "+1 CON",
           "-1 PER"
+        ],
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "Inmune",
+            "condiciones": [
+              "Envenenamiento"
+            ]
+          }
         ]
       }
     ],
     "avatares": [
-      "assets/avatars/sticker_doctor_sylvan_woman_01.png",
-      "assets/avatars/sticker_resident_sylvan_man_01.png",
-      "assets/avatars/sticker_resident_sylvan_man_02.png",
-      "assets/avatars/sticker_resident_sylvan_man_03.png",
-      "assets/avatars/sticker_resident_sylvan_woman_01.png",
-      "assets/avatars/sticker_warrior_sylvan_man_01.png"
+      "assets/avatars/elfo/elfo/sticker_doctor_sylvan_woman_01.webp",
+      "assets/avatars/elfo/elfo/sticker_resident_sylvan_man_02.webp",
+      "assets/avatars/elfo/elfo/sticker_resident_sylvan_man_03.webp"
     ]
   },
   {
     "nombre": "Enano",
     "definicion": "Los enanos son habitantes de las montañas, donde han creado una vasta red de túneles subterráneos que conectan sus reinos. Son estoicos y, aunque pueden parecer rudos al principio, poseen un gran corazón y una lealtad inquebrantable hacia sus amigos y familia. Su habilidad para trabajar con metales y piedra es legendaria, y son conocidos por su resistencia y determinación.",
-    "pasiva": "Digieres perfectamente cualquier mineral cocinado y eres resistente al elemento Fuego.",
+    "pasiva": "Digieres perfectamente cualquier mineral cocinado y tienes Resistencia a Fuego 2.",
     "velocidad": 25,
     "tamano": "mediano",
     "subrazas": [
       {
         "nombre": "Enano",
         "definicion": "Los enanos son habitantes de las montañas, donde han creado una vasta red de túneles subterráneos que conectan sus reinos. Son estoicos y, aunque pueden parecer rudos al principio, poseen un gran corazón y una lealtad inquebrantable hacia sus amigos y familia. Su habilidad para trabajar con metales y piedra es legendaria, y son conocidos por su resistencia y determinación.",
-        "pasiva": "Digieres perfectamente cualquier mineral cocinado y eres resistente al elemento Fuego.",
+        "pasiva": "Digieres perfectamente cualquier mineral cocinado y tienes Resistencia a Fuego 2.",
         "rasgos": [
           "+1 CON",
           "-1 DES"
@@ -154,27 +233,34 @@
           "-1 DES"
         ],
         "velocidad": 30,
-        "tamano": "grande"
+        "tamano": "grande",
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "ComoTiras",
+            "que": "Voluntad",
+            "modo": "advantage"
+          }
+        ]
       }
     ],
     "avatares": [
-      "assets/avatars/sticker_resident_dwarf_man_01.png",
-      "assets/avatars/sticker_warrior_dwarf_man_01.png",
-      "assets/avatars/sticker_warrior_dwarf_man_02.png",
-      "assets/avatars/sticker_wizard_dwarf_man_01.png"
+      "assets/avatars/enano/enano/sticker_resident_dwarf_man_01.webp",
+      "assets/avatars/enano/enano/sticker_warrior_dwarf_man_01.webp",
+      "assets/avatars/enano/enano/sticker_warrior_dwarf_man_02.webp",
+      "assets/avatars/enano/enano/sticker_wizard_dwarf_man_01.webp"
     ]
   },
   {
     "nombre": "Aasimar",
     "definicion": "Los Aasimar son seres celestiales, descendientes de ángeles o entidades divinas. Irradian una presencia majestuosa y poseen un fuerte sentido del deber y la justicia. A menudo son vistos como protectores y líderes naturales, utilizando sus habilidades para iluminar el camino en tiempos de oscuridad.",
-    "pasiva": "Puedes resplandecer en la oscuridad y dar luz a una sala pequeña y eres resistente al elemento Luz.",
+    "pasiva": "Puedes resplandecer en la oscuridad y dar luz a una sala pequeña y tienes Resistencia a Luz 2.",
     "velocidad": 30,
     "tamano": "mediano",
     "subrazas": [
       {
         "nombre": "Aasimar",
         "definicion": "Los Aasimar son seres celestiales, descendientes de ángeles o entidades divinas. Irradian una presencia majestuosa y poseen un fuerte sentido del deber y la justicia. A menudo son vistos como protectores y líderes naturales, utilizando sus habilidades para iluminar el camino en tiempos de oscuridad.",
-        "pasiva": "Puedes resplandecer en la oscuridad y dar luz a una sala pequeña y eres resistente al elemento Luz.",
+        "pasiva": "Puedes resplandecer en la oscuridad y dar luz a una sala pequeña y tienes Resistencia a Luz 2.",
         "rasgos": [
           "+1 CAR",
           "-1 PER"
@@ -183,7 +269,7 @@
       {
         "nombre": "Tiefling",
         "definicion": "Despreciados y temidos, estos incomprendidos seres alados viajan con sus barcos voladores de país en país buscando un lugar al que poder llamar hogar.",
-        "pasiva": "Puedes gastar 🟢 para planear con tus alas, reduciendo el daño por caída en 1 y eres resistente al elemento Fuego.",
+        "pasiva": "Puedes gastar 🟢 para planear con tus alas, reduciendo el daño por caída en 1 y tienes Resistencia a Fuego 2.",
         "rasgos": [
           "+1 INT",
           "-1 FUE"
@@ -191,7 +277,10 @@
       }
     ],
     "avatares": [
-      "assets/avatars/sticker_deity_man_03.png"
+      "assets/avatars/aasimar/aasimar/sticker_resident_elve_man_01.webp",
+      "assets/avatars/aasimar/aasimar/sticker_resident_elve_man_03.webp",
+      "assets/avatars/aasimar/aasimar/sticker_resident_elve_woman_03.webp",
+      "assets/avatars/aasimar/aasimar/sticker_warrior_elve_woman_01.webp"
     ]
   },
   {
@@ -200,6 +289,11 @@
     "pasiva": "La primera vez al día que tu salud llege a 0, recuperas ❤️ instantáneamente y al final de tu turno sufres 1 de daño.",
     "velocidad": 35,
     "tamano": "grande",
+    "efectosDeLaPasiva": [
+      {
+        "tipo": "VuelvesDeCaer"
+      }
+    ],
     "subrazas": [
       {
         "nombre": "Orco",
@@ -208,6 +302,11 @@
         "rasgos": [
           "+1 FUE",
           "-1 INT"
+        ],
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "VuelvesDeCaer"
+          }
         ]
       },
       {
@@ -223,19 +322,12 @@
       }
     ],
     "avatares": [
-      "assets/avatars/sticker_marine_orc_man_01.png",
-      "assets/avatars/sticker_resident_orc_woman_01.png",
-      "assets/avatars/sticker_warrior_orc_man_01.png",
-      "assets/avatars/sticker_warrior_orc_man_02.png",
-      "assets/avatars/sticker_warrior_orc_man_03.png",
-      "assets/avatars/sticker_warrior_orc_woman_01.png",
-      "assets/avatars/sticker_resident_goblin_man_01.png",
-      "assets/avatars/sticker_resident_goblin_woman_01.png",
-      "assets/avatars/sticker_warrior_goblin_woman_01.png",
-      "assets/avatars/sticker_wizard_goblin_woman_01.png",
-      "assets/avatars/sticker_wizard_goblin_woman_02.png",
-      "assets/avatars/sticker_wizard_goblin_woman_03.png",
-      "assets/avatars/sticker_wizard_goblin_woman_04.png"
+      "assets/avatars/orco/orco/sticker_marine_orc_man_01.webp",
+      "assets/avatars/orco/orco/sticker_resident_orc_woman_01.webp",
+      "assets/avatars/orco/orco/sticker_warrior_orc_man_01.webp",
+      "assets/avatars/orco/orco/sticker_warrior_orc_man_02.webp",
+      "assets/avatars/orco/orco/sticker_warrior_orc_man_03.webp",
+      "assets/avatars/orco/orco/sticker_warrior_orc_woman_01.webp"
     ]
   },
   {
@@ -265,12 +357,15 @@
       }
     ],
     "avatares": [
-      "assets/avatars/sticker_circus_halfelin_woman_01.png",
-      "assets/avatars/sticker_resident_halfelin_woman_01.png",
-      "assets/avatars/sticker_wizard_halfelin_man_01.png",
-      "assets/avatars/sticker_wizard_halfelin_woman_01.png",
-      "assets/avatars/sticker_ranger_elve_woman_01.png",
-      "assets/avatars/sticker_resident_elve_man_02.png"
+      "assets/avatars/mediano/mediano/sticker_circus_halfelin_woman_01.webp",
+      "assets/avatars/mediano/mediano/sticker_resident_halfelin_woman_01.webp",
+      "assets/avatars/mediano/mediano/sticker_wizard_halfelin_man_01.webp",
+      "assets/avatars/mediano/mediano/sticker_wizard_halfelin_woman_01.webp",
+      "assets/avatars/mediano/mediano/sticker_ranger_elve_woman_01.webp",
+      "assets/avatars/mediano/mediano/sticker_resident_elve_man_02.webp",
+      "assets/avatars/mediano/mediano/sticker_wizard_elve_woman_03.webp",
+      "assets/avatars/mediano/mediano/sticker_priest_elve_man_01.webp",
+      "assets/avatars/mediano/mediano/sticker_ranger_elve_man_02.webp"
     ]
   },
   {
@@ -279,6 +374,14 @@
     "pasiva": "El color de tu piel se adapta al entorno y eres resistente a \"Envenenar\".",
     "velocidad": 30,
     "tamano": "mediano",
+    "efectosDeLaPasiva": [
+      {
+        "tipo": "VentajaEnSalvacion",
+        "contra": [
+          "Envenenamiento"
+        ]
+      }
+    ],
     "subrazas": [
       {
         "nombre": "Lagarliz",
@@ -287,6 +390,14 @@
         "rasgos": [
           "+1 PER",
           "-1 FUE"
+        ],
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "VentajaEnSalvacion",
+            "contra": [
+              "Envenenamiento"
+            ]
+          }
         ]
       },
       {
@@ -297,12 +408,67 @@
           "+1 FUE",
           "-1 DES"
         ],
-        "tamano": "grande"
+        "tamano": "grande",
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "SeUsa",
+            "acciones": 1,
+            "unaVezAlDia": true,
+            "hace": [
+              {
+                "tipo": "Alcance",
+                "pies": 15,
+                "forma": "cono"
+              },
+              {
+                "tipo": "Eleccion",
+                "pregunta": "Aliento elemental",
+                "opciones": [
+                  {
+                    "etiqueta": "Fuego",
+                    "hace": [
+                      {
+                        "tipo": "Damage",
+                        "amount": 1,
+                        "die": 6,
+                        "element": "fuego",
+                        "autoHit": true
+                      }
+                    ]
+                  },
+                  {
+                    "etiqueta": "Agua",
+                    "hace": [
+                      {
+                        "tipo": "Damage",
+                        "amount": 1,
+                        "die": 6,
+                        "element": "agua",
+                        "autoHit": true
+                      }
+                    ]
+                  },
+                  {
+                    "etiqueta": "Rayo",
+                    "hace": [
+                      {
+                        "tipo": "Damage",
+                        "amount": 1,
+                        "die": 6,
+                        "element": "rayo",
+                        "autoHit": true
+                      }
+                    ]
+                  }
+                ],
+                "fija": true
+              }
+            ]
+          }
+        ]
       }
     ],
-    "avatares": [
-      "assets/avatars/sticker_deity_man_01.png"
-    ]
+    "avatares": []
   },
   {
     "nombre": "Bestani",
@@ -330,14 +496,7 @@
         ]
       }
     ],
-    "avatares": [
-      "assets/avatars/sticker_circus_avian_woman_01.png",
-      "assets/avatars/sticker_resident_avian_man_01.png",
-      "assets/avatars/sticker_resident_avian_woman_01.png",
-      "assets/avatars/sticker_warrior_avian_man_01_A.png",
-      "assets/avatars/sticker_warrior_avian_man_01_B.png",
-      "assets/avatars/sticker_wizard_avian_man_01.png"
-    ]
+    "avatares": []
   },
   {
     "nombre": "Omnimek",
@@ -363,10 +522,19 @@
           "+1 CAR",
           "-1 CON"
         ],
-        "tamano": "grande"
+        "tamano": "grande",
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "TopeDeVidaPorGolpe",
+            "corazones": 2
+          }
+        ]
       }
     ],
-    "avatares": []
+    "avatares": [
+      "assets/avatars/omnimek/omnimek/sticker_noble_unknow_man_01.webp",
+      "assets/avatars/omnimek/omnimek/sticker_unknow_elve_man_01.webp"
+    ]
   },
   {
     "nombre": "Lazuri",
@@ -378,7 +546,7 @@
       {
         "nombre": "Lazuri",
         "definicion": "Los Lazuri son una raza anfibia de cuerpos esbeltos y ojos que brillan como la luna sobre el agua. Maestros de la percepción y la adaptación, habitan en ciudades semi-sumergidas de coral y piedra, guiados por un profundo vínculo espiritual con las corrientes oceánicas. Su agudeza para ver y escuchar más allá de lo evidente contrasta con su frágil constitución.",
-        "pasiva": "Puedes aguantar la respiración 1 hora y moverte a tu velocidad máxima sin penalización en medios acuáticos. Además, eres resistente al elemento Agua",
+        "pasiva": "Puedes aguantar la respiración 1 hora y moverte a tu velocidad máxima sin penalización en medios acuáticos. Además, tienes Resistencia a Agua 2",
         "rasgos": [
           "+1 PER",
           "-1 CON"
@@ -396,17 +564,16 @@
       }
     ],
     "avatares": [
-      "assets/avatars/sticker_resident_ondin_man_01.png",
-      "assets/avatars/sticker_resident_ondin_man_02.png",
-      "assets/avatars/sticker_resident_ondin_woman_01.png",
-      "assets/avatars/sticker_warrior_ondin_man_01.png",
-      "assets/avatars/sticker_warrior_ondin_man_02.png",
-      "assets/avatars/sticker_warrior_ondin_woman_01_A.png",
-      "assets/avatars/sticker_warrior_ondin_woman_01_B.png",
-      "assets/avatars/sticker_warrior_ondin_woman_01_C.png",
-      "assets/avatars/sticker_warrior_ondin_woman_02.png",
-      "assets/avatars/sticker_jobless_ondin_woman_01.png",
-      "assets/avatars/sticker_demon_human_woman_01.png"
+      "assets/avatars/lazuri/lazuri/sticker_resident_ondin_man_01.webp",
+      "assets/avatars/lazuri/lazuri/sticker_resident_ondin_man_02.webp",
+      "assets/avatars/lazuri/lazuri/sticker_resident_ondin_woman_01.webp",
+      "assets/avatars/lazuri/lazuri/sticker_warrior_ondin_man_01.webp",
+      "assets/avatars/lazuri/lazuri/sticker_warrior_ondin_man_02.webp",
+      "assets/avatars/lazuri/lazuri/sticker_warrior_ondin_woman_01_A.webp",
+      "assets/avatars/lazuri/lazuri/sticker_warrior_ondin_woman_01_B.webp",
+      "assets/avatars/lazuri/lazuri/sticker_warrior_ondin_woman_01_C.webp",
+      "assets/avatars/lazuri/lazuri/sticker_warrior_ondin_woman_02.webp",
+      "assets/avatars/lazuri/lazuri/sticker_jobless_ondin_woman_01.webp"
     ]
   },
   {
@@ -415,6 +582,11 @@
     "pasiva": "Tu último ❤️ debe ser perdido individualmente.",
     "velocidad": 25,
     "tamano": "pequeño",
+    "efectosDeLaPasiva": [
+      {
+        "tipo": "ProtegeTuUltimoCorazon"
+      }
+    ],
     "subrazas": [
       {
         "nombre": "Myridian",
@@ -423,6 +595,11 @@
         "rasgos": [
           "+1 CON",
           "-1 CAR"
+        ],
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "ProtegeTuUltimoCorazon"
+          }
         ]
       },
       {
@@ -436,9 +613,47 @@
       }
     ],
     "avatares": [
-      "assets/avatars/avatar_wizard_sylvan_boy_01_A.png",
-      "assets/avatars/avatar_wizard_sylvan_boy_01_B.png",
-      "assets/avatars/avatar_wizard_sylvan_boy_01_C.png"
+      "assets/avatars/myridian/myridian/sticker_wizard_sylvan_boy_01_A.webp",
+      "assets/avatars/myridian/myridian/sticker_wizard_sylvan_boy_01_B.webp",
+      "assets/avatars/myridian/myridian/sticker_wizard_sylvan_boy_01_C.webp",
+      "assets/avatars/myridian/myridian/sticker_warrior_sylvan_man_02.webp"
+    ]
+  },
+  {
+    "nombre": "Sylthar",
+    "definicion": "Seres simbióticos formados por una sustancia semilíquida capaz de adoptar múltiples formas. Su cuerpo translúcido pulsa con tonos iridiscentes que reflejan su estado emocional, y su voz suena como el eco del agua sobre el cristal.\n\nAunque son plenamente conscientes, muchos Sylthar prefieren vivir en unión con otros seres, fusionando temporalmente sus cuerpos y compartiendo sensaciones, pensamientos e incluso heridas. Su sociedad se basa en la cooperación, y valoran la armonía por encima de la individualidad.\n\nPara ellos, la identidad es fluida: nadie es completamente uno mismo mientras exista la posibilidad de mezclarse con otro.",
+    "pasiva": "Puedes fundirte con un aliado o enemigo durante un turno, compartiendo su posición y la mitad de su daño recibido.",
+    "velocidad": 30,
+    "tamano": "pequeño",
+    "subrazas": [
+      {
+        "nombre": "Sylthar",
+        "definicion": "Seres simbióticos formados por una sustancia semilíquida capaz de adoptar múltiples formas. Su cuerpo translúcido pulsa con tonos iridiscentes que reflejan su estado emocional, y su voz suena como el eco del agua sobre el cristal.\n\nAunque son plenamente conscientes, muchos Sylthar prefieren vivir en unión con otros seres, fusionando temporalmente sus cuerpos y compartiendo sensaciones, pensamientos e incluso heridas. Su sociedad se basa en la cooperación, y valoran la armonía por encima de la individualidad.\n\nPara ellos, la identidad es fluida: nadie es completamente uno mismo mientras exista la posibilidad de mezclarse con otro.",
+        "pasiva": "Puedes fundirte con un aliado o enemigo durante un turno, compartiendo su posición y la mitad de su daño recibido.",
+        "rasgos": [
+          "+1 DES",
+          "-1 PER"
+        ]
+      },
+      {
+        "nombre": "Minerinos",
+        "definicion": "En su mayoría se componen de algún tipo de roca o cristal con el que terminan formando un cuerpo funcional y peligroso. Estos seres se han adaptado para vivir en las condiciones más extremas y son capaces de cambiar según sus necesidades si se les da el suficiente tiempo.",
+        "pasiva": "Tienes ventaja en las tiradas de salvación de Fortaleza.",
+        "rasgos": [
+          "+1 PER",
+          "-1 DES"
+        ],
+        "efectosDeLaPasiva": [
+          {
+            "tipo": "ComoTiras",
+            "que": "Fortaleza",
+            "modo": "advantage"
+          }
+        ]
+      }
+    ],
+    "avatares": [
+      "assets/avatars/sylthar/sylthar/sticker_highwizard_stellar_woman_01.webp"
     ]
   }
 ]

@@ -413,7 +413,7 @@
     "pesada": {
       "nombre": "Pesada",
       "corto": "Pesada",
-      "descripcion": "Realizas la tirada de acierto con desventaja.",
+      "descripcion": "No sumas modificadores positivos a la tirada de acierto.",
       "color": "#4E342E"
     },
     "encadenante": {
@@ -439,6 +439,72 @@
       "corto": "Colosal",
       "descripcion": "No se pueden realizar críticos con este arma.",
       "color": "#C62828"
+    },
+    "incisiva": {
+      "nombre": "Incisiva",
+      "corto": "Incisiva",
+      "descripcion": "Si haces daño máximo, repites el ataque contra el mismo objetivo.",
+      "color": "#00897B"
+    },
+    "purificadora": {
+      "nombre": "Purificadora",
+      "corto": "Purificadora",
+      "descripcion": "Si haces daño máximo, te quitas una condición negativa aleatoria.",
+      "color": "#42A5F5"
+    },
+    "ladrona": {
+      "nombre": "Ladrona",
+      "corto": "Ladrona",
+      "descripcion": "Si haces daño máximo, le robas 1 ⚡/💧 al objetivo.",
+      "color": "#7E57C2"
+    },
+    "amplia": {
+      "nombre": "Amplia",
+      "corto": "Amplia",
+      "descripcion": "Si haces daño máximo, haces 1d6 de daño a los enemigos adyacentes al objetivo.",
+      "color": "#8D6E63"
+    },
+    "perforante": {
+      "nombre": "Perforante",
+      "corto": "Perforante",
+      "descripcion": "Si haces daño máximo, haces 1 de daño más al 🛡️.",
+      "color": "#546E7A"
+    },
+    "debilitante": {
+      "nombre": "Debilitante",
+      "corto": "Debilitante",
+      "descripcion": "Si haces daño máximo, provocas \"Frágil\" al objetivo.",
+      "color": "#6D4C41"
+    },
+    "motivante": {
+      "nombre": "Motivante",
+      "corto": "Motivante",
+      "descripcion": "Si haces daño máximo, un aliado a 10 pies gana 1 🛡️.",
+      "color": "#D81B60"
+    },
+    "sangrante": {
+      "nombre": "Sangrante",
+      "corto": "Sangrante",
+      "descripcion": "Si haces daño máximo, provocas \"Hemorragia 2\" al objetivo.",
+      "color": "#B71C1C"
+    },
+    "defensora": {
+      "nombre": "Defensora",
+      "corto": "Defensora",
+      "descripcion": "Mientras la lleves, tu DA sube en 1.",
+      "color": "#1565C0"
+    },
+    "resguardante": {
+      "nombre": "Resguardante",
+      "corto": "Resguardante",
+      "descripcion": "Mientras la lleves, sumas 1 a tus salvaciones.",
+      "color": "#2E7D32"
+    },
+    "alentadora": {
+      "nombre": "Alentadora",
+      "corto": "Alentadora",
+      "descripcion": "Si haces daño máximo, te otorgas \"Inspirado 1\" a ti y a tus aliados a 5 pies.",
+      "color": "#43A047"
     }
   }
 }

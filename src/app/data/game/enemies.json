@@ -25,7 +25,11 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee"
+        ]
       }
     ],
     "pasivas": [
@@ -33,7 +37,7 @@
         "nombre": "Ligereza",
         "descripcion": "Tu movimiento aumenta en 5 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -46,7 +50,7 @@
     },
     "pv": 1,
     "escudo": 0,
-    "image": "assets/enemies/goblin/goblin_1.png",
+    "image": "assets/enemies/goblin/goblin_1.webp",
     "soloPremium": true,
     "facciones": [
       "Caos"
@@ -78,7 +82,11 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee"
+        ]
       }
     ],
     "pasivas": [
@@ -86,7 +94,7 @@
         "nombre": "Visión Nocturna",
         "descripcion": "Puedes ver en la oscuridad como si fuera luz tenue.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -95,11 +103,13 @@
       "dado": 4,
       "ataques": 1,
       "modificador": "Destreza",
-      "nivel": 1
+      "nivel": 1,
+      "elemento": "oscuridad"
     },
     "pv": 1,
     "escudo": 0,
-    "image": "assets/enemies/bat_vampiric/bat_1.png",
+    "image": "assets/enemies/bat_vampiric/bat_1.webp",
+    "velocidad": 35,
     "soloPremium": true,
     "facciones": [
       "Naturaleza"
@@ -126,12 +136,17 @@
       {
         "nombre": "Defensa",
         "descripcion": "Ganas 🛡️.",
-        "tipo": "Disruptor",
-        "coste": "⚡, 🟢",
+        "tipo": "Apoyo",
+        "coste": "⚡, 🔶",
         "nivel": 1,
-        "actionCost": 1,
-        "reactionCost": 0,
-        "restriction": "none"
+        "actionCost": 0,
+        "reactionCost": 1,
+        "restriction": "none",
+        "properties": [
+          "reaction",
+          "shield",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
@@ -139,7 +154,7 @@
         "nombre": "Sangre Fría",
         "descripcion": "Eres inmune al estado \"Miedo\".",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -148,11 +163,12 @@
       "dado": 4,
       "ataques": 1,
       "modificador": "Inteligencia",
-      "nivel": 1
+      "nivel": 1,
+      "elemento": "rayo"
     },
     "pv": 1,
     "escudo": 0,
-    "image": "assets/enemies/initiate/initiate_1.png",
+    "image": "assets/enemies/initiate/initiate_1.webp",
     "soloPremium": false,
     "facciones": [
       "Caos"
@@ -184,7 +200,11 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee"
+        ]
       }
     ],
     "pasivas": [
@@ -192,7 +212,7 @@
         "nombre": "Reflejos Rápidos",
         "descripcion": "Tienes ventaja en las tiradas de iniciativa.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -205,7 +225,7 @@
     },
     "pv": 1,
     "escudo": 0,
-    "image": "assets/enemies/rioter/rioter_1.png",
+    "image": "assets/enemies/rioter/rioter_1.webp",
     "soloPremium": false,
     "facciones": [
       "Caos"
@@ -230,22 +250,26 @@
     },
     "habilidades": [
       {
-        "nombre": "Esquiva",
-        "descripcion": "Obtienes ventaja en tu próxima tirada de defensa.",
-        "tipo": "Disruptor",
+        "nombre": "Finta",
+        "descripcion": "Aplicas desventaja al próximo que te ataque.",
+        "tipo": "Apoyo",
         "coste": "⚡, 🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Olfato Agudo",
+        "nombre": "Sentidos Agudos",
         "descripcion": "Tienes ventaja para detectar criaturas ocultas o invisibles.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -258,8 +282,9 @@
     },
     "pv": 1,
     "escudo": 0,
-    "image": "assets/enemies/giant_rat/giant_rat_1.png",
-    "soloPremium": true,
+    "image": "assets/enemies/giant_rat/giant_rat_1.webp",
+    "velocidad": 35,
+    "soloPremium": false,
     "facciones": [
       "Naturaleza"
     ]
@@ -285,12 +310,17 @@
       {
         "nombre": "Defensa",
         "descripcion": "Ganas 🛡️.",
-        "tipo": "Disruptor",
-        "coste": "⚡, 🟢",
+        "tipo": "Apoyo",
+        "coste": "⚡, 🔶",
         "nivel": 1,
-        "actionCost": 1,
-        "reactionCost": 0,
-        "restriction": "none"
+        "actionCost": 0,
+        "reactionCost": 1,
+        "restriction": "none",
+        "properties": [
+          "reaction",
+          "shield",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [],
@@ -334,7 +364,13 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ]
       }
     ],
     "pasivas": [
@@ -342,7 +378,7 @@
         "nombre": "Olfato Agudo",
         "descripcion": "Tienes ventaja en pruebas de percepción basadas en olfato.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -356,6 +392,7 @@
     "pv": 1,
     "escudo": 0,
     "image": null,
+    "velocidad": 40,
     "soloPremium": false,
     "facciones": []
   },
@@ -380,12 +417,16 @@
       {
         "nombre": "Ataque preciso",
         "descripcion": "Realizas un ataque con ventaja.",
-        "tipo": "tirador",
-        "coste": "⚡⚡⚡, 🟢",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "ranged"
+        ]
       }
     ],
     "pasivas": [
@@ -393,7 +434,7 @@
         "nombre": "Experiencia Silvana",
         "descripcion": "Tienes ventaja en pruebas de sigilo en terreno natural.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -436,7 +477,12 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control"
+        ]
       }
     ],
     "pasivas": [
@@ -444,13 +490,13 @@
         "nombre": "Sangre Fría",
         "descripcion": "Eres inmune al estado \"Miedo\".",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Resistencia Natural",
         "descripcion": "Tienes ventaja en las tiradas contra \"Envenenamiento\".",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -459,11 +505,13 @@
       "dado": 6,
       "ataques": 1,
       "modificador": "Destreza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "oscuridad"
     },
     "pv": 3,
     "escudo": 1,
-    "image": "assets/enemies/skeleton/skeleton_1.png",
+    "image": "assets/enemies/skeleton/skeleton_1.webp",
+    "velocidad": 25,
     "soloPremium": true,
     "facciones": [
       "Caos"
@@ -495,21 +543,30 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "damage",
+          "damageDie6"
+        ],
+        "armamento": [
+          "natural"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Olfato Agudo",
+        "nombre": "Sentidos Agudos",
         "descripcion": "Tienes ventaja para detectar criaturas ocultas o invisibles.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Ligereza",
         "descripcion": "Tu movimiento aumenta en 5 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -522,8 +579,9 @@
     },
     "pv": 2,
     "escudo": 1,
-    "image": "assets/enemies/wolf/wolf_1.png",
-    "soloPremium": true,
+    "image": "assets/enemies/wolf/wolf_1.webp",
+    "velocidad": 40,
+    "soloPremium": false,
     "facciones": [
       "Naturaleza"
     ]
@@ -554,17 +612,32 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ]
       },
       {
         "nombre": "Rugido Salvaje",
-        "descripcion": "Haces que todos los enemigos a 10 pies hagan una tirada de Salvación de Voluntad o reciban \"Miedo 2\".",
+        "descripcion": "Haces que todos los enemigos a 10 pies hagan una tirada de Salvación de Voluntad (CD 10 + tu Carisma) o reciban \"Miedo 2\".",
         "tipo": "Luchador",
         "coste": "⚡, 🟢🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "control",
+          "targetArea"
+        ]
       }
     ],
     "pasivas": [
@@ -572,7 +645,7 @@
         "nombre": "Pelaje Grueso",
         "descripcion": "Tienes ventaja en las tiradas de Salvación de Agilidad.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -615,17 +688,26 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee"
+        ]
       },
       {
         "nombre": "Defensa",
         "descripcion": "Ganas 🛡️.",
-        "tipo": "Disruptor",
-        "coste": "⚡, 🟢",
+        "tipo": "Apoyo",
+        "coste": "⚡, 🔶",
         "nivel": 1,
-        "actionCost": 1,
-        "reactionCost": 0,
-        "restriction": "none"
+        "actionCost": 0,
+        "reactionCost": 1,
+        "restriction": "none",
+        "properties": [
+          "reaction",
+          "shield",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
@@ -633,13 +715,13 @@
         "nombre": "Reflejos Rápidos",
         "descripcion": "Tienes ventaja en las tiradas de iniciativa.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Piel Gruesa",
-        "descripcion": "Reduces el daño recibido en 1.",
+        "descripcion": "Reduces el daño recibido en 1 hasta un mínimo de 1.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -652,8 +734,8 @@
     },
     "pv": 3,
     "escudo": 1,
-    "image": "assets/enemies/bandit/bandit_1.png",
-    "soloPremium": true,
+    "image": "assets/enemies/bandit/bandit_1.webp",
+    "soloPremium": false,
     "facciones": [
       "Caos"
     ]
@@ -684,7 +766,14 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "fullAttack",
+          "ranged"
+        ],
+        "armamento": [
+          "distancia"
+        ]
       }
     ],
     "pasivas": [
@@ -692,13 +781,13 @@
         "nombre": "Reflejos Rápidos",
         "descripcion": "Tienes ventaja en las tiradas de iniciativa.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Visión Nocturna",
         "descripcion": "Puedes ver en la oscuridad como si fuera luz tenue.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -711,7 +800,7 @@
     },
     "pv": 2,
     "escudo": 1,
-    "image": "assets/enemies/hunter/hunter_1.png",
+    "image": "assets/enemies/hunter/hunter_1.webp",
     "soloPremium": true,
     "facciones": []
   },
@@ -741,21 +830,27 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "displacement",
+          "control"
+        ]
       }
     ],
     "pasivas": [
       {
         "nombre": "Piel Gruesa",
-        "descripcion": "Reduces el daño recibido en 1.",
+        "descripcion": "Reduces el daño recibido en 1 hasta un mínimo de 1.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Sangre Fría",
         "descripcion": "Eres inmune al estado \"Miedo\".",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -768,7 +863,7 @@
     },
     "pv": 4,
     "escudo": 2,
-    "image": "assets/enemies/renegade_soldier/renegade_soldier_1.png",
+    "image": "assets/enemies/renegade_soldier/renegade_soldier_1.webp",
     "soloPremium": true,
     "facciones": [
       "Orden",
@@ -801,7 +896,12 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control"
+        ]
       }
     ],
     "pasivas": [
@@ -809,13 +909,13 @@
         "nombre": "Resistencia Natural",
         "descripcion": "Tienes ventaja en las tiradas contra \"Envenenamiento\".",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Piel Gruesa",
-        "descripcion": "Reduces el daño recibido en 1.",
+        "descripcion": "Reduces el daño recibido en 1 hasta un mínimo de 1.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -824,11 +924,13 @@
       "dado": 4,
       "ataques": 2,
       "modificador": "Fuerza",
-      "nivel": 1
+      "nivel": 1,
+      "elemento": "oscuridad"
     },
     "pv": 5,
     "escudo": 1,
-    "image": "assets/enemies/zombie/zombie_1.png",
+    "image": "assets/enemies/zombie/zombie_1.webp",
+    "velocidad": 20,
     "soloPremium": true,
     "facciones": [
       "Caos"
@@ -853,14 +955,19 @@
     },
     "habilidades": [
       {
-        "nombre": "Amenaza",
+        "nombre": "Provocar",
         "descripcion": "Infliges \"Provocado\" al objetivo a 10 pies o menos de ti.",
         "tipo": "Disruptor",
         "coste": "⚡, 🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "control",
+          "targetEnemy",
+          "range10"
+        ]
       }
     ],
     "pasivas": [
@@ -868,13 +975,13 @@
         "nombre": "Visión Nocturna",
         "descripcion": "Puedes ver en la oscuridad como si fuera luz tenue.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Ligereza",
         "descripcion": "Tu movimiento aumenta en 5 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -887,7 +994,7 @@
     },
     "pv": 3,
     "escudo": 1,
-    "image": "assets/enemies/kobold/kobold_1.png",
+    "image": "assets/enemies/kobold/kobold_1.webp",
     "soloPremium": false,
     "facciones": [
       "Naturaleza"
@@ -913,13 +1020,18 @@
     "habilidades": [
       {
         "nombre": "Aullido Coordinado",
-        "descripcion": "Tú y tus aliados cercanos obtenéis +1 a las tiradas de ataque hasta tu siguiente turno.",
-        "tipo": "Disruptor",
+        "descripcion": "Tú y tus aliados cercanos obtenéis +1 al ataque hasta tu siguiente turno.",
+        "tipo": "Apoyo",
         "coste": "⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetAlly",
+          "area"
+        ]
       }
     ],
     "pasivas": [
@@ -927,13 +1039,13 @@
         "nombre": "Resistencia Natural",
         "descripcion": "Tienes ventaja en las tiradas contra \"Envenenamiento\".",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Sangre Fría",
         "descripcion": "Eres inmune al estado \"Miedo\".",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -942,11 +1054,12 @@
       "dado": 4,
       "ataques": 1,
       "modificador": "Inteligencia",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "natural"
     },
     "pv": 2,
     "escudo": 1,
-    "image": "assets/enemies/shaman/shaman_1.png",
+    "image": "assets/enemies/shaman/shaman_1.webp",
     "soloPremium": true,
     "facciones": [
       "Naturaleza"
@@ -973,12 +1086,21 @@
       {
         "nombre": "Bloqueo con Escudo",
         "descripcion": "Usas tu escudo para bloquear. Ganas +2 DA hasta tu próximo turno.",
-        "tipo": "Disruptor",
+        "tipo": "Apoyo",
         "coste": "💧, 🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetSelf"
+        ],
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
       },
       {
         "nombre": "Golpe de Escudo",
@@ -988,7 +1110,18 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "displacement",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
       }
     ],
     "pasivas": [
@@ -996,13 +1129,18 @@
         "nombre": "Entrenamiento Militar",
         "descripcion": "Tienes ventaja en salvaciones contra miedo.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Formación de Escudo",
         "descripcion": "Cuando estás junto a un aliado, ambos ganan +1 DA.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
       }
     ],
     "arma": {
@@ -1040,12 +1178,17 @@
       {
         "nombre": "Marcar",
         "descripcion": "Puedes marcar a un enemigo para obtener ventaja en tu próximo ataque contra él tu y tu lobo.",
-        "tipo": "Explorador",
+        "tipo": "Apoyo",
         "coste": "⚡, 🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mark",
+          "buff",
+          "targetEnemy"
+        ]
       },
       {
         "nombre": "Trampa",
@@ -1055,21 +1198,27 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "control"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Sigilo en Bosque",
+        "nombre": "Experiencia Silvana",
         "descripcion": "Tienes ventaja en pruebas de sigilo en terreno natural.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Ataque Coordinado",
         "descripcion": "Tus ataques a distancia tienen +1 al daño si tu lobo ataca al mismo objetivo.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "armamento": [
+          "distancia"
+        ]
       }
     ],
     "arma": {
@@ -1107,22 +1256,34 @@
       {
         "nombre": "Fragmentación",
         "descripcion": "Destruyes un aliado para provocar 1d6 de daño alrededor del objetivo a todos los enemigos a 10 pies.",
-        "tipo": "disruptor",
+        "tipo": "Disruptor",
         "coste": "💧, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "damage",
+          "damageDie6",
+          "targetArea"
+        ]
       },
       {
         "nombre": "Maldición ralentizante",
         "descripcion": "Ataca a un aliado para provocar ralentizado a todos los enemigos a 10 pies del objetivo.",
-        "tipo": "disruptor",
+        "tipo": "Disruptor",
         "coste": "💧, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "control"
+        ]
       }
     ],
     "pasivas": [
@@ -1130,7 +1291,7 @@
         "nombre": "Fervor",
         "descripcion": "Tienes ventaja en pruebas de resistencia contra efectos de control mental.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -1139,7 +1300,8 @@
       "dado": 6,
       "ataques": 1,
       "modificador": "Destreza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "oscuridad"
     },
     "pv": 3,
     "escudo": 2,
@@ -1167,37 +1329,49 @@
     "habilidades": [
       {
         "nombre": "Ataque poderoso",
-        "descripcion": "Realizas un ataque que provoca \"tumbado\" si realiza daño.",
-        "tipo": "luchador",
+        "descripcion": "Realizas un ataque que provoca \"Derribado\" si realiza daño.",
+        "tipo": "Luchador",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ]
       },
       {
         "nombre": "Emboscada",
         "descripcion": "Si atacas a un enemigo que no te ha atacado, infliges 1d8 de daño extra.",
-        "tipo": "luchador",
+        "tipo": "Luchador",
         "coste": "⚡, 🟢🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "damage",
+          "damageDie8"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Disciplina salvaje",
+        "nombre": "Fervor",
         "descripcion": "Tienes ventaja en pruebas de resistencia contra efectos de control mental.",
-        "nivel": 1,
-        "tipo": "Luchador"
+        "nivel": 2,
+        "tipo": "Apoyo"
       },
       {
-        "nombre": "Reflejos rápidos",
+        "nombre": "Reflejos Rápidos",
         "descripcion": "Tienes ventaja en las tiradas de iniciativa.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -1240,7 +1414,14 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "damage",
+          "damageDie8",
+          "targetArea"
+        ]
       },
       {
         "nombre": "Poción de Transmutación",
@@ -1250,7 +1431,11 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "debuff",
+          "targetEnemy"
+        ]
       }
     ],
     "pasivas": [
@@ -1258,7 +1443,7 @@
         "nombre": "Fervor",
         "descripcion": "Tienes ventaja en pruebas de resistencia contra efectos de control mental.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -1267,7 +1452,8 @@
       "dado": 4,
       "ataques": 1,
       "modificador": "Destreza",
-      "nivel": 1
+      "nivel": 1,
+      "elemento": "natural"
     },
     "pv": 4,
     "escudo": 1,
@@ -1301,7 +1487,13 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "displacement",
+          "control"
+        ]
       },
       {
         "nombre": "Golpe Rápido",
@@ -1311,7 +1503,11 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee"
+        ]
       }
     ],
     "pasivas": [
@@ -1323,9 +1519,9 @@
       },
       {
         "nombre": "Piel Gruesa",
-        "descripcion": "Reduces el daño recibido en 1.",
+        "descripcion": "Reduces el daño recibido en 1 hasta un mínimo de 1.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -1338,7 +1534,7 @@
     },
     "pv": 7,
     "escudo": 2,
-    "image": "assets/enemies/orc/orc_1.png",
+    "image": "assets/enemies/orc/orc_1.webp",
     "soloPremium": true,
     "facciones": [
       "Naturaleza"
@@ -1370,7 +1566,15 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerTurn",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control"
+        ],
+        "armamento": [
+          "natural"
+        ]
       }
     ],
     "pasivas": [
@@ -1378,7 +1582,7 @@
         "nombre": "Visión Nocturna",
         "descripcion": "Puedes ver en la oscuridad como si fuera luz tenue.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Contraataque",
@@ -1393,11 +1597,13 @@
       "dado": 6,
       "ataques": 2,
       "modificador": "Destreza",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "natural"
     },
     "pv": 6,
     "escudo": 2,
-    "image": "assets/enemies/giant_spider/giant_spider_1.png",
+    "image": "assets/enemies/giant_spider/giant_spider_1.webp",
+    "velocidad": 35,
     "soloPremium": false,
     "facciones": [
       "Naturaleza"
@@ -1429,17 +1635,27 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control"
+        ]
       },
       {
         "nombre": "Defensa",
         "descripcion": "Ganas 🛡️.",
-        "tipo": "Disruptor",
-        "coste": "⚡, 🟢",
+        "tipo": "Apoyo",
+        "coste": "⚡, 🔶",
         "nivel": 1,
-        "actionCost": 1,
-        "reactionCost": 0,
-        "restriction": "none"
+        "actionCost": 0,
+        "reactionCost": 1,
+        "restriction": "none",
+        "properties": [
+          "reaction",
+          "shield",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
@@ -1453,7 +1669,7 @@
         "nombre": "Reflejos Rápidos",
         "descripcion": "Tienes ventaja en las tiradas de iniciativa.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -1466,11 +1682,88 @@
     },
     "pv": 4,
     "escudo": 3,
-    "image": "assets/enemies/veteran_bandit/veteran_bandit_1.png",
-    "soloPremium": true,
+    "image": "assets/enemies/veteran_bandit/veteran_bandit_1.webp",
+    "soloPremium": false,
     "facciones": [
       "Caos"
     ]
+  },
+  {
+    "nombre": "Corvin Tresdedos",
+    "tipo": "Humano",
+    "tier": "miniBoss",
+    "puntosAsignados": 15,
+    "puntosEstadisticas": 5,
+    "puntosHabilidades": 3,
+    "puntosPasivas": 3,
+    "puntosArmas": 4,
+    "stats": {
+      "fuerza": 10,
+      "destreza": 12,
+      "inteligencia": 10,
+      "percepcion": 11,
+      "constitucion": 11,
+      "carisma": 11
+    },
+    "habilidades": [
+      {
+        "nombre": "Tajo Profundo",
+        "descripcion": "Realizas un ataque que causa 1d4 de sangrado por 2 turnos si impacta.",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control"
+        ]
+      },
+      {
+        "nombre": "Defensa",
+        "descripcion": "Ganas 🛡️.",
+        "tipo": "Apoyo",
+        "coste": "⚡, 🔶",
+        "nivel": 1,
+        "actionCost": 0,
+        "reactionCost": 1,
+        "restriction": "none",
+        "properties": [
+          "reaction",
+          "shield",
+          "targetSelf"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Contraataque",
+        "descripcion": "Cuando un enemigo falla un ataque contra ti, puedes realizar un ataque de oportunidad.",
+        "nivel": 2,
+        "tipo": "Luchador"
+      },
+      {
+        "nombre": "Reflejos Rápidos",
+        "descripcion": "Tienes ventaja en las tiradas de iniciativa.",
+        "nivel": 1,
+        "tipo": "Tirador"
+      }
+    ],
+    "arma": {
+      "nombre": "Sable de Contrabandista",
+      "tipo": "Medianas",
+      "dado": 8,
+      "ataques": 1,
+      "modificador": "Destreza",
+      "nivel": 3
+    },
+    "pv": 4,
+    "escudo": 3,
+    "image": "assets/enemies/veteran_bandit/veteran_bandit_1.webp",
+    "soloPremium": false,
+    "facciones": []
   },
   {
     "nombre": "Nigromante",
@@ -1498,7 +1791,13 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerCombat",
+        "properties": [
+          "damage",
+          "damageDie6",
+          "control",
+          "targetEnemy"
+        ]
       }
     ],
     "pasivas": [
@@ -1506,7 +1805,7 @@
         "nombre": "Resistencia Mágica",
         "descripcion": "Tienes ventaja en las tiradas de salvación contra hechizos.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -1515,11 +1814,12 @@
       "dado": 6,
       "ataques": 1,
       "modificador": "Inteligencia",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "oscuridad"
     },
     "pv": 3,
     "escudo": 2,
-    "image": "assets/enemies/necromancer/necromancer_1.png",
+    "image": "assets/enemies/necromancer/necromancer_1.webp",
     "soloPremium": false,
     "facciones": [
       "Caos"
@@ -1551,7 +1851,13 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerTurn",
+        "properties": [
+          "fullAttack",
+          "melee",
+          "area",
+          "range5"
+        ]
       }
     ],
     "pasivas": [
@@ -1559,13 +1865,13 @@
         "nombre": "Estabilidad",
         "descripcion": "Tienes ventaja en las tiradas contra \"Derribado\" e \"Inmóvil\".",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Piel Gruesa",
-        "descripcion": "Reduces el daño recibido en 1.",
+        "descripcion": "Reduces el daño recibido en 1 hasta un mínimo de 1.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -1574,11 +1880,13 @@
       "dado": 10,
       "ataques": 1,
       "modificador": "Fuerza",
-      "nivel": 4
+      "nivel": 4,
+      "elemento": "oscuridad"
     },
     "pv": 6,
     "escudo": 3,
-    "image": "assets/enemies/fallen_knight/fallen_knight_1.png",
+    "image": "assets/enemies/fallen_knight/fallen_knight_1.webp",
+    "velocidad": 25,
     "soloPremium": true,
     "facciones": [
       "Orden",
@@ -1606,12 +1914,16 @@
       {
         "nombre": "Sombra Deslizante",
         "descripcion": "Te vuelves difícil de ver. Los ataques contra ti tienen desventaja hasta tu próximo turno.",
-        "tipo": "Disruptor",
+        "tipo": "Apoyo",
         "coste": "💧💧, 🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerTurn",
+        "properties": [
+          "buff",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
@@ -1619,13 +1931,13 @@
         "nombre": "Instinto Depredador",
         "descripcion": "Puedes repetir una tirada de ataque fallida por combate.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Reflejos Rápidos",
         "descripcion": "Tienes ventaja en las tiradas de iniciativa.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -1638,8 +1950,8 @@
     },
     "pv": 4,
     "escudo": 2,
-    "image": "assets/enemies/assassin/assassin_1.png",
-    "soloPremium": true,
+    "image": "assets/enemies/assassin/assassin_1.webp",
+    "soloPremium": false,
     "facciones": [
       "Caos"
     ]
@@ -1665,22 +1977,34 @@
       {
         "nombre": "Marca de sangre",
         "descripcion": "Si el objetivo es atacado, le infliges 1d6 de daño.",
-        "tipo": "disruptor",
+        "tipo": "Disruptor",
         "coste": "⚡⚡, 🟢🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mark",
+          "damage",
+          "damageDie6",
+          "targetEnemy"
+        ]
       },
       {
         "nombre": "Ataque poderoso",
-        "descripcion": "Realizas un ataque que provoca \"tumbado\" si realiza daño.",
-        "tipo": "disruptor",
-        "coste": "⚡, 🟢🟢",
+        "descripcion": "Realizas un ataque que provoca \"Derribado\" si realiza daño.",
+        "tipo": "Luchador",
+        "coste": "⚡⚡, 🟢🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ]
       }
     ],
     "pasivas": [
@@ -1688,7 +2012,7 @@
         "nombre": "Presencia protectora",
         "descripcion": "Puedes sufrir el daño sufrido por aliados a 10 pies de ti en su lugar.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -1726,22 +2050,34 @@
       {
         "nombre": "Maldición incesante",
         "descripcion": "Provocas una maldición que provoca \"tumbado\" a todos los enemigos a 10 pies.",
-        "tipo": "disruptor",
+        "tipo": "Disruptor",
         "coste": "⚡⚡, 🟢🟢🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "control",
+          "targetArea"
+        ]
       },
       {
         "nombre": "Crecimiento incontrolado",
         "descripcion": "Provocas un crecimiento incontrolado a un aliado que le aumenta su nivel de dado de ataque y le inflige 1d6 de daño.",
-        "tipo": "disruptor",
+        "tipo": "Disruptor",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "damage",
+          "damageDie6",
+          "targetAlly"
+        ]
       }
     ],
     "pasivas": [
@@ -1749,7 +2085,7 @@
         "nombre": "Presencia inspiradora",
         "descripcion": "Los aliados a 5 pies de ti son inmunes a los efectos de control mental.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -1758,7 +2094,8 @@
       "dado": 8,
       "ataques": 1,
       "modificador": "Inteligencia",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "oscuridad"
     },
     "pv": 4,
     "escudo": 2,
@@ -1785,24 +2122,37 @@
     },
     "habilidades": [
       {
-        "nombre": "Ataque Doble",
+        "nombre": "Ataque Doble +",
         "descripcion": "Realizas dos ataques consecutivos con ventaja.",
-        "tipo": "luchador",
+        "tipo": "Luchador",
         "coste": "⚡⚡⚡, 🟢🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "fullAttack",
+          "melee"
+        ]
       },
       {
         "nombre": "Cuchillada Sorpresa",
         "descripcion": "Atacas con una cuchilla oculta, infligiendo 1d6 de daño adicional si el objetivo está desprevenido.",
-        "tipo": "luchador",
+        "tipo": "Luchador",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "damage",
+          "damageDie6"
+        ],
+        "armamento": [
+          "ligera"
+        ]
       }
     ],
     "pasivas": [
@@ -1810,13 +2160,16 @@
         "nombre": "Paso trapero",
         "descripcion": "Puedes evitar activar trampas.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Dagas envenenadas",
         "descripcion": "Tus ataques críticos envenenan al objetivo si inflijes daño.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Disruptor",
+        "armamento": [
+          "ligera"
+        ]
       }
     ],
     "arma": {
@@ -1830,7 +2183,7 @@
     "pv": 4,
     "escudo": 2,
     "image": null,
-    "soloPremium": true,
+    "soloPremium": false,
     "facciones": []
   },
   {
@@ -1852,14 +2205,18 @@
     },
     "habilidades": [
       {
-        "nombre": "Ataque Doble",
-        "descripcion": "Realizas un ataque con ventaja para impactar.",
+        "nombre": "Ataque preciso",
+        "descripcion": "Realizas un ataque con ventaja.",
         "tipo": "Luchador",
-        "coste": "⚡⚡, 🟢",
-        "nivel": 3,
+        "coste": "⚡, 🟢",
+        "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "ranged"
+        ]
       },
       {
         "nombre": "Esquiva Élfica",
@@ -1869,21 +2226,25 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Visión en la Oscuridad",
+        "nombre": "Visión Nocturna",
         "descripcion": "Puedes ver en la oscuridad como si fuera luz tenue.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       },
       {
         "nombre": "Gracia Élfica",
         "descripcion": "Tienes ventaja en salvaciones contra ser hechizado.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -1926,17 +2287,29 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerCombat",
+        "properties": [
+          "fullAttack",
+          "melee",
+          "charge",
+          "area",
+          "range30"
+        ]
       },
       {
         "nombre": "Grito de Guerra",
-        "descripcion": "Todos los enemigos cercanos deben realizar una prueba de Salvación contra Voluntad (CD 13). Si fallan, Provocas \"Miedo\".",
+        "descripcion": "Todos los enemigos cercanos deben realizar una prueba de Salvación contra Voluntad (CD 10 + tu Carisma). Si fallan, provocas \"Miedo\".",
         "tipo": "Disruptor",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerTurn",
+        "properties": [
+          "area",
+          "control",
+          "targetArea"
+        ]
       }
     ],
     "pasivas": [
@@ -1944,13 +2317,13 @@
         "nombre": "Armadura Natural",
         "descripcion": "Tu DA aumenta en 2.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Aura de Miedo",
-        "descripcion": "Los enemigos que comiencen su turno cerca de ti deben hacer una tirada de salvación de Voluntad (CD 13) o reciben \"Miedo\".",
+        "descripcion": "Los enemigos que comiencen su turno cerca de ti deben hacer una tirada de salvación de Voluntad (CD 10 + tu Carisma) o reciben \"Miedo\".",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Disruptor"
       }
     ],
     "arma": {
@@ -1959,11 +2332,13 @@
       "dado": 8,
       "ataques": 2,
       "modificador": "Fuerza",
-      "nivel": 4
+      "nivel": 4,
+      "elemento": "fuego"
     },
     "pv": 6,
     "escudo": 3,
-    "image": "assets/enemies/dragon/dragon_1.png",
+    "image": "assets/enemies/dragon/dragon_1.webp",
+    "velocidad": 40,
     "soloPremium": false,
     "facciones": []
   },
@@ -1993,17 +2368,29 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range15",
+          "damage",
+          "damageDie8",
+          "targetArea"
+        ]
       },
       {
         "nombre": "Maldición de la Muerte",
-        "descripcion": "El objetivo a hasta 20 piesdebe realizar una prueba de Salvación contra Voluntad (CD 13). Si falla, recibe \"Cegar 2\" y \"Entumecido 2\", además de 1d6 de daño por cada condición que no sea potenciadora que tenga.",
+        "descripcion": "El objetivo a hasta 20 piesdebe realizar una prueba de Salvación contra Voluntad (CD 10 + tu Carisma). Si falla, recibe \"Cegar 2\" y \"Entumecido 2\", además de 1d6 de daño por cada condición que no sea potenciadora que tenga.",
         "tipo": "Hechicero",
         "coste": "💧💧, 🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "control",
+          "range20",
+          "targetEnemy"
+        ]
       }
     ],
     "pasivas": [
@@ -2011,13 +2398,13 @@
         "nombre": "Resistencia Mental",
         "descripcion": "Tienes ventaja en pruebas de salvación de Voluntad.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Aura de Maldición",
-        "descripcion": "Los enemigos que comiencen su turno cerca de ti deben hacer una tirada de salvación de Voluntad (CD 13) o reciben \"Aturdido 2\".",
+        "descripcion": "Los enemigos que comiencen su turno cerca de ti deben hacer una tirada de salvación de Voluntad (CD 10 + tu Carisma) o reciben \"Aturdido 2\".",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Disruptor"
       }
     ],
     "arma": {
@@ -2026,11 +2413,12 @@
       "dado": 10,
       "ataques": 1,
       "modificador": "Inteligencia",
-      "nivel": 4
+      "nivel": 4,
+      "elemento": "oscuridad"
     },
     "pv": 6,
     "escudo": 3,
-    "image": "assets/enemies/astaroth/astaroth_1.png",
+    "image": "assets/enemies/astaroth/astaroth_1.webp",
     "soloPremium": false,
     "facciones": []
   },
@@ -2060,17 +2448,30 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerTurn",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "displacement",
+          "damage",
+          "damageDie8",
+          "control"
+        ]
       },
       {
         "nombre": "Golpe Terremoto",
-        "descripcion": "Golpeas el suelo, obligando a los enemigos cercanos a superar una tirada o caer \"Derribado\".",
+        "descripcion": "Golpeas el suelo, obligando a los enemigos cercanos a superar Fortaleza (CD 10 + tu Fuerza) o caer \"Derribado\".",
         "tipo": "Luchador",
         "coste": "⚡⚡, 🟢🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerTurn",
+        "properties": [
+          "area",
+          "melee",
+          "control"
+        ]
       }
     ],
     "pasivas": [
@@ -2078,13 +2479,13 @@
         "nombre": "Tenacidad Brutal",
         "descripcion": "Si llegarías a 0 PV, tiras 1d20. Con 15+ te quedas a 1 PV.",
         "nivel": 4,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Piel Gruesa",
-        "descripcion": "Reduces el daño recibido en 1.",
+        "descripcion": "Reduces el daño recibido en 1 hasta un mínimo de 1.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -2097,7 +2498,8 @@
     },
     "pv": 10,
     "escudo": 2,
-    "image": "assets/enemies/ogre/ogre_1.png",
+    "image": "assets/enemies/ogre/ogre_1.webp",
+    "velocidad": 25,
     "soloPremium": true,
     "facciones": [
       "Naturaleza"
@@ -2129,17 +2531,28 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "fullAttack",
+          "ranged"
+        ],
+        "armamento": [
+          "distancia"
+        ]
       },
       {
         "nombre": "Sombra Deslizante",
         "descripcion": "Te vuelves difícil de ver. Los ataques contra ti tienen desventaja hasta tu próximo turno.",
-        "tipo": "Disruptor",
+        "tipo": "Apoyo",
         "coste": "💧💧, 🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "oncePerTurn",
+        "properties": [
+          "buff",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
@@ -2147,13 +2560,13 @@
         "nombre": "Piel de Piedra",
         "descripcion": "Tu DA aumenta en 3.",
         "nivel": 4,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Ligereza",
         "descripcion": "Tu movimiento aumenta en 5 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -2166,7 +2579,8 @@
     },
     "pv": 7,
     "escudo": 3,
-    "image": "assets/enemies/gargoyle/gargoyle_1.png",
+    "image": "assets/enemies/gargoyle/gargoyle_1.webp",
+    "velocidad": 35,
     "soloPremium": true,
     "facciones": [
       "Orden"
@@ -2198,17 +2612,25 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee"
+        ]
       },
       {
         "nombre": "Escudo de Rocas",
-        "descripcion": "Te vuelves resistente a ataques físicos.",
-        "tipo": "Disruptor",
+        "descripcion": "Te vuelves resistente al daño Neutro.",
+        "tipo": "Apoyo",
         "coste": "💧💧, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetSelf"
+        ]
       },
       {
         "nombre": "Reconstrucción",
@@ -2218,21 +2640,26 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "summon",
+          "targetAlly"
+        ],
+        "unique": true
       }
     ],
     "pasivas": [
       {
-        "nombre": "Piel de Piedra",
-        "descripcion": "El daño que recibes se reduce en 1 hasta un mínimo de 1.",
-        "nivel": 3,
-        "tipo": "Luchador"
+        "nombre": "Piel Gruesa",
+        "descripcion": "Reduces el daño recibido en 1 hasta un mínimo de 1.",
+        "nivel": 1,
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Impermutable",
         "descripcion": "No puedes ser derribado por ataques.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -2241,11 +2668,13 @@
       "dado": 6,
       "ataques": 2,
       "modificador": "Fuerza",
-      "nivel": 4
+      "nivel": 4,
+      "elemento": "natural"
     },
     "pv": 10,
     "escudo": 4,
-    "image": "assets/enemies/gargoyle/gargoyle_1.png",
+    "image": "assets/enemies/gargoyle/gargoyle_1.webp",
+    "velocidad": 20,
     "soloPremium": true,
     "facciones": [
       "Orden"
@@ -2277,17 +2706,28 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ]
       },
       {
         "nombre": "Postura de Defensa",
         "descripcion": "Cambias tu postura a una mucho más defensiva y cauta. Los ataques contra ti tienen desventaja hasta tu próximo turno.",
-        "tipo": "Disruptor",
+        "tipo": "Apoyo",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "stance",
+          "targetSelf"
+        ]
       },
       {
         "nombre": "Desprender la Corrupción",
@@ -2297,7 +2737,11 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "usesHealth",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
@@ -2320,12 +2764,14 @@
       "dado": 8,
       "ataques": 1,
       "modificador": "Fuerza",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "artificial"
     },
     "pv": 9,
     "escudo": 3,
-    "image": "assets/enemies/gargoyle/gargoyle_1.png",
-    "soloPremium": true,
+    "image": "assets/enemies/gargoyle/gargoyle_1.webp",
+    "velocidad": 25,
+    "soloPremium": false,
     "facciones": []
   },
   {
@@ -2347,14 +2793,21 @@
     },
     "habilidades": [
       {
-        "nombre": "Disparo Preciso",
+        "nombre": "Disparo Cargado",
         "descripcion": "Realizas un ataque a distancia con ventaja que inflige daño doble.",
         "tipo": "Tirador",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "ranged"
+        ],
+        "armamento": [
+          "distancia"
+        ]
       },
       {
         "nombre": "Ataque Doble",
@@ -2364,7 +2817,11 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "fullAttack",
+          "melee"
+        ]
       },
       {
         "nombre": "Comandar Tropas",
@@ -2374,7 +2831,14 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetAlly",
+          "area",
+          "range30"
+        ],
+        "unique": true
       }
     ],
     "pasivas": [
@@ -2382,19 +2846,22 @@
         "nombre": "Líder Nato",
         "descripcion": "Los aliados a 30 pies tienen +1 a sus tiradas de ataque.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Puntería Élfica",
         "descripcion": "Tus ataques a distancia ignoran cobertura parcial.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "armamento": [
+          "distancia"
+        ]
       },
       {
-        "nombre": "Visión en la Oscuridad",
+        "nombre": "Visión Nocturna",
         "descripcion": "Puedes ver en la oscuridad como si fuera luz tenue.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -2437,15 +2904,27 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Respiración Acuática",
+        "nombre": "Criatura de las Profundidades",
         "descripcion": "Puedes respirar bajo el agua y tienes ventaja en ataques mientras estés sumergido.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Luchador",
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "arma": {
@@ -2454,7 +2933,8 @@
       "dado": 4,
       "ataques": 1,
       "modificador": "Destreza",
-      "nivel": 1
+      "nivel": 1,
+      "elemento": "natural"
     },
     "pv": 1,
     "escudo": 0,
@@ -2482,27 +2962,39 @@
     "habilidades": [
       {
         "nombre": "Embestida Acuática",
-        "descripcion": "Cargas desde el agua hacia la cubierta del barco, golpeando al objetivo y aplicando \"Derribado\" si impacta.",
+        "descripcion": "Cargas desde el agua y embistes a un objetivo en la superficie. Si impactas, le aplicas \"Derribado\".",
         "tipo": "Luchador",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Respiración Acuática",
+        "nombre": "Criatura de las Profundidades",
         "descripcion": "Puedes respirar bajo el agua y tienes ventaja en ataques mientras estés sumergido.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Luchador",
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Piel Gruesa",
-        "descripcion": "Reduces el daño recibido en 1.",
+        "descripcion": "Reduces el daño recibido en 1 hasta un mínimo de 1.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -2511,7 +3003,8 @@
       "dado": 6,
       "ataques": 2,
       "modificador": "Fuerza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "agua"
     },
     "pv": 4,
     "escudo": 1,
@@ -2538,14 +3031,18 @@
     },
     "habilidades": [
       {
-        "nombre": "Golpe Desesperado",
-        "descripcion": "Realizas un ataque con ventaja motivado por la desesperación.",
+        "nombre": "Ataque preciso",
+        "descripcion": "Realizas un ataque con ventaja.",
         "tipo": "Luchador",
         "coste": "⚡, 🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "ranged"
+        ]
       }
     ],
     "pasivas": [
@@ -2553,7 +3050,11 @@
         "nombre": "Pies de Mar",
         "descripcion": "Tienes ventaja en tiradas para mantener el equilibrio en superficies inestables.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "agua",
+          "barco"
+        ]
       }
     ],
     "arma": {
@@ -2567,7 +3068,7 @@
     "pv": 1,
     "escudo": 0,
     "image": null,
-    "soloPremium": true,
+    "soloPremium": false,
     "facciones": []
   },
   {
@@ -2596,7 +3097,12 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "summon",
+          "targetAlly"
+        ],
+        "unique": true
       },
       {
         "nombre": "Corriente Traicionera",
@@ -2606,21 +3112,32 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "control",
+          "displacement",
+          "targetEnemy"
+        ],
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Respiración Acuática",
+        "nombre": "Criatura de las Profundidades",
         "descripcion": "Puedes respirar bajo el agua y tienes ventaja en ataques mientras estés sumergido.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Luchador",
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Escamas Lazuri",
         "descripcion": "Tu DA aumenta en 1 de forma natural.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -2629,7 +3146,8 @@
       "dado": 8,
       "ataques": 1,
       "modificador": "Destreza",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "agua"
     },
     "pv": 3,
     "escudo": 2,
@@ -2663,7 +3181,18 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "damage",
+          "damageDie6",
+          "control",
+          "targetEnemy"
+        ],
+        "entorno": [
+          "arena"
+        ]
       },
       {
         "nombre": "Arrastrar Bajo la Arena",
@@ -2673,7 +3202,16 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "entorno": [
+          "arena"
+        ]
       }
     ],
     "pasivas": [
@@ -2681,13 +3219,19 @@
         "nombre": "Nado en Arena",
         "descripcion": "Puedes sumergirte bajo la arena y moverte libremente. Mientras estés sumergido, los ataques a melée contra ti fallan automáticamente.",
         "nivel": 4,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "arena"
+        ]
       },
       {
         "nombre": "Sentido Sísmico",
         "descripcion": "Detectas todas las criaturas en contacto con la arena en un radio de 60 pies, incluso si están invisibles.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "arena"
+        ]
       }
     ],
     "arma": {
@@ -2696,11 +3240,13 @@
       "dado": 10,
       "ataques": 2,
       "modificador": "Fuerza",
-      "nivel": 4
+      "nivel": 4,
+      "elemento": "natural"
     },
     "pv": 6,
     "escudo": 3,
     "image": null,
+    "velocidad": 35,
     "soloPremium": true,
     "facciones": []
   },
@@ -2730,7 +3276,15 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range15",
+          "damage",
+          "damageDie6",
+          "debuff",
+          "targetArea"
+        ]
       },
       {
         "nombre": "Orden al Devorador",
@@ -2740,7 +3294,12 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetAlly"
+        ],
+        "unique": true
       }
     ],
     "pasivas": [
@@ -2748,13 +3307,14 @@
         "nombre": "Vínculo Bestial",
         "descripcion": "Mientras estés consciente, el Devorador de Arena tiene +1 al ataque y no ataca erráticamente.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "unique": true
       },
       {
         "nombre": "Resistencia Mágica",
         "descripcion": "Tienes ventaja en las tiradas de salvación contra hechizos.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -2763,7 +3323,8 @@
       "dado": 6,
       "ataques": 1,
       "modificador": "Inteligencia",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "natural"
     },
     "pv": 3,
     "escudo": 2,
@@ -2791,13 +3352,18 @@
     "habilidades": [
       {
         "nombre": "Ráfaga de Viento",
-        "descripcion": "Lanzas una ráfaga que empuja al objetivo 10 pies y aplica \"Derribado\" si falla una tirada de Fuerza.",
+        "descripcion": "Lanzas una ráfaga que empuja al objetivo 10 pies y aplica \"Derribado\" si falla Fortaleza (CD 10 + tu Fuerza).",
         "tipo": "Disruptor",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "control",
+          "displacement",
+          "targetEnemy"
+        ]
       }
     ],
     "pasivas": [
@@ -2805,13 +3371,13 @@
         "nombre": "Forma Etérea",
         "descripcion": "Los ataques a distancia físicos tienen desventaja contra ti.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Ligereza",
         "descripcion": "Tu movimiento aumenta en 5 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador"
       }
     ],
     "arma": {
@@ -2820,11 +3386,13 @@
       "dado": 6,
       "ataques": 2,
       "modificador": "Destreza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "aire"
     },
     "pv": 3,
     "escudo": 1,
     "image": null,
+    "velocidad": 40,
     "soloPremium": true,
     "facciones": []
   },
@@ -2854,7 +3422,15 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "damage",
+          "damageDie8",
+          "control",
+          "targetArea"
+        ]
       },
       {
         "nombre": "Descarga Eléctrica",
@@ -2864,7 +3440,13 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "damage",
+          "damageDie6",
+          "ranged",
+          "targetEnemy"
+        ]
       }
     ],
     "pasivas": [
@@ -2872,7 +3454,7 @@
         "nombre": "Forma Etérea",
         "descripcion": "Los ataques a distancia físicos tienen desventaja contra ti.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Contraataque",
@@ -2921,17 +3503,28 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetSelf"
+        ]
       },
       {
         "nombre": "Cuchillas de Aire",
         "descripcion": "Lanzas fragmentos de aire cortante a todos los enemigos a 15 pies, infligiendo 1d8 de daño.",
         "tipo": "Hechicero",
-        "coste": "⚡⚡, 🟢🟢",
+        "coste": "💧💧, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range15",
+          "damage",
+          "damageDie8",
+          "targetArea"
+        ]
       }
     ],
     "pasivas": [
@@ -2939,13 +3532,14 @@
         "nombre": "Poder de la Gema",
         "descripcion": "Tus ataques mágicos infligen 1d4 de daño extra de aire.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Hechicero",
+        "unique": true
       },
       {
         "nombre": "Paranoia del Ermitaño",
         "descripcion": "No puedes ser sorprendido y tienes ventaja en tiradas de iniciativa.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -2954,7 +3548,8 @@
       "dado": 8,
       "ataques": 1,
       "modificador": "Inteligencia",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "aire"
     },
     "pv": 4,
     "escudo": 2,
@@ -2988,7 +3583,17 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "area",
+          "range20"
+        ],
+        "armamento": [
+          "ligera",
+          "mediana"
+        ]
       },
       {
         "nombre": "Danza de la Espada",
@@ -2998,7 +3603,15 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "fullAttack",
+          "melee"
+        ],
+        "armamento": [
+          "ligera",
+          "mediana"
+        ]
       }
     ],
     "pasivas": [
@@ -3006,13 +3619,13 @@
         "nombre": "Fusión con el Viento",
         "descripcion": "Tu forma semi-etérea te permite esquivar un ataque por ronda automáticamente.",
         "nivel": 4,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Lamento del Centinela",
-        "descripcion": "Al inicio de cada ronda, todos los enemigos a 15 pies deben superar Voluntad (CD 12) o sufren \"Miedo 1\".",
+        "descripcion": "Al inicio de cada ronda, todos los enemigos a 15 pies deben superar Voluntad (CD 10 + tu Carisma) o sufren \"Miedo 1\".",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Disruptor"
       }
     ],
     "arma": {
@@ -3021,7 +3634,8 @@
       "dado": 10,
       "ataques": 2,
       "modificador": "Destreza",
-      "nivel": 4
+      "nivel": 4,
+      "elemento": "aire"
     },
     "pv": 5,
     "escudo": 3,
@@ -3049,13 +3663,20 @@
     "habilidades": [
       {
         "nombre": "Destello Sagrado",
-        "descripcion": "Lanzas un rayo de luz divina que inflige 1d6 de daño radiante y aplica \"Cegado 1\" si el objetivo falla Agilidad (CD 10).",
+        "descripcion": "Lanzas un rayo de luz divina que inflige 1d6 de daño radiante y aplica \"Cegar 1\" si el objetivo falla Agilidad (CD 10 + tu Percepción).",
         "tipo": "Hechicero",
-        "coste": "⚡⚡, 🟢🟢",
+        "coste": "💧💧, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "damage",
+          "damageDie6",
+          "ranged",
+          "control",
+          "targetEnemy"
+        ]
       }
     ],
     "pasivas": [
@@ -3063,13 +3684,19 @@
         "nombre": "Fe Inquebrantable",
         "descripcion": "Eres inmune a \"Miedo\" mientras Samael esté consciente.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "unique": true
       },
       {
         "nombre": "Escudo Humano",
         "descripcion": "Puedes interceptar un ataque dirigido a un aliado adyacente, recibiendo el daño en su lugar.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
       }
     ],
     "arma": {
@@ -3106,13 +3733,17 @@
     "habilidades": [
       {
         "nombre": "Palabra de Sometimiento",
-        "descripcion": "Ordenas a un objetivo que se rinda. Debe superar Voluntad (CD 13) o queda \"Aturdido 1\".",
+        "descripcion": "Ordenas a un objetivo que se rinda. Debe superar Voluntad (CD 10 + tu Carisma) o queda \"Aturdido 1\".",
         "tipo": "Disruptor",
         "coste": "⚡⚡, 🟢🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "control",
+          "targetEnemy"
+        ]
       },
       {
         "nombre": "Columna de Luz",
@@ -3122,21 +3753,28 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "damage",
+          "damageDie8",
+          "targetArea"
+        ]
       }
     ],
     "pasivas": [
       {
         "nombre": "Aura de Autoridad",
-        "descripcion": "Los enemigos que comiencen su turno a 15 pies deben superar Carisma (CD 12) o tienen desventaja en su próximo ataque.",
+        "descripcion": "Los enemigos que comiencen su turno a 15 pies deben superar Voluntad (CD 10 + tu Carisma) o tienen desventaja en su próximo ataque.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Disruptor"
       },
       {
         "nombre": "Portal de Escape",
         "descripcion": "Cuando tu vida llega a 1 PV, puedes intentar huir abriendo un portal de luz (el Master decide si los jugadores pueden impedirlo).",
         "nivel": 4,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -3179,7 +3817,14 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetAlly",
+          "area",
+          "range30"
+        ],
+        "unique": true
       }
     ],
     "pasivas": [
@@ -3187,7 +3832,10 @@
         "nombre": "Instinto de Colonia",
         "descripcion": "Mientras haya otra termita a 10 pies, tienes ventaja en tiradas de resistencia contra miedo.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "colonia"
+        ]
       }
     ],
     "arma": {
@@ -3230,17 +3878,35 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "buff",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ]
       },
       {
         "nombre": "Formación de Túnel",
         "descripcion": "Ganas 🛡️ y bloqueas el paso a un aliado que se encuentre detrás de ti.",
-        "tipo": "Disruptor",
+        "tipo": "Apoyo",
         "coste": "⚡, 🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "shield",
+          "targetSelf"
+        ],
+        "unique": true,
+        "entorno": [
+          "colonia"
+        ]
       }
     ],
     "pasivas": [
@@ -3248,13 +3914,19 @@
         "nombre": "Caparazón Quitinoso",
         "descripcion": "Reduces el daño recibido en 1 cuando usas \"Formación de Túnel\" hasta tu siguiente turno.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "colonia"
+        ]
       },
       {
         "nombre": "Sentido de Vibración",
         "descripcion": "No sufres desventaja por combatir en la oscuridad total dentro del nido.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "colonia"
+        ]
       }
     ],
     "arma": {
@@ -3297,17 +3969,34 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "damage",
+          "damageDie6",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ]
       },
       {
         "nombre": "Guardia de la Antesala",
         "descripcion": "Ganas 🛡️🛡️ y ningún aliado a 10 pies puede ser \"Desprevenido\" hasta tu próximo turno.",
-        "tipo": "Disruptor",
+        "tipo": "Apoyo",
         "coste": "⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "shield",
+          "buff",
+          "targetSelf"
+        ],
+        "unique": true
       }
     ],
     "pasivas": [
@@ -3315,13 +4004,16 @@
         "nombre": "Caparazón Reforzado",
         "descripcion": "Reduces el daño recibido en 1 de aliados a 5 pies de ti.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Sentido de Vibración",
         "descripcion": "No sufres desventaja por combatir en la oscuridad total dentro del nido.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "colonia"
+        ]
       }
     ],
     "arma": {
@@ -3364,7 +4056,12 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "summon",
+          "targetAlly"
+        ],
+        "unique": true
       },
       {
         "nombre": "Aguijonazo Ponzoñoso",
@@ -3374,7 +4071,16 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ]
       },
       {
         "nombre": "Estruendo Real",
@@ -3384,7 +4090,16 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range15",
+          "damage",
+          "damageDie8",
+          "debuff",
+          "targetArea"
+        ],
+        "unique": true
       }
     ],
     "pasivas": [
@@ -3392,13 +4107,14 @@
         "nombre": "Corpulencia Real",
         "descripcion": "No puedes sufrir más de 2 de daño en un solo golpe. No puedes ser derribada.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Vulnerabilidad al Veneno del Guisante",
         "descripcion": "Si consume el guisante envenenado del Herborista (mezclado en su alimento), sufre \"Envenenamiento\" y queda incapacitada tras 1d4 turnos.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Luchador",
+        "unique": true
       }
     ],
     "arma": {
@@ -3407,11 +4123,13 @@
       "dado": 10,
       "ataques": 2,
       "modificador": "Fuerza",
-      "nivel": 4
+      "nivel": 4,
+      "elemento": "natural"
     },
     "pv": 6,
     "escudo": 3,
     "image": null,
+    "velocidad": 20,
     "soloPremium": false,
     "facciones": []
   },
@@ -3435,23 +4153,38 @@
     "habilidades": [
       {
         "nombre": "Llanto de la Soledad",
-        "descripcion": "Emites el llanto que llevas dentro, una melodía que suena como muchas voces cantando al unísono. Todos los enemigos a 30 pies deben superar una tirada de Salvación de Voluntad (CD 13) o recibir \"Miedo 2\".",
+        "descripcion": "Emites el llanto que llevas dentro, una melodía que suena como muchas voces cantando al unísono. Todos los enemigos a 30 pies deben superar una tirada de Salvación de Voluntad (CD 10 + tu Carisma) o recibir \"Miedo 2\".",
         "tipo": "Hechicero",
-        "coste": "⚡, 🟢🟢🟢",
+        "coste": "💧, 🟢🟢🟢",
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range30",
+          "control",
+          "targetArea"
+        ],
+        "unique": true
       },
       {
         "nombre": "Devoradora de Memorias",
         "descripcion": "Atacas a un objetivo que tenga una Condición que no sea Potenciadora. Si impacta, infliges 2d8 de daño de elemento Tiempo.",
         "tipo": "Hechicero",
-        "coste": "⚡⚡, 🟢🟢🟢",
+        "coste": "💧💧, 🟢🟢🟢",
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "ranged",
+          "damage",
+          "damageDie8",
+          "targetEnemy"
+        ],
+        "unique": true
       },
       {
         "nombre": "Embestida de Cabezas",
@@ -3461,7 +4194,14 @@
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "fullAttack",
+          "melee"
+        ],
+        "armamento": [
+          "natural"
+        ]
       }
     ],
     "pasivas": [
@@ -3469,25 +4209,28 @@
         "nombre": "Resistencia Arcana",
         "descripcion": "El daño mágico recibido se divide por la mitad antes de aplicar cualquier otro modificador.",
         "nivel": 4,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
-        "nombre": "Piel Corrugada",
+        "nombre": "Piel de Escamas",
         "descripcion": "El daño físico recibido se reduce en 1, hasta un mínimo de 1 de daño.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Mente Incomprensible",
         "descripcion": "Eres inmune a Mudez, Confusión y Miedo.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Presencia de la Marea",
         "descripcion": "Mientras estés en contacto con agua o a 10 pies del mar, regeneras ❤️ al comienzo de tu turno.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "arma": {
@@ -3496,7 +4239,8 @@
       "dado": 8,
       "ataques": 3,
       "modificador": "Fuerza",
-      "nivel": 4
+      "nivel": 4,
+      "elemento": "agua"
     },
     "pv": 8,
     "escudo": 3,
@@ -3530,7 +4274,11 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee"
+        ]
       }
     ],
     "pasivas": [
@@ -3538,7 +4286,10 @@
         "nombre": "Hecho en la mar",
         "descripcion": "Aumenta tu movilidad en el agua en 10 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "arma": {
@@ -3581,7 +4332,17 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetAlly",
+          "area",
+          "range15"
+        ],
+        "unique": true,
+        "entorno": [
+          "barco"
+        ]
       },
       {
         "nombre": "Golpe de Garfio",
@@ -3591,7 +4352,16 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "entorno": [
+          "barco"
+        ]
       }
     ],
     "pasivas": [
@@ -3599,13 +4369,19 @@
         "nombre": "Hecho en la mar",
         "descripcion": "Aumenta tu movilidad en el agua en 10 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Veterano del Abordaje",
         "descripcion": "Tienes ventaja en las tiradas de iniciativa cuando el combate ocurre en un barco.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "barco"
+        ]
       }
     ],
     "arma": {
@@ -3619,7 +4395,7 @@
     "pv": 3,
     "escudo": 1,
     "image": null,
-    "soloPremium": true,
+    "soloPremium": false,
     "facciones": []
   },
   {
@@ -3641,38 +4417,52 @@
     },
     "habilidades": [
       {
-        "nombre": "Carga Brutal",
+        "nombre": "Carga",
         "descripcion": "Cargas contra un enemigo a 15 pies. Si infliges daño, lo empujas 5 pies.",
         "tipo": "Luchador",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "displacement",
+          "targetEnemy"
+        ]
       },
       {
         "nombre": "Defensa",
         "descripcion": "Ganas 🛡️.",
-        "tipo": "Defensor",
-        "coste": "⚡, 🟢",
+        "tipo": "Apoyo",
+        "coste": "⚡, 🔶",
         "nivel": 1,
-        "actionCost": 1,
-        "reactionCost": 0,
-        "restriction": "none"
+        "actionCost": 0,
+        "reactionCost": 1,
+        "restriction": "none",
+        "properties": [
+          "reaction",
+          "shield",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
       {
-        "nombre": "Piel Gruesa",
+        "nombre": "Caparazón",
         "descripcion": "El primer ataque que recibes cada combate inflige 1 de daño menos.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Hecho en la mar",
         "descripcion": "Aumenta tu movilidad en el agua en 10 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "arma": {
@@ -3686,7 +4476,7 @@
     "pv": 4,
     "escudo": 1,
     "image": null,
-    "soloPremium": true,
+    "soloPremium": false,
     "facciones": []
   },
   {
@@ -3715,17 +4505,39 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "damage",
+          "damageDie4"
+        ],
+        "unique": true,
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ],
+        "entorno": [
+          "barco"
+        ]
       },
       {
-        "nombre": "Grito de Guerra",
+        "nombre": "Canto de Batalla",
         "descripcion": "Todos los aliados a 20 pies recuperan 🛡️ y ganan ventaja en su próximo ataque.",
         "tipo": "Apoyo",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "shield",
+          "buff",
+          "targetAlly",
+          "area",
+          "range20"
+        ]
       }
     ],
     "pasivas": [
@@ -3733,10 +4545,13 @@
         "nombre": "Líder Pirata",
         "descripcion": "Mientras estés consciente, los aliados a 15 pies son inmunes a \"Miedo\".",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "barco"
+        ]
       },
       {
-        "nombre": "Contraataque",
+        "nombre": "Réplica",
         "descripcion": "Una vez por ronda, cuando un enemigo falla un ataque cuerpo a cuerpo contra ti, puedes realizar un ataque de oportunidad.",
         "nivel": 2,
         "tipo": "Luchador"
@@ -3775,24 +4590,42 @@
     },
     "habilidades": [
       {
-        "nombre": "Mordisco Feroz",
+        "nombre": "Dentellada",
         "descripcion": "Muerdes con fuerza. Si infliges daño, le aplicas Desprevenido 2 al objetivo.",
         "tipo": "Luchador",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ]
       },
       {
         "nombre": "Embestida Acuática",
-        "descripcion": "Cargas desde el agua y embistes a un objetivo en la superficie. Si impactas, le aplicas Derribado.",
+        "descripcion": "Cargas desde el agua y embistes a un objetivo en la superficie. Si impactas, le aplicas \"Derribado\".",
         "tipo": "Luchador",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "pasivas": [
@@ -3800,7 +4633,10 @@
         "nombre": "Respiración Acuática",
         "descripcion": "Respiras bajo el agua y te mueves sin penalizadores en entornos acuáticos.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Olfato de Sangre",
@@ -3815,11 +4651,13 @@
       "dado": 8,
       "ataques": 1,
       "modificador": "Fuerza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "agua"
     },
     "pv": 3,
     "escudo": 1,
     "image": null,
+    "velocidad": 35,
     "soloPremium": true,
     "facciones": []
   },
@@ -3843,23 +4681,34 @@
     "habilidades": [
       {
         "nombre": "Golpe Intimidante",
-        "descripcion": "Golpeas con fuerza. Si aciertas, el objetivo debe superar Voluntad (CD 11) o recibe \"Miedo 2\".",
+        "descripcion": "Golpeas con fuerza. Si aciertas, el objetivo debe superar Voluntad (CD 10 + tu Carisma) o recibe \"Miedo 2\".",
         "tipo": "Luchador",
         "coste": "⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ]
       },
       {
-        "nombre": "Amenaza",
-        "descripcion": "Intimidas a un objetivo a 10 pies. Debe superar Voluntad (CD 11S) o tiene desventaja en su próximo ataque.",
+        "nombre": "Intimidar",
+        "descripcion": "Intimidas a un objetivo a 10 pies. Debe superar Voluntad (CD 10 + tu Carisma) o tiene desventaja en su próximo ataque.",
         "tipo": "Disruptor",
         "coste": "⚡, 🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "debuff",
+          "targetEnemy",
+          "range10"
+        ]
       }
     ],
     "pasivas": [
@@ -3903,14 +4752,23 @@
     },
     "habilidades": [
       {
-        "nombre": "Bloqueo con Escudo",
+        "nombre": "Escudo de Escamas",
         "descripcion": "Levantas tu escudo de escamas. Ganas 🛡️🛡️.",
-        "tipo": "Defensor",
+        "tipo": "Apoyo",
         "coste": "⚡⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "shield",
+          "targetSelf"
+        ],
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
       },
       {
         "nombre": "Golpe de Lanza",
@@ -3920,21 +4778,40 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "range10",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "mediana"
+        ],
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "pasivas": [
       {
         "nombre": "Formación de Escudo",
-        "descripcion": "Mientras un aliado esté a 5 pies, ambos obtienen +1 a su DA.",
+        "descripcion": "Cuando estás junto a un aliado, ambos ganan +1 DA.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
       },
       {
         "nombre": "Lealtad a Razgrand",
         "descripcion": "Eres inmune a \"Miedo\" mientras Razgrand o el Campeón de la Marea estén conscientes.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "unique": true
       }
     ],
     "arma": {
@@ -3943,7 +4820,8 @@
       "dado": 6,
       "ataques": 1,
       "modificador": "Fuerza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "agua"
     },
     "pv": 2,
     "escudo": 3,
@@ -3977,17 +4855,39 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "area",
+          "range10"
+        ],
+        "armamento": [
+          "mediana",
+          "pesada"
+        ],
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Muro de Agua",
         "descripcion": "Invocas un muro de agua a 15 pies que bloquea proyectiles y da cobertura a los aliados detrás.",
-        "tipo": "Defensor",
+        "tipo": "Apoyo",
         "coste": "⚡⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "buff",
+          "targetAlly",
+          "area",
+          "range15"
+        ],
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "pasivas": [
@@ -3995,13 +4895,13 @@
         "nombre": "Presencia de Mando",
         "descripcion": "Los aliados a 15 pies obtienen +1 al daño de sus ataques.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Piel de Escamas",
         "descripcion": "El daño físico recibido se reduce en 1, hasta un mínimo de 1 de daño.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       }
     ],
     "arma": {
@@ -4010,11 +4910,13 @@
       "dado": 8,
       "ataques": 1,
       "modificador": "Fuerza",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "agua"
     },
     "pv": 4,
     "escudo": 4,
     "image": null,
+    "velocidad": 25,
     "soloPremium": true,
     "facciones": []
   },
@@ -4044,17 +4946,32 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "cone15",
+          "damage",
+          "damageDie6",
+          "targetArea"
+        ],
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Anclaje",
         "descripcion": "Te fijas al suelo, ganas 🛡️ y Coraje 1.",
-        "tipo": "Defensor",
+        "tipo": "Apoyo",
         "coste": "⚡, 🟢",
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "shield",
+          "buff",
+          "targetSelf"
+        ]
       }
     ],
     "pasivas": [
@@ -4062,7 +4979,10 @@
         "nombre": "Cuerpo Poroso",
         "descripcion": "Respiras bajo el agua y tienes resistencia al elemento Agua.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "arma": {
@@ -4071,11 +4991,13 @@
       "dado": 6,
       "ataques": 1,
       "modificador": "Fuerza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "agua"
     },
     "pv": 1,
     "escudo": 5,
     "image": null,
+    "velocidad": 25,
     "soloPremium": true,
     "facciones": []
   },
@@ -4105,17 +5027,35 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "cone15",
+          "damage",
+          "damageDie6",
+          "targetArea"
+        ],
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Prisión de Agua",
-        "descripcion": "Un objetivo a 10 pies debe superar Fortaleza (CD 12) o recibe Inmóvil.",
+        "descripcion": "Un objetivo a 10 pies debe superar Fortaleza (CD 10 + tu Fuerza) o recibe Inmóvil.",
         "tipo": "Hechicero",
-        "coste": "⚡⚡, 🟢🟢",
+        "coste": "💧💧, 🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "control",
+          "range10",
+          "targetEnemy"
+        ],
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "pasivas": [
@@ -4123,19 +5063,25 @@
         "nombre": "Cuerpo Líquido",
         "descripcion": "El primer ataque físico recibido cada ronda inflige 1 de daño menos hasta un mínimo de 1.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo"
       },
       {
         "nombre": "Marea Creciente",
         "descripcion": "Obtienes ventaja en ataques mientras tu cuerpo esté parcialmente o completamente sumergido.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Luchador",
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Naturaleza Acuosa",
         "descripcion": "Tienes resistencia al elemento Fuego y debilidad al elemento Naturaleza y Rayo. Además, absorbes el elemento Agua.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "arma": {
@@ -4144,7 +5090,8 @@
       "dado": 6,
       "ataques": 2,
       "modificador": "Constitución",
-      "nivel": 3
+      "nivel": 3,
+      "elemento": "agua"
     },
     "pv": 5,
     "escudo": 3,
@@ -4172,23 +5119,42 @@
     "habilidades": [
       {
         "nombre": "Tentáculo de Arrastre",
-        "descripcion": "Arrastras 10 pies hacia ti a un objetivo a 15 pies y le infliges daño. Si supera Agilidad (CD 11) no es arrastrado.",
+        "descripcion": "Arrastras 10 pies hacia ti a un objetivo a 15 pies y le infliges daño. Si supera Fortaleza (CD 10 + tu Fuerza) no es arrastrado.",
         "tipo": "Disruptor",
         "coste": "⚡, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "ranged",
+          "range15",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ],
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Esporas Urticantes",
-        "descripcion": "Quien esté a 10 pies debe superar Fortaleza (CD 11) o queda Envenenado 1.",
+        "descripcion": "Quien esté a 10 pies debe superar Fortaleza (CD 10 + tu Fuerza) o queda Envenenado 1.",
         "tipo": "Hechicero",
-        "coste": "⚡, 🟢🟢",
+        "coste": "💧, 🟢🟢",
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "control",
+          "targetArea"
+        ]
       }
     ],
     "pasivas": [
@@ -4196,7 +5162,10 @@
         "nombre": "Enraizada",
         "descripcion": "No puedes desplazarte ni ser empujada, pero detectas criaturas en contacto con el agua a 20 pies.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "arma": {
@@ -4205,11 +5174,13 @@
       "dado": 6,
       "ataques": 1,
       "modificador": "Fuerza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "agua"
     },
     "pv": 3,
     "escudo": 1,
     "image": null,
+    "velocidad": 20,
     "soloPremium": true,
     "facciones": []
   },
@@ -4239,7 +5210,16 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "damage",
+          "damageDie4",
+          "autoHit",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ]
       },
       {
         "nombre": "Nube Oscura",
@@ -4249,7 +5229,16 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "debuff",
+          "targetArea"
+        ],
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "pasivas": [
@@ -4257,13 +5246,19 @@
         "nombre": "Enjambre",
         "descripcion": "Solo recibes daño completo de ataques en área o efectos que afecten a múltiples criaturas. Cualquier otro tipo de ataque solo hace 1 de daño como máximo.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "colonia"
+        ]
       },
       {
         "nombre": "Respiración Acuática",
         "descripcion": "Respiras bajo el agua y te mueves sin penalizadores en entornos acuáticos.",
         "nivel": 1,
-        "tipo": "Luchador"
+        "tipo": "Tirador",
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "arma": {
@@ -4272,7 +5267,8 @@
       "dado": 4,
       "ataques": 3,
       "modificador": "Destreza",
-      "nivel": 2
+      "nivel": 2,
+      "elemento": "agua"
     },
     "pv": 3,
     "escudo": 0,
@@ -4306,7 +5302,16 @@
         "nivel": 1,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "damage",
+          "damageDie6"
+        ],
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "¡Fuego!",
@@ -4316,17 +5321,37 @@
         "nivel": 2,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "ranged",
+          "range20",
+          "damage",
+          "damageDie8"
+        ],
+        "unique": true,
+        "entorno": [
+          "barco"
+        ]
       },
       {
         "nombre": "Escudo de Marea",
         "descripcion": "Se crea un escudo de agua que te otorga \"Égida\" a tí o a un objetivo aliado a hasta 10 pies de distancia.",
-        "tipo": "Disruptor",
+        "tipo": "Apoyo",
         "coste": "⚡, 🟢🟢",
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "shield",
+          "buff",
+          "targetAlly",
+          "range10"
+        ],
+        "entorno": [
+          "agua"
+        ]
       }
     ],
     "pasivas": [
@@ -4334,7 +5359,10 @@
         "nombre": "Capitán de barco",
         "descripcion": "Mientras te encuentres en un barco ó a 60 pies o menos del mar, obtienes ventaja en las tiradas para impactar.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Luchador",
+        "entorno": [
+          "barco"
+        ]
       },
       {
         "nombre": "Ajusticiar",
@@ -4353,7 +5381,7 @@
     },
     "pv": 5,
     "escudo": 4,
-    "image": "assets/avatars/sticker_warrior_ondin_man_02.png",
+    "image": "assets/avatars/lazuri/lazuri/sticker_warrior_ondin_man_02.webp",
     "soloPremium": true,
     "facciones": []
   },
@@ -4383,17 +5411,36 @@
         "nivel": 3,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "ranged",
+          "range20",
+          "damage",
+          "damageDie8",
+          "targetEnemy"
+        ],
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Lamento del Abismo",
-        "descripcion": "Emites un grito devastador. Todos los enemigos a 15 pies deben superar Voluntad (CD 13) o reciben Aturdido 2. Recuperas 1d6 ❤️ al absorber el agua circundante.",
+        "descripcion": "Emites un grito devastador. Todos los enemigos a 15 pies deben superar Voluntad (CD 10 + tu Carisma) o reciben Aturdido 2. Recuperas 1d6 ❤️ al absorber el agua circundante.",
         "tipo": "Disruptor",
         "coste": "⚡⚡⚡, 🟢🟢🟢",
         "nivel": 4,
         "actionCost": 1,
         "reactionCost": 0,
-        "restriction": "none"
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range15",
+          "control",
+          "heal",
+          "targetArea"
+        ],
+        "unique": true
       }
     ],
     "pasivas": [
@@ -4401,19 +5448,26 @@
         "nombre": "Forma Abisal",
         "descripcion": "Te mueves por paredes, techos y a través del agua sin penalizadores. Los ataques a distancia contra ti tienen desventaja.",
         "nivel": 3,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Regeneración Acuática",
         "descripcion": "Al inicio de tu turno, si estás en contacto con agua, recuperas 1d6 ❤️.",
         "nivel": 2,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "entorno": [
+          "agua"
+        ]
       },
       {
         "nombre": "Vínculo con la Gema",
         "descripcion": "No puedes perder tu último ❤️ mientras la Gema del Agua permanezca en su pedestal (te quedas en ❤️). La gema debe ser arrancada o Nahla debe ser sometida.",
         "nivel": 4,
-        "tipo": "Luchador"
+        "tipo": "Apoyo",
+        "unique": true
       }
     ],
     "arma": {
@@ -4426,7 +5480,757 @@
     },
     "pv": 7,
     "escudo": 3,
-    "image": "assets/avatars/sticker_demon_human_woman_01.png",
+    "image": "assets/avatars/lazuri/abisal/sticker_demon_human_woman_01.webp",
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Elemental de Ceniza",
+    "tipo": "Elemental",
+    "tier": "normal",
+    "puntosAsignados": 10,
+    "puntosEstadisticas": 4,
+    "puntosHabilidades": 2,
+    "puntosPasivas": 2,
+    "puntosArmas": 2,
+    "stats": {
+      "fuerza": 9,
+      "destreza": 12,
+      "inteligencia": 9,
+      "percepcion": 12,
+      "constitucion": 10,
+      "carisma": 8
+    },
+    "habilidades": [
+      {
+        "nombre": "Lengua de Fuego",
+        "descripcion": "Un cono de fuego de 15 pies: 1d6 de daño de Fuego, o la mitad a quien supere Agilidad (CD 10 + tu Percepción).",
+        "tipo": "Hechicero",
+        "coste": "💧, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "cone15",
+          "area",
+          "targetArea",
+          "damage",
+          "damageDie6",
+          "usesPerception"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Forma Etérea",
+        "descripcion": "Los ataques a distancia físicos tienen desventaja contra ti.",
+        "nivel": 2,
+        "tipo": "Apoyo"
+      }
+    ],
+    "arma": {
+      "nombre": "Ráfaga de Ceniza",
+      "tipo": "Mágicas",
+      "dado": 6,
+      "ataques": 1,
+      "modificador": "Percepción",
+      "nivel": 3,
+      "elemento": "fuego"
+    },
+    "pv": 3,
+    "escudo": 1,
+    "image": null,
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Guardia de Crisantemo",
+    "tipo": "Dracánido",
+    "tier": "normal",
+    "puntosAsignados": 10,
+    "puntosEstadisticas": 4,
+    "puntosHabilidades": 2,
+    "puntosPasivas": 2,
+    "puntosArmas": 2,
+    "stats": {
+      "fuerza": 11,
+      "destreza": 10,
+      "inteligencia": 9,
+      "percepcion": 11,
+      "constitucion": 12,
+      "carisma": 9
+    },
+    "habilidades": [
+      {
+        "nombre": "Golpe de Escudo",
+        "descripcion": "Golpeas con tu escudo. Si aciertas, el objetivo es empujado 5 pies.",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢",
+        "nivel": 1,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "displacement",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
+      },
+      {
+        "nombre": "Intimidar",
+        "descripcion": "Intimidas a un objetivo a 10 pies. Debe superar Voluntad (CD 10 + tu Carisma) o tiene desventaja en su próximo ataque.",
+        "tipo": "Disruptor",
+        "coste": "⚡, 🟢",
+        "nivel": 1,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "debuff",
+          "targetEnemy",
+          "range10"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Formación de Escudo",
+        "descripcion": "Cuando estás junto a un aliado, ambos ganan +1 DA.",
+        "nivel": 1,
+        "tipo": "Apoyo",
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
+      },
+      {
+        "nombre": "Entrenamiento Militar",
+        "descripcion": "Tienes ventaja en salvaciones contra miedo.",
+        "nivel": 1,
+        "tipo": "Apoyo"
+      }
+    ],
+    "arma": {
+      "nombre": "Alabarda Dorada",
+      "tipo": "Físicas",
+      "dado": 6,
+      "ataques": 1,
+      "modificador": "Fuerza",
+      "nivel": 3
+    },
+    "pv": 3,
+    "escudo": 3,
+    "image": null,
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Capitán de la Guardia Dorada",
+    "tipo": "Dracánido",
+    "tier": "miniBoss",
+    "puntosAsignados": 15,
+    "puntosEstadisticas": 5,
+    "puntosHabilidades": 3,
+    "puntosPasivas": 3,
+    "puntosArmas": 4,
+    "stats": {
+      "fuerza": 12,
+      "destreza": 11,
+      "inteligencia": 10,
+      "percepcion": 11,
+      "constitucion": 12,
+      "carisma": 12
+    },
+    "habilidades": [
+      {
+        "nombre": "Golpe de Escudo",
+        "descripcion": "Golpeas con tu escudo. Si aciertas, el objetivo es empujado 5 pies.",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢",
+        "nivel": 1,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "displacement",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
+      },
+      {
+        "nombre": "Canto de Batalla",
+        "descripcion": "Todos los aliados a 20 pies recuperan 🛡️ y ganan ventaja en su próximo ataque.",
+        "tipo": "Apoyo",
+        "coste": "⚡⚡, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "shield",
+          "buff",
+          "targetAlly",
+          "area",
+          "range20"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Presencia de Mando",
+        "descripcion": "Los aliados a 15 pies obtienen +1 al daño de sus ataques.",
+        "nivel": 2,
+        "tipo": "Apoyo"
+      },
+      {
+        "nombre": "Formación de Escudo",
+        "descripcion": "Cuando estás junto a un aliado, ambos ganan +1 DA.",
+        "nivel": 1,
+        "tipo": "Apoyo",
+        "armamento": [
+          "ligera",
+          "mediana",
+          "pesada"
+        ]
+      }
+    ],
+    "arma": {
+      "nombre": "Espada de Pétalos Dorados",
+      "tipo": "Físicas",
+      "dado": 8,
+      "ataques": 1,
+      "modificador": "Fuerza",
+      "nivel": 4
+    },
+    "pv": 4,
+    "escudo": 4,
+    "image": null,
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Salamandra de Ceniza",
+    "tipo": "Bestia",
+    "tier": "normal",
+    "puntosAsignados": 10,
+    "puntosEstadisticas": 4,
+    "puntosHabilidades": 2,
+    "puntosPasivas": 2,
+    "puntosArmas": 2,
+    "stats": {
+      "fuerza": 10,
+      "destreza": 12,
+      "inteligencia": 7,
+      "percepcion": 12,
+      "constitucion": 11,
+      "carisma": 7
+    },
+    "habilidades": [
+      {
+        "nombre": "Dentellada",
+        "descripcion": "Muerdes con fuerza. Si infliges daño, le aplicas Desprevenido 2 al objetivo.",
+        "tipo": "Luchador",
+        "coste": "⚡⚡, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "control",
+          "targetEnemy"
+        ],
+        "armamento": [
+          "natural"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Escamas Ardientes",
+        "descripcion": "Quien te golpee a melé sufre \"Quemadura\" si no supera Fortaleza (CD 10 + tu Fuerza).",
+        "nivel": 2,
+        "tipo": "Apoyo"
+      }
+    ],
+    "arma": {
+      "nombre": "Mordisco Candente",
+      "tipo": "Naturales",
+      "dado": 6,
+      "ataques": 1,
+      "modificador": "Destreza",
+      "nivel": 3,
+      "elemento": "fuego"
+    },
+    "pv": 3,
+    "escudo": 2,
+    "image": null,
+    "velocidad": 35,
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Criatura de Magma",
+    "tipo": "Elemental",
+    "tier": "miniBoss",
+    "puntosAsignados": 15,
+    "puntosEstadisticas": 5,
+    "puntosHabilidades": 3,
+    "puntosPasivas": 3,
+    "puntosArmas": 4,
+    "stats": {
+      "fuerza": 13,
+      "destreza": 8,
+      "inteligencia": 7,
+      "percepcion": 10,
+      "constitucion": 14,
+      "carisma": 7
+    },
+    "habilidades": [
+      {
+        "nombre": "Pisotón Sísmico",
+        "descripcion": "Pisas el suelo con fuerza. Quien esté a 5 pies y no supere Fortaleza (CD 10 + tu Fuerza) queda \"Derribado\".",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢🟢",
+        "nivel": 1,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "melee",
+          "area",
+          "range5",
+          "control",
+          "targetArea"
+        ]
+      },
+      {
+        "nombre": "Presa Aplastante",
+        "descripcion": "Agarras a un objetivo a melé. Si no supera Fortaleza (CD 10 + tu Fuerza) queda \"Inmóvil\".",
+        "tipo": "Luchador",
+        "coste": "⚡⚡, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "melee",
+          "range5",
+          "control",
+          "targetEnemy"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Escamas Ardientes",
+        "descripcion": "Quien te golpee a melé sufre \"Quemadura\" si no supera Fortaleza (CD 10 + tu Fuerza).",
+        "nivel": 2,
+        "tipo": "Apoyo"
+      },
+      {
+        "nombre": "Armadura Natural",
+        "descripcion": "Tu DA aumenta en 2.",
+        "nivel": 3,
+        "tipo": "Apoyo"
+      }
+    ],
+    "arma": {
+      "nombre": "Puños de Magma",
+      "tipo": "Naturales",
+      "dado": 8,
+      "ataques": 1,
+      "modificador": "Fuerza",
+      "nivel": 4,
+      "elemento": "fuego"
+    },
+    "pv": 5,
+    "escudo": 3,
+    "image": null,
+    "velocidad": 25,
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Xaden Falsseax",
+    "tipo": "Dracánido",
+    "tier": "boss",
+    "puntosAsignados": 20,
+    "puntosEstadisticas": 6,
+    "puntosHabilidades": 5,
+    "puntosPasivas": 5,
+    "puntosArmas": 4,
+    "stats": {
+      "fuerza": 13,
+      "destreza": 11,
+      "inteligencia": 13,
+      "percepcion": 14,
+      "constitucion": 15,
+      "carisma": 12
+    },
+    "habilidades": [
+      {
+        "nombre": "Lengua de Fuego",
+        "descripcion": "Un cono de fuego de 15 pies: 1d6 de daño de Fuego, o la mitad a quien supere Agilidad (CD 10 + tu Percepción).",
+        "tipo": "Hechicero",
+        "coste": "💧, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "cone15",
+          "area",
+          "targetArea",
+          "damage",
+          "damageDie6",
+          "usesPerception"
+        ]
+      },
+      {
+        "nombre": "Ceniza Cegadora",
+        "descripcion": "Soplas una nube de ceniza. Quien esté a 10 pies debe superar Fortaleza (CD 10 + tu Fuerza) o queda \"Cegar\" 1.",
+        "tipo": "Disruptor",
+        "coste": "💧, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "area",
+          "range10",
+          "control",
+          "targetArea"
+        ],
+        "unique": true
+      },
+      {
+        "nombre": "Aliento Ardiente",
+        "descripcion": "Exhalas fuego en un cono de 20 pies: 2d8 de daño de Fuego, o la mitad a quien supere Agilidad (CD 10 + tu Percepción).",
+        "tipo": "Luchador",
+        "coste": "⚡⚡⚡, 🟢🟢🟢",
+        "nivel": 4,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "oncePerCombat",
+        "properties": [
+          "cone30",
+          "area",
+          "targetArea",
+          "damage",
+          "damageDie8",
+          "usesPerception"
+        ],
+        "armamento": [
+          "natural"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Cadenas de los Pilares",
+        "descripcion": "Al comienzo de tu turno, cada pilar de la arena que siga en pie te cura 1d6 ❤️. Además, cada pilar en pie te da Resistente 1 contra todo el daño.",
+        "nivel": 4,
+        "tipo": "Apoyo",
+        "unique": true
+      },
+      {
+        "nombre": "Forma de Dragón",
+        "descripcion": "Cuando bajas a la mitad de tus ❤️, te conviertes en un dragón de ceniza: vuelas, te mueves 40 pies y ya puedes usar Aliento Ardiente.",
+        "nivel": 4,
+        "tipo": "Luchador",
+        "unique": true
+      },
+      {
+        "nombre": "Escamas Ardientes",
+        "descripcion": "Quien te golpee a melé sufre \"Quemadura\" si no supera Fortaleza (CD 10 + tu Fuerza).",
+        "nivel": 2,
+        "tipo": "Apoyo"
+      }
+    ],
+    "arma": {
+      "nombre": "Báculo de Obsidiana",
+      "tipo": "Mágicas",
+      "dado": 8,
+      "ataques": 2,
+      "modificador": "Percepción",
+      "nivel": 4,
+      "elemento": "fuego"
+    },
+    "pv": 8,
+    "escudo": 3,
+    "image": "assets/avatars/lagarliz/dracanido/sticker_deity_man_01.webp",
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Pilar de la Rosa",
+    "tipo": "Constructo",
+    "tier": "normal",
+    "puntosAsignados": 10,
+    "puntosEstadisticas": 4,
+    "puntosHabilidades": 2,
+    "puntosPasivas": 2,
+    "puntosArmas": 2,
+    "stats": {
+      "fuerza": 12,
+      "destreza": 6,
+      "inteligencia": 6,
+      "percepcion": 10,
+      "constitucion": 16,
+      "carisma": 6
+    },
+    "habilidades": [
+      {
+        "nombre": "Azote de Cadena",
+        "descripcion": "La cadena de fuego del pilar azota a un objetivo a 10 pies. Si le infliges daño, queda Derribado.",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "range10",
+          "control",
+          "targetEnemy"
+        ],
+        "unique": true,
+        "armamento": [
+          "natural"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Sellado por un Lema",
+        "descripcion": "No recibes daño de ningún tipo hasta que un enemigo, junto a ti, dice en voz alta el lema de la casa que te levantó. Desde entonces recibes daño con normalidad. Estás clavado al suelo de la arena: no te mueves.",
+        "nivel": 4,
+        "tipo": "Apoyo",
+        "unique": true
+      }
+    ],
+    "arma": {
+      "nombre": "Cadena de Fuego",
+      "tipo": "Naturales",
+      "dado": 6,
+      "ataques": 1,
+      "modificador": "Fuerza",
+      "nivel": 3,
+      "elemento": "fuego"
+    },
+    "pv": 1,
+    "escudo": 2,
+    "image": null,
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Pilar de la Lavanda",
+    "tipo": "Constructo",
+    "tier": "normal",
+    "puntosAsignados": 10,
+    "puntosEstadisticas": 4,
+    "puntosHabilidades": 2,
+    "puntosPasivas": 2,
+    "puntosArmas": 2,
+    "stats": {
+      "fuerza": 12,
+      "destreza": 6,
+      "inteligencia": 6,
+      "percepcion": 10,
+      "constitucion": 16,
+      "carisma": 6
+    },
+    "habilidades": [
+      {
+        "nombre": "Azote de Cadena",
+        "descripcion": "La cadena de fuego del pilar azota a un objetivo a 10 pies. Si le infliges daño, queda Derribado.",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "range10",
+          "control",
+          "targetEnemy"
+        ],
+        "unique": true,
+        "armamento": [
+          "natural"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Sellado por un Lema",
+        "descripcion": "No recibes daño de ningún tipo hasta que un enemigo, junto a ti, dice en voz alta el lema de la casa que te levantó. Desde entonces recibes daño con normalidad. Estás clavado al suelo de la arena: no te mueves.",
+        "nivel": 4,
+        "tipo": "Apoyo",
+        "unique": true
+      }
+    ],
+    "arma": {
+      "nombre": "Cadena de Fuego",
+      "tipo": "Naturales",
+      "dado": 6,
+      "ataques": 1,
+      "modificador": "Fuerza",
+      "nivel": 3,
+      "elemento": "fuego"
+    },
+    "pv": 1,
+    "escudo": 2,
+    "image": null,
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Pilar del Crisantemo",
+    "tipo": "Constructo",
+    "tier": "normal",
+    "puntosAsignados": 10,
+    "puntosEstadisticas": 4,
+    "puntosHabilidades": 2,
+    "puntosPasivas": 2,
+    "puntosArmas": 2,
+    "stats": {
+      "fuerza": 12,
+      "destreza": 6,
+      "inteligencia": 6,
+      "percepcion": 10,
+      "constitucion": 16,
+      "carisma": 6
+    },
+    "habilidades": [
+      {
+        "nombre": "Azote de Cadena",
+        "descripcion": "La cadena de fuego del pilar azota a un objetivo a 10 pies. Si le infliges daño, queda Derribado.",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "range10",
+          "control",
+          "targetEnemy"
+        ],
+        "unique": true,
+        "armamento": [
+          "natural"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Sellado por un Lema",
+        "descripcion": "No recibes daño de ningún tipo hasta que un enemigo, junto a ti, dice en voz alta el lema de la casa que te levantó. Desde entonces recibes daño con normalidad. Estás clavado al suelo de la arena: no te mueves.",
+        "nivel": 4,
+        "tipo": "Apoyo",
+        "unique": true
+      }
+    ],
+    "arma": {
+      "nombre": "Cadena de Fuego",
+      "tipo": "Naturales",
+      "dado": 6,
+      "ataques": 1,
+      "modificador": "Fuerza",
+      "nivel": 3,
+      "elemento": "fuego"
+    },
+    "pv": 1,
+    "escudo": 2,
+    "image": null,
+    "soloPremium": true,
+    "facciones": []
+  },
+  {
+    "nombre": "Pilar de la Hortensia",
+    "tipo": "Constructo",
+    "tier": "normal",
+    "puntosAsignados": 10,
+    "puntosEstadisticas": 4,
+    "puntosHabilidades": 2,
+    "puntosPasivas": 2,
+    "puntosArmas": 2,
+    "stats": {
+      "fuerza": 12,
+      "destreza": 6,
+      "inteligencia": 6,
+      "percepcion": 10,
+      "constitucion": 16,
+      "carisma": 6
+    },
+    "habilidades": [
+      {
+        "nombre": "Azote de Cadena",
+        "descripcion": "La cadena de fuego del pilar azota a un objetivo a 10 pies. Si le infliges daño, queda Derribado.",
+        "tipo": "Luchador",
+        "coste": "⚡, 🟢🟢",
+        "nivel": 2,
+        "actionCost": 1,
+        "reactionCost": 0,
+        "restriction": "none",
+        "properties": [
+          "mainAttack",
+          "melee",
+          "range10",
+          "control",
+          "targetEnemy"
+        ],
+        "unique": true,
+        "armamento": [
+          "natural"
+        ]
+      }
+    ],
+    "pasivas": [
+      {
+        "nombre": "Sellado por un Lema",
+        "descripcion": "No recibes daño de ningún tipo hasta que un enemigo, junto a ti, dice en voz alta el lema de la casa que te levantó. Desde entonces recibes daño con normalidad. Estás clavado al suelo de la arena: no te mueves.",
+        "nivel": 4,
+        "tipo": "Apoyo",
+        "unique": true
+      }
+    ],
+    "arma": {
+      "nombre": "Cadena de Fuego",
+      "tipo": "Naturales",
+      "dado": 6,
+      "ataques": 1,
+      "modificador": "Fuerza",
+      "nivel": 3,
+      "elemento": "fuego"
+    },
+    "pv": 1,
+    "escudo": 2,
+    "image": null,
     "soloPremium": true,
     "facciones": []
   }

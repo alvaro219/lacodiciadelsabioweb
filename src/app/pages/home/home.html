@@ -1,13 +1,13 @@
 <!-- HERO SECTION -->
 <section class="hero">
   <div class="hero__bg">
-    <div class="hero__art" style="background-image: url(assets/game/wallpaper.webp)"></div>
+    <div class="hero__art" style="background-image: url('assets/game/backgrounds/background%2035.webp')"></div>
     <div class="hero__gradient"></div>
   </div>
   <div class="hero__content container">
     <a routerLink="/campanas" class="hero__badge">
-      @if (seasonOut) { ✨ Ya disponible la 3ª Temporada: Incursión en Aguas Turquesas }
-      @else { ✨ El 25 de septiembre llega la 3ª Temporada: Incursión en Aguas Turquesas }
+      @if (seasonOut) { ✨ Ya disponible la 4ª Temporada: Vals de Rosas y Ceniza }
+      @else { ✨ El 25 de diciembre llega la 4ª Temporada: Vals de Rosas y Ceniza }
     </a>
     <h1 class="hero__title">
       La Codicia<br />
@@ -74,7 +74,7 @@
 <section class="season-section section">
   <div class="container">
     <div class="section-header">
-      <span class="season-section__eyebrow">3ª Temporada · Incursión en Aguas Turquesas</span>
+      <span class="season-section__eyebrow">4ª Temporada · Vals de Rosas y Ceniza</span>
       <h2>Novedades de la <span class="gradient-text">temporada</span></h2>
       <p>Lo que llega con esta temporada a la app y al sistema.</p>
     </div>
@@ -91,7 +91,7 @@
             <span class="season-card__kicker">Nueva clase</span>
             <h3>{{ cls.icon }} {{ cls.name }}</h3>
             <p>
-              Viales que potencian a los aliados y debilitan a los enemigos. Subclases
+              Imbuye y reviste de elementos a los suyos, o los mezcla para atacar. Subclases
               @for (sub of cls.subclasses; track sub.id; let last = $last) {
                 <strong>{{ sub.name }}</strong>{{ last ? '.' : ', ' }}
               }
@@ -118,44 +118,44 @@
           </div>
         </a>
       }
-      <div class="season-card season-card--art" style="--accent: #60a5fa">
+      <div class="season-card season-card--art" style="--accent: #f97316">
         <div class="season-card__bg" style="background-image: url(assets/game/battlegrounds/game_background_3.webp)"></div>
         <div>
-          <span class="season-card__kicker">Nuevo modo de juego</span>
-          <h3>🌐 Tablero Entrelazado</h3>
+          <span class="season-card__kicker">Combate renovado</span>
+          <h3>🔥 Elementos y combate automatizado</h3>
           <p>
-            Combate multijugador en tiempo real: el Máster dirige desde su móvil y cada jugador lleva su ficha en el suyo. Salas por
-            código, encuentros automáticos, comerciantes, notas y partidas guardadas.
+            Ocho elementos, enemigos débiles, resistentes o inmunes, y Sintonía y Erosión para cambiarlo. La app resuelve ataques, daño,
+            condiciones y habilidades, y el Combate es ahora el Tablero Entrelazado sin conexión, con animaciones y dados a la vista.
           </p>
         </div>
       </div>
       <a routerLink="/campanas" class="season-card" style="--accent: #f0c040">
         <div>
           <span class="season-card__kicker">4 campañas nuevas</span>
-          <h3>🗺️ Capítulo III y tres oneshots</h3>
+          <h3>🌹 Capítulo IV y tres oneshots</h3>
           <p>
-            Incursión en Aguas Turquesas continúa la campaña larga. Además: Aliados Inesperados, Luz Apagada en Punta Escarpada e
-            Insignias de Valor en Claro Amapola.
+            Vals de Rosas y Ceniza lleva la campaña larga a Floralia, la capital del arte. Además: Noches de Leña, Claustro de Sueños y
+            Fanfarria en el Muelle de Punta Sarossa.
           </p>
         </div>
       </a>
-      <a routerLink="/mundo" class="season-card" style="--accent: #2dd4bf">
+      <div class="season-card" style="--accent: #2dd4bf">
         <div>
-          <span class="season-card__kicker">Mapamundi</span>
-          <h3>🌍 El mundo de Magna</h3>
-          <p>Los {{ stats.paises }} países de Magna en un mapa interactivo, con su historia y los relatos que ocurren en cada uno.</p>
-        </div>
-      </a>
-      <div class="season-card" style="--accent: #a78bfa">
-        <div>
-          <span class="season-card__kicker">Para empezar ya</span>
-          <h3>🧭 Test de Personalidad y Personajes Preparados</h3>
+          <span class="season-card__kicker">Sin Máster</span>
+          <h3>📖 Historias en Solitario</h3>
           <p>
-            Responde unas preguntas y descubre qué clase encaja contigo, o elige un personaje listo para jugar de cada clase, con su
-            avatar.
+            Aventuras cortas, como un librojuego, que juegas con tu propio personaje. La primera, «La Diligencia en la Nieve», es
+            gratuita.
           </p>
         </div>
       </div>
+      <a routerLink="/armas" class="season-card" style="--accent: #a78bfa">
+        <div>
+          <span class="season-card__kicker">Equipo</span>
+          <h3>⚔️ Armas mejorables</h3>
+          <p>Cada clase de arma en cuatro rarezas, de Común a Legendaria. Cada personaje guarda las suyas y las cambia desde el Inventario.</p>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -432,7 +432,7 @@
         <p>Mapamundi interactivo de los {{ stats.paises }} países y {{ stats.relatos }} relatos del lore.</p>
       </a>
       <a routerLink="/campanas" class="explore-card">
-        <div class="explore-card__bg" style="background-image: url(assets/game/wallpaper.webp)"></div>
+        <div class="explore-card__bg" style="background-image: url('assets/game/backgrounds/background%2035.webp')"></div>
         <span class="explore-card__icon">🗺️</span>
         <h3>Campañas</h3>
         <p>{{ stats.campanas }} aventuras en {{ stats.temporadas }} temporadas, listas para jugar desde la app.</p>

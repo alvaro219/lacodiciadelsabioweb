@@ -31,9 +31,12 @@ const WIDTHS = { avatars: 320, enemies: 480, accessories: 256, weapons: 256, bat
 /** Un dibujo repetido en al menos tantos archivos se considera provisional. */
 const PLACEHOLDER_COPIES = 3;
 
+/** El fondo de la portada: el mismo del menú principal de la app (4ª Temporada). */
+const HERO = 'assets/backgrounds/background 35.webp';
+
 // Fondos de las páginas (no vienen en los datos).
 const EXTRA = [
-  'assets/wallpaper.webp',
+  HERO,
   'assets/battlegrounds/game_background_3.webp',
   // Moneda de los precios (la web no usa el emoji 🪙: Windows 10 no lo dibuja).
   'assets/accessories/gold_loot_04.webp',
@@ -48,8 +51,8 @@ for (const r of read('races')) for (const a of r.avatares.slice(0, 8)) images.ad
 for (const e of read('enemies')) if (e.image) images.add(e.image);
 for (const a of read('accessories')) if (a.imagen) images.add(a.imagen);
 for (const w of Object.values(read('weapons'))) if (w) images.add(w);
-// Omnimek no tiene avatares propios en la app: la web usa el de su personaje preparado.
-images.add('assets/avatars/sticker_noble_unknow_man_01.webp');
+// El avatar del personaje preparado Omnimek, por si su raza se queda sin avatares.
+images.add('assets/avatars/omnimek/omnimek/sticker_noble_unknow_man_01.webp');
 
 // Archivos que existen, con el hash de su contenido.
 const hashes = new Map();
@@ -76,7 +79,8 @@ for (const path of [...hashes.keys()].sort()) {
   mkdirSync(dirname(dest), { recursive: true });
   const info = await sharp(join(appRoot, path))
     .resize({ width, height: width, fit: 'inside', withoutEnlargement: true })
-    .webp(folder === 'backgrounds' ? { lossless: true } : { quality: folder === 'battlegrounds' || path.endsWith('wallpaper.webp') ? 72 : 80 })
+    // El fondo de la portada es grande: con pérdida pesa una fracción y no se nota.
+    .webp(folder === 'backgrounds' && path !== HERO ? { lossless: true } : { quality: folder === 'battlegrounds' || path === HERO ? 72 : 80 })
     .toFile(dest);
   total += info.size;
   count++;

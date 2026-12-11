@@ -12,7 +12,7 @@
     "descripcion": "No puedes desplazarte voluntariamente de ninguna manera.",
     "tipo": "restriction",
     "duracion": "persistent",
-    "salvacion": "fortitude",
+    "salvacion": "fortaleza",
     "salida": "Superar salvación de Fortaleza al inicio del turno."
   },
   {
@@ -20,7 +20,7 @@
     "descripcion": "No se pueden realizar habilidades, hechizos y acciones que conlleven movimiento y te acerquen a quien te infligió el miedo.",
     "tipo": "restriction",
     "duracion": "temporal",
-    "salvacion": "willpower",
+    "salvacion": "voluntad",
     "salida": null
   },
   {
@@ -28,7 +28,7 @@
     "descripcion": "No puede gastar ⚡ para realizar habilidades.",
     "tipo": "restriction",
     "duracion": "temporal",
-    "salvacion": "willpower",
+    "salvacion": "voluntad",
     "salida": null
   },
   {
@@ -36,7 +36,7 @@
     "descripcion": "No puede gastar 💧 para lanzar hechizos.",
     "tipo": "restriction",
     "duracion": "persistent",
-    "salvacion": "fortitude",
+    "salvacion": "fortaleza",
     "salida": "Superar salvación de Fortaleza al inicio del turno."
   },
   {
@@ -44,7 +44,7 @@
     "descripcion": "Solo se puede hacer objetivos a quien se designa como objetivo de la provocación.",
     "tipo": "restriction",
     "duracion": "persistent",
-    "salvacion": "willpower",
+    "salvacion": "voluntad",
     "salida": "Superar salvación de Voluntad al inicio del turno."
   },
   {
@@ -52,7 +52,7 @@
     "descripcion": "Antes de resolver cada acción, debes tirar 1d20, si sale 11 o más, eliges libremente el objetivo, si sale 10 o menos, se elige un aliado aleatorio como objetivo.",
     "tipo": "restriction",
     "duracion": "temporal",
-    "salvacion": "willpower",
+    "salvacion": "voluntad",
     "salida": null
   },
   {
@@ -68,7 +68,7 @@
     "descripcion": "Cuando intentes realizar cualquier acción ó habilidad debes superar una tirada de salvación (CD = 12 - 🟢 restantes). En caso de no superarla, la acción se cancela y los recursos usados se pierden.",
     "tipo": "debilitation",
     "duracion": "persistent",
-    "salvacion": "fortitude",
+    "salvacion": "fortaleza",
     "salida": "Superar salvación de Fortaleza al inicio del turno."
   },
   {
@@ -76,7 +76,7 @@
     "descripcion": "El número de ⚡/💧 que cuestan los hechizos y habilidades aumenta en 1.",
     "tipo": "debilitation",
     "duracion": "temporal",
-    "salvacion": "willpower",
+    "salvacion": "voluntad",
     "salida": null
   },
   {
@@ -224,11 +224,19 @@
     "salida": null
   },
   {
+    "nombre": "Inspirado",
+    "descripcion": "Tienes ventaja en las tiradas de salvación.",
+    "tipo": "potentiation",
+    "duracion": "temporal",
+    "salvacion": null,
+    "salida": "Se acaban sus turnos."
+  },
+  {
     "nombre": "Envenenamiento",
     "descripcion": "Sufre 1d4 de daño al comenzar su turno.",
     "tipo": "harmful",
     "duracion": "persistent",
-    "salvacion": "fortitude",
+    "salvacion": "fortaleza",
     "salida": "Superar salvación de Fortaleza al inicio del turno."
   },
   {
@@ -236,8 +244,16 @@
     "descripcion": "Sufre 1d6 de daño al terminar su turno.",
     "tipo": "harmful",
     "duracion": "persistent",
-    "salvacion": "agility",
+    "salvacion": "agilidad",
     "salida": "Superar salvación de Agilidad al inicio del turno."
+  },
+  {
+    "nombre": "Hemorragia",
+    "descripcion": "Sufre 1d6 de daño al comenzar su turno.",
+    "tipo": "harmful",
+    "duracion": "temporal",
+    "salvacion": "fortaleza",
+    "salida": "Se acaban sus turnos."
   },
   {
     "nombre": "Rabia",

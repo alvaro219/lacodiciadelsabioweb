@@ -76,4 +76,10 @@ export const RACE_EXTRAS: Record<string, RaceExtras> = {
     description: 'Los Myridian son seres insectoides definidos por la unión entre el instinto y una férrea disciplina.',
     lore: 'Cubiertos de quitina brillante y deslumbrantes patrones bioluminiscentes, habitan en comunidades donde la cooperación y la sinergia lo son todo. Su cultura honra la interdependencia y el deber compartido, operando como un único organismo coordinado nacidos para proteger, construir y prosperar en grupo.',
   },
+  sylthar: {
+    color: '#4dd0c8',
+    passiveName: 'Fusión',
+    description: 'Seres simbióticos formados por una sustancia semilíquida capaz de adoptar múltiples formas. Su cuerpo translúcido pulsa con tonos iridiscentes que reflejan su estado emocional, y su voz suena como el eco del agua sobre el cristal.',
+    lore: 'Aunque son plenamente conscientes, muchos Sylthar prefieren vivir en unión con otros seres, fusionando temporalmente sus cuerpos y compartiendo sensaciones, pensamientos e incluso heridas. Para ellos, la identidad es fluida: nadie es completamente uno mismo mientras exista la posibilidad de mezclarse con otro.',
+  },
 };

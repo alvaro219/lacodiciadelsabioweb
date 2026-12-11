@@ -13,7 +13,7 @@
           "type": "ordered-list",
           "items": [
             "<strong>Elige una Raza</strong>: Tu raza define tu pasiva racial, velocidad y tamaño. Tu subraza aporta los rasgos: un bono (+1) y una penalización (−1) a dos estadísticas. <em>(Humano, Elfo, Enano, Aasimar, Orco, Mediano, Lagarliz, Bestani, Omnimek, Lazuri…)</em>",
-            "<strong>Elige una Clase</strong>: La clase define tu rol en el grupo: cómo luchas, qué recursos usas y qué pasiva de clase tienes. También determina tus PV base, Escudo base y Puntos de Habilidad (PH). <em>(Escaramuzador, Controlador, Luchador, Protector, Invocador, Artillero, Velador, Exaltador, Místico, Apotecario…)</em>",
+            "<strong>Elige una Clase</strong>: La clase define tu rol en el grupo: cómo luchas, qué recursos usas y qué pasiva de clase tienes. También determina tus PV base, Escudo base y Puntos de Habilidad (PH). <em>(Escaramuzador, Controlador, Luchador, Protector, Invocador, Artillero, Velador, Exaltador, Místico, Apotecario, Elementalista…)</em>",
             "<strong>Elige una Subclase (Arma)</strong>: La subclase viene determinada por el arma que equipas. Cada subclase tiene sus propias habilidades activas y una habilidad definitiva. Cambiar de arma = cambiar de subclase en cualquier momento."
           ]
         }
@@ -88,7 +88,7 @@
           "rows": [
             [
               "❤️ Puntos de Vida (PV)",
-              "Tu salud. Al llegar a 0, caes inconsciente. Se calcula: PV base de clase + Mod. Constitución."
+              "Tu salud. Se calcula: 3 (la misma base para todas las clases) + Mod. Constitución. Al llegar a 0 no mueres: entras en Moribundo (ver «Caer a 0 de Vida»)."
             ],
             [
               "🛡️ Escudo",
@@ -96,7 +96,7 @@
             ],
             [
               "🎯 DA (Dificultad de Acierto)",
-              "Lo difícil que eres de golpear. Se calcula: 10 + Mod. Destreza. Los enemigos deben igualar ó superar tu DA para acertarte."
+              "Lo difícil que eres de golpear. Se calcula: 10 + Mod. Destreza, y las armas Defensoras (como los escudos) suman 1. Los enemigos deben igualar o superar tu DA para acertarte."
             ],
             [
               "⚡ Energía (PE)",
@@ -188,7 +188,7 @@
           "type": "ordered-list",
           "items": [
             "<strong>Tirada de Acierto</strong>: Tira 1d20 + modificador del arma (FUE, DES, INT o PER según el arma).<br><br>• Si igualas o superas el DA del enemigo → aciertas.<br>• Si sacas 20 natural → crítico automático.",
-            "<strong>Tirada de Daño</strong>: Si aciertas, tiras tu dado de daño del arma:<br><br>• Desarmado → 1d4<br>• Arma ligera (daga, etc.) → 1d6<br>• Arma intermedia (arco, espada, etc.) → 1d8<br>• Arma pesada (mandoble, etc.) → 1d10<br><br>En crítico, subes un nivel de dado (ej: 1d8 → 1d10).",
+            "<strong>Tirada de Daño</strong>: Si aciertas, tiras el dado de daño de tu arma. Cada clase de arma tiene el suyo, de 1d4 (Nudilleras, Cartas) a 1d12 (Matadragones), y en la mano mala se pega con 1d4: lo tienes en «Armas».<br><br>En crítico, subes un nivel de dado (ej: 1d8 → 1d10).",
             "<strong>Umbral de Daño</strong>: El resultado de tu tirada de daño determina cuántos puntos de daño infliges:<br><br>• 4+ → 1 punto de daño<br>• 8+ → 2 puntos de daño<br>• 12+ → 3 puntos de daño"
           ]
         },
@@ -203,8 +203,59 @@
       ]
     },
     {
+      "id": "elementos",
+      "title": "6. Elementos",
+      "icon": "🔥",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Todo daño tiene un elemento. El de tu arma suele ser Neutro; las armas épicas y legendarias añaden un trozo de daño elemental (por ejemplo, +1d6 de Fuego) y muchas habilidades hacen daño de un elemento."
+        },
+        {
+          "type": "subheading",
+          "text": "Los doce elementos"
+        },
+        {
+          "type": "paragraph",
+          "text": "• Neutro: sin elemento.<br>• Corrientes (8): Fuego, Agua, Rayo, Aire, Natural, Artificial, Luz y Oscuridad.<br>• Prohibidos (3): Espacio, Tiempo y Realidad. Aparecen muy de tarde en tarde."
+        },
+        {
+          "type": "subheading",
+          "text": "Cómo reacciona el objetivo"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada criatura tiene un grado con cada elemento corriente, en esta escala:<br><br>Débil 4 · Débil 3 · Débil 2 · Débil 1 · Neutral · Resistencia 1 · Resistencia 2 · Resistencia 3 · Resistencia 4 · Inmune<br><br>Cada grado por encima de Neutral quita 1 al daño de ese elemento y cada grado por debajo suma 1. Inmune no recibe nada. Aparte de la escala, algunas criaturas absorben un elemento: se curan lo que iban a recibir."
+        },
+        {
+          "type": "paragraph",
+          "text": "La Sintonía sube grados y la Erosión los baja: «Sintonía 2 con Fuego» lleva de Neutral a Resistencia 2, y «Erosión 1 con Agua» de Resistencia 1 a Neutral. Varias del mismo elemento se suman, y nada pasa de Inmune ni de Débil 4. Lo puesto tiene además su propio tope: Sintonía 5 y Erosión 4 como mucho."
+        },
+        {
+          "type": "subheading",
+          "text": "Familias y mezclas"
+        },
+        {
+          "type": "paragraph",
+          "text": "Los corrientes se reparten en dos familias: la del Espacio (Luz, Agua, Aire y Natural) y la del Tiempo (Oscuridad, Fuego, Rayo y Artificial). Y se vencen en un ciclo: Agua vence a Fuego, Fuego a Natural, Natural a Artificial, Artificial a Aire, Aire a Rayo y Rayo a Agua; Luz y Oscuridad, entre sí."
+        },
+        {
+          "type": "paragraph",
+          "text": "El Elementalista vive de esto. El Prismático erosiona elementos de la familia del que ha dañado, y el Convergente mezcla dos elementos al empezar el combate: Armónica si son de la misma familia, Dominante si uno vence al otro (manda el que vence) y Disonante en el resto de casos. Sus habilidades cambian según la mezcla."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada trozo del daño se resuelve por separado: primero el umbral de daño de siempre y, con el daño ya final, la reacción del objetivo. Tú solo ves cómo reacciona («Resistente», «Débil»…), no a qué elemento: eso se averigua pegando."
+        },
+        {
+          "type": "note",
+          "text": "<strong>Los prohibidos.</strong> Espacio, Tiempo y Realidad no se resisten, no se absorben ni se reducen: lo que hacen, lo hacen. Además buscan el punto flaco del objetivo: Espacio entre Luz, Natural, Agua y Aire; Tiempo entre Oscuridad, Artificial, Fuego y Rayo; y Realidad entre todos los corrientes."
+        }
+      ]
+    },
+    {
       "id": "recursos-de-habilidad-ph",
-      "title": "6. Recursos de Habilidad (PH)",
+      "title": "7. Recursos de Habilidad (PH)",
       "icon": "⚡",
       "content": [
         {
@@ -243,7 +294,7 @@
     },
     {
       "id": "tipos-de-habilidades",
-      "title": "7. Tipos de Habilidades",
+      "title": "8. Tipos de Habilidades",
       "icon": "✨",
       "content": [
         {
@@ -279,7 +330,7 @@
     },
     {
       "id": "defensa-y-armadura",
-      "title": "8. Defensa y Armadura",
+      "title": "9. Defensa y Armadura",
       "icon": "🧿",
       "content": [
         {
@@ -340,7 +391,7 @@
     },
     {
       "id": "tiradas-de-salvacion",
-      "title": "9. Tiradas de Salvación",
+      "title": "10. Tiradas de Salvación",
       "icon": "🎲",
       "content": [
         {
@@ -367,12 +418,41 @@
               "Resiste control mental, miedo, ilusiones."
             ]
           ]
+        },
+        {
+          "type": "subheading",
+          "text": "La CD que impones tú"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cuando una habilidad tuya obliga a otro a salvarse, su CD es 10 + el modificador de un atributo tuyo. Cuál depende del tipo de salvación, no del atributo con el que atacas:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Salvación",
+            "Resiste"
+          ],
+          "rows": [
+            [
+              "Fortaleza",
+              "La sube tu Fuerza."
+            ],
+            [
+              "Agilidad",
+              "La sube tu Percepción."
+            ],
+            [
+              "Voluntad",
+              "La sube tu Carisma."
+            ]
+          ]
         }
       ]
     },
     {
       "id": "condiciones",
-      "title": "10. Condiciones",
+      "title": "11. Condiciones",
       "icon": "⚠️",
       "content": [
         {
@@ -394,7 +474,7 @@
             [
               "Restricción",
               "Limitan tu movimiento o acciones.",
-              "Derribado, Inmóvil, Incapacitar, Miedo, Mudez, Provocar, Confusión."
+              "Derribado, Inmóvil, Incapacitar, Miedo, Mudez, Provocado, Confusión."
             ],
             [
               "Debilitación",
@@ -404,12 +484,12 @@
             [
               "Potenciación",
               "Te otorgan ventajas.",
-              "Montar, Invisibilidad, Impulso, Égida, Invulnerable, Vigorizado, Acelerado, Coraje."
+              "Montar, Invisibilidad, Impulso, Égida, Invulnerable, Vigorizado, Acelerado, Coraje, Armonía, Kiai, Postura, Volar, Regeneración, Inspirado."
             ],
             [
               "Dañinas",
               "Causan daño continuo.",
-              "Envenenamiento, Quemadura."
+              "Envenenamiento, Quemadura, Hemorragia, Rabia."
             ]
           ]
         },
@@ -480,14 +560,57 @@
           "text": "Cuando una habilidad indica \"Condición X\" (ej: \"Inmóvil 2\"), significa que aplica la condición X con la duración y salvación indicadas en su definición. El número indica los turnos si es temporal."
         },
         {
+          "type": "subheading",
+          "text": "Buffos y debuffos de atributo"
+        },
+        {
+          "type": "paragraph",
+          "text": "Aparte de las condiciones están los modificadores. Un buffo sube un atributo («+1 Fuerza») y un debuffo lo baja («-2 Percepción»), y cuenta en todo lo que sale de ese atributo: tiradas de ataque y de daño, salvaciones, DA, iniciativa y atributos secundarios. Si tienes 13 de Destreza y recibes +2, juegas con 15 mientras dure."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Varios del mismo atributo se suman, pero como mucho hasta +3 o -3.<br>• Duran hasta que termina el combate o alguien los quita.<br>• En tu ficha y en el Tablero se ven juntos, una etiqueta por atributo con el total."
+        },
+        {
+          "type": "subheading",
+          "text": "Sintonía y Erosión elemental"
+        },
+        {
+          "type": "paragraph",
+          "text": "Son los modificadores de los elementos. «Sintonía 2 con Fuego» sube dos grados tu afinidad al Fuego (de Neutral a Resistencia 2) y «Erosión 1 con Agua» la baja uno. Se suman entre sí y con lo que ya tengas, con dos topes: lo que lleves puesto no pasa de Sintonía 5 ni de Erosión 4, y la escala no pasa de Inmune ni de Débil 4. Cómo funciona la escala se explica en el punto 6, Elementos."
+        },
+        {
           "type": "note",
-          "text": "<strong>Consulta el Compendium.</strong> Puedes ver las 27 condiciones con sus descripciones completas, duración, salvación y condición de salida en la guía \"Condiciones\" del Compendium."
+          "text": "<strong>Consulta el Compendium.</strong> Puedes ver todas las condiciones con sus descripciones completas, duración, salvación y condición de salida, y todos los modificadores, en la guía \"Condiciones\" del Compendium."
+        }
+      ]
+    },
+    {
+      "id": "caer-a-0-de-vida-moribundo",
+      "title": "12. Caer a 0 de Vida: Moribundo",
+      "icon": "💔",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Al llegar a 0 de Vida no mueres: entras en «Moribundo». No puedes atacar ni usar habilidades, y llevas dos contadores que empiezan en 0: Moribundo y Determinación."
+        },
+        {
+          "type": "ordered-list",
+          "items": [
+            "<strong>Tu tirada</strong>: Al empezar tu turno tiras 1d20 natural, sin modificadores, contra 10 + Moribundo − Determinación.<br><br>• Si la igualas o superas → +1 Determinación.<br>• Si fallas → +1 Moribundo.",
+            "<strong>Los golpes</strong>: Cada ataque que recibas estando caído te sube Moribundo en 1, y en 2 si es crítico.",
+            "<strong>Cómo termina</strong>: • 3 de Determinación → te estabilizas a 0 de Vida y dejas de tirar.<br>• 3 de Moribundo → mueres.<br>• Si te curan Vida (el escudo no basta) o termina el combate → sales del estado."
+          ]
+        },
+        {
+          "type": "note",
+          "text": "<strong>Cuanto más aguantas, más fácil.</strong> Cada Determinación baja la dificultad de la siguiente tirada y cada Moribundo la sube. Si a alguien estabilizado le vuelven a pegar, vuelve a Moribundo con los contadores a 0. Los enemigos no tienen esta regla: caen al llegar a 0."
         }
       ]
     },
     {
       "id": "descansos",
-      "title": "11. Descansos",
+      "title": "13. Descansos",
       "icon": "🛏️",
       "content": [
         {
@@ -511,7 +634,7 @@
     },
     {
       "id": "ventaja-y-desventaja",
-      "title": "12. Ventaja y Desventaja",
+      "title": "14. Ventaja y Desventaja",
       "icon": "🔀",
       "content": [
         {
@@ -538,12 +661,20 @@
         {
           "type": "paragraph",
           "text": "Si tienes ventaja y desventaja a la vez, se cancelan mutuamente y tiras 1d20 normal."
+        },
+        {
+          "type": "subheading",
+          "text": "La Tenacidad"
+        },
+        {
+          "type": "paragraph",
+          "text": "El Máster puede darte Tenacidad cuando lo haces especialmente bien en la mesa: interpretar a tu personaje aunque le cueste, una idea valiente o un sacrificio por otro. Con ella puedes volver a tirar un d20 tuyo (un ataque, una salvación o una tirada de atributo o habilidad) después de ver lo que ha salido, y vale la segunda tirada. Solo puedes tener una: gástala antes de que te den otra. Se marca en el panel de Recursos de tu ficha."
         }
       ]
     },
     {
       "id": "clases-y-subclases",
-      "title": "13. Clases y Subclases",
+      "title": "15. Clases y Subclases",
       "icon": "👥",
       "content": [
         {
@@ -607,6 +738,11 @@
               "Apotecario",
               "Preparación de viales, bufos y debufos adaptativos.",
               "⚡ Energía"
+            ],
+            [
+              "Elementalista",
+              "Imbuye y reviste de elementos a los suyos, o los mezcla para atacar.",
+              "💧 Maná"
             ]
           ]
         },
@@ -618,7 +754,7 @@
     },
     {
       "id": "razas",
-      "title": "14. Razas",
+      "title": "16. Razas",
       "icon": "🌍",
       "content": [
         {
@@ -687,14 +823,88 @@
               "Myridian",
               "Tu último ❤️ debe ser perdido individualmente. +1 CON, −1 CAR.",
               "25 pies, pequeño"
+            ],
+            [
+              "Sylthar",
+              "Se funde con otro un turno: comparte su posición y la mitad de su daño. +1 DES, −1 PER.",
+              "30 pies, pequeño"
             ]
           ]
         }
       ]
     },
     {
+      "id": "armas",
+      "title": "17. Armas",
+      "icon": "🗡️",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Tu subclase te da tus armas de serie: una a dos manos, o una principal y otra para la mano mala. Esas ya son tuyas y no se compran."
+        },
+        {
+          "type": "subheading",
+          "text": "Dados por clase de arma"
+        },
+        {
+          "type": "paragraph",
+          "text": "• 1d4: Nudilleras, Cartas.<br>• 1d6: Daga, Espada Corta, Flautaespada, Bastón, Pistola, Ballesta de Mano.<br>• 1d8: Hacha, Maza, Sable, Martillo de Guerra, Lanza, Arco Corto, Rifle.<br>• 1d10: Mandoble.<br>• 1d12: Matadragones.<br>• Mano mala (Daga, Ballesta de Mano, Escudo, Rodela, Tomo, Guante Arcano): 1d4."
+        },
+        {
+          "type": "subheading",
+          "text": "Mejorar tu arma"
+        },
+        {
+          "type": "paragraph",
+          "text": "Puedes cambiarla por otra de su misma clase de arma —otra Daga por tu Daga, otro Mandoble por tu Mandoble— en cuatro rarezas. Las de dos manos cuestan el doble: ocupan las dos y no compras otra para la mala."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Rareza",
+            "Efectos",
+            "Dónde se consigue"
+          ],
+          "rows": [
+            [
+              "🟢 Común",
+              "Suma al acierto.",
+              "20-30 de oro."
+            ],
+            [
+              "🔵 Rara",
+              "Suma al acierto y al daño.",
+              "120-150 de oro."
+            ],
+            [
+              "🟣 Épica",
+              "Además, propiedades nuevas o daño elemental.",
+              "350-400 de oro."
+            ],
+            [
+              "🟡 Legendaria",
+              "Además, su propia habilidad o pasiva.",
+              "1.000-1.500 de oro."
+            ]
+          ]
+        },
+        {
+          "type": "subheading",
+          "text": "Propiedades"
+        },
+        {
+          "type": "paragraph",
+          "text": "Muchas armas llevan propiedades que cambian cómo juegas, no solo cuánto pegas. Las de «daño máximo» saltan cuando sacas el máximo de tu dado de daño."
+        },
+        {
+          "type": "paragraph",
+          "text": "• Alcance: Puedes atacar desde 5 pies extras.<br>• A distancia: Atacas a objetivos a 30 pies.<br>• Pesada: No sumas modificadores positivos a la tirada de acierto.<br>• Colosal: No hace críticos.<br>• Sorpresiva: El daño entra antes de que el enemigo pueda gastar 🔶.<br>• Defensora: Mientras la lleves, tu DA sube en 1.<br>• Resguardante: Mientras la lleves, sumas 1 a tus salvaciones.<br>• Encadenante: Si sobra daño y hay enemigos al alcance, repartes lo que sobra.<br>• Ágil: Si derrotas al enemigo, puedes moverte 5 pies.<br>• Contundente: Con daño máximo, «Aturdido».<br>• Precisa: Con daño máximo, «Inmóvil».<br>• Debilitante: Con daño máximo, «Frágil».<br>• Sangrante: Con daño máximo, «Hemorragia 2».<br>• Incisiva: Con daño máximo, repites el ataque contra el mismo objetivo.<br>• Amplia: Con daño máximo, 1d6 a los enemigos adyacentes al objetivo.<br>• Perforante: Con daño máximo, 1 de daño más al 🛡️.<br>• Flujo: Con daño máximo, recuperas 1 ⚡/💧.<br>• Ladrona: Con daño máximo, le robas 1 ⚡/💧 al objetivo.<br>• Purificadora: Con daño máximo, te quitas una condición negativa al azar.<br>• Motivante: Con daño máximo, un aliado a 10 pies gana 1 🛡️.<br>• Alentadora: Con daño máximo, «Inspirado 1» para ti y tus aliados a 5 pies."
+        }
+      ]
+    },
+    {
       "id": "accesorios",
-      "title": "15. Accesorios",
+      "title": "18. Accesorios",
       "icon": "💎",
       "content": [
         {
@@ -751,7 +961,7 @@
     },
     {
       "id": "progresion-y-multiclaseo",
-      "title": "16. Progresión y Multiclaseo",
+      "title": "19. Progresión y Multiclaseo",
       "icon": "📈",
       "content": [
         {
@@ -1010,7 +1220,7 @@
     },
     {
       "id": "referencia-rapida",
-      "title": "17. Referencia Rápida",
+      "title": "20. Referencia Rápida",
       "icon": "📋",
       "content": [
         {
@@ -1050,20 +1260,28 @@
           ],
           "rows": [
             [
-              "Desarmado",
+              "Nudilleras, Cartas",
               "1d4"
             ],
             [
-              "Arma ligera",
+              "Ligeras (Daga, Pistola…)",
               "1d6"
             ],
             [
-              "Arma intermedia",
+              "Intermedias (Hacha, Arco…)",
               "1d8"
             ],
             [
-              "Arma pesada",
+              "Mandoble",
               "1d10"
+            ],
+            [
+              "Matadragones",
+              "1d12"
+            ],
+            [
+              "Mano mala",
+              "1d4"
             ]
           ]
         },
@@ -1155,6 +1373,56 @@
             [
               "Voluntad",
               "1d20 + Mod. INT"
+            ]
+          ]
+        },
+        {
+          "type": "subheading",
+          "text": "CD que impones"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Concepto",
+            "Valor"
+          ],
+          "rows": [
+            [
+              "Fortaleza",
+              "10 + Mod. FUE"
+            ],
+            [
+              "Agilidad",
+              "10 + Mod. PER"
+            ],
+            [
+              "Voluntad",
+              "10 + Mod. CAR"
+            ]
+          ]
+        },
+        {
+          "type": "subheading",
+          "text": "Moribundo"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Concepto",
+            "Valor"
+          ],
+          "rows": [
+            [
+              "Tirada",
+              "1d20 vs 10 + Mor. − Det."
+            ],
+            [
+              "3 Determinación",
+              "Estabilizado a 0"
+            ],
+            [
+              "3 Moribundo",
+              "Muerte"
             ]
           ]
         },
@@ -1362,8 +1630,25 @@
           "type": "ordered-list",
           "items": [
             "<strong>Tirada de acierto</strong>: Atacante tira 1d20 + mod. del arma. Si iguala o supera el DA del defensor → acierta. 20 natural → crítico.",
-            "<strong>Tirada de daño</strong>: Dado del arma: d4 (desarmado/ligera), d6 (ligera), d8 (intermedia), d10 (pesada). En crítico sube un dado.",
-            "<strong>Umbral de daño</strong>: 4+ = 1 daño, 8+ = 2 daño, 12+ = 3 daño. El daño reduce primero escudo, luego PV."
+            "<strong>Tirada de daño</strong>: El dado lo dice el arma: de d4 (Nudilleras, Cartas) a d12 (Matadragones), y d4 en la mano mala. En crítico sube un dado.",
+            "<strong>Umbral de daño</strong>: 4+ = 1 daño, 8+ = 2 daño, 12+ = 3 daño. El daño reduce primero escudo, luego PV.",
+            "<strong>Elementos</strong>: Con el daño ya final, cada trozo elemental pasa por el grado del objetivo con ese elemento, de Débil 4 a Inmune: cada grado por encima de Neutral quita 1 y cada uno por debajo suma 1. La Sintonía sube grados y la Erosión los baja. Absorber va aparte: cura lo que iba a doler. Espacio, Tiempo y Realidad no se reducen nunca."
+          ]
+        },
+        {
+          "type": "subheading",
+          "text": "Cuando un personaje cae"
+        },
+        {
+          "type": "paragraph",
+          "text": "A 0 de Vida un personaje no muere: entra en Moribundo y no puede actuar. Al empezar su turno tira 1d20 natural contra 10 + Moribundo − Determinación: si la iguala o supera gana Determinación y, si falla, Moribundo. Cada golpe que reciba caído le sube Moribundo en 1 (2 si es crítico). Con 3 de Determinación se estabiliza a 0 de Vida y con 3 de Moribundo muere."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Sale del estado si le curan Vida (el escudo no basta) o si termina el combate.",
+            "En el Tablero la tirada la lanza su jugador al empezar su turno, y sus contadores se ven en la tarjeta.",
+            "Los enemigos no tienen esta regla: caen al llegar a 0. Rematar a un caído o arriesgarse a levantarlo son decisiones de mesa: déjalas pesar."
           ]
         },
         {
@@ -1428,7 +1713,7 @@
         },
         {
           "type": "paragraph",
-          "text": "La herramienta de Campañas automatiza las condiciones de los enemigos:"
+          "text": "El Tablero automatiza las condiciones de los enemigos:"
         },
         {
           "type": "list",
@@ -1445,13 +1730,46 @@
         },
         {
           "type": "paragraph",
-          "text": "Cuando un jugador aplica una condición a un enemigo, la CD la indica cada habilidad. No hay una fórmula general:"
+          "text": "La CD de una salvación es siempre 10 más el modificador del atributo de quien la impone, y cuál es lo dice la salvación:"
         },
         {
           "type": "list",
           "items": [
-            "Algunas habilidades tienen una CD fija (por ejemplo, CD 13).",
-            "Otras la calculan con un atributo o atributo secundario (por ejemplo, 10 + Conocimiento)."
+            "Fortaleza: 10 + la Fuerza de quien la impone.",
+            "Agilidad: 10 + su Percepción.",
+            "Voluntad: 10 + su Carisma."
+          ]
+        },
+        {
+          "type": "subheading",
+          "text": "Buffos y debuffos de atributo"
+        },
+        {
+          "type": "paragraph",
+          "text": "Además de las condiciones, puedes poner modificadores a cualquier participante desde «Añadir efecto» en el Tablero:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Buffo o debuffo: sube o baja un atributo, y cuenta en todo lo que sale de él (ataque, daño, salvaciones, DA, iniciativa). Varios del mismo atributo se suman hasta +3 o -3.",
+            "Duran hasta que termina el combate. Se ven en una sola etiqueta por atributo con el total, y se quitan tocándola."
+          ]
+        },
+        {
+          "type": "subheading",
+          "text": "Sintonía y Erosión elemental"
+        },
+        {
+          "type": "paragraph",
+          "text": "Desde el mismo «Añadir efecto» puedes poner Sintonía (sube la afinidad a un elemento) o Erosión (la baja), con sus grados y su duración:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Se suman con la afinidad que ya tenga el enemigo: a uno Resistente 2 al Fuego, una Erosión 3 le deja Débil 1.",
+            "Topes: lo puesto no pasa de Sintonía 5 ni de Erosión 4, y la escala no pasa de Inmune ni de Débil 4. Absorber va aparte: siempre cura.",
+            "Se ven como una etiqueta por elemento (verde la Sintonía, roja la Erosión, «Inmune a X» al llegar arriba) y se quitan tocándola.",
+            "Los jugadores solo ven si el enemigo resiste o es débil, nunca a qué elemento."
           ]
         },
         {
@@ -1555,6 +1873,14 @@
             "Altura y caídas: ventaja al atacar desde arriba y 1d4 de daño por cada 10 pies de caída.",
             "Peligros ambientales: fuego, ácido, trampas que dañen a ambos bandos."
           ]
+        },
+        {
+          "type": "subheading",
+          "text": "Que suba con la historia"
+        },
+        {
+          "type": "paragraph",
+          "text": "Dentro de una aventura, el último combate debería ser el más duro, y cada capítulo de una campaña larga más que el anterior. No solo con más enemigos: con enemigos de más estadísticas, habilidades y pasivas. Así el grupo nota lo que ha crecido."
         }
       ]
     },
@@ -1597,12 +1923,28 @@
             [
               "Pasivas",
               "Efectos permanentes: regeneración, auras, resistencias…"
+            ],
+            [
+              "Elementos",
+              "Afinidades a elementos corrientes: Débil, Resistente, Inmune o Absorbe. Tú las ves enteras; los jugadores solo ven cómo reacciona, no a qué elemento, y lo averiguan pegando."
             ]
           ]
         },
         {
           "type": "note",
           "text": "<strong>Generador de Enemigos.</strong> Usa el Generador de Enemigos de la app para crear enemigos rápidamente. Puedes generar automáticamente, manualmente con puntos, o usar los pregenerados editables."
+        },
+        {
+          "type": "subheading",
+          "text": "Usar los elementos"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Una debilidad clara (un no-muerto débil a la Luz) premia a quien la descubre y le da al grupo algo que investigar.",
+            "Absorber o ser inmune obliga a cambiar de plan: úsalo en jefes y con aviso narrativo, no en cada enemigo.",
+            "Espacio, Tiempo y Realidad no se reducen y buscan el punto flaco: resérvalos para momentos muy señalados."
+          ]
         }
       ]
     },
@@ -1715,6 +2057,45 @@
             "+2 a una subestadística (a elección del jugador).",
             "Acceso a habilidades mejoradas de su subclase."
           ]
+        },
+        {
+          "type": "subheading",
+          "text": "La Tenacidad"
+        },
+        {
+          "type": "paragraph",
+          "text": "La Tenacidad deja volver a tirar un d20 propio después de ver el resultado: un ataque, una salvación, una tirada de atributo o de habilidad. Vale la segunda tirada, salga lo que salga. Un personaje tiene como mucho una, y solo se gana cuando tú se la das."
+        },
+        {
+          "type": "paragraph",
+          "text": "Es la forma de premiar lo que hace mejor la partida y no se mide con dados. Dala cuando un jugador:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Interpreta a su personaje con fidelidad aunque le perjudique: un defecto, un miedo o un juramento que le complica la vida.",
+            "Tiene una idea ingeniosa o valiente que cambia la escena, más allá de tirar dados.",
+            "Se arriesga o se sacrifica por otro personaje o por un PNJ.",
+            "Acepta un fracaso con buen humor y lo convierte en algo que hace avanzar la historia.",
+            "Crea un momento que la mesa recordará: hace reír, emociona o une cabos de la trama."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "No la des:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Por sacar un 20 o ganar un combate: eso ya tiene su recompensa.",
+            "Por algo que el personaje habría hecho igual, sin que le cueste nada.",
+            "A quien ya la tiene: no se acumula. Mejor dásela a otro.",
+            "Para compensar la mala suerte una y otra vez: deja de ser un premio."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Como ritmo, una vez por jugador y sesión como mucho, y repartido: que no se la lleve siempre el mismo. En el Tablero la das con el botón del puño de la tarjeta del personaje; fuera de él, el jugador la marca en el panel de Recursos de su ficha cuando se lo dices."
         }
       ]
     },
@@ -1745,8 +2126,8 @@
       ]
     },
     {
-      "id": "accesorios-y-recompensas",
-      "title": "12. Accesorios y Recompensas",
+      "id": "armas-accesorios-y-recompensas",
+      "title": "12. Armas, Accesorios y Recompensas",
       "icon": "💎",
       "content": [
         {
@@ -1784,6 +2165,39 @@
         },
         {
           "type": "subheading",
+          "text": "Armas como recompensa"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cada personaje puede cambiar su arma por otra de su misma clase de arma, en cuatro rarezas. Una de dos manos cuesta el doble."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tier",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "Común",
+              "Suma al acierto. Precio: 20-30."
+            ],
+            [
+              "Raro",
+              "Suma al acierto y al daño. Precio: 120-150."
+            ],
+            [
+              "Épico",
+              "Además, propiedades o daño elemental. Precio: 350-400."
+            ],
+            [
+              "Legendario",
+              "Además, su propia habilidad o pasiva. Precio: 1.000-1.500."
+            ]
+          ]
+        },
+        {
+          "type": "subheading",
           "text": "Cómo los obtienen"
         },
         {
@@ -1792,6 +2206,43 @@
             "Comprándolos en tiendas o mercaderes con su dinero.",
             "Gratis, como recompensa: botín, regalo de un NPC, hallazgo en una mazmorra, etc."
           ]
+        },
+        {
+          "type": "subheading",
+          "text": "Cuánto oro dar"
+        },
+        {
+          "type": "paragraph",
+          "text": "La norma de las campañas oficiales: al terminar la campaña larga, un grupo de cuatro debería haber ganado lo que cuestan dos accesorios y dos armas de cada rareza por persona, más un 25 %. Se reparte por tramos, para que el grupo gane lo que le toca comprar cuando le toca:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Tier",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "Niveles 1-3",
+              "150 de oro por capítulo, para el grupo."
+            ],
+            [
+              "Niveles 4-6",
+              "750 por capítulo."
+            ],
+            [
+              "Niveles 7-9",
+              "2.200 por capítulo."
+            ],
+            [
+              "Niveles 10-12",
+              "7.150 por capítulo."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Un oneshot da un tercio de lo de un capítulo de su nivel de entrada, en múltiplos de 25: 50 de oro en los niveles 1-3, 250 en los 4-6, 725 en los 7-9 y 2.375 en los 10-12. Es una guía, no una ley: si tu mesa compra menos o más, ajústala."
         },
         {
           "type": "subheading",

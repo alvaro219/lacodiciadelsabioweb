@@ -13,6 +13,7 @@ export const CLASS_ICONS: Record<string, string> = {
   exaltador: '🎵',
   mistico: '🌑',
   apotecario: '⚗️',
+  elementalista: '🌀',
 };
 
 export const RACE_ICONS: Record<string, string> = {
@@ -27,6 +28,7 @@ export const RACE_ICONS: Record<string, string> = {
   omnimek: '⚙️',
   lazuri: '🌊',
   myridian: '🐜',
+  sylthar: '💧',
 };
 
 export const DEFAULT_CLASS_ICON = '⚔️';

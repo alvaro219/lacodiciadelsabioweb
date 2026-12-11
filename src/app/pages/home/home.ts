@@ -6,10 +6,10 @@ import { GAME_STATS } from '../../data/stats.data';
 
 /**
  * Día en que la temporada sale en Google Play. Hasta entonces la portada la
- * anuncia («El 25 de septiembre llega…») y desde ese día dice «Ya disponible»,
+ * anuncia («El 25 de diciembre llega…») y desde ese día dice «Ya disponible»,
  * sin tener que volver a publicar la web.
  */
-const SEASON_LAUNCH = new Date('2026-09-25T00:00:00+02:00');
+const SEASON_LAUNCH = new Date('2026-12-25T00:00:00+01:00');
 
 @Component({
   selector: 'app-home',
@@ -37,8 +37,8 @@ export class Home {
     this.magicClasses = gameData.getMagicClasses();
     this.conditionGroups = gameData.getConditionGroups();
     this.featuredWeapons = gameData.getWeapons().filter((w) => w.slot === 'Principal').slice(0, 6);
-    this.newClass = gameData.getClassById('apotecario');
-    this.newRace = gameData.getRaceById('myridian');
+    this.newClass = gameData.getClassById('elementalista');
+    this.newRace = gameData.getRaceById('sylthar');
     seo.setDefault();
   }
 }

@@ -32,7 +32,7 @@
     "estilos": [
       "Exploración"
     ],
-    "encuentros": 2,
+    "encuentros": 3,
     "nivel": {
       "desde": 1,
       "hasta": 3
@@ -245,6 +245,83 @@
     "encuentros": 7,
     "nivel": {
       "desde": 3,
+      "hasta": 3
+    }
+  },
+  {
+    "id": "vals_rosas_ceniza",
+    "nombre": "Capítulo IV - Vals de Rosas y Ceniza",
+    "resumen": "Floralia, la capital de Pyranthia, vive para el arte y se entrega a él hasta consumirse. Cuatro grandes casas se disputan la ciudad entre bailes, linajes y puñales, a la sombra del Volcán Rojo, que despierta.",
+    "descripcion": "En Floralia, la capital de Pyranthia, el arte no es un adorno: es una forma de vida y, para muchos, una forma de morir. Pintores que trabajan hasta quedarse ciegos, bailarines que no paran mientras quede música, poetas que lo dan todo por un solo verso perfecto. Allí el arte se acepta como moneda, y quien no sabe cantar, pintar o recitar paga el doble.\n\nCuatro grandes casas rigen la ciudad: Baccara, Lavandula, Crisantemo y Hortensia. Entre ellas todo es etiqueta, linaje y apariencia: cada reverencia es un mensaje, cada baile una alianza y cada mecenazgo una declaración de guerra. Tras los salones se tejen complots que pueden decidir el destino de una casa entera, y quizá el de Magna.\n\nLos dracánidos de Floralia hablan la lengua de antaño, solemne, florida y llena de vueltas, y esperan de sus invitados el mismo decoro. Una restauradora de frescos de buen corazón tenderá la mano a los aventureros desde el primer día. Y sobre todo ello se alza el Volcán Rojo, cuyo corazón guarda un templo antiguo y, en él, la Gema del Fuego. El volcán ha empezado a despertar.",
+    "jugadores": 4,
+    "sesiones": 6,
+    "premium": true,
+    "temporada": "4ª Temporada - Vals de Rosas y Ceniza",
+    "temporadaNumero": 4,
+    "estilos": [
+      "Aventura"
+    ],
+    "encuentros": 6,
+    "nivel": {
+      "desde": 4,
+      "hasta": 4
+    }
+  },
+  {
+    "id": "noches_de_lena",
+    "nombre": "Noches de Leña",
+    "resumen": "La Taberna Wyberna necesita manos para la Noche del Advenimiento: servir, cocinar, contar historias y que el Gran Leño arda a medianoche. Un oneshot de rol navideño.",
+    "descripcion": "Cada invierno, en la noche más larga del año, Kai'l Buzen Khan celebra la Noche del Advenimiento. Hace 458 años, en una noche como esa, llegó a la ciudad su Ascendido, Buzen Khan, y encendió el primer hogar de un pueblo que se moría de frío. Desde entonces la ciudad, en el corazón de Ismora, no duerme esa noche: se cuelgan farolillos de cada balcón, se reparten dulces de miel y canela, y a medianoche se prende el Gran Leño en la plaza para que el fuego dure hasta la primavera.\n\nDe todo el mundo llegan viajeros para verlo, y casi todos acaban en el mismo sitio: la Taberna Wyberna, con su wyvern de hierro sobre la puerta y su dueño, Greildash, que lleva cuarenta Advenimientos sirviendo jarras. Este año la taberna está desbordada, la mitad del personal ha caído enfermo y Greildash ha colgado un cartel en el tablón de encargos: «Se buscan ayudantes para la Noche del Advenimiento. Se paga en monedas, en comida y en historias».\n\nLos jugadores pasarán la noche trabajando: sirviendo mesas, sacando platos de una cocina en llamas, poniendo paz entre clientes y, sobre todo, contando historias a los aventureros que llenan el salón. Es una sesión de rol, de risas y de calor de hogar. Pero alguien en la ciudad tiene otros planes para el Gran Leño, y si a medianoche no hay fuego, la Noche del Advenimiento será la primera en 458 años que se queda a oscuras.",
+    "jugadores": 4,
+    "sesiones": 1,
+    "premium": false,
+    "temporada": "4ª Temporada - Vals de Rosas y Ceniza",
+    "temporadaNumero": 4,
+    "estilos": [
+      "Rol"
+    ],
+    "encuentros": 2,
+    "nivel": {
+      "desde": 1,
+      "hasta": 3
+    }
+  },
+  {
+    "id": "claustro_de_suenos",
+    "nombre": "Claustro de Sueños",
+    "resumen": "Una fortuna a cambio de un asesinato silencioso en la mansión de los Osvald, en Eisenharn. Trampas, dilemas y una traición antes del amanecer. Un oneshot de combate.",
+    "descripcion": "Se os ha prometido una fortuna a cambio de un asesinato. Silencioso y limpio.\n\nLa casa Osvald ha sido siempre ostentosa y exuberante. Su mansión, en lo alto de Eisenharn, brilla por encima del humo de las forjas como una joya sobre un montón de carbón: torres de latón, ventanales de cristal tintado y, en el centro, el Claustro de Sueños, un jardín cubierto donde don Reinald Osvald duerme cada noche rodeado de flores que no deberían crecer en una ciudad sin sol. Los Osvald hicieron su fortuna con las fábricas del barrio bajo, y nadie en Eisenharn sabe cuántas vidas costó.\n\nEso termina esta noche.\n\nLos jugadores tienen en su poder los planos de la casa, la cantidad de guardias anotados con letra pulcra y unas instrucciones claras: que don Reinald Osvald no vea el sol del día siguiente. La mitad del pago, un saco de monedas de oro de Eisenharn, ya está en sus manos. La otra mitad les espera al amanecer.\n\nPero la mansión de los Osvald no es una casa cualquiera. Eisenharn es la ciudad de las máquinas antiguas, y los Osvald han llenado sus pasillos de mecanismos que nadie sabe bien cómo funcionan. Habrá trampas, dilemas morales y traiciones esa noche. Y en el ala este duerme Haymitch, el hijo de don Reinald, de once años. Si las cosas no se hacen bien, será testigo de la muerte de su padre, y algún día, cuando sea mayor, vendrá a buscar a quienes la causaron.",
+    "jugadores": 4,
+    "sesiones": 1,
+    "premium": false,
+    "temporada": "4ª Temporada - Vals de Rosas y Ceniza",
+    "temporadaNumero": 4,
+    "estilos": [
+      "Combate"
+    ],
+    "encuentros": 3,
+    "nivel": {
+      "desde": 4,
+      "hasta": 8
+    }
+  },
+  {
+    "id": "fanfarria_punta_sarossa",
+    "nombre": "Fanfarria en el Muelle de Punta Sarossa",
+    "resumen": "Un barco mercante llega con fanfarria al muelle de Punta Sarossa, en Drakewell, y trae una plaga a bordo. Hay pocos días y muchos caminos: hay que elegir bien. Un oneshot de exploración y rol.",
+    "descripcion": "Drakewell no es una sola isla. Al sur de la grande, la de la ceniza y los dragones, hay tres islas pequeñas unidas por una red de canales y diques por los que pasan barcazas y carromatos. Aun así, llegar de una a otra cuesta cerca de dos días de carromato. En la del centro está Punta Sarossa, un pueblo de pescadores y contrabandistas que vive de lo que traen los barcos.\n\nPor eso, cuando el Fortuna de Salitre, un mercante de tres palos con las velas pintadas de colores, entró en el puerto entre tambores, trompetas y una lluvia de confeti de papel, todo el pueblo bajó al muelle a recibirlo. Venía cargado de especias, telas y vino de tierras lejanas, y su capitán prometió una fiesta para todos.\n\nTres días después, la mitad de Punta Sarossa arde de fiebre.\n\nLa enfermedad empieza con una tos seca, sigue con manchas grises en la piel y acaba con los enfermos tan débiles que no pueden levantarse. Los curanderos del pueblo no saben qué es. El alcalde ha cerrado el muelle y nadie puede salir de la isla. Los jugadores, que llegaron a Punta Sarossa por sus propios motivos y quedaron atrapados, son los únicos que pueden recorrer la isla del centro en busca de una cura antes de que sea demasiado tarde.\n\nTienen seis días. No podrán ir a todas partes. Tendrán que elegir con astucia sus destinos.",
+    "jugadores": 4,
+    "sesiones": 1,
+    "premium": false,
+    "temporada": "4ª Temporada - Vals de Rosas y Ceniza",
+    "temporadaNumero": 4,
+    "estilos": [
+      "Exploración",
+      "Rol"
+    ],
+    "encuentros": 3,
+    "nivel": {
+      "desde": 1,
       "hasta": 3
     }
   }
