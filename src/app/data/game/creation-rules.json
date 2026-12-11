@@ -1,0 +1,445 @@
+{
+  "atributos": [
+    "FUE",
+    "DES",
+    "CON",
+    "INT",
+    "PER",
+    "CAR"
+  ],
+  "tamanos": [
+    "pequeño",
+    "mediano",
+    "grande"
+  ],
+  "velocidades": [
+    25,
+    30,
+    35
+  ],
+  "coloresDeRaza": [
+    4287317267,
+    4281257073,
+    4287997350,
+    4294826037,
+    4280790624,
+    4293295650,
+    4279672965,
+    4292039680,
+    4286549133,
+    4281637083,
+    4285156499,
+    4293348412,
+    4288371126,
+    4279942300,
+    4280910009,
+    4294155282,
+    4290787627,
+    4287513773,
+    4281089616,
+    4281616734
+  ],
+  "rarezasDeAccesorio": [
+    {
+      "valor": "comun",
+      "nombre": "Común",
+      "color": "#4CAF50"
+    },
+    {
+      "valor": "raro",
+      "nombre": "Raro",
+      "color": "#2196F3"
+    },
+    {
+      "valor": "epico",
+      "nombre": "Épico",
+      "color": "#9C27B0"
+    },
+    {
+      "valor": "legendario",
+      "nombre": "Legendario",
+      "color": "#FFC107"
+    }
+  ],
+  "costes": {
+    "": "Nada: está puesto",
+    "🔶": "🔶 Reacción",
+    "🟢": "🟢 Una acción",
+    "🟢🟢": "🟢🟢 Dos acciones"
+  },
+  "limites": [
+    {
+      "valor": "none",
+      "nombre": "Sin límite"
+    },
+    {
+      "valor": "oncePerTurn",
+      "nombre": "1 vez por turno"
+    },
+    {
+      "valor": "oncePerCombat",
+      "nombre": "1 vez por combate"
+    },
+    {
+      "valor": "oncePerDay",
+      "nombre": "1 vez por día"
+    }
+  ],
+  "clasesDeArma": [
+    {
+      "tipo": "Arco Corto",
+      "modificador": "Percepción",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Ballesta de Mano",
+      "modificador": "Percepción",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Bastón",
+      "modificador": "Inteligencia",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Daga",
+      "modificador": "Destreza",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Escudo",
+      "modificador": "Constitución",
+      "secundaria": true,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Espada Corta",
+      "modificador": "Destreza",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Flautaespada",
+      "modificador": "Carisma",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Guante Arcano",
+      "modificador": "Inteligencia",
+      "secundaria": true,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Hacha",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Lanza",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Mandoble",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 10,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Martillo de Guerra",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Matadragones",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 12,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Maza",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Nudilleras",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 4,
+      "ataques": 2,
+      "dosManos": true
+    },
+    {
+      "tipo": "Pistola",
+      "modificador": "Percepción",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Rifle",
+      "modificador": "Percepción",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Rodela",
+      "modificador": "Constitución",
+      "secundaria": true,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Sable",
+      "modificador": "Destreza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Tomo",
+      "modificador": "Inteligencia",
+      "secundaria": true,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Cartas",
+      "modificador": "Destreza",
+      "secundaria": false,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    }
+  ],
+  "rarezasDeArma": [
+    {
+      "valor": "comun",
+      "nombre": "Común",
+      "color": "#4CAF50",
+      "precioMin": 20,
+      "precioMax": 30,
+      "elemento": false,
+      "loQueLleva": {
+        "unaMano": "+1 a impactar.",
+        "secundaria": "+1 a impactar.",
+        "dosManos": "+1 a impactar."
+      }
+    },
+    {
+      "valor": "raro",
+      "nombre": "Raro",
+      "color": "#2196F3",
+      "precioMin": 120,
+      "precioMax": 150,
+      "elemento": false,
+      "loQueLleva": {
+        "unaMano": "+1 a impactar y una propiedad.",
+        "secundaria": "+1 a impactar y una propiedad.",
+        "dosManos": "+1 a impactar y +1 al daño."
+      }
+    },
+    {
+      "valor": "epico",
+      "nombre": "Épico",
+      "color": "#9C27B0",
+      "precioMin": 350,
+      "precioMax": 400,
+      "elemento": true,
+      "loQueLleva": {
+        "unaMano": "+1 a impactar, +1 al daño, y una propiedad o daño elemental.",
+        "secundaria": "+1 a impactar, +1 al daño y una propiedad.",
+        "dosManos": "+2 a impactar, +1 al daño, y una propiedad o daño elemental."
+      }
+    },
+    {
+      "valor": "legendario",
+      "nombre": "Legendario",
+      "color": "#FF9800",
+      "precioMin": 1000,
+      "precioMax": 1500,
+      "elemento": true,
+      "loQueLleva": {
+        "unaMano": "+1 a impactar, +1 al daño, una propiedad, y daño elemental, una habilidad o una pasiva.",
+        "secundaria": "+1 a impactar, +1 al daño, y una propiedad, daño elemental, una habilidad o una pasiva.",
+        "dosManos": "+2 a impactar, +2 al daño, una propiedad, daño elemental y una habilidad o una pasiva."
+      }
+    }
+  ],
+  "dados": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "elementos": [
+    {
+      "valor": "fuego",
+      "nombre": "Fuego"
+    },
+    {
+      "valor": "agua",
+      "nombre": "Agua"
+    },
+    {
+      "valor": "rayo",
+      "nombre": "Rayo"
+    },
+    {
+      "valor": "aire",
+      "nombre": "Aire"
+    },
+    {
+      "valor": "natural",
+      "nombre": "Natural"
+    },
+    {
+      "valor": "artificial",
+      "nombre": "Artificial"
+    },
+    {
+      "valor": "luz",
+      "nombre": "Luz"
+    },
+    {
+      "valor": "oscuridad",
+      "nombre": "Oscuridad"
+    }
+  ],
+  "familiasDeCondicion": [
+    {
+      "valor": "restriction",
+      "nombre": "Restricción"
+    },
+    {
+      "valor": "debilitation",
+      "nombre": "Debilitación"
+    },
+    {
+      "valor": "potentiation",
+      "nombre": "Potenciación"
+    },
+    {
+      "valor": "harmful",
+      "nombre": "Dañino"
+    }
+  ],
+  "duracionesDeCondicion": [
+    {
+      "valor": "momentary",
+      "nombre": "Momentánea"
+    },
+    {
+      "valor": "temporal",
+      "nombre": "Temporal"
+    },
+    {
+      "valor": "persistent",
+      "nombre": "Persistente"
+    }
+  ],
+  "salvaguardas": [
+    {
+      "valor": "fortaleza",
+      "nombre": "Fortaleza"
+    },
+    {
+      "valor": "agilidad",
+      "nombre": "Agilidad"
+    },
+    {
+      "valor": "voluntad",
+      "nombre": "Voluntad"
+    }
+  ],
+  "coloresDeCondicion": [
+    4294157898,
+    4292893788,
+    4287524824,
+    4283079667,
+    4282367887,
+    4292374440,
+    4286549133,
+    4290787627
+  ],
+  "iconoDeCondicion": 58774,
+  "condicionesOficiales": [
+    "Derribado",
+    "Inmóvil",
+    "Miedo",
+    "Incapacitar",
+    "Mudez",
+    "Provocado",
+    "Confusión",
+    "Desprevenido",
+    "Parálisis",
+    "Entumecido",
+    "Aturdido",
+    "Cegar",
+    "Frágil",
+    "Ralentizado",
+    "Debilidad",
+    "Montar",
+    "Invisibilidad",
+    "Impulso",
+    "Égida",
+    "Invulnerable",
+    "Vigorizado",
+    "Acelerado",
+    "Coraje",
+    "Armonía",
+    "Kiai",
+    "Postura",
+    "Volar",
+    "Regeneración",
+    "Inspirado",
+    "Envenenamiento",
+    "Quemadura",
+    "Hemorragia",
+    "Rabia"
+  ]
+}

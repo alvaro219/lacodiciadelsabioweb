@@ -1,0 +1,60 @@
+// La ventana y los campos son los de Publicar (cf-*); aquí solo lo propio.
+@use '../modal-de-creacion';
+
+.ec-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ec-colores,
+.ec-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.ec-color {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+
+  &:hover { transform: scale(1.1); }
+  &.active { border-color: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, 0.4); }
+}
+
+.ec-chip {
+  --chip: var(--color-gold);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+
+  &:hover { border-color: var(--chip); }
+  &.active {
+    border-color: var(--chip);
+    background: color-mix(in srgb, var(--chip) 22%, transparent);
+    color: var(--color-text-primary);
+  }
+}
+
+.ec-extra {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.85rem;
+
+  select { width: auto; }
+}
+
+.ec-motor {
+  margin: var(--space-xs) 0 0;
+  padding-left: 1.2rem;
+}

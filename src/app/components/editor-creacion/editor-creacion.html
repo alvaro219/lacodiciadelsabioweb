@@ -1,0 +1,322 @@
+<div class="cf-overlay" (click)="closed.emit()"></div>
+<div class="cf-modal card" role="dialog" aria-modal="true">
+  <button class="cf-close" (click)="closed.emit()" aria-label="Cerrar">✕</button>
+  <h3 class="cf-title">{{ editando ? 'Editar' : 'Crear' }} {{ nombreDelTipo }}</h3>
+
+  <div class="cf-fields">
+    @switch (tipo) {
+
+      <!-- ─────────────────────────── RAZA ─────────────────────────── -->
+      @case ('races') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre de la raza</label>
+          <input id="ec-nombre" maxlength="60" placeholder="Ej: Humano, Elfo, Enano..." [(ngModel)]="raza.nombre" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-def">Definición</label>
+          <textarea id="ec-def" rows="3" placeholder="Describe la raza y sus características principales..."
+            [(ngModel)]="raza.definicion"></textarea>
+        </div>
+        <div class="cf-field">
+          <label for="ec-pasiva">Habilidad pasiva</label>
+          <textarea id="ec-pasiva" rows="3" placeholder="Describe la habilidad pasiva de la raza..."
+            [(ngModel)]="raza.pasiva"></textarea>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-tam">Tamaño</label>
+            <select id="ec-tam" [(ngModel)]="raza.tamano">
+              @for (t of R.tamanos; track t) { <option [ngValue]="t">{{ t }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-vel">Velocidad</label>
+            <select id="ec-vel" [(ngModel)]="raza.velocidad">
+              @for (v of R.velocidades; track v) { <option [ngValue]="v">{{ v }} pies</option> }
+            </select>
+          </div>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-mas">Bonificación (+1)</label>
+            <select id="ec-mas" [(ngModel)]="raza.mas">
+              <option [ngValue]="null">Ninguna</option>
+              @for (a of R.atributos; track a) { <option [ngValue]="a">{{ a }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-menos">Penalización (-1)</label>
+            <select id="ec-menos" [(ngModel)]="raza.menos">
+              <option [ngValue]="null">Ninguna</option>
+              @for (a of R.atributos; track a) { <option [ngValue]="a">{{ a }}</option> }
+            </select>
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Color</span>
+          <div class="ec-colores">
+            @for (c of R.coloresDeRaza; track c) {
+              <button type="button" class="ec-color" [class.active]="raza.color === c" [style.background]="colorCss(c)"
+                [attr.aria-label]="'Color ' + colorCss(c)" (click)="raza.color = c"></button>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- ────────────────────────── SUBRAZA ────────────────────────── -->
+      @case ('subrazas') {
+        <div class="cf-field">
+          <label for="ec-padre">Raza padre</label>
+          <select id="ec-padre" [(ngModel)]="subraza.padre">
+            @for (r of razasPadre(); track r) { <option [ngValue]="r">{{ r }}</option> }
+          </select>
+        </div>
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre de la subraza</label>
+          <input id="ec-nombre" maxlength="60" placeholder="Ej: Primalga, Funguleno..." [(ngModel)]="subraza.nombre" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-def">Definición</label>
+          <textarea id="ec-def" rows="3" placeholder="Describe la subraza brevemente..."
+            [(ngModel)]="subraza.definicion"></textarea>
+        </div>
+        <div class="cf-field">
+          <label for="ec-pasiva">Pasiva</label>
+          <textarea id="ec-pasiva" rows="3" placeholder="Ej: Tienes visión en la oscuridad..."
+            [(ngModel)]="subraza.pasiva"></textarea>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-mas">Bonificación (+1)</label>
+            <select id="ec-mas" [(ngModel)]="subraza.mas">
+              <option [ngValue]="null">Ninguna</option>
+              @for (a of R.atributos; track a) { <option [ngValue]="a">{{ a }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-menos">Penalización (-1)</label>
+            <select id="ec-menos" [(ngModel)]="subraza.menos">
+              <option [ngValue]="null">Ninguna</option>
+              @for (a of R.atributos; track a) { <option [ngValue]="a">{{ a }}</option> }
+            </select>
+          </div>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-tam">Tamaño</label>
+            <select id="ec-tam" [(ngModel)]="subraza.tamano">
+              <option [ngValue]="null">El de su raza</option>
+              @for (t of R.tamanos; track t) { <option [ngValue]="t">{{ t }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-vel">Velocidad</label>
+            <select id="ec-vel" [(ngModel)]="subraza.velocidad">
+              <option [ngValue]="null">La de su raza</option>
+              @for (v of R.velocidades; track v) { <option [ngValue]="v">{{ v }} pies</option> }
+            </select>
+          </div>
+        </div>
+      }
+
+      <!-- ───────────────────────── ACCESORIO ───────────────────────── -->
+      @case ('accessories') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre del accesorio</label>
+          <input id="ec-nombre" maxlength="60" [(ngModel)]="accesorio.nombre" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-desc">Descripción / Efecto</label>
+          <textarea id="ec-desc" rows="3" placeholder="Describe el efecto del accesorio en el juego..."
+            [(ngModel)]="accesorio.descripcion"></textarea>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Rareza</span>
+          <div class="ec-chips">
+            @for (r of R.rarezasDeAccesorio; track r.valor) {
+              <button type="button" class="ec-chip" [class.active]="accesorio.rareza === r.valor"
+                [style.--chip]="r.color" (click)="accesorio.rareza = r.valor">{{ r.nombre }}</button>
+            }
+          </div>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-precio">Precio</label>
+            <input id="ec-precio" type="number" min="0" [(ngModel)]="accesorio.precio" />
+          </div>
+          <div class="cf-field">
+            <label for="ec-coste">Coste de uso</label>
+            <select id="ec-coste" [(ngModel)]="accesorio.coste">
+              @for (c of R.costes | keyvalue; track c.key) { <option [ngValue]="c.key">{{ c.value }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-limite">Límite</label>
+            <select id="ec-limite" [(ngModel)]="accesorio.limite">
+              @for (l of R.limites; track l.valor) { <option [ngValue]="l.valor">{{ l.nombre }}</option> }
+            </select>
+          </div>
+        </div>
+      }
+
+      <!-- ─────────────────────────── ARMA ─────────────────────────── -->
+      @case ('weapons') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre</label>
+          <input id="ec-nombre" maxlength="60" placeholder="Maza del Guardia" [(ngModel)]="arma.nombre" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-clase">Clase de arma</label>
+          <select id="ec-clase" [ngModel]="arma.tipo" (ngModelChange)="cambiarClaseDeArma($event)">
+            @for (c of R.clasesDeArma; track c.tipo) { <option [ngValue]="c.tipo">{{ c.tipo }}</option> }
+          </select>
+          <span class="cf-field__hint">
+            Escala con {{ claseDeArma().modificador }}. Solo se la podrá equipar quien ya lleve
+            {{ arma.tipo.toLowerCase() }}.
+          </span>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-dado">Caras del dado</label>
+            <input id="ec-dado" type="number" min="2" [(ngModel)]="arma.dado" />
+          </div>
+          <div class="cf-field">
+            <label for="ec-ataques">Nº de ataques</label>
+            <input id="ec-ataques" type="number" min="1" [(ngModel)]="arma.ataques" />
+          </div>
+        </div>
+        <div class="cf-field cf-field--checkbox">
+          <label><input type="checkbox" [(ngModel)]="arma.dosManos" /> A dos manos (cuesta el doble: es la única que compras)</label>
+        </div>
+
+        <div class="cf-field">
+          <span class="ec-label">Rareza</span>
+          <div class="ec-chips">
+            @for (r of R.rarezasDeArma; track r.valor) {
+              <button type="button" class="ec-chip" [class.active]="arma.rareza === r.valor"
+                [style.--chip]="r.color" (click)="cambiarRarezaDeArma(r.valor)">{{ r.nombre }}</button>
+            }
+          </div>
+          <span class="cf-field__hint">{{ loQueLleva() }}</span>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-alataque">+ a impactar</label>
+            <input id="ec-alataque" type="number" min="0" [(ngModel)]="arma.alAtaque" />
+          </div>
+          <div class="cf-field">
+            <label for="ec-aldano">+ al daño</label>
+            <input id="ec-aldano" type="number" min="0" [(ngModel)]="arma.alDano" />
+          </div>
+          <div class="cf-field">
+            <label for="ec-precio">Precio ({{ rarezaDeArma().precioMin }}–{{ rarezaDeArma().precioMax }})</label>
+            <input id="ec-precio" type="number" min="0" [(ngModel)]="arma.precio" />
+          </div>
+        </div>
+        @if (arma.dosManos) {
+          <span class="cf-field__hint">Al ser a dos manos, costará {{ (arma.precio || 0) * 2 }}.</span>
+        }
+
+        <div class="cf-field">
+          <span class="ec-label">Propiedades</span>
+          <div class="ec-chips">
+            @for (p of propiedades; track p.valor) {
+              <button type="button" class="ec-chip" [class.active]="arma.propiedades.includes(p.valor)"
+                [style.--chip]="p.color" [title]="p.descripcion" (click)="alternarPropiedad(p.valor)">{{ p.nombre }}</button>
+            }
+          </div>
+        </div>
+
+        @if (rarezaDeArma().elemento) {
+          <div class="cf-field">
+            <span class="ec-label">Daño elemental de más</span>
+            @for (d of arma.extras; track $index; let i = $index) {
+              <div class="ec-extra">
+                <span>+1d</span>
+                <select [(ngModel)]="d.die" aria-label="Dado">
+                  @for (n of R.dados; track n) { <option [ngValue]="n">{{ n }}</option> }
+                </select>
+                <span>de</span>
+                <select [(ngModel)]="d.element" aria-label="Elemento">
+                  @for (e of R.elementos; track e.valor) { <option [ngValue]="e.valor">{{ e.nombre }}</option> }
+                </select>
+                <button type="button" class="btn btn--outline btn--sm" (click)="quitarElemento(i)">Quitar</button>
+              </div>
+            }
+            <div>
+              <button type="button" class="btn btn--outline btn--sm" (click)="anadirElemento()">
+                {{ arma.extras.length ? 'Añadir otro' : 'Añadir elemento' }}
+              </button>
+            </div>
+          </div>
+        }
+      }
+
+      <!-- ───────────────────────── CONDICIÓN ───────────────────────── -->
+      @case ('conditions') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre</label>
+          <input id="ec-nombre" maxlength="40" placeholder="Ej: Escarcha" [(ngModel)]="condicion.name" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-desc">Qué le pasa a quien la lleva</label>
+          <textarea id="ec-desc" rows="3" [(ngModel)]="condicion.description"></textarea>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="ec-familia">Familia</label>
+            <select id="ec-familia" [(ngModel)]="condicion.type">
+              @for (f of R.familiasDeCondicion; track f.valor) { <option [ngValue]="f.valor">{{ f.nombre }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-dura">Cuánto dura</label>
+            <select id="ec-dura" [(ngModel)]="condicion.duration">
+              @for (d of R.duracionesDeCondicion; track d.valor) { <option [ngValue]="d.valor">{{ d.nombre }}</option> }
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="ec-salva">Con qué se salva</label>
+            <select id="ec-salva" [(ngModel)]="condicion.save">
+              <option [ngValue]="null">Ninguna</option>
+              @for (s of R.salvaguardas; track s.valor) { <option [ngValue]="s.valor">{{ s.nombre }}</option> }
+            </select>
+          </div>
+        </div>
+        <div class="cf-field">
+          <label for="ec-salida">Cómo se sale de ella (opcional)</label>
+          <input id="ec-salida" placeholder="Ej: Gastar 🟢 para sacudírsela." [(ngModel)]="condicion.exitCondition" />
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Color</span>
+          <div class="ec-colores">
+            @for (c of R.coloresDeCondicion; track c) {
+              <button type="button" class="ec-color" [class.active]="condicion.color === c" [style.background]="colorCss(c)"
+                [attr.aria-label]="'Color ' + colorCss(c)" (click)="condicion.color = c"></button>
+            }
+          </div>
+        </div>
+      }
+    }
+
+    @if (loQueHaceParaElMotor().length) {
+      <div class="cf-nota">
+        <strong>Lo que hace para el motor</strong> (se cambia desde la app y se conserva al guardar):
+        <ul class="ec-motor">
+          @for (l of loQueHaceParaElMotor(); track $index) { <li>{{ l }}</li> }
+        </ul>
+      </div>
+    }
+  </div>
+
+  @if (error()) {
+    <div class="cf-error">⚠️ {{ error() }}</div>
+  }
+
+  <div class="cf-actions">
+    <button class="btn btn--outline" (click)="closed.emit()">Cancelar</button>
+    <button class="btn btn--primary" [disabled]="guardando()" (click)="guardar()">
+      {{ guardando() ? 'Guardando…' : editando ? 'Guardar cambios' : 'Crear' }}
+    </button>
+  </div>
+</div>

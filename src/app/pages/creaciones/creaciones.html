@@ -8,6 +8,7 @@
     <div class="crea-hero__actions">
       <a routerLink="/eventos" class="btn btn--outline btn--lg">Ver Eventos</a>
       @if (currentUser()) {
+        <a routerLink="/mis-creaciones" class="btn btn--outline btn--lg">✏️ Crear</a>
         <button class="btn btn--primary btn--lg" (click)="showCreacionForm.set(true)">+ Publicar</button>
       } @else {
         <button class="btn btn--primary btn--lg" (click)="showLoginForm.set(true)">🔑 Acceder para publicar</button>

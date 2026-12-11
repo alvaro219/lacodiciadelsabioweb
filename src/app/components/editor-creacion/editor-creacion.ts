@@ -1,0 +1,227 @@
+import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
+import { KeyValuePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { MyCopyService, CopiaLeida } from '../../services/my-copy.service';
+import { SocialService } from '../../services/social.service';
+import { REGLAS, colorCss } from '../../data/creation-rules.data';
+import { WEAPON_PROPERTIES } from '../../data/properties.data';
+import { RACES } from '../../data/races.data';
+import { condicionEnPalabras, efectosEnPalabras } from '../../utils/effect-words';
+import {
+  Copia, FormAccesorio, FormArma, FormCondicion, FormRaza, FormSubraza, Json, TIPOS_EDITABLES, TipoEditable,
+  accesorioDesdeForm, armaDesdeForm, claseDeArma, claveDe, condicionDesdeForm, esCondicionOficial,
+  formDeAccesorio, formDeArma, formDeCondicion, formDeRaza, formDeSubraza, guardarEn, loQueLleva,
+  puedeCrear, razaDesdeForm, rarezaDeArma, subrazaDesdeForm,
+} from '../../utils/my-creations';
+
+/**
+ * Crear o editar una creación desde la web: raza, subraza, accesorio, arma o
+ * condición, con las mismas opciones que los creadores de la app.
+ *
+ * Guarda en la copia de la nube, que es la que sincroniza la app: lo que se
+ * haga aquí llega al móvil la próxima vez que se sincronice. Lo que la web
+ * aún no edita (lo que hace para el motor, las pasivas de un arma, las
+ * imágenes) se conserva tal cual y se dice que se cambia desde la app.
+ */
+@Component({
+  selector: 'app-editor-creacion',
+  imports: [FormsModule, KeyValuePipe],
+  templateUrl: './editor-creacion.html',
+  styleUrl: './editor-creacion.scss',
+})
+export class EditorCreacion implements OnInit {
+  @Input({ required: true }) tipo!: TipoEditable;
+  /** La que se edita; null para crear una nueva. */
+  @Input() item: Json | null = null;
+  /** La copia como se ve ahora, para las razas padre y los nombres. */
+  @Input() copia: Copia = {};
+  @Output() closed = new EventEmitter<void>();
+  @Output() saved = new EventEmitter<CopiaLeida>();
+
+  protected readonly R = REGLAS;
+  protected readonly colorCss = colorCss;
+  protected readonly propiedades = Object.entries(WEAPON_PROPERTIES).map(([valor, p]) => ({ valor, ...p }));
+
+  protected raza!: FormRaza;
+  protected subraza!: FormSubraza;
+  protected accesorio!: FormAccesorio;
+  protected arma!: FormArma;
+  protected condicion!: FormCondicion;
+
+  protected readonly guardando = signal(false);
+  protected readonly error = signal('');
+
+  constructor(private copias: MyCopyService, private social: SocialService) {}
+
+  ngOnInit() {
+    this.raza = formDeRaza(this.tipo === 'races' ? this.item : null);
+    this.subraza = formDeSubraza(this.tipo === 'subrazas' ? this.item : null);
+    this.accesorio = formDeAccesorio(this.tipo === 'accessories' ? this.item : null);
+    this.arma = formDeArma(this.tipo === 'weapons' ? this.item : null);
+    this.condicion = formDeCondicion(this.tipo === 'conditions' ? this.item : null);
+    if (!this.subraza.padre) this.subraza.padre = this.razasPadre()[0] ?? '';
+  }
+
+  protected get editando(): boolean {
+    return this.item != null;
+  }
+
+  protected get nombreDelTipo(): string {
+    return TIPOS_EDITABLES.find((t) => t.tipo === this.tipo)?.nombre ?? '';
+  }
+
+  /** Las del juego y las tuyas: a cualquiera se le puede hacer una subraza. */
+  protected razasPadre(): string[] {
+    const tuyas = (this.copia['races'] ?? []).map((r) => `${r['nombre']}`);
+    return [...new Set([...tuyas, ...RACES.map((r) => r.name)])];
+  }
+
+  // ─── Lo que la web no edita, dicho para que se sepa que sigue ahí ───
+
+  protected loQueHaceParaElMotor(): string[] {
+    const i = this.item;
+    if (!i) return [];
+    switch (this.tipo) {
+      case 'races':
+        return [efectosEnPalabras(i['efectosDeLaPasiva'])].filter(Boolean);
+      case 'subrazas':
+        return [efectosEnPalabras(i['subraza']?.['efectosDeLaPasiva'])].filter(Boolean);
+      case 'accessories':
+        return [efectosEnPalabras(i['efecto'])].filter(Boolean);
+      case 'conditions':
+        return condicionEnPalabras(i);
+      case 'weapons': {
+        const otros = ((i['efectos'] ?? []) as Json[]).filter(
+          (e) => !(e['tipo'] === 'MejoraAtaque' && e['aQuien'] === 'quienLaUsa'),
+        );
+        return [
+          efectosEnPalabras(otros),
+          ...((i['pasivas'] ?? []) as Json[]).map((p) => `Pasiva: ${p['nombre']}`),
+          ...((i['habilidades'] ?? []) as Json[]).map((h) => `Habilidad: ${h['nombre']}`),
+        ].filter(Boolean);
+      }
+    }
+  }
+
+  // ─── Armas ───
+
+  protected claseDeArma() {
+    return claseDeArma(this.arma.tipo);
+  }
+
+  protected rarezaDeArma() {
+    return rarezaDeArma(this.arma.rareza);
+  }
+
+  protected loQueLleva(): string {
+    return loQueLleva(this.arma);
+  }
+
+  /** Al cambiar de clase de arma, lo de esa clase: su dado y sus manos. */
+  protected cambiarClaseDeArma(tipo: string) {
+    const clase = claseDeArma(tipo);
+    this.arma.tipo = clase.tipo;
+    if (!this.editando) {
+      this.arma.dado = clase.dado ?? this.arma.dado;
+      this.arma.dosManos = clase.dosManos;
+      this.arma.ataques = clase.ataques;
+    }
+  }
+
+  protected cambiarRarezaDeArma(valor: string) {
+    this.arma.rareza = valor;
+    this.arma.precio = rarezaDeArma(valor).precioMin;
+  }
+
+  protected alternarPropiedad(valor: string) {
+    const p = this.arma.propiedades;
+    this.arma.propiedades = p.includes(valor) ? p.filter((x) => x !== valor) : [...p, valor];
+  }
+
+  /** Un elemento que aún no lleve: dos trozos del mismo serían un dado partido en dos. */
+  protected anadirElemento() {
+    const usados = new Set(this.arma.extras.map((e) => e.element));
+    const libre = REGLAS.elementos.find((e) => !usados.has(e.valor)) ?? REGLAS.elementos[0];
+    this.arma.extras = [...this.arma.extras, { die: 4, element: libre.valor, attacks: 1 }];
+  }
+
+  protected quitarElemento(i: number) {
+    this.arma.extras = this.arma.extras.filter((_, j) => j !== i);
+  }
+
+  // ─── Guardar ───
+
+  /** La creación como quedaría, en el json de la app. */
+  private comoQueda(): Json {
+    switch (this.tipo) {
+      case 'races': return razaDesdeForm(this.raza, this.item);
+      case 'subrazas': return subrazaDesdeForm(this.subraza, this.item);
+      case 'accessories': return accesorioDesdeForm(this.accesorio, this.item);
+      case 'weapons': return armaDesdeForm(this.arma, this.item);
+      case 'conditions': return condicionDesdeForm(this.condicion, this.item);
+    }
+  }
+
+  /** Lo que falta para poder guardar, o vacío. */
+  private queFalta(j: Json): string {
+    const t = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+    switch (this.tipo) {
+      case 'races':
+        if (!t(j['nombre'])) return 'Ponle un nombre.';
+        if (!t(j['definicion'])) return 'Falta la definición.';
+        if (!t(j['pasiva'])) return 'Falta la habilidad pasiva.';
+        return '';
+      case 'subrazas':
+        if (!j['parentRaceName']) return 'Elige la raza a la que pertenece.';
+        if (!t(j['subraza']['nombre'])) return 'Ponle un nombre.';
+        if (!t(j['subraza']['definicion'])) return 'Falta la definición.';
+        if (!t(j['subraza']['pasiva'])) return 'Falta la pasiva.';
+        return '';
+      case 'accessories':
+        if (!t(j['nombre'])) return 'Ponle un nombre.';
+        if (!t(j['descripcion'])) return 'Falta la descripción.';
+        return '';
+      case 'weapons':
+        if (!t(j['nombre'])) return 'Ponle un nombre.';
+        if (!(j['dado'] >= 2)) return 'El dado tiene que tener al menos 2 caras.';
+        return '';
+      case 'conditions': {
+        const nombre = t(j['name']);
+        if (!nombre) return 'Ponle un nombre.';
+        const eraEsa = this.item && `${this.item['name']}`.toLowerCase() === nombre.toLowerCase();
+        // Si se llamara igual que una del juego, el motor leería la oficial y esta no haría nada.
+        if (esCondicionOficial(nombre) && !eraEsa) return `«${nombre}» ya es una condición del juego.`;
+        if (!t(j['description'])) return 'Falta qué le pasa a quien la lleva.';
+        return '';
+      }
+    }
+  }
+
+  async guardar() {
+    const nueva = this.comoQueda();
+    const falta = this.queFalta(nueva);
+    if (falta) {
+      this.error.set(falta);
+      return;
+    }
+    const claveAnterior = this.item ? claveDe(this.tipo, this.item) : null;
+    const premium = this.social.isPremium();
+
+    this.error.set('');
+    this.guardando.set(true);
+    try {
+      const guardada = await this.copias.cambiar((copia) => {
+        // El límite se mira sobre la copia de ahora, no la de cuando se abrió.
+        if (!claveAnterior && !puedeCrear(copia, this.tipo, premium)) {
+          throw new Error(`Ya tienes una ${this.nombreDelTipo}. Con Premium puedes crear todas las que quieras.`);
+        }
+        return guardarEn(copia, this.tipo, nueva, claveAnterior);
+      });
+      this.saved.emit(guardada);
+    } catch (e: any) {
+      this.error.set(e?.message ?? 'No se pudo guardar.');
+    } finally {
+      this.guardando.set(false);
+    }
+  }
+}

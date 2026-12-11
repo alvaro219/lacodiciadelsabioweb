@@ -1,0 +1,103 @@
+import { Injectable } from '@angular/core';
+import { SupabaseService } from './supabase.service';
+import { SocialService } from './social.service';
+import { Copia, Json, cuantas } from '../utils/my-creations';
+
+export interface CopiaLeida {
+  creaciones: Copia;
+  version: number;
+  actualizada: string | null;
+}
+
+/**
+ * La copia de lo creado en la nube (creator_backups), la misma que sincroniza
+ * la app.
+ *
+ * Cada fila lleva un número de versión que sube solo con cada cambio
+ * (supabase/creator_backups_version.sql). La web solo guarda si la copia
+ * sigue en la versión que leyó: si el móvil acaba de subir algo, se vuelve
+ * a leer y se aplica el cambio sobre lo nuevo. Así nunca pisa lo del móvil,
+ * y el móvil, al sincronizar, recibe lo hecho aquí.
+ */
+@Injectable({ providedIn: 'root' })
+export class MyCopyService {
+  private static readonly intentos = 3;
+
+  constructor(private supabase: SupabaseService, private social: SocialService) {}
+
+  private uid(): string {
+    const user = this.social.currentUser();
+    if (!user) throw new Error('Inicia sesión para ver tus creaciones.');
+    return user.id;
+  }
+
+  async leer(): Promise<CopiaLeida | null> {
+    const { data, error } = await this.supabase.authClient
+      .from('creator_backups')
+      .select('data, version, updated_at')
+      .eq('user_id', this.uid())
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) return null;
+    return {
+      creaciones: leerCreaciones(data.data),
+      version: Number(data.version),
+      actualizada: data.updated_at ?? null,
+    };
+  }
+
+  /**
+   * Aplica [cambio] sobre la copia de ahora y la guarda. Si otro escribe a
+   * la vez, lo vuelve a aplicar sobre lo suyo. Devuelve la copia guardada.
+   */
+  async cambiar(cambio: (copia: Copia) => Copia): Promise<CopiaLeida> {
+    const uid = this.uid();
+    for (let intento = 1; intento <= MyCopyService.intentos; intento++) {
+      const ahora = await this.leer();
+      const nueva = cambio(ahora?.creaciones ?? {});
+      const fila = { data: envolver(nueva), creaciones: cuantas(nueva) };
+
+      if (!ahora) {
+        const { data, error } = await this.supabase.authClient
+          .from('creator_backups')
+          .insert({ user_id: uid, ...fila })
+          .select('version, updated_at')
+          .single();
+        // Otro la ha creado justo ahora: se vuelve a leer.
+        if (error?.code === '23505') continue;
+        if (error) throw error;
+        return { creaciones: nueva, version: Number(data.version), actualizada: data.updated_at };
+      }
+
+      const { data, error } = await this.supabase.authClient
+        .from('creator_backups')
+        .update(fila)
+        .eq('user_id', uid)
+        .eq('version', ahora.version)
+        .select('version, updated_at');
+      if (error) throw error;
+      if (data && data.length > 0) {
+        return { creaciones: nueva, version: Number(data[0].version), actualizada: data[0].updated_at };
+      }
+      // Ha cambiado mientras tanto (el móvil sincronizando): otra vuelta.
+    }
+    throw new Error('Tu copia está cambiando ahora mismo (¿se está sincronizando el móvil?). Prueba en un momento.');
+  }
+}
+
+/** Lo creado de la copia (`{type: 'all', data: {...}}`), por tipo. */
+export function leerCreaciones(copia: unknown): Copia {
+  const dentro = (copia as { data?: unknown } | null)?.data ?? copia;
+  const out: Copia = {};
+  if (dentro && typeof dentro === 'object') {
+    for (const [tipo, lista] of Object.entries(dentro as Record<string, unknown>)) {
+      if (Array.isArray(lista)) out[tipo] = lista as Json[];
+    }
+  }
+  return out;
+}
+
+/** La copia como la escribe la app, para que la nube y un archivo se lean igual. */
+function envolver(creaciones: Copia) {
+  return { type: 'all', version: '2.0', data: creaciones };
+}

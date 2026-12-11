@@ -12,6 +12,8 @@ export class SocialService {
   readonly currentUser = signal<AppUser | null>(null);
   readonly authLoading = signal(true);
   readonly isAdmin = signal(false);
+  /** Si la cuenta es Premium: sin Premium se crea una de cada tipo, como en la app. */
+  readonly isPremium = signal(false);
 
   constructor(private supabase: SupabaseService) {
     this.initAuth();
@@ -29,6 +31,7 @@ export class SocialService {
       } else {
         this.currentUser.set(null);
         this.isAdmin.set(false);
+        this.isPremium.set(false);
       }
       this.authLoading.set(false);
     });
@@ -78,7 +81,9 @@ export class SocialService {
    * se leen directamente el rol y el nombre visible.
    */
   private async loadProfile(userId: string, email: string) {
-    let data: { role?: string; display_name?: string | null; username?: string | null } | null = null;
+    let data: {
+      role?: string; display_name?: string | null; username?: string | null; subscription_level?: string | null;
+    } | null = null;
 
     const rpc = await this.supabase.authClient.rpc('get_my_profile');
     if (!rpc.error && Array.isArray(rpc.data) && rpc.data.length > 0) {
@@ -86,7 +91,7 @@ export class SocialService {
     } else {
       const direct = await this.supabase.authClient
         .from('user_profiles')
-        .select('role, display_name')
+        .select('role, display_name, subscription_level')
         .eq('id', userId)
         .maybeSingle();
       if (direct.error) console.error('[SocialService] loadProfile error:', direct.error);
@@ -97,6 +102,7 @@ export class SocialService {
     const display_name = data?.display_name || undefined;
     this.currentUser.set({ id: userId, email, username, display_name });
     this.isAdmin.set(data?.role === 'admin');
+    this.isPremium.set(data?.subscription_level === 'premium');
   }
 
   async signInWithEmail(email: string, password: string): Promise<void> {
