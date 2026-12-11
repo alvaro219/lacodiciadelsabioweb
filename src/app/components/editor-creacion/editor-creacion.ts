@@ -15,11 +15,14 @@ import {
   ATRIBUTOS_DE_ENEMIGO, FormArmaDeEnemigo, FormHabilidad, FormPasiva, FormTipoDeEnemigo, alternar,
   armaDeEnemigoDesdeForm, costeEscrito, formDeArmaDeEnemigo, formDeHabilidad, formDePasiva, formDeTipoDeEnemigo,
   habilidadDesdeForm, pasivaDesdeForm, tipoDeEnemigoDesdeForm,
+  FormClase, FormSubclase, HUECOS, Hueco, claseDesdeForm, clasesPadre, costeDeHueco, formDeClase, formDeSubclase,
+  huecosEnUso, subclaseDesdeForm,
 } from '../../utils/my-creations';
 
 /**
- * Crear o editar una creación desde la web: raza, subraza, accesorio, arma o
- * condición, con las mismas opciones que los creadores de la app.
+ * Crear o editar una creación desde la web (clase, subclase, raza, subraza,
+ * accesorio, arma, condición o pieza de enemigo), con las mismas opciones que
+ * los creadores de la app.
  *
  * Guarda en la copia de la nube, que es la que sincroniza la app: lo que se
  * haga aquí llega al móvil la próxima vez que se sincronice. Lo que la web
@@ -54,10 +57,13 @@ export class EditorCreacion implements OnInit {
   protected pasiva!: FormPasiva;
   protected armaDeEnemigo!: FormArmaDeEnemigo;
   protected tipoDeEnemigo!: FormTipoDeEnemigo;
+  protected clase!: FormClase;
+  protected subclase!: FormSubclase;
 
   protected readonly atributosDeEnemigo = ATRIBUTOS_DE_ENEMIGO;
   protected readonly alternar = alternar;
   protected readonly costeEscrito = costeEscrito;
+  protected readonly modificadoresDeArma = ['Fuerza', 'Destreza', 'Constitución', 'Inteligencia', 'Percepción', 'Carisma'];
 
   protected readonly guardando = signal(false);
   protected readonly error = signal('');
@@ -74,7 +80,10 @@ export class EditorCreacion implements OnInit {
     this.pasiva = formDePasiva(this.tipo === 'passives' ? this.item : null);
     this.armaDeEnemigo = formDeArmaDeEnemigo(this.tipo === 'enemyWeapons' ? this.item : null);
     this.tipoDeEnemigo = formDeTipoDeEnemigo(this.tipo === 'enemyTypes' ? this.item : null);
+    this.clase = formDeClase(this.tipo === 'classes' ? this.item : null);
+    this.subclase = formDeSubclase(this.tipo === 'subclasses' ? this.item : null);
     if (!this.subraza.padre) this.subraza.padre = this.razasPadre()[0] ?? '';
+    if (!this.subclase.padre) this.subclase.padre = this.clasesPadre()[0]?.nombre ?? '';
   }
 
   protected get editando(): boolean {
@@ -91,6 +100,27 @@ export class EditorCreacion implements OnInit {
     return [...new Set([...tuyas, ...RACES.map((r) => r.name)])];
   }
 
+  /** Las clases del juego y las tuyas. */
+  protected clasesPadre() {
+    return clasesPadre(this.copia);
+  }
+
+  /** Si la clase padre gasta maná (💧) o energía (⚡). */
+  protected padreEsMagica(): boolean {
+    return this.clasesPadre().find((c) => c.nombre === this.subclase.padre)?.esMagica ?? false;
+  }
+
+  /** Los huecos de la subclase según use una o dos manos. */
+  protected huecos() {
+    const enUso = new Set(huecosEnUso(this.subclase.dosManos));
+    return HUECOS.filter((h) => enUso.has(h.hueco));
+  }
+
+  /** El coste que llevará delante, como lo escribe la app. */
+  protected costeDe(hueco: Hueco): string {
+    return costeDeHueco(hueco, this.subclase.huecos[hueco], this.padreEsMagica()) || 'Sin coste';
+  }
+
   /** Los nombres de tus pasivas o habilidades, para lo que concede un arma de enemigo. */
   protected nombresDe(tipo: 'passives' | 'abilities'): string[] {
     return (this.copia[tipo] ?? []).map((x) => `${x['nombre']}`);
@@ -102,8 +132,18 @@ export class EditorCreacion implements OnInit {
     const i = this.item;
     if (!i) return [];
     switch (this.tipo) {
+      case 'classes':
       case 'races':
         return [efectosEnPalabras(i['efectosDeLaPasiva'])].filter(Boolean);
+      case 'subclasses': {
+        const efectos = (i['subclass']?.['efectos'] ?? {}) as Record<string, Json[]>;
+        return Object.entries(efectos)
+          .map(([hueco, e]) => {
+            const palabras = efectosEnPalabras(e);
+            return palabras ? `${HUECOS.find((h) => h.hueco === hueco)?.nombre ?? hueco}: ${palabras}` : '';
+          })
+          .filter(Boolean);
+      }
       case 'subrazas':
         return [efectosEnPalabras(i['subraza']?.['efectosDeLaPasiva'])].filter(Boolean);
       case 'accessories':
@@ -181,6 +221,8 @@ export class EditorCreacion implements OnInit {
   /** La creación como quedaría, en el json de la app. */
   private comoQueda(): Json {
     switch (this.tipo) {
+      case 'classes': return claseDesdeForm(this.clase, this.item);
+      case 'subclasses': return subclaseDesdeForm(this.subclase, this.padreEsMagica(), this.item);
       case 'races': return razaDesdeForm(this.raza, this.item);
       case 'subrazas': return subrazaDesdeForm(this.subraza, this.item);
       case 'accessories': return accesorioDesdeForm(this.accesorio, this.item);
@@ -197,6 +239,21 @@ export class EditorCreacion implements OnInit {
   private queFalta(j: Json): string {
     const t = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
     switch (this.tipo) {
+      case 'classes':
+        if (!t(j['nombre'])) return 'Ponle un nombre.';
+        if (!t(j['rol'])) return 'Falta el rol.';
+        if (!t(j['definicion'])) return 'Falta la definición.';
+        if (!t(j['pasiva'])) return 'Falta la habilidad pasiva.';
+        if (!t(j['hb1']) || !t(j['hb2'])) return 'Faltan las dos habilidades básicas.';
+        return '';
+      case 'subclasses': {
+        const s = j['subclass'];
+        if (!j['parentClassName']) return 'Elige la clase a la que pertenece.';
+        if (!t(s['nombre'])) return 'Ponle un nombre.';
+        const faltan = HUECOS.filter((h) => h.obligatoria && !t(this.subclase.huecos[h.hueco].texto));
+        if (faltan.length) return `Falta ${faltan.map((h) => h.nombre).join(', ')}.`;
+        return '';
+      }
       case 'races':
         if (!t(j['nombre'])) return 'Ponle un nombre.';
         if (!t(j['definicion'])) return 'Falta la definición.';

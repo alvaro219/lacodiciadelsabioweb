@@ -6,6 +6,144 @@
   <div class="cf-fields">
     @switch (tipo) {
 
+      <!-- ─────────────────────────── CLASE ─────────────────────────── -->
+      @case ('classes') {
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre de la clase</label>
+          <input id="ec-nombre" maxlength="60" placeholder="Ej: Guerrero, Mago, Pícaro..." [(ngModel)]="clase.nombre" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-rol">Rol</label>
+          <input id="ec-rol" maxlength="60" placeholder="Ej: Tanque, DPS, Soporte..." [(ngModel)]="clase.rol" />
+        </div>
+        <div class="cf-field">
+          <label for="ec-def">Definición</label>
+          <textarea id="ec-def" rows="3" placeholder="Describe la clase y su propósito..."
+            [(ngModel)]="clase.definicion"></textarea>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field"><label for="ec-pv">Puntos de vida</label>
+            <input id="ec-pv" type="number" min="0" [(ngModel)]="clase.pv" /></div>
+          <div class="cf-field"><label for="ec-escudo">Escudo</label>
+            <input id="ec-escudo" type="number" min="0" [(ngModel)]="clase.escudo" /></div>
+          <div class="cf-field"><label for="ec-ph">Puntos de habilidad</label>
+            <input id="ec-ph" type="number" min="0" [(ngModel)]="clase.ph" /></div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Tipo</span>
+          <div class="ec-chips">
+            <button type="button" class="ec-chip" [class.active]="!clase.esMagica" (click)="clase.esMagica = false">
+              ⚡ Marcial (energía)</button>
+            <button type="button" class="ec-chip" [class.active]="clase.esMagica" (click)="clase.esMagica = true">
+              💧 Mágica (maná)</button>
+          </div>
+        </div>
+        <div class="cf-field">
+          <label for="ec-pasiva">Habilidad pasiva</label>
+          <textarea id="ec-pasiva" rows="3" placeholder="Describe la habilidad pasiva..."
+            [(ngModel)]="clase.pasiva"></textarea>
+        </div>
+        <div class="cf-field">
+          <label for="ec-hb1n">Habilidad básica 1</label>
+          <input id="ec-hb1n" maxlength="60" placeholder="Nombre (opcional)" [(ngModel)]="clase.hb1Nombre" />
+          <textarea rows="3" aria-label="Habilidad básica 1" placeholder="Describe la primera habilidad básica..."
+            [(ngModel)]="clase.hb1"></textarea>
+        </div>
+        <div class="cf-field">
+          <label for="ec-hb2n">Habilidad básica 2</label>
+          <input id="ec-hb2n" maxlength="60" placeholder="Nombre (opcional)" [(ngModel)]="clase.hb2Nombre" />
+          <textarea rows="3" aria-label="Habilidad básica 2" placeholder="Describe la segunda habilidad básica..."
+            [(ngModel)]="clase.hb2"></textarea>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Color</span>
+          <div class="ec-colores">
+            @for (c of R.coloresDeClase; track c) {
+              <button type="button" class="ec-color" [class.active]="clase.color === c" [style.background]="colorCss(c)"
+                [attr.aria-label]="'Color ' + colorCss(c)" (click)="clase.color = c"></button>
+            }
+          </div>
+        </div>
+      }
+
+      <!-- ────────────────────────── SUBCLASE ────────────────────────── -->
+      @case ('subclasses') {
+        <div class="cf-field">
+          <label for="ec-padre">Clase padre</label>
+          <select id="ec-padre" [(ngModel)]="subclase.padre">
+            @for (c of clasesPadre(); track c.nombre) {
+              <option [ngValue]="c.nombre">{{ c.nombre }} {{ c.esMagica ? '💧' : '⚡' }}</option>
+            }
+          </select>
+        </div>
+        <div class="cf-field">
+          <label for="ec-nombre">Nombre de la subclase</label>
+          <input id="ec-nombre" maxlength="60" [(ngModel)]="subclase.nombre" />
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Armas</span>
+          <div class="ec-chips">
+            <button type="button" class="ec-chip" [class.active]="!subclase.dosManos" (click)="subclase.dosManos = false">
+              Una mano + secundaria</button>
+            <button type="button" class="ec-chip" [class.active]="subclase.dosManos" (click)="subclase.dosManos = true">
+              A dos manos</button>
+          </div>
+        </div>
+        @for (a of subclase.dosManos ? [subclase.arma] : [subclase.arma, subclase.armaSecundaria]; track $index) {
+          <fieldset class="ec-grupo">
+            <legend>{{ $index === 0 ? 'Arma principal' : 'Arma secundaria' }}</legend>
+            <div class="cf-row">
+              <div class="cf-field"><label [for]="'ec-at' + $index">Tipo</label>
+                <input [id]="'ec-at' + $index" maxlength="40" placeholder="Ej: Espada, Arco, Bastón..."
+                  [(ngModel)]="a.tipo" /></div>
+              <div class="cf-field"><label [for]="'ec-an' + $index">Nombre</label>
+                <input [id]="'ec-an' + $index" maxlength="60" [(ngModel)]="a.nombre" /></div>
+            </div>
+            <div class="cf-row">
+              <div class="cf-field"><label [for]="'ec-ad' + $index">Dado de daño</label>
+                <select [id]="'ec-ad' + $index" [(ngModel)]="a.dado">
+                  @for (d of R.dados; track d) { <option [ngValue]="d">d{{ d }}</option> }
+                </select></div>
+              <div class="cf-field"><label [for]="'ec-aa' + $index">Ataques</label>
+                <input [id]="'ec-aa' + $index" type="number" min="1" [(ngModel)]="a.ataques" /></div>
+              <div class="cf-field"><label [for]="'ec-am' + $index">Modificador</label>
+                <select [id]="'ec-am' + $index" [(ngModel)]="a.modificador">
+                  @for (m of modificadoresDeArma; track m) { <option [ngValue]="m">{{ m }}</option> }
+                </select></div>
+            </div>
+          </fieldset>
+        }
+        @for (h of huecos(); track h.hueco) {
+          <fieldset class="ec-grupo">
+            <legend>{{ h.nombre }}{{ h.obligatoria ? '' : ' (opcional)' }}</legend>
+            <input maxlength="60" placeholder="Nombre (opcional)" [attr.aria-label]="'Nombre de ' + h.nombre"
+              [(ngModel)]="subclase.huecos[h.hueco].nombre" />
+            @if (h.coste === 'normal') {
+              <div class="ec-extra">
+                <span>Coste:</span>
+                <select [attr.aria-label]="'Energía de ' + h.nombre" [(ngModel)]="subclase.huecos[h.hueco].energia">
+                  @for (n of [0, 1, 2, 3, 4]; track n) { <option [ngValue]="n">{{ n }} {{ padreEsMagica() ? '💧' : '⚡' }}</option> }
+                </select>
+                <select [attr.aria-label]="'Acciones de ' + h.nombre" [(ngModel)]="subclase.huecos[h.hueco].acciones">
+                  @for (n of [1, 2, 3, 4]; track n) { <option [ngValue]="n">{{ n }} 🟢</option> }
+                </select>
+              </div>
+            } @else if (h.coste === 'reaccion') {
+              <div class="ec-extra">
+                <span>Coste:</span>
+                <select [attr.aria-label]="'Energía de ' + h.nombre" [(ngModel)]="subclase.huecos[h.hueco].energia">
+                  @for (n of [0, 1, 2, 3]; track n) { <option [ngValue]="n">{{ n }} {{ padreEsMagica() ? '💧' : '⚡' }}</option> }
+                </select>
+                <span>+ 🔶 reacción</span>
+              </div>
+            }
+            <span class="ec-coste">{{ costeDe(h.hueco) }}</span>
+            <textarea rows="3" [attr.aria-label]="'Descripción de ' + h.nombre" [placeholder]="h.pista"
+              [(ngModel)]="subclase.huecos[h.hueco].texto"></textarea>
+          </fieldset>
+        }
+      }
+
       <!-- ─────────────────────────── RAZA ─────────────────────────── -->
       @case ('races') {
         <div class="cf-field">

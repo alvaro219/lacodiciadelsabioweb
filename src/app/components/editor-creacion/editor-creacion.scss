@@ -58,3 +58,25 @@
   margin: var(--space-xs) 0 0;
   padding-left: 1.2rem;
 }
+
+.ec-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md, 10px);
+
+  legend {
+    padding: 0 var(--space-xs);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-gold);
+  }
+}
+
+.ec-coste {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}

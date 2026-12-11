@@ -10,6 +10,7 @@
 // lo que ya había y solo se cambia lo del formulario.
 
 import { REGLAS } from '../data/creation-rules.data';
+import { MAGIC_CLASSES, MARTIAL_CLASSES } from '../data/catalog.data';
 
 export type Json = Record<string, any>;
 export type Copia = Record<string, Json[]>;
@@ -17,9 +18,11 @@ export type Copia = Record<string, Json[]>;
 /** Los tipos que se pueden crear desde la web, con su clave en la copia. */
 export type TipoEditable =
   | 'races' | 'subrazas' | 'accessories' | 'weapons' | 'conditions'
-  | 'abilities' | 'passives' | 'enemyWeapons' | 'enemyTypes';
+  | 'abilities' | 'passives' | 'enemyWeapons' | 'enemyTypes' | 'classes' | 'subclasses';
 
 export const TIPOS_EDITABLES: { tipo: TipoEditable; nombre: string; plural: string; icono: string }[] = [
+  { tipo: 'classes', nombre: 'clase', plural: 'Clases', icono: '🎯' },
+  { tipo: 'subclasses', nombre: 'subclase', plural: 'Subclases', icono: '⚡' },
   { tipo: 'races', nombre: 'raza', plural: 'Razas', icono: '🌍' },
   { tipo: 'subrazas', nombre: 'subraza', plural: 'Subrazas', icono: '🧬' },
   { tipo: 'accessories', nombre: 'accesorio', plural: 'Accesorios', icono: '💍' },
@@ -34,8 +37,6 @@ export const TIPOS_EDITABLES: { tipo: TipoEditable; nombre: string; plural: stri
 /** Todo lo que puede llevar la copia, en el orden en que se enseña. */
 export const TIPOS_DE_LA_COPIA: { tipo: string; plural: string; icono: string }[] = [
   ...TIPOS_EDITABLES,
-  { tipo: 'classes', plural: 'Clases', icono: '🎯' },
-  { tipo: 'subclasses', plural: 'Subclases', icono: '⚡' },
   { tipo: 'enemies', plural: 'Enemigos', icono: '👹' },
   { tipo: 'campaigns', plural: 'Campañas', icono: '📜' },
 ];
@@ -95,8 +96,9 @@ export function puedeCrear(copia: Copia, tipo: TipoEditable, premium: boolean): 
  * La copia con [item] guardado: sustituye al que tenía [claveAnterior] o, si
  * es nuevo, se añade al final. Falla si ya hay otro con el mismo nombre.
  *
- * Renombrar una raza lleva sus subrazas al nombre nuevo, igual que en la app
- * (updateCustomRace): si no, se quedarían colgando de una raza que no existe.
+ * Renombrar una raza o una clase lleva sus subrazas o subclases al nombre
+ * nuevo, igual que en la app (updateCustomRace, updateCustomClass): si no, se
+ * quedarían colgando de algo que no existe.
  */
 export function guardarEn(copia: Copia, tipo: TipoEditable, item: Json, claveAnterior: string | null): Copia {
   const lista = [...(copia[tipo] ?? [])];
@@ -117,6 +119,12 @@ export function guardarEn(copia: Copia, tipo: TipoEditable, item: Json, claveAnt
   if (tipo === 'races' && claveAnterior != null && claveAnterior !== clave) {
     nueva['subrazas'] = (copia['subrazas'] ?? []).map((s) =>
       s['parentRaceName'] === claveAnterior ? { ...s, parentRaceName: clave } : s,
+    );
+  }
+  // Y una clase, las suyas (updateCustomClass).
+  if (tipo === 'classes' && claveAnterior != null && claveAnterior !== clave) {
+    nueva['subclasses'] = (copia['subclasses'] ?? []).map((s) =>
+      s['parentClassName'] === claveAnterior ? { ...s, parentClassName: clave } : s,
     );
   }
   return nueva;
@@ -675,4 +683,248 @@ export function tipoDeEnemigoDesdeForm(f: FormTipoDeEnemigo, anterior?: Json | n
 /** Marca o desmarca [valor] en una lista. */
 export function alternar(lista: string[], valor: string): string[] {
   return lista.includes(valor) ? lista.filter((x) => x !== valor) : [...lista, valor];
+}
+
+// ─────────────────────────────────────────────────────────────── CLASES
+
+export interface FormClase {
+  nombre: string;
+  rol: string;
+  definicion: string;
+  pv: number;
+  escudo: number;
+  ph: number;
+  pasiva: string;
+  hb1Nombre: string;
+  hb1: string;
+  hb2Nombre: string;
+  hb2: string;
+  /** Mágica gasta maná (💧); marcial, energía (⚡). */
+  esMagica: boolean;
+  color: number | null;
+}
+
+export function formDeClase(c?: Json | null): FormClase {
+  return {
+    nombre: c?.['nombre'] ?? '',
+    rol: c?.['rol'] ?? '',
+    definicion: c?.['definicion'] ?? '',
+    pv: c?.['pv'] ?? 2,
+    escudo: c?.['escudo'] ?? 2,
+    ph: c?.['ph'] ?? 5,
+    pasiva: c?.['pasiva'] ?? '',
+    hb1Nombre: c?.['hb1Nombre'] ?? '',
+    hb1: c?.['hb1'] ?? '',
+    hb2Nombre: c?.['hb2Nombre'] ?? '',
+    hb2: c?.['hb2'] ?? '',
+    esMagica: c?.['esMagica'] ?? false,
+    color: c?.['colorValue'] ?? null,
+  };
+}
+
+/** La clase como la guarda la app (Clase.toJson). Sus subclases propias se conservan. */
+export function claseDesdeForm(f: FormClase, anterior?: Json | null): Json {
+  const entero = (v: unknown) => Math.round(Number(v)) || 0;
+  return {
+    ...sinVacios({
+      ...anterior,
+      nombre: texto(f.nombre),
+      rol: texto(f.rol),
+      definicion: texto(f.definicion),
+      pv: entero(f.pv),
+      escudo: entero(f.escudo),
+      ph: entero(f.ph),
+      pasiva: texto(f.pasiva),
+      hb1: texto(f.hb1),
+      hb2: texto(f.hb2),
+      hb1Nombre: texto(f.hb1Nombre) || null,
+      hb2Nombre: texto(f.hb2Nombre) || null,
+      esMagica: !!f.esMagica,
+      colorValue: f.color,
+    }),
+    // Va siempre, aunque esté vacía: Clase.toJson la escribe así.
+    subclases: anterior?.['subclases'] ?? [],
+  };
+}
+
+// ───────────────────────────────────────────────────────────── SUBCLASES
+
+/** Los huecos de habilidad de una subclase (Subclase.kAbilityKeys). */
+export type Hueco = 'hap1' | 'hap2' | 'hap3' | 'hap4' | 'has1' | 'has2' | 'had';
+
+/** Cómo cuesta cada hueco: con energía y acciones, como reacción o fijo (la definitiva). */
+export const HUECOS: { hueco: Hueco; nombre: string; coste: 'normal' | 'reaccion' | 'definitiva';
+  dosManos: boolean | null; obligatoria: boolean; pista: string }[] = [
+  { hueco: 'hap1', nombre: 'HAP 1', coste: 'normal', dosManos: null, obligatoria: true,
+    pista: 'Describe la primera habilidad activa principal...' },
+  { hueco: 'hap2', nombre: 'HAP 2', coste: 'normal', dosManos: null, obligatoria: true,
+    pista: 'Describe la segunda habilidad activa principal...' },
+  { hueco: 'hap3', nombre: 'HAP 3', coste: 'normal', dosManos: true, obligatoria: false,
+    pista: 'Describe la tercera habilidad activa principal...' },
+  { hueco: 'hap4', nombre: 'HAP 4 (Reacción)', coste: 'reaccion', dosManos: true, obligatoria: false,
+    pista: 'Describe la reacción...' },
+  { hueco: 'has1', nombre: 'HAS 1', coste: 'normal', dosManos: false, obligatoria: false,
+    pista: 'Describe la primera habilidad activa secundaria...' },
+  { hueco: 'has2', nombre: 'HAS 2 (Reacción)', coste: 'reaccion', dosManos: false, obligatoria: false,
+    pista: 'Describe la reacción...' },
+  { hueco: 'had', nombre: 'HAD (definitiva)', coste: 'definitiva', dosManos: null, obligatoria: true,
+    pista: 'Describe la habilidad definitiva...' },
+];
+
+export interface HabilidadDeSubclase {
+  nombre: string;
+  texto: string;
+  energia: number;
+  acciones: number;
+}
+
+export interface ArmaDeSubclase {
+  tipo: string;
+  nombre: string;
+  dado: number;
+  ataques: number;
+  modificador: string;
+}
+
+export interface FormSubclase {
+  padre: string;
+  nombre: string;
+  dosManos: boolean;
+  arma: ArmaDeSubclase;
+  armaSecundaria: ArmaDeSubclase;
+  huecos: Record<Hueco, HabilidadDeSubclase>;
+}
+
+/** Las clases del juego y las tuyas, con si gastan maná. */
+export function clasesPadre(copia: Copia): { nombre: string; esMagica: boolean }[] {
+  const tuyas = (copia['classes'] ?? []).map((c) => ({ nombre: `${c['nombre']}`, esMagica: !!c['esMagica'] }));
+  // La lista corta del catálogo: la de las clases enteras pesa mucho para traerla solo por sus nombres.
+  const delJuego = [
+    ...MARTIAL_CLASSES.map((c) => ({ nombre: c.name, esMagica: false })),
+    ...MAGIC_CLASSES.map((c) => ({ nombre: c.name, esMagica: true })),
+  ];
+  const vistas = new Set<string>();
+  return [...tuyas, ...delJuego].filter((c) => !vistas.has(c.nombre) && !!vistas.add(c.nombre));
+}
+
+const ENERGIA = /^(?:⚡|💧)/u;
+
+/**
+ * Separa el coste que la app escribe delante de cada habilidad
+ * («⚡, 🟢. Golpea...», «🔶. Responde...», «🚫💧, 🟢🟢🟢. ...») del texto.
+ * Sin coste reconocible, todo es texto.
+ */
+export function separarCoste(conCoste: string): { energia: number; acciones: number; texto: string } {
+  const m = /^(🚫)?((?:⚡|💧)*)(?:, )?((?:🟢)+|🔶)?\.\s*/u.exec(conCoste ?? '');
+  if (!m || (!m[1] && !m[2] && !m[3])) return { energia: 0, acciones: 0, texto: conCoste ?? '' };
+  const energia = [...(m[2] ?? '')].filter((c) => ENERGIA.test(c)).length;
+  const acciones = m[3] === '🔶' ? 0 : [...(m[3] ?? '')].filter((c) => c === '🟢').length;
+  return { energia, acciones, texto: conCoste.slice(m[0].length) };
+}
+
+/** El coste como lo escribe el creador de subclases de la app. */
+export function costeDeHueco(hueco: Hueco, h: HabilidadDeSubclase, esMagica: boolean): string {
+  const e = esMagica ? '💧' : '⚡';
+  const tipo = HUECOS.find((x) => x.hueco === hueco)!.coste;
+  const n = (v: unknown) => Math.max(0, Math.round(Number(v) || 0));
+  if (tipo === 'definitiva') return `🚫${e}, 🟢🟢🟢.`;
+  if (tipo === 'reaccion') return n(h.energia) > 0 ? `${e.repeat(n(h.energia))}, 🔶.` : '🔶.';
+  const ep = e.repeat(n(h.energia));
+  const ap = '🟢'.repeat(n(h.acciones));
+  if (ep && ap) return `${ep}, ${ap}.`;
+  if (ep) return `${ep}.`;
+  if (ap) return `${ap}.`;
+  return '';
+}
+
+export function huecosEnUso(dosManos: boolean): Hueco[] {
+  return HUECOS.filter((h) => h.dosManos === null || h.dosManos === dosManos).map((h) => h.hueco);
+}
+
+function armaDeSubclaseDesde(a: Json | null | undefined, def: ArmaDeSubclase): ArmaDeSubclase {
+  return {
+    tipo: a?.['tipo'] ?? def.tipo,
+    nombre: a?.['nombre'] ?? def.nombre,
+    dado: a?.['dado'] ?? def.dado,
+    ataques: a?.['ataques'] ?? def.ataques,
+    modificador: a?.['modificador'] ?? def.modificador,
+  };
+}
+
+export function formDeSubclase(e?: Json | null): FormSubclase {
+  const s = e?.['subclass'] ?? {};
+  const huecos = {} as Record<Hueco, HabilidadDeSubclase>;
+  for (const { hueco } of HUECOS) {
+    const sep = s[hueco] ? separarCoste(s[hueco]) : null;
+    huecos[hueco] = {
+      nombre: s[`${hueco}Nombre`] ?? '',
+      texto: sep?.texto ?? '',
+      // Sin nada escrito, lo de la app: una de energía y una acción.
+      energia: sep ? sep.energia : hueco === 'hap4' || hueco === 'has2' ? 0 : 1,
+      acciones: sep ? sep.acciones : 1,
+    };
+  }
+  return {
+    padre: e?.['parentClassName'] ?? '',
+    nombre: s['nombre'] ?? '',
+    dosManos: s['usaDosManos'] ?? false,
+    arma: armaDeSubclaseDesde(s['armas']?.['armaPrincipal'],
+      { tipo: 'Espada', nombre: 'Espada Corta', dado: 8, ataques: 1, modificador: 'Fuerza' }),
+    armaSecundaria: armaDeSubclaseDesde(s['armas']?.['armaSecundaria'],
+      { tipo: 'Daga', nombre: 'Daga corta', dado: 4, ataques: 1, modificador: 'Destreza' }),
+    huecos,
+  };
+}
+
+function armaDeSubclaseJson(a: ArmaDeSubclase, dosManos: boolean, antes?: Json | null): Json {
+  return sinVacios({
+    ...antes,
+    tipo: texto(a.tipo),
+    nombre: texto(a.nombre),
+    dado: Math.round(Number(a.dado)) || 6,
+    ataques: Math.max(1, Math.round(Number(a.ataques)) || 1),
+    modificador: a.modificador,
+    dosManos,
+  });
+}
+
+/**
+ * La entrada como la guarda la app: `{parentClassName, subclass}`. Los
+ * huecos que no se usan van a null y no a ausentes, que es como los escribe
+ * Subclase.toJson; las mejoradas, sus propiedades y lo que hace cada hueco se
+ * conservan.
+ */
+export function subclaseDesdeForm(f: FormSubclase, esMagica: boolean, anterior?: Json | null): Json {
+  const antes: Json = anterior?.['subclass'] ?? {};
+  const enUso = new Set(huecosEnUso(f.dosManos));
+  const s: Json = { ...antes, nombre: texto(f.nombre) };
+  s['armas'] = {
+    armaPrincipal: armaDeSubclaseJson(f.arma, f.dosManos, antes['armas']?.['armaPrincipal']),
+    armaSecundaria: f.dosManos ? null
+      : armaDeSubclaseJson(f.armaSecundaria, false, antes['armas']?.['armaSecundaria']),
+    dosManos: f.dosManos,
+  };
+  s['usaDosManos'] = f.dosManos;
+
+  for (const { hueco } of HUECOS) {
+    const h = f.huecos[hueco];
+    const descripcion = texto(h.texto);
+    const usado = enUso.has(hueco) && !!descripcion;
+    const obligatorio = hueco === 'hap1' || hueco === 'hap2' || hueco === 'had';
+    s[hueco] = usado ? `${costeDeHueco(hueco, h, esMagica)} ${descripcion}` : obligatorio ? '' : null;
+    const nombre = enUso.has(hueco) ? texto(h.nombre) : '';
+    if (nombre) s[`${hueco}Nombre`] = nombre;
+    else delete s[`${hueco}Nombre`];
+    // Las mejoradas van siempre, aunque sean null.
+    s[`${hueco}Mejorada`] = antes[`${hueco}Mejorada`] ?? null;
+  }
+
+  // Lo que hace cada hueco, solo de los que se usan (como _huecoEnUso).
+  const efectos = antes['efectos'];
+  if (efectos && typeof efectos === 'object') {
+    const quedan = Object.fromEntries(Object.entries(efectos).filter(([k]) => enUso.has(k as Hueco)));
+    if (Object.keys(quedan).length) s['efectos'] = quedan;
+    else delete s['efectos'];
+  }
+  return { parentClassName: f.padre, subclass: s };
 }

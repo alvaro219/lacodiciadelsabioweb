@@ -153,6 +153,7 @@ export class MyCreations {
     switch (tipo) {
       case 'subrazas': return `de ${item['parentRaceName']}`;
       case 'subclasses': return `de ${item['parentClassName']}`;
+      case 'classes': return `${item['rol'] ?? ''} · ${item['esMagica'] ? 'mágica' : 'marcial'}`;
       case 'weapons': return `${item['tipo'] ?? ''} · 1d${item['dado'] ?? '?'}`;
       case 'accessories': return `${item['precio'] ?? 0} monedas`;
       case 'races': return `${item['tamano'] ?? ''} · ${item['velocidad'] ?? ''} pies`;

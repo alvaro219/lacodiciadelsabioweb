@@ -33,6 +33,7 @@ export interface ReglasDeCreacion {
   tamanos: string[];
   velocidades: number[];
   coloresDeRaza: number[];
+  coloresDeClase: number[];
   rarezasDeAccesorio: (Opcion & { color: string })[];
   costes: Record<string, string>;
   limites: Opcion[];
