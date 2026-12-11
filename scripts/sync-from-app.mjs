@@ -7,6 +7,9 @@
 //  3. Copia las imágenes que usan esos datos (scripts/sync-images.mjs).
 //  4. Rehace la imagen para compartir la web (scripts/generate-og-image.mjs).
 //  5. Actualiza el sitemap con las clases y razas (scripts/generate-sitemap.mjs).
+//  6. Comprueba que la web lee los efectos igual que la app
+//     (scripts/check-effects.mjs): si falla, hay que poner al día
+//     src/app/utils/effect-words.ts con lo que haya cambiado en la app.
 //
 // La app se busca en ../gestorderol; se puede indicar otra carpeta:
 //   npm run sync-app -- C:/ruta/a/gestorderol
@@ -44,4 +47,5 @@ run('Convertir los manuales', process.execPath, [join(webRoot, 'scripts/sync-man
 run('Copiar las imágenes', process.execPath, [join(webRoot, 'scripts/sync-images.mjs'), appRoot], webRoot);
 run('Imagen para compartir', process.execPath, [join(webRoot, 'scripts/generate-og-image.mjs'), appRoot], webRoot);
 run('Sitemap', process.execPath, [join(webRoot, 'scripts/generate-sitemap.mjs')], webRoot);
+run('Comprobar los efectos', process.execPath, [join(webRoot, 'scripts/check-effects.mjs')], webRoot);
 console.log('\n✔ Web actualizada con los datos de la app. Revisa los cambios con git diff.');

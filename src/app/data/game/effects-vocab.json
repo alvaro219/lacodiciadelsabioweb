@@ -1,0 +1,147 @@
+{
+  "cadaCuanto": {
+    "turno": "por turno",
+    "ronda": "por ronda",
+    "combate": "por combate"
+  },
+  "cuando": {
+    "alUsarla": "al usarla",
+    "alEmpezarTuTurno": "al empezar tu turno",
+    "alAcabarTuTurno": "al acabar tu turno",
+    "alEmpezarSuTurno": "al empezar su turno",
+    "alRecibirUnAtaque": "cuando te atacan",
+    "alFallarteUnAtaque": "cuando te fallan un ataque",
+    "alUsarAlgoOtro": "cuando otro usa una habilidad",
+    "alAcertarTu": "cuando aciertas un ataque",
+    "alFallarTu": "cuando fallas un ataque",
+    "alHacerCritico": "cuando haces un crítico",
+    "alAtacarAlObjetivo": "cuando atacan al objetivo",
+    "alAtacarTu": "cuando atacas",
+    "alPisarLaZona": "al entrar en la zona",
+    "alSerDerrotado": "al ser derrotado",
+    "alDerribarA": "al derribar a alguien",
+    "alEmpezarSuTurnoCerca": "al empezar su turno cerca de ti",
+    "alIrARecibirUnAliado": "cuando un aliado va a recibir un impacto",
+    "alIntentarIrseDeTuAlcance": "cuando alguien intenta irse de tu alcance",
+    "alDarEscudoAUnAliado": "cuando le das 🛡️ a un aliado",
+    "alBajarDeLaMitad": "al bajar de la mitad de tu vida"
+  },
+  "aQuien": {
+    "quienLaUsa": "quien la usa",
+    "elObjetivo": "el objetivo",
+    "tuInvocacion": "tu invocación",
+    "elEnemigoMasCercano": "el enemigo más cercano",
+    "elAliadoMasCercano": "el aliado más cercano"
+  },
+  "queSeHaceConElDano": {
+    "vidaParaTi": "lo recuperas como ❤️",
+    "escudoParaLosTuyos": "se reparte como 🛡️ entre los tuyos",
+    "escudoParaTi": "lo ganas como 🛡️"
+  },
+  "haciaDonde": {
+    "quienLaUsa": "hacia quien la usa",
+    "lejosDeQuienLaUsa": "lejos de quien la usa",
+    "elCentroDelArea": "hacia el centro del área"
+  },
+  "recurso": {
+    "vida": "❤️",
+    "mana": "💧",
+    "energia": "⚡"
+  },
+  "escala": {
+    "manaGastado": "por cada 💧 gastado",
+    "energiaGastada": "por cada ⚡ gastado",
+    "manaRestante": "por cada 💧 que te queda",
+    "energiaRestante": "por cada ⚡ que te queda",
+    "condicionDelObjetivo": "por cada condición del objetivo",
+    "debilidadDelObjetivo": "por cada elemento al que sea débil",
+    "condicionPropia": "por cada condición propia",
+    "condicionAbsorbida": "por cada condición absorbida",
+    "distanciaRecorrida": "por cada tramo recorrido",
+    "aliadoCerca": "por cada aliado cerca",
+    "invocacionEnPie": "por cada invocación en pie",
+    "accionOmitida": "por cada acción omitida",
+    "enemigoHerido": "por cada enemigo herido",
+    "mitadDeTuVidaMaxima": "la mitad de tu ❤️ total"
+  },
+  "terreno": {
+    "normal": "Normal",
+    "dificil": "Difícil",
+    "infranqueable": "Infranqueable",
+    "peligroso": "Peligroso"
+  },
+  "aQueTirada": {
+    "ataque": "al atacar",
+    "salvacion": "en salvaciones"
+  },
+  "conQue": {
+    "cuerpoACuerpo": "cuerpo a cuerpo",
+    "aDistancia": "a distancia",
+    "magica": "mágica"
+  },
+  "salvaguarda": {
+    "fortaleza": "Fortaleza",
+    "agilidad": "Agilidad",
+    "voluntad": "Voluntad"
+  },
+  "salvaguardaImpone": {
+    "fortaleza": "Fuerza",
+    "agilidad": "Percepción",
+    "voluntad": "Carisma"
+  },
+  "elemento": {
+    "neutral": "Neutro",
+    "fuego": "Fuego",
+    "agua": "Agua",
+    "rayo": "Rayo",
+    "aire": "Aire",
+    "natural": "Natural",
+    "artificial": "Artificial",
+    "luz": "Luz",
+    "oscuridad": "Oscuridad",
+    "espacio": "Espacio",
+    "tiempo": "Tiempo",
+    "realidad": "Realidad"
+  },
+  "afinidad": {
+    "weak": "Débil",
+    "resistant": "Resistente",
+    "immune": "Inmune",
+    "absorb": "Absorbe"
+  },
+  "condiciones": [
+    "Derribado",
+    "Inmóvil",
+    "Miedo",
+    "Incapacitar",
+    "Mudez",
+    "Provocado",
+    "Confusión",
+    "Desprevenido",
+    "Parálisis",
+    "Entumecido",
+    "Aturdido",
+    "Cegar",
+    "Frágil",
+    "Ralentizado",
+    "Debilidad",
+    "Montar",
+    "Invisibilidad",
+    "Impulso",
+    "Égida",
+    "Invulnerable",
+    "Vigorizado",
+    "Acelerado",
+    "Coraje",
+    "Armonía",
+    "Kiai",
+    "Postura",
+    "Volar",
+    "Regeneración",
+    "Inspirado",
+    "Envenenamiento",
+    "Quemadura",
+    "Hemorragia",
+    "Rabia"
+  ]
+}

@@ -705,10 +705,11 @@
                 </div>
                 }
               </div>
-              @if (d('descripcion')) {
+              <!-- Como en la app: lo que hace, leído de lo que declara para el motor -->
+              @if (paraElMotor(); as motor) {
                 <div class="detail-field">
-                  <span class="detail-label">Lo que hace</span>
-                  <span class="detail-value pre-line">{{ d('descripcion') }}</span>
+                  <span class="detail-label">Lo que hace · para el motor</span>
+                  <span class="detail-value">{{ motor }}</span>
                 </div>
               }
             </div>
@@ -739,12 +740,14 @@
                 </div>
                 }
               </div>
-              @if (d('description')) {
-                <div class="detail-field">
-                  <span class="detail-label">Lo que hace</span>
-                  <span class="detail-value pre-line">{{ d('description') }}</span>
-                </div>
-              }
+              <div class="detail-field">
+                <span class="detail-label">Lo que hace sola</span>
+                @if (loQueHaceSola().length) {
+                  <span class="detail-value">{{ loQueHaceSola().join(' · ') }}</span>
+                } @else {
+                  <span class="detail-value">A mano: su texto lo resuelve la mesa.</span>
+                }
+              </div>
             </div>
           }
 

@@ -9,6 +9,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "sync-app": "node scripts/sync-from-app.mjs",
+    "check-effects": "node scripts/check-effects.mjs",
     "pdfs": "node scripts/generate-manual-pdfs.mjs",
     "sitemap": "node scripts/generate-sitemap.mjs"
   },

@@ -4,6 +4,7 @@ import { SocialService } from '../../services/social.service';
 import {
   CREATION_TYPES, CREATION_TYPE_INFO, CreationType, SocialPost, nombreDe
 } from '../../models/social.model';
+import { condicionEnPalabras } from '../../utils/effect-words';
 
 /** Una creación de la copia, lista para la lista y para publicar. */
 interface Pieza {
@@ -159,7 +160,12 @@ export class PublicarCreacion implements OnInit {
       case 'pasiva':
         return `${d['tipo'] ?? ''} • nivel ${d['nivel'] ?? '—'}`;
       case 'condicion':
-        return [TIPOS_DE_CONDICION[d['type']], DURACIONES[d['duration']]].filter(Boolean).join(' • ');
+        return [
+          TIPOS_DE_CONDICION[d['type']],
+          DURACIONES[d['duration']],
+          ...condicionEnPalabras(d),
+          ...(condicionEnPalabras(d).length ? [] : ['la resuelve la mesa']),
+        ].filter(Boolean).join(' • ');
       case 'arma':
         return `${d['tipo'] ?? ''} • ${d['ataques'] ?? 1}d${d['dado'] ?? 6} • ${capitalizar(d['rareza'])}`;
       case 'enemigo':

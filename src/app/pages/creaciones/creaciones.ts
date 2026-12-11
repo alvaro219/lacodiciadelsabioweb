@@ -7,6 +7,7 @@ import {
   CREATION_FAMILIES, CREATION_TYPES, CREATION_TYPE_INFO, nombreDe
 } from '../../models/social.model';
 import { PublicarCreacion } from '../../components/publicar-creacion/publicar-creacion';
+import { condicionEnPalabras, efectosEnPalabras } from '../../utils/effect-words';
 import { leerNivel, textoDeNivel } from '../../models/nivel-recomendado';
 
 @Component({
@@ -432,6 +433,16 @@ export class Creaciones implements OnInit {
   readonly salvaguardas: Partial<Record<string, string>> = {
     fortaleza: 'Fortaleza', agilidad: 'Agilidad', voluntad: 'Voluntad',
   };
+
+  /** Lo que hace una habilidad o una pasiva, «Para el motor», con las mismas frases que la app. */
+  paraElMotor(): string {
+    return efectosEnPalabras(this.d('efecto'));
+  }
+
+  /** Lo que hace sola una condición, en frases; vacío si la resuelve la mesa. */
+  loQueHaceSola(): string[] {
+    return condicionEnPalabras((this.detailPost()?.data ?? {}) as Record<string, unknown>);
+  }
 
   /** Lo que lleva una colección, por tipos y en el orden de los tipos, como en la app. */
   coleccion(): { tipo: string; icon: string; piezas: string[] }[] {
