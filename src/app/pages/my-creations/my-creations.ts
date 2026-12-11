@@ -6,7 +6,8 @@ import { CREATION_TYPES, SocialPost } from '../../models/social.model';
 import { PublicarCreacion } from '../../components/publicar-creacion/publicar-creacion';
 import { EditorCreacion } from '../../components/editor-creacion/editor-creacion';
 import {
-  Copia, Json, TIPOS_DE_LA_COPIA, TIPOS_EDITABLES, TipoEditable, borrarDe, claveDe, esEditable, nombreDe, puedeCrear,
+  Copia, Json, TIPOS_DE_LA_COPIA, TIPOS_EDITABLES, TipoEditable, avisoDeLimite, borrarDe, claveDe, esEditable, nombreDe,
+  puedeCrear,
 } from '../../utils/my-creations';
 
 const TYPE_LABELS: Record<string, string> = Object.fromEntries(CREATION_TYPES.map((t) => [t.value, t.label]));
@@ -104,6 +105,8 @@ export class MyCreations {
 
   // ─── Crear, editar, borrar ───
 
+  protected readonly avisoDeLimite = avisoDeLimite;
+
   protected puedeCrear(tipo: TipoEditable): boolean {
     return puedeCrear(this.copiaActual(), tipo, this.social.isPremium());
   }
@@ -153,6 +156,7 @@ export class MyCreations {
     switch (tipo) {
       case 'subrazas': return `de ${item['parentRaceName']}`;
       case 'subclasses': return `de ${item['parentClassName']}`;
+      case 'enemies': return `${item['tipo'] ?? ''} · ${item['pv'] ?? '?'} PV`;
       case 'classes': return `${item['rol'] ?? ''} · ${item['esMagica'] ? 'mágica' : 'marcial'}`;
       case 'weapons': return `${item['tipo'] ?? ''} · 1d${item['dado'] ?? '?'}`;
       case 'accessories': return `${item['precio'] ?? 0} monedas`;

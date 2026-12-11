@@ -6,6 +6,132 @@
   <div class="cf-fields">
     @switch (tipo) {
 
+      <!-- ────────────────────────── ENEMIGO ────────────────────────── -->
+      @case ('enemies') {
+        @if (piezas() && enemigo; as e) {
+          <p class="cf-nota">Como el modo Avanzada del Generador: eliges el tipo, repartes atributos y le pones
+            arma, habilidades y pasivas. Lo que no encaje con el tipo se avisa, pero se puede poner igual.</p>
+          <div class="cf-field">
+            <label for="ec-nombre">Nombre del enemigo</label>
+            <input id="ec-nombre" maxlength="60" [(ngModel)]="e.nombre" />
+          </div>
+          <div class="cf-row">
+            <div class="cf-field">
+              <label for="ec-etipo">Tipo</label>
+              <select id="ec-etipo" [ngModel]="e.tipo" (ngModelChange)="cambiarTipoDeEnemigo($event)">
+                @for (t of piezas()!.tipos; track t['nombre']) { <option [ngValue]="t['nombre']">{{ t['nombre'] }}</option> }
+              </select>
+            </div>
+            <div class="cf-field">
+              <label for="ec-etier">Tier</label>
+              <select id="ec-etier" [(ngModel)]="e.tier">
+                @for (t of R.tiers; track t.valor) { <option [ngValue]="t.valor">{{ t.nombre }}</option> }
+              </select>
+            </div>
+          </div>
+
+          @let p = puntos();
+          <div class="ec-presupuesto" [class.pasado]="p.total > presupuesto()" [class.justo]="p.total === presupuesto()">
+            <div class="ec-presupuesto__barra">
+              <span [style.width.%]="presupuesto() ? Math.min(100, (p.total / presupuesto()) * 100) : 0"></span>
+            </div>
+            <strong>{{ p.total }} / {{ presupuesto() }} puntos</strong>
+            <span class="mc-muted">Atributos {{ p.atributos }} · Habilidades {{ p.habilidades }} · Pasivas {{ p.pasivas }}
+              · Arma {{ p.arma }}</span>
+            <small>{{ p.total > presupuesto()
+              ? 'Te has pasado de lo que da un ' + nombreDeTier(e.tier) + '. Puedes crearlo igual.'
+              : 'Lo que da un ' + nombreDeTier(e.tier) + '. No es obligatorio gastarlo todo.' }}</small>
+          </div>
+
+          <fieldset class="ec-grupo">
+            <legend>Atributos</legend>
+            <p class="ec-coste">Parten de los de «{{ e.tipo }}». Cada punto que subes cuesta uno del presupuesto, y cada
+              uno que bajas lo devuelve.</p>
+            <div class="cf-row ec-atributos">
+              @for (a of atributosDeEnemigo; track a.clave) {
+                <div class="cf-field">
+                  <label [for]="'ec-ea-' + a.clave">{{ a.nombre }}
+                    <span class="mc-muted">({{ e.atributos[a.clave] - base()[a.clave] >= 0 ? '+' : '' }}{{
+                      e.atributos[a.clave] - base()[a.clave] }})</span></label>
+                  <input [id]="'ec-ea-' + a.clave" type="number" [min]="atributoMin" [max]="atributoMax"
+                    [(ngModel)]="e.atributos[a.clave]" />
+                </div>
+              }
+            </div>
+            <p class="ec-coste">Con esa Constitución: {{ vida().pv }} PV y {{ vida().escudo }} de escudo.</p>
+          </fieldset>
+
+          <div class="cf-field">
+            <label for="ec-earma">Arma</label>
+            <select id="ec-earma" [ngModel]="e.arma?.['nombre'] ?? null" (ngModelChange)="elegirArma($event)">
+              <option [ngValue]="null" disabled>Elige un arma</option>
+              @for (g of gruposDeArmas(); track g.clase) {
+                <optgroup [label]="g.clase + (g.pedida ? ' — la que pide su tipo' : '')">
+                  @for (a of g.armas; track a['nombre']) {
+                    <option [ngValue]="a['nombre']">{{ a['nombre'] }} · d{{ a['dado'] }}×{{ a['ataques'] }} · nivel {{ a['nivel'] }}</option>
+                  }
+                </optgroup>
+              }
+            </select>
+          </div>
+
+          @for (cual of piezasDelEnemigo; track cual.clave) {
+            <fieldset class="ec-grupo">
+              <legend>{{ cual.titulo }} ({{ e[cual.clave].length }})</legend>
+              @for (x of e[cual.clave]; track $index) {
+                <div class="ec-pieza">
+                  <div>
+                    <strong>{{ x['nombre'] }}</strong> <span class="mc-muted">· {{ x['tipo'] }} · nivel {{ x['nivel'] }}</span>
+                    @if (reparo(x); as r) { <div class="ec-reparo">⚠️ {{ r }}</div> }
+                  </div>
+                  <button type="button" class="btn btn--outline btn--sm" [attr.aria-label]="'Quitar ' + x['nombre']"
+                    (click)="quitarPieza(cual.clave, $index)">✕</button>
+                </div>
+              }
+              @if (buscando() === cual.clave) {
+                <div class="ec-buscador">
+                  <div class="cf-row">
+                    <input placeholder="Buscar por nombre o descripción" aria-label="Buscar" [(ngModel)]="filtro.texto" />
+                    <select aria-label="Familia" [(ngModel)]="filtro.familia">
+                      <option value="">Todas las familias</option>
+                      @for (f of familiasDelBuscador(); track f) { <option [value]="f">{{ f }}</option> }
+                    </select>
+                    <select aria-label="Nivel" [(ngModel)]="filtro.nivel">
+                      <option [ngValue]="null">Cualquier nivel</option>
+                      @for (n of [1, 2, 3, 4, 5]; track n) { <option [ngValue]="n">Nivel {{ n }}</option> }
+                    </select>
+                  </div>
+                  <label class="ec-extra"><input type="checkbox" [(ngModel)]="filtro.soloLoQueEncaja" /> Solo lo que
+                    encaja con este enemigo</label>
+                  <ul class="ec-resultados">
+                    @for (r of resultados().slice(0, 60); track r.pieza['nombre']) {
+                      <li>
+                        <div>
+                          <strong>{{ r.pieza['nombre'] }}</strong>
+                          <span class="mc-muted">· {{ r.pieza['tipo'] }} · nivel {{ r.pieza['nivel'] }}
+                            @if (r.pieza['coste']) { · {{ r.pieza['coste'] }} }</span>
+                          <div class="ec-coste">{{ r.pieza['descripcion'] }}</div>
+                          @if (r.reparo) { <div class="ec-reparo">⚠️ {{ r.reparo }}</div> }
+                        </div>
+                        <button type="button" class="btn btn--primary btn--sm" (click)="anadirPieza(r.pieza)">Añadir</button>
+                      </li>
+                    } @empty {
+                      <li class="mc-muted">Nada con esos filtros.</li>
+                    }
+                  </ul>
+                  <button type="button" class="btn btn--outline btn--sm" (click)="buscando.set(null)">Cerrar el buscador</button>
+                </div>
+              } @else {
+                <button type="button" class="btn btn--outline btn--sm" (click)="abrirBuscador(cual.clave)">
+                  + Añadir {{ cual.una }}</button>
+              }
+            </fieldset>
+          }
+        } @else if (!error()) {
+          <p class="mc-muted">Cargando las habilidades y armas de enemigo…</p>
+        }
+      }
+
       <!-- ─────────────────────────── CLASE ─────────────────────────── -->
       @case ('classes') {
         <div class="cf-field">

@@ -35,7 +35,7 @@
       <div class="mc-crear">
         @for (t of editables; track t.tipo) {
           <button class="mc-crear__btn" [disabled]="cargandoCopia() || !!errorCopia() || !puedeCrear(t.tipo)"
-            [title]="puedeCrear(t.tipo) ? '' : 'Ya tienes una. Con Premium puedes crear todas las que quieras.'"
+            [title]="puedeCrear(t.tipo) ? '' : avisoDeLimite(t.tipo)"
             (click)="crear(t.tipo)">
             <span class="mc-crear__icon">{{ t.icono }}</span>
             <span>Crear {{ t.nombre }}</span>
@@ -43,7 +43,7 @@
         }
       </div>
       @if (!social.isPremium()) {
-        <p class="mc-muted mc-centro">Sin Premium puedes tener una de cada tipo, como en la app.</p>
+        <p class="mc-muted mc-centro">Sin Premium puedes tener una de cada tipo y hasta 10 enemigos, como en la app.</p>
       }
 
       @if (aviso()) {

@@ -18,7 +18,8 @@ export type Copia = Record<string, Json[]>;
 /** Los tipos que se pueden crear desde la web, con su clave en la copia. */
 export type TipoEditable =
   | 'races' | 'subrazas' | 'accessories' | 'weapons' | 'conditions'
-  | 'abilities' | 'passives' | 'enemyWeapons' | 'enemyTypes' | 'classes' | 'subclasses';
+  | 'abilities' | 'passives' | 'enemyWeapons' | 'enemyTypes' | 'classes' | 'subclasses'
+  | 'enemies';
 
 export const TIPOS_EDITABLES: { tipo: TipoEditable; nombre: string; plural: string; icono: string }[] = [
   { tipo: 'classes', nombre: 'clase', plural: 'Clases', icono: '🎯' },
@@ -32,12 +33,12 @@ export const TIPOS_EDITABLES: { tipo: TipoEditable; nombre: string; plural: stri
   { tipo: 'passives', nombre: 'pasiva', plural: 'Pasivas', icono: '🔮' },
   { tipo: 'enemyWeapons', nombre: 'arma de enemigo', plural: 'Armas de enemigo', icono: '🗡️' },
   { tipo: 'enemyTypes', nombre: 'tipo de enemigo', plural: 'Tipos de enemigo', icono: '🐉' },
+  { tipo: 'enemies', nombre: 'enemigo', plural: 'Enemigos', icono: '👹' },
 ];
 
 /** Todo lo que puede llevar la copia, en el orden en que se enseña. */
 export const TIPOS_DE_LA_COPIA: { tipo: string; plural: string; icono: string }[] = [
   ...TIPOS_EDITABLES,
-  { tipo: 'enemies', plural: 'Enemigos', icono: '👹' },
   { tipo: 'campaigns', plural: 'Campañas', icono: '📜' },
 ];
 
@@ -75,21 +76,33 @@ export function cuantas(copia: Copia): number {
 }
 
 /**
- * Los tipos con límite sin Premium: los de «Crear Contenido» de la app. Las
- * armas y los tipos de enemigo se hacen en el Generador (modo Completa), que
- * no tiene límite.
+ * Cuántas se pueden tener sin Premium, como en la app: una de cada tipo de
+ * los de «Crear Contenido» y diez enemigos guardados (FeatureAccess.maxEnemies).
+ * Las armas y los tipos de enemigo se hacen en el Generador (modo Completa),
+ * que no tiene límite.
  */
-const CON_LIMITE = new Set<string>([
-  'races', 'subrazas', 'classes', 'subclasses', 'accessories', 'weapons', 'abilities', 'passives',
-  'conditions',
-]);
+const LIMITE_GRATIS: Partial<Record<TipoEditable, number>> = {
+  races: 1, subrazas: 1, classes: 1, subclasses: 1, accessories: 1, weapons: 1, abilities: 1, passives: 1,
+  conditions: 1, enemies: 10,
+};
 
-/**
- * Si se puede crear otra de ese tipo. Como en la app: sin Premium, una de
- * cada tipo de los de «Crear Contenido»; con Premium, las que quieras.
- */
+/** El tope sin Premium de ese tipo, o null si no tiene. */
+export function limiteGratis(tipo: TipoEditable): number | null {
+  return LIMITE_GRATIS[tipo] ?? null;
+}
+
+/** Si se puede crear otra de ese tipo: con Premium, siempre; sin él, hasta su tope. */
 export function puedeCrear(copia: Copia, tipo: TipoEditable, premium: boolean): boolean {
-  return premium || !CON_LIMITE.has(tipo) || (copia[tipo]?.length ?? 0) < 1;
+  const tope = limiteGratis(tipo);
+  return premium || tope == null || (copia[tipo]?.length ?? 0) < tope;
+}
+
+/** Lo que se dice cuando se llega al tope sin Premium. */
+export function avisoDeLimite(tipo: TipoEditable): string {
+  const tope = limiteGratis(tipo) ?? 0;
+  const t = TIPOS_EDITABLES.find((x) => x.tipo === tipo);
+  const cuantas = tope === 1 ? 'una de cada tipo' : `hasta ${tope} ${t?.plural.toLowerCase() ?? ''}`;
+  return `Sin Premium puedes tener ${cuantas}. Con Premium no hay tope.`;
 }
 
 /**
@@ -927,4 +940,180 @@ export function subclaseDesdeForm(f: FormSubclase, esMagica: boolean, anterior?:
     else delete s['efectos'];
   }
   return { parentClassName: f.padre, subclass: s };
+}
+
+// ──────────────────────────────────────────────────────────── ENEMIGOS
+
+/**
+ * Lo que se puede elegir al montar un enemigo (Generador → Avanzada). Lo
+ * oficial viene de enemy-pieces.json tal cual lo guarda un enemigo; lo tuyo,
+ * de tu copia.
+ */
+export interface PiezasDeEnemigo {
+  tipos: Json[];
+  habilidades: Json[];
+  pasivas: Json[];
+  /** Cada arma con su armamento (natural, ligera...), que es lo que piden las piezas. */
+  armas: { arma: Json; armamento: string | null }[];
+}
+
+/** El armamento de un arma por su clase escrita («Ligeras», «A distancia»...), como Armamento.desde. */
+export function armamentoDe(tipoDeArma: unknown): string | null {
+  const plano = (v: string) => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  if (typeof tipoDeArma !== 'string') return null;
+  return REGLAS.armamentos.find((a) => plano(a.nombre) === plano(tipoDeArma))?.valor ?? null;
+}
+
+/**
+ * Lo oficial con lo tuyo detrás, como generatorAbilities y compañía: sin las
+ * exclusivas, y un tipo tuyo que se llame como uno oficial no cuenta (manda
+ * el oficial, igual que en la app).
+ */
+export function piezasConLasTuyas(oficiales: PiezasDeEnemigo, copia: Copia): PiezasDeEnemigo {
+  const nombresOficiales = new Set(oficiales.tipos.map((t) => t['nombre']));
+  const tiposTuyos = (copia['enemyTypes'] ?? [])
+    .filter((t) => !nombresOficiales.has(t['nombre']))
+    .map((t) => {
+      const familias: string[] = t['familias'] ?? [];
+      return {
+        ...t,
+        familiasQuePide: familias.includes('Completo') ? [] : familias,
+        armasQuePide: t['armamento'] ? [t['armamento']] : [],
+      };
+    });
+  const comunes = (l: Json[] | undefined) => (l ?? []).filter((x) => !x['unique']);
+  return {
+    tipos: [...oficiales.tipos, ...tiposTuyos],
+    habilidades: [...oficiales.habilidades, ...comunes(copia['abilities'])],
+    pasivas: [...oficiales.pasivas, ...comunes(copia['passives'])],
+    armas: [
+      ...oficiales.armas,
+      ...(copia['enemyWeapons'] ?? []).map((a) => ({ arma: a, armamento: armamentoDe(a['tipo']) })),
+    ],
+  };
+}
+
+export interface FormEnemigo {
+  nombre: string;
+  tipo: string;
+  tier: string;
+  atributos: Record<string, number>;
+  /** Las piezas enteras, como van en el enemigo: así una que ya no esté en el catálogo no se pierde. */
+  habilidades: Json[];
+  pasivas: Json[];
+  arma: Json | null;
+}
+
+export const ATRIBUTO_MIN = 4;
+export const ATRIBUTO_MAX = 18;
+
+/** Los atributos de serie de un tipo, desde los que se cuenta lo gastado. */
+export function baseDelTipo(tipo: string, piezas: PiezasDeEnemigo): Record<string, number> {
+  const de = piezas.tipos.find((t) => t['nombre'] === tipo)?.['atributos'] ?? {};
+  return Object.fromEntries(ATRIBUTOS_DE_ENEMIGO.map((a) => [a.clave, de[a.clave] ?? 10]));
+}
+
+export function formDeEnemigo(e: Json | null | undefined, piezas: PiezasDeEnemigo): FormEnemigo {
+  if (e) {
+    return {
+      nombre: e['nombre'] ?? '',
+      tipo: e['tipo'] ?? '',
+      tier: e['tier'] ?? 'normal',
+      atributos: Object.fromEntries(ATRIBUTOS_DE_ENEMIGO.map((a) => [a.clave, e['stats']?.[a.clave] ?? 10])),
+      habilidades: [...(e['habilidades'] ?? [])],
+      pasivas: [...(e['pasivas'] ?? [])],
+      arma: e['arma'] ?? null,
+    };
+  }
+  // Como Avanzada: empieza en Goblin, Normal.
+  const tipo = piezas.tipos.some((t) => t['nombre'] === 'Goblin') ? 'Goblin' : (piezas.tipos[0]?.['nombre'] ?? '');
+  return {
+    nombre: '', tipo, tier: 'normal', atributos: baseDelTipo(tipo, piezas), habilidades: [], pasivas: [], arma: null,
+  };
+}
+
+/** Lo que da cada tier: 10 + su modificador (EnemyTier.cost). */
+export function presupuestoDe(tier: string): number {
+  return 10 + ({ minion: -5, normal: 0, miniBoss: 5, boss: 10 }[tier] ?? 0);
+}
+
+/** Lo gastado en cada cosa. Cada punto sobre la base cuesta uno y cada uno por debajo lo devuelve. */
+export function puntosDe(f: FormEnemigo, piezas: PiezasDeEnemigo) {
+  const base = baseDelTipo(f.tipo, piezas);
+  const nivel = (l: Json[]) => l.reduce((n, x) => n + (Number(x['nivel']) || 0), 0);
+  const atributos = ATRIBUTOS_DE_ENEMIGO.reduce((n, a) => n + (Number(f.atributos[a.clave]) || 0) - base[a.clave], 0);
+  const habilidades = nivel(f.habilidades);
+  const pasivas = nivel(f.pasivas);
+  const arma = Number(f.arma?.['nivel']) || 0;
+  return { atributos, habilidades, pasivas, arma, total: atributos + habilidades + pasivas + arma };
+}
+
+/** Por qué una pieza no pega con este enemigo, o null. No impide elegirla: es un aviso, como en la app. */
+export function reparoDe(pieza: Json, f: FormEnemigo, piezas: PiezasDeEnemigo): string | null {
+  const tipo = piezas.tipos.find((t) => t['nombre'] === f.tipo);
+  const entornosDelTipo: string[] = tipo?.['entornos'] ?? [];
+  const entorno: string[] = pieza['entorno'] ?? [];
+  const nombreDe = (l: { valor: string; nombre: string }[], v: string) => l.find((x) => x.valor === v)?.nombre ?? v;
+  if (entorno.length && !entorno.some((e) => entornosDelTipo.includes(e))) {
+    const donde = entorno.map((e) => nombreDe(REGLAS.entornos, e).toLowerCase()).join(' o ');
+    return `Es de enemigo ${donde} y «${f.tipo}» no lo es`;
+  }
+  const armamento: string[] = pieza['armamento'] ?? [];
+  const lleva = f.arma ? armamentoDe(f.arma['tipo']) : null;
+  if (armamento.length && lleva && !armamento.includes(lleva)) {
+    const pide = armamento.map((a) => nombreDe(REGLAS.armamentos, a).toLowerCase()).join(' o ');
+    return `Pide un arma ${pide} y lleva ${f.arma!['nombre']}`;
+  }
+  return null;
+}
+
+/** La vida y el escudo que salen de la Constitución, con la misma cuenta que el generador. */
+export function vidaYEscudo(constitucion: number): { pv: number; escudo: number } {
+  const mod = constitucion - 10;
+  if (mod >= 0) return { pv: 2 + mod, escudo: 1 };
+  const pen = Math.abs(mod);
+  if (pen <= 1) return { pv: 2 - pen, escudo: 1 };
+  return { pv: 1, escudo: Math.min(1, Math.max(0, 1 - (pen - 1))) };
+}
+
+/**
+ * El enemigo como lo guarda la app (GeneratedEnemy.toJson). Sin retrato
+ * propio lleva uno de los de su tipo, como Avanzada; al editarlo conserva el
+ * suyo mientras no cambie de tipo, y también sus afinidades y su velocidad.
+ */
+export function enemigoDesdeForm(
+  f: FormEnemigo, piezas: PiezasDeEnemigo, anterior?: Json | null, azar: () => number = Math.random,
+): Json {
+  const p = puntosDe(f, piezas);
+  const stats = Object.fromEntries(
+    ATRIBUTOS_DE_ENEMIGO.map((a) => {
+      const v = Math.round(Number(f.atributos[a.clave]));
+      // Sin recortar a 4-18: un enemigo del generador puede pasarse, y abrirlo no debe cambiarlo.
+      return [a.clave, Number.isFinite(v) ? v : 10];
+    }),
+  );
+  const { pv, escudo } = vidaYEscudo(stats['constitucion']);
+  const imagenes: string[] = piezas.tipos.find((t) => t['nombre'] === f.tipo)?.['images'] ?? [];
+  const image = anterior && anterior['tipo'] === f.tipo && anterior['image'] !== undefined
+    ? anterior['image']
+    : imagenes.length ? imagenes[Math.floor(azar() * imagenes.length)] : null;
+  return {
+    ...anterior,
+    nombre: texto(f.nombre),
+    tipo: f.tipo,
+    tier: f.tier,
+    puntosAsignados: p.total,
+    puntosEstadisticas: p.atributos,
+    puntosHabilidades: p.habilidades,
+    puntosPasivas: p.pasivas,
+    puntosArmas: p.arma,
+    stats,
+    habilidades: f.habilidades,
+    pasivas: f.pasivas,
+    arma: f.arma,
+    pv,
+    escudo,
+    // Va siempre, aunque sea null: toJson la escribe así.
+    image,
+  };
 }

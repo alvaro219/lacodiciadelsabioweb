@@ -17,6 +17,8 @@ import {
   habilidadDesdeForm, pasivaDesdeForm, tipoDeEnemigoDesdeForm,
   FormClase, FormSubclase, HUECOS, Hueco, claseDesdeForm, clasesPadre, costeDeHueco, formDeClase, formDeSubclase,
   huecosEnUso, subclaseDesdeForm,
+  ATRIBUTO_MAX, ATRIBUTO_MIN, FormEnemigo, PiezasDeEnemigo, avisoDeLimite, baseDelTipo, enemigoDesdeForm, formDeEnemigo,
+  piezasConLasTuyas, presupuestoDe, puntosDe, reparoDe, vidaYEscudo,
 } from '../../utils/my-creations';
 
 /**
@@ -59,6 +61,20 @@ export class EditorCreacion implements OnInit {
   protected tipoDeEnemigo!: FormTipoDeEnemigo;
   protected clase!: FormClase;
   protected subclase!: FormSubclase;
+  protected enemigo: FormEnemigo | null = null;
+
+  /** Lo que se puede elegir para un enemigo; se carga al abrirlo, que pesa. */
+  protected readonly piezas = signal<PiezasDeEnemigo | null>(null);
+  protected readonly Math = Math;
+  protected readonly piezasDelEnemigo = [
+    { clave: 'habilidades' as const, titulo: 'Habilidades', una: 'habilidad' },
+    { clave: 'pasivas' as const, titulo: 'Pasivas', una: 'pasiva' },
+  ];
+  protected readonly atributoMin = ATRIBUTO_MIN;
+  protected readonly atributoMax = ATRIBUTO_MAX;
+  /** El buscador de habilidades o pasivas abierto, si hay uno. */
+  protected readonly buscando = signal<'habilidades' | 'pasivas' | null>(null);
+  protected filtro = { texto: '', familia: '', nivel: null as number | null, soloLoQueEncaja: false };
 
   protected readonly atributosDeEnemigo = ATRIBUTOS_DE_ENEMIGO;
   protected readonly alternar = alternar;
@@ -84,6 +100,7 @@ export class EditorCreacion implements OnInit {
     this.subclase = formDeSubclase(this.tipo === 'subclasses' ? this.item : null);
     if (!this.subraza.padre) this.subraza.padre = this.razasPadre()[0] ?? '';
     if (!this.subclase.padre) this.subclase.padre = this.clasesPadre()[0]?.nombre ?? '';
+    if (this.tipo === 'enemies') this.cargarPiezas();
   }
 
   protected get editando(): boolean {
@@ -121,6 +138,114 @@ export class EditorCreacion implements OnInit {
     return costeDeHueco(hueco, this.subclase.huecos[hueco], this.padreEsMagica()) || 'Sin coste';
   }
 
+  // ─── Enemigos (como Generador → Avanzada) ───
+
+  private async cargarPiezas() {
+    try {
+      const oficiales = (await import('../../data/game/enemy-pieces.json')).default as unknown as PiezasDeEnemigo;
+      const piezas = piezasConLasTuyas(oficiales, this.copia);
+      this.enemigo = formDeEnemigo(this.item, piezas);
+      this.piezas.set(piezas);
+    } catch {
+      this.error.set('No se pudieron cargar las habilidades y armas de enemigo. Prueba otra vez.');
+    }
+  }
+
+  protected cambiarTipoDeEnemigo(tipo: string) {
+    const e = this.enemigo!;
+    if (tipo === e.tipo) return;
+    e.tipo = tipo;
+    // Lo repartido sobre otro tipo no tiene sentido sobre este: se vuelve a su base.
+    e.atributos = baseDelTipo(tipo, this.piezas()!);
+  }
+
+  protected base(): Record<string, number> {
+    return baseDelTipo(this.enemigo!.tipo, this.piezas()!);
+  }
+
+  protected puntos() {
+    return puntosDe(this.enemigo!, this.piezas()!);
+  }
+
+  protected presupuesto(): number {
+    return presupuestoDe(this.enemigo!.tier);
+  }
+
+  protected vida() {
+    return vidaYEscudo(Number(this.enemigo!.atributos['constitucion']) || 10);
+  }
+
+  protected nombreDeTier(valor: string): string {
+    return REGLAS.tiers.find((t) => t.valor === valor)?.nombre ?? valor;
+  }
+
+  /** Las armas por clase, con las que pide su tipo delante. */
+  protected gruposDeArmas() {
+    const piezas = this.piezas()!;
+    const quiere: string[] = piezas.tipos.find((t) => t['nombre'] === this.enemigo!.tipo)?.['armasQuePide'] ?? [];
+    const grupos = new Map<string, { clase: string; pedida: boolean; armas: Json[] }>();
+    for (const { arma, armamento } of piezas.armas) {
+      const clase = `${arma['tipo'] ?? 'Otras'}`;
+      if (!grupos.has(clase)) grupos.set(clase, { clase, pedida: false, armas: [] });
+      const g = grupos.get(clase)!;
+      g.armas.push(arma);
+      if (armamento && quiere.includes(armamento)) g.pedida = true;
+    }
+    return [...grupos.values()]
+      .map((g) => ({ ...g, armas: g.armas.sort((a, b) => (a['nivel'] ?? 0) - (b['nivel'] ?? 0)) }))
+      .sort((a, b) => (a.pedida === b.pedida ? a.clase.localeCompare(b.clase) : a.pedida ? -1 : 1));
+  }
+
+  protected elegirArma(nombre: string) {
+    this.enemigo!.arma = this.piezas()!.armas.find((a) => a.arma['nombre'] === nombre)?.arma ?? null;
+  }
+
+  protected reparo(pieza: Json): string | null {
+    return reparoDe(pieza, this.enemigo!, this.piezas()!);
+  }
+
+  protected abrirBuscador(cual: 'habilidades' | 'pasivas') {
+    const familias: string[] =
+      this.piezas()!.tipos.find((t) => t['nombre'] === this.enemigo!.tipo)?.['familiasQuePide'] ?? [];
+    // Arranca en la familia que pide el tipo cuando pide una sola, como en la app.
+    this.filtro = { texto: '', familia: familias.length === 1 ? familias[0] : '', nivel: null, soloLoQueEncaja: false };
+    this.buscando.set(cual);
+  }
+
+  protected familiasDelBuscador(): string[] {
+    const cual = this.buscando();
+    if (!cual) return [];
+    return [...new Set(this.piezas()![cual].map((x) => `${x['tipo']}`))].sort();
+  }
+
+  /** Lo que encaja arriba; dentro, por nivel y nombre. Lo ya puesto no sale. */
+  protected resultados(): { pieza: Json; reparo: string | null }[] {
+    const cual = this.buscando();
+    if (!cual) return [];
+    const puestas = new Set(this.enemigo![cual].map((x) => x['nombre']));
+    const texto = this.filtro.texto.trim().toLowerCase();
+    return this.piezas()![cual]
+      .filter((x) => !puestas.has(x['nombre']))
+      .filter((x) => !this.filtro.familia || x['tipo'] === this.filtro.familia)
+      .filter((x) => this.filtro.nivel == null || x['nivel'] === this.filtro.nivel)
+      .filter((x) => !texto || `${x['nombre']} ${x['descripcion'] ?? ''}`.toLowerCase().includes(texto))
+      .map((pieza) => ({ pieza, reparo: this.reparo(pieza) }))
+      .filter((x) => !this.filtro.soloLoQueEncaja || !x.reparo)
+      .sort((a, b) =>
+        (a.reparo ? 1 : 0) - (b.reparo ? 1 : 0)
+        || (a.pieza['nivel'] ?? 0) - (b.pieza['nivel'] ?? 0)
+        || `${a.pieza['nombre']}`.localeCompare(`${b.pieza['nombre']}`));
+  }
+
+  protected anadirPieza(pieza: Json) {
+    const cual = this.buscando()!;
+    this.enemigo![cual] = [...this.enemigo![cual], pieza];
+  }
+
+  protected quitarPieza(cual: 'habilidades' | 'pasivas', i: number) {
+    this.enemigo![cual] = this.enemigo![cual].filter((_, j) => j !== i);
+  }
+
   /** Los nombres de tus pasivas o habilidades, para lo que concede un arma de enemigo. */
   protected nombresDe(tipo: 'passives' | 'abilities'): string[] {
     return (this.copia[tipo] ?? []).map((x) => `${x['nombre']}`);
@@ -156,6 +281,7 @@ export class EditorCreacion implements OnInit {
       case 'enemyWeapons':
         return [efectosEnPalabras(i['efectos'])].filter(Boolean);
       case 'enemyTypes':
+      case 'enemies':
         return [];
       case 'weapons': {
         const otros = ((i['efectos'] ?? []) as Json[]).filter(
@@ -221,6 +347,7 @@ export class EditorCreacion implements OnInit {
   /** La creación como quedaría, en el json de la app. */
   private comoQueda(): Json {
     switch (this.tipo) {
+      case 'enemies': return enemigoDesdeForm(this.enemigo!, this.piezas()!, this.item);
       case 'classes': return claseDesdeForm(this.clase, this.item);
       case 'subclasses': return subclaseDesdeForm(this.subclase, this.padreEsMagica(), this.item);
       case 'races': return razaDesdeForm(this.raza, this.item);
@@ -239,6 +366,10 @@ export class EditorCreacion implements OnInit {
   private queFalta(j: Json): string {
     const t = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
     switch (this.tipo) {
+      case 'enemies':
+        if (!t(j['nombre'])) return 'Ponle un nombre al enemigo.';
+        if (!j['arma']) return 'Elige un arma: de ella depende lo demás.';
+        return '';
       case 'classes':
         if (!t(j['nombre'])) return 'Ponle un nombre.';
         if (!t(j['rol'])) return 'Falta el rol.';
@@ -292,6 +423,7 @@ export class EditorCreacion implements OnInit {
   }
 
   async guardar() {
+    if (this.tipo === 'enemies' && !this.piezas()) return;
     const nueva = this.comoQueda();
     const falta = this.queFalta(nueva);
     if (falta) {
@@ -307,7 +439,7 @@ export class EditorCreacion implements OnInit {
       const guardada = await this.copias.cambiar((copia) => {
         // El límite se mira sobre la copia de ahora, no la de cuando se abrió.
         if (!claveAnterior && !puedeCrear(copia, this.tipo, premium)) {
-          throw new Error(`Ya tienes una ${this.nombreDelTipo}. Con Premium puedes crear todas las que quieras.`);
+          throw new Error(avisoDeLimite(this.tipo));
         }
         return guardarEn(copia, this.tipo, nueva, claveAnterior);
       });
