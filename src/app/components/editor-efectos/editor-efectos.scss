@@ -156,3 +156,19 @@
 }
 
 .mc-muted { color: var(--color-text-secondary); font-size: 0.85rem; }
+
+.ef-todas {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px dashed color-mix(in srgb, var(--color-gold) 60%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-gold) 6%, transparent);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: center;
+  cursor: pointer;
+
+  strong { color: var(--color-gold); }
+  &:hover { border-style: solid; }
+}

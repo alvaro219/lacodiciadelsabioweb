@@ -47,10 +47,14 @@
             </button>
           }
         </div>
+        <button type="button" class="ef-todas" (click)="vista.set('paleta')">
+          O pieza a pieza: <strong>ver las {{ datos.recetas.length }} piezas</strong> (daño, alcance, salvación,
+          mejoras, condiciones, «cuando pase algo»…)
+        </button>
       }
 
       <div class="cf-actions">
-        <button class="btn btn--outline" (click)="vista.set('paleta')">+ Añadir</button>
+        <button class="btn btn--outline" (click)="vista.set('paleta')">+ Añadir pieza</button>
         <button class="btn btn--primary" (click)="cerrar()">Listo</button>
       </div>
     }
