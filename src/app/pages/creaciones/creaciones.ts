@@ -3,7 +3,9 @@ import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { SocialService } from '../../services/social.service';
 import { MyCopyService } from '../../services/my-copy.service';
-import { contenidoDe, descargaDe, laTienes, publicacionesQueTienes } from '../../utils/community-import';
+import {
+  contenidoDe, descargaDe, hayVersionNueva, laTienes, publicacionesQueTienes,
+} from '../../utils/community-import';
 import type { Copia } from '../../utils/my-creations';
 import {
   SocialPost, SocialComment, CreationType, CreationFamily,
@@ -119,6 +121,20 @@ export class Creaciones implements OnInit {
 
   /** Las publicaciones de las que tienes algo añadido, para marcarlas. */
   protected readonly tuyas = computed(() => publicacionesQueTienes(this.miCopia()));
+
+  /** Cómo está [post] en tus creaciones: lo tienes, o lo tienes y el autor lo ha cambiado. */
+  estadoEnTuCopia(post: SocialPost): 'tuya' | 'nueva' | null {
+    if (!this.tuyas().has(post.id)) return null;
+    return hayVersionNueva(descargaDe(this.miCopia(), post.id), post.updated_at) ? 'nueva' : 'tuya';
+  }
+
+  /** Si lo que se ve (o la colección de la pieza) ha cambiado desde que lo añadiste. */
+  protected readonly versionNueva = computed(() => {
+    const post = this.detailPost();
+    if (!post) return false;
+    const de = this.coleccionDeLaPieza() ?? post;
+    return hayVersionNueva(descargaDe(this.miCopia(), de.id), de.updated_at);
+  });
 
   private async cargarMiCopia() {
     try {
@@ -405,6 +421,7 @@ export class Creaciones implements OnInit {
         autor: contado.username,
         autorId: contado.user_id,
         version: contado.version ?? null,
+        actualizada: contado.updated_at ?? null,
       });
       if (r.nuevas) this.miCopia.set(r.copia);
       if (r.nuevas) {

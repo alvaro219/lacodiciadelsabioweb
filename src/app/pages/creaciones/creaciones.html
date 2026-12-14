@@ -104,8 +104,14 @@
                 <span>{{ getTypeIcon(post.creation_type) }}</span>
                 <span>{{ getTypeLabel(post.creation_type) }}</span>
               </div>
-              @if (tuyas().has(post.id)) {
-                <span class="crea-card__tuya" title="Tienes algo de esto en tus creaciones">✅ Tuya</span>
+              @switch (estadoEnTuCopia(post)) {
+                @case ('tuya') {
+                  <span class="crea-card__tuya" title="Tienes algo de esto en tus creaciones">✅ Tuya</span>
+                }
+                @case ('nueva') {
+                  <span class="crea-card__tuya crea-card__tuya--nueva"
+                    title="El autor la ha cambiado desde que la añadiste">🔄 Nueva versión</span>
+                }
               }
               <span class="crea-card__date">{{ formatDate(post.created_at) }}</span>
             </div>
@@ -875,10 +881,17 @@
         @if (detailPost()!.creation_type === 'campana') {
           <p class="crea-detail-modal__hint">Para jugarla, descárgala desde la Comunidad de la app: se guarda en tus campañas.</p>
         }
-        @if (!anadido() && laTienesDesde(); as desde) {
+        @if (!anadido() && !versionNueva() && laTienesDesde(); as desde) {
           <p class="crea-detail-modal__anadido" role="status">
             ✅ Ya está en tus creaciones{{ desde ? ', añadida el ' + formatDate(desde) : '' }}.
             <a routerLink="/mis-creaciones">Ver mis creaciones</a>
+          </p>
+        }
+        @if (!anadido() && versionNueva()) {
+          <p class="crea-detail-modal__anadido nueva" role="status">
+            🔄 {{ (coleccionDeLaPieza() ?? detailPost())!.username }} la ha cambiado desde que la añadiste.
+            Lo tuyo sigue como estaba: si quieres la versión nueva, borra la tuya en Mis creaciones y vuelve
+            a añadirla.
           </p>
         }
         @if (anadido(); as a) {

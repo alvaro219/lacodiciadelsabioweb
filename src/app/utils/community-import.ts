@@ -43,6 +43,8 @@ export interface Procedencia {
   autor: string;
   autorId: string;
   version?: string | null;
+  /** Cuándo cambió por última vez lo que trae (updated_at), si se sabe. */
+  actualizada?: string | null;
 }
 
 const texto = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : `${v}`);
@@ -266,12 +268,25 @@ export function apuntarDescarga(
     autor: de.autor,
     autorId: de.autorId,
     ...(de.version ? { version: de.version } : {}),
+    ...(de.actualizada ? { actualizadaEl: de.actualizada } : {}),
     anadidaEl: ahora.toISOString(),
     piezas: todas,
   };
   if (i < 0) lista.push(registro);
   else lista[i] = registro;
   return { ...copia, [DESCARGAS]: lista };
+}
+
+/**
+ * Si el autor ha cambiado lo que trae la publicación (su [actualizada])
+ * después de que la añadieras. Se compara con la fecha del servidor que se
+ * apuntó al añadirla; los apuntes de antes de tenerla, con cuándo se añadió.
+ */
+export function hayVersionNueva(apunte: Json | null, actualizada: string | null | undefined): boolean {
+  if (!apunte || !actualizada) return false;
+  const desde = Date.parse(`${apunte['actualizadaEl'] ?? apunte['anadidaEl'] ?? ''}`);
+  const ahora = Date.parse(actualizada);
+  return Number.isFinite(desde) && Number.isFinite(ahora) && ahora > desde;
 }
 
 /** El apunte de [postId] en [copia], o null. */

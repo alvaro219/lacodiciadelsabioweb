@@ -96,6 +96,8 @@ export interface SocialPost {
   likes_count: number;
   comments_count: number;
   created_at: string;
+  /** Cuándo cambió lo que trae (contenido o título). Sin supabase/social_posts_updated_at.sql no viene. */
+  updated_at?: string | null;
   user_has_liked?: boolean;
   downloads_count: number;
   rating: number;

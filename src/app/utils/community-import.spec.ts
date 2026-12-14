@@ -3,7 +3,7 @@ import { REGLAS } from '../data/creation-rules.data';
 import { cuantas } from './my-creations';
 import {
   Procedencia, anadirALaCopia, apuntarDescarga, contenidoDe, descargaDe, entradaDeSubclase, entradaDeSubraza,
-  laTienes,
+  hayVersionNueva, laTienes,
   publicacionesQueTienes, razaDeLaComunidad,
 } from './community-import';
 
@@ -132,6 +132,21 @@ describe('Añadir lo de la Comunidad a la copia', () => {
       const copia = apuntarDescarga(r.copia, { ...de, tipo: 'campana' }, r.piezas);
       expect(laTienes(copia, 'p1', campana)).toBe(true);
       expect(laTienes({ ...copia, campaigns: [] }, 'p1', campana)).toBe(false);
+    });
+
+    it('avisa si el autor la cambió después de añadirla', () => {
+      const pieza = [{ tipo: 'weapons', clave: 'Hacha' }];
+      const conFecha = apuntarDescarga({}, { ...de, actualizada: '2026-03-01T10:00:00Z' }, pieza);
+      const apunte = descargaDe(conFecha, 'p1');
+      expect(apunte!['actualizadaEl']).toBe('2026-03-01T10:00:00Z');
+      expect(hayVersionNueva(apunte, '2026-03-01T10:00:00+00:00')).toBe(false);
+      expect(hayVersionNueva(apunte, '2026-03-02T08:00:00+00:00')).toBe(true);
+      // Sin la columna en el servidor no se sabe: no se avisa.
+      expect(hayVersionNueva(apunte, undefined)).toBe(false);
+      // Los apuntes de antes de tenerla se comparan con cuándo se añadieron.
+      const viejo = { postId: 'p1', anadidaEl: '2026-03-05T00:00:00.000Z' };
+      expect(hayVersionNueva(viejo, '2026-03-01T00:00:00+00:00')).toBe(false);
+      expect(hayVersionNueva(viejo, '2026-03-06T00:00:00+00:00')).toBe(true);
     });
   });
 });
