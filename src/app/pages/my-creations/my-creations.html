@@ -172,7 +172,8 @@
 <!-- EDITOR DE UNA CREACIÓN -->
 @if (editor(); as e) {
   <app-editor-creacion [tipo]="e.tipo" [item]="e.item" [copia]="copiaActual()"
-    (closed)="editor.set(null)" (saved)="alGuardar($event)">
+    (closed)="editor.set(null)" (saved)="alGuardar($event)"
+    (copiaCambiada)="copia.set($event)">
   </app-editor-creacion>
 }
 

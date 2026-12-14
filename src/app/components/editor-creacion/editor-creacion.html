@@ -1,5 +1,5 @@
-<div class="cf-overlay" (click)="closed.emit()"></div>
-<div class="cf-modal card" role="dialog" aria-modal="true">
+<div class="cf-overlay" [style.z-index]="200 + nivel * 20" (click)="closed.emit()"></div>
+<div class="cf-modal card" role="dialog" aria-modal="true" [style.z-index]="201 + nivel * 20">
   <button class="cf-close" (click)="closed.emit()" aria-label="Cerrar">✕</button>
   <h3 class="cf-title">{{ editando ? 'Editar' : 'Crear' }} {{ nombreDelTipo }}</h3>
 
@@ -1061,8 +1061,20 @@
           <button type="button" class="btn btn--outline btn--sm" (click)="buscando.set(null)">Cerrar el buscador</button>
         </div>
       } @else {
-        <button type="button" class="btn btn--outline btn--sm" (click)="abrirBuscador(cual.clave)">
-          + Añadir {{ cual.una }}</button>
+        <div class="ec-extra">
+          <button type="button" class="btn btn--outline btn--sm" (click)="abrirBuscador(cual.clave)">
+            + Añadir {{ cual.una }}</button>
+          @if (tipo === 'weapons') {
+            <button type="button" class="btn btn--outline btn--sm" (click)="crearPieza(cual.clave)">
+              ✨ Crear una {{ cual.una }} nueva</button>
+          }
+        </div>
       }
     </fieldset>
 </ng-template>
+
+@if (creandoPieza(); as cual) {
+  <app-editor-creacion [tipo]="tipoDePieza(cual)" [copia]="copia" [nivel]="nivel + 1"
+    (closed)="creandoPieza.set(null)" (creada)="alTenerPieza($event)" (saved)="alCrearPieza($event)">
+  </app-editor-creacion>
+}

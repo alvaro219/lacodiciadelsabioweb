@@ -50,6 +50,12 @@ export class EditorCreacion implements OnInit {
   @Input() copia: Copia = {};
   @Output() closed = new EventEmitter<void>();
   @Output() saved = new EventEmitter<CopiaLeida>();
+  /** Lo guardado, tal cual: lo usa quien abrió este editor dentro de otro. */
+  @Output() creada = new EventEmitter<Json>();
+  /** La copia cambió sin cerrar este editor (se creó una pieza desde el arma). */
+  @Output() copiaCambiada = new EventEmitter<CopiaLeida>();
+  /** Cuántos editores hay debajo: este se pone encima. */
+  @Input() nivel = 0;
 
   protected readonly R = REGLAS;
   protected readonly colorCss = colorCss;
@@ -165,9 +171,12 @@ export class EditorCreacion implements OnInit {
 
   // ─── Enemigos (como Generador → Avanzada) ───
 
+  private oficiales: PiezasDeEnemigo | null = null;
+
   private async cargarPiezas() {
     try {
       const oficiales = (await import('../../data/game/enemy-pieces.json')).default as unknown as PiezasDeEnemigo;
+      this.oficiales = oficiales;
       const piezas = piezasConLasTuyas(oficiales, this.copia);
       if (this.tipo === 'enemies') this.enemigo = formDeEnemigo(this.item, piezas);
       this.piezas.set(piezas);
@@ -276,6 +285,38 @@ export class EditorCreacion implements OnInit {
   protected anadirPieza(pieza: Json) {
     const cual = this.buscando()!;
     this.ponerPuestas(cual, [...this.puestas(cual), pieza]);
+  }
+
+  // Crear una pasiva o habilidad sin salir del arma, como alCrear en la app:
+  // se guarda en tu copia como cualquier otra y queda puesta en el arma.
+
+  protected readonly creandoPieza = signal<'pasivas' | 'habilidades' | null>(null);
+  private piezaCreada: Json | null = null;
+
+  protected tipoDePieza(cual: 'pasivas' | 'habilidades'): TipoEditable {
+    return cual === 'pasivas' ? 'passives' : 'abilities';
+  }
+
+  protected crearPieza(cual: 'pasivas' | 'habilidades') {
+    this.piezaCreada = null;
+    this.creandoPieza.set(cual);
+  }
+
+  protected alCrearPieza(guardada: CopiaLeida) {
+    const cual = this.creandoPieza();
+    this.creandoPieza.set(null);
+    this.copia = guardada.creaciones;
+    this.copiaCambiada.emit(guardada);
+    if (this.oficiales) this.piezas.set(piezasConLasTuyas(this.oficiales, this.copia));
+    const pieza = this.piezaCreada;
+    this.piezaCreada = null;
+    if (!cual || !pieza) return;
+    const sin = this.puestas(cual).filter((x) => x['nombre'] !== pieza['nombre']);
+    this.ponerPuestas(cual, [...sin, pieza]);
+  }
+
+  protected alTenerPieza(pieza: Json) {
+    this.piezaCreada = pieza;
   }
 
   protected quitarPieza(cual: 'habilidades' | 'pasivas', i: number) {
@@ -639,6 +680,7 @@ export class EditorCreacion implements OnInit {
         }
         return guardarEn(copia, this.tipo, nueva, claveAnterior);
       });
+      this.creada.emit(nueva);
       this.saved.emit(guardada);
     } catch (e: any) {
       this.error.set(e?.message ?? 'No se pudo guardar.');
