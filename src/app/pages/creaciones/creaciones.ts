@@ -2,6 +2,8 @@ import { Component, OnInit, signal, computed, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { SocialService } from '../../services/social.service';
+import { MyCopyService } from '../../services/my-copy.service';
+import { contenidoDe } from '../../utils/community-import';
 import {
   SocialPost, SocialComment, CreationType, CreationFamily,
   CREATION_FAMILIES, CREATION_TYPES, CREATION_TYPE_INFO, nombreDe
@@ -79,7 +81,7 @@ export class Creaciones implements OnInit {
 
   private authResolved = false;
 
-  constructor(protected social: SocialService) {
+  constructor(protected social: SocialService, private copias: MyCopyService) {
     // When auth finishes and we have a user but no posts loaded, reload
     effect(() => {
       const loading = this.social.authLoading();
@@ -332,6 +334,54 @@ export class Creaciones implements OnInit {
     this.downloadedPost.set(post);
   }
 
+  // ─── Añadir a tus creaciones (la «carpeta en la nube») ───
+
+  /** Lo que ha pasado al añadir lo que se está viendo, o null. */
+  protected readonly anadido = signal<{ texto: string; bien: boolean } | null>(null);
+  protected readonly anadiendo = signal(false);
+
+  /**
+   * Mete lo que se ve en tu copia de la nube, como «Descargar» en la app: sin
+   * archivos, y le llega sola a la app. Si es una pieza de una colección,
+   * solo esa.
+   */
+  async anadirAMisCreaciones(post: SocialPost) {
+    if (!this.currentUser()) {
+      this.closeDetail();
+      this.showLoginForm.set(true);
+      return;
+    }
+    this.anadiendo.set(true);
+    this.anadido.set(null);
+    try {
+      const r = await this.copias.anadir(contenidoDe(post.creation_type, post.title, post.data as any));
+      const contado = this.coleccionDeLaPieza() ?? post;
+      if (r.nuevas) {
+        void this.social.incrementDownloads(contado.id).catch(() => {});
+        this.posts.update((list) =>
+          list.map((p) => (p.id === contado.id
+            ? { ...p, downloads_count: (p.downloads_count ?? 0) + 1 }
+            : p)));
+      }
+      const que = r.nuevas === 1 ? 'Añadida' : `Añadidas ${r.nuevas}`;
+      this.anadido.set(
+        r.nuevas
+          ? {
+            texto: `${que} a tus creaciones. Le llega sola a la app`
+              + `${r.yaEstaban ? ` (${r.yaEstaban} ya las tenías)` : ''}.`,
+            bien: true,
+          }
+          : r.errores.length
+            ? { texto: r.errores[0], bien: false }
+            : { texto: 'Ya lo tenías en tus creaciones.', bien: true },
+      );
+    } catch (e: any) {
+      this.anadido.set({ texto: e?.message ?? 'No se ha podido añadir.', bien: false });
+    } finally {
+      this.anadiendo.set(false);
+    }
+  }
+
   closeDownload() {
     this.downloadedPost.set(null);
   }
@@ -367,8 +417,12 @@ export class Creaciones implements OnInit {
     }
   }
 
-  openDetail(post: SocialPost) { this.detailPost.set(post); }
+  openDetail(post: SocialPost) {
+    this.anadido.set(null);
+    this.detailPost.set(post);
+  }
   closeDetail() {
+    this.anadido.set(null);
     this.detailPost.set(null);
     this.coleccionDeLaPieza.set(null);
   }
@@ -543,6 +597,7 @@ export class Creaciones implements OnInit {
     const imagen = [data['imagen'], data['image']].find((i) => typeof i === 'string' && i.startsWith('http'));
     const dePaso = [data['descripcion'], data['definicion'], data['shortDescription'], data['description']]
       .find((t) => typeof t === 'string' && t.trim());
+    this.anadido.set(null);
     this.coleccionDeLaPieza.set(coleccion);
     this.detailPost.set({
       ...coleccion,
@@ -558,6 +613,7 @@ export class Creaciones implements OnInit {
   volverALaColeccion() {
     const coleccion = this.coleccionDeLaPieza();
     this.coleccionDeLaPieza.set(null);
+    this.anadido.set(null);
     if (coleccion) this.detailPost.set(coleccion);
   }
 }

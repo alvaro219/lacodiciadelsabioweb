@@ -304,6 +304,9 @@
         <li>Ve a Crear → Importar</li>
         <li>Selecciona el archivo JSON descargado</li>
       </ol>
+      <p class="crea-modal__hint">
+        La próxima vez no hace falta el archivo: con «➕ Añadir a mis creaciones» le llega sola a la app.
+      </p>
       <button class="btn btn--primary" (click)="closeDownload()">Entendido</button>
     </div>
   </div>
@@ -869,14 +872,25 @@
         @if (detailPost()!.creation_type === 'campana') {
           <p class="crea-detail-modal__hint">Para jugarla, descárgala desde la Comunidad de la app: se guarda en tus campañas.</p>
         }
+        @if (anadido(); as a) {
+          <p class="crea-detail-modal__anadido" [class.mal]="!a.bien" role="status">
+            {{ a.bien ? '✅' : '⚠️' }} {{ a.texto }}
+            @if (a.bien) { <a routerLink="/mis-creaciones">Ver mis creaciones</a> }
+          </p>
+        }
         @if (coleccionDeLaPieza()) {
           <button class="btn btn--outline" (click)="volverALaColeccion()">← Volver</button>
-          <button class="btn btn--primary" (click)="onDownload(detailPost()!)">⬇️ Descargar solo esta</button>
-        } @else {
-          <button class="btn btn--primary" (click)="onDownload(detailPost()!); closeDetail()">
-            ⬇️ Descargar JSON
-          </button>
         }
+        <!-- Como «Descargar» en la app: va directo a tu copia y le llega sola a la app. -->
+        <button class="btn btn--primary" [disabled]="anadiendo()"
+          (click)="anadirAMisCreaciones(detailPost()!)">
+          {{ anadiendo() ? 'Añadiendo…' : currentUser()
+            ? (coleccionDeLaPieza() ? '➕ Añadir solo esta' : '➕ Añadir a mis creaciones')
+            : '🔑 Accede para añadirla a tus creaciones' }}
+        </button>
+        <button class="btn btn--outline" (click)="onDownload(detailPost()!)">
+          ⬇️ {{ coleccionDeLaPieza() ? 'Descargar solo esta' : 'Descargar JSON' }}
+        </button>
       </div>
     </div>
   </div>

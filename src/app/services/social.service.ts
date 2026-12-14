@@ -336,13 +336,9 @@ export class SocialService {
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 
-    // Increment downloads_count (fire-and-forget) — try authClient first, fallback to anonClient
-    const dlClient = this.currentUser() ? this.supabase.authClient : this.supabase.anonClient;
-    dlClient
-      .from('social_posts')
-      .update({ downloads_count: (post.downloads_count ?? 0) + 1 })
-      .eq('id', post.id)
-      .then(() => {});
+    // El contador sube con la función de la base de datos, como en la app: un
+    // update directo solo lo deja hacer en lo tuyo.
+    void this.incrementDownloads(post.id).catch(() => {});
   }
 
   async updatePost(postId: string, patch: {

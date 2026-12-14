@@ -939,3 +939,14 @@
   font-size: 0.8rem;
   color: var(--color-text-secondary, #cbd5e1);
 }
+
+// Lo que ha pasado al añadir a tus creaciones.
+.crea-detail-modal__anadido {
+  flex-basis: 100%;
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: #86efac;
+
+  &.mal { color: #fca5a5; }
+  a { margin-left: 0.4rem; color: var(--color-gold, #d4af37); }
+}
