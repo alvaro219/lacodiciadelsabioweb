@@ -1,4 +1,4 @@
-import { Component, computed, effect, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, computed, effect, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SocialService } from '../../services/social.service';
 import { MyCopyService, CopiaLeida } from '../../services/my-copy.service';
@@ -16,8 +16,10 @@ const TYPE_LABELS: Record<string, string> = Object.fromEntries(CREATION_TYPES.ma
  * Mis creaciones: lo que has creado (la copia en la nube, la misma que
  * sincroniza la app) y lo que has publicado en la Comunidad.
  *
- * Lo creado aquí llega al móvil la próxima vez que la app se sincronice, y lo
- * creado en el móvil aparece aquí en cuanto se sincroniza.
+ * Lo creado aquí le llega al móvil al momento si tiene la app abierta (y si
+ * no, al abrirla), y lo creado en el móvil aparece aquí solo en cuanto se
+ * sube, sin recargar: la página escucha la copia por Realtime y, por si el
+ * aviso se pierde, la vuelve a mirar al volver a la pestaña.
  */
 @Component({
   selector: 'app-my-creations',
@@ -60,7 +62,18 @@ export class MyCreations {
   protected readonly nombreDe = nombreDe;
   protected readonly claveDe = claveDe;
 
-  constructor(protected social: SocialService, private copias: MyCopyService) {
+  private dejarDeEscuchar: (() => void) | null = null;
+
+  constructor(protected social: SocialService, private copias: MyCopyService, destroyRef: DestroyRef) {
+    const alVolver = () => {
+      if (document.visibilityState === 'visible' && this.social.currentUser()) void this.refrescarCopia();
+    };
+    document.addEventListener('visibilitychange', alVolver);
+    destroyRef.onDestroy(() => {
+      document.removeEventListener('visibilitychange', alVolver);
+      this.dejarDeEscuchar?.();
+    });
+
     // La sesión puede llegar después de abrir la página (entrando directamente).
     effect(() => {
       const user = this.social.currentUser();
@@ -70,6 +83,8 @@ export class MyCreations {
   }
 
   private vaciar() {
+    this.dejarDeEscuchar?.();
+    this.dejarDeEscuchar = null;
     this.posts.set([]);
     this.copia.set(null);
     this.loading.set(false);
@@ -77,7 +92,23 @@ export class MyCreations {
   }
 
   private async cargarTodo() {
+    this.dejarDeEscuchar?.();
+    this.dejarDeEscuchar = this.copias.escuchar((version) => {
+      // Lo que acaba de guardar esta página ya lo tiene: solo se lee lo de otros.
+      if (version == null || version !== this.copia()?.version) void this.refrescarCopia();
+    });
     await Promise.all([this.cargarPublicadas(), this.cargarCopia()]);
+  }
+
+  /** Vuelve a leer la copia sin enseñar «cargando», que la lista ya está a la vista. */
+  private async refrescarCopia() {
+    try {
+      const leida = await this.copias.leer();
+      // Una lectura vieja que llega tarde no pisa una más nueva.
+      if (!leida || leida.version >= (this.copia()?.version ?? 0)) this.copia.set(leida);
+    } catch {
+      // Sin conexión: se queda lo que se ve, y la próxima vez será.
+    }
   }
 
   private async cargarPublicadas() {

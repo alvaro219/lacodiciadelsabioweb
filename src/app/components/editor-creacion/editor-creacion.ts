@@ -57,6 +57,13 @@ export class EditorCreacion implements OnInit {
   /** Cuántos editores hay debajo: este se pone encima. */
   @Input() nivel = 0;
 
+  /**
+   * Lo que va delante de cada id de este editor: con uno abierto encima de otro
+   * (crear una pasiva desde el arma), una etiqueta no lleva al campo del otro.
+   */
+  private static abiertos = 0;
+  protected readonly pre = `ec${++EditorCreacion.abiertos}-`;
+
   protected readonly R = REGLAS;
   protected readonly colorCss = colorCss;
   protected readonly nombreDeIcono = nombreDeIcono;

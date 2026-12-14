@@ -18,35 +18,35 @@
 
         @switch (pestanaDeCampana()) {
           @case ('General') {
-            <div class="cf-field"><label for="ec-cnombre">Nombre de la campaña *</label>
-              <input id="ec-cnombre" maxlength="100" [(ngModel)]="c.name" /></div>
-            <div class="cf-field"><label for="ec-ccorta">Descripción corta (tagline)</label>
-              <textarea id="ec-ccorta" rows="2" [(ngModel)]="c.shortDescription"></textarea></div>
-            <div class="cf-field"><label for="ec-csinopsis">Sinopsis / Prólogo</label>
-              <textarea id="ec-csinopsis" rows="6" [(ngModel)]="c.fullDescription"></textarea></div>
-            <div class="cf-field"><label for="ec-cmundo">Mundo y ambientación</label>
-              <textarea id="ec-cmundo" rows="3" [(ngModel)]="c.setting"></textarea></div>
-            <div class="cf-field"><label for="ec-ctono">Tono y estilo narrativo</label>
-              <textarea id="ec-ctono" rows="2" placeholder="Ej: Oscuro y político, épico y de acción..."
+            <div class="cf-field"><label [for]="pre + 'cnombre'">Nombre de la campaña *</label>
+              <input [id]="pre + 'cnombre'" maxlength="100" [(ngModel)]="c.name" /></div>
+            <div class="cf-field"><label [for]="pre + 'ccorta'">Descripción corta (tagline)</label>
+              <textarea [id]="pre + 'ccorta'" rows="2" [(ngModel)]="c.shortDescription"></textarea></div>
+            <div class="cf-field"><label [for]="pre + 'csinopsis'">Sinopsis / Prólogo</label>
+              <textarea [id]="pre + 'csinopsis'" rows="6" [(ngModel)]="c.fullDescription"></textarea></div>
+            <div class="cf-field"><label [for]="pre + 'cmundo'">Mundo y ambientación</label>
+              <textarea [id]="pre + 'cmundo'" rows="3" [(ngModel)]="c.setting"></textarea></div>
+            <div class="cf-field"><label [for]="pre + 'ctono'">Tono y estilo narrativo</label>
+              <textarea [id]="pre + 'ctono'" rows="2" placeholder="Ej: Oscuro y político, épico y de acción..."
                 [(ngModel)]="c.toneAndStyle"></textarea></div>
             <div class="cf-row">
-              <div class="cf-field"><label for="ec-cjug">Jugadores recomendados</label>
-                <input id="ec-cjug" type="number" min="1" max="10" [(ngModel)]="c.recommendedPlayers" /></div>
-              <div class="cf-field"><label for="ec-cses">Sesiones estimadas</label>
-                <input id="ec-cses" type="number" min="1" max="99" [(ngModel)]="c.estimatedSessions" /></div>
+              <div class="cf-field"><label [for]="pre + 'cjug'">Jugadores recomendados</label>
+                <input [id]="pre + 'cjug'" type="number" min="1" max="10" [(ngModel)]="c.recommendedPlayers" /></div>
+              <div class="cf-field"><label [for]="pre + 'cses'">Sesiones estimadas</label>
+                <input [id]="pre + 'cses'" type="number" min="1" max="99" [(ngModel)]="c.estimatedSessions" /></div>
             </div>
             <div class="cf-row">
-              <div class="cf-field"><label for="ec-cnivel">Nivel recomendado</label>
-                <select id="ec-cnivel" [ngModel]="franjaDeNivel()" (ngModelChange)="elegirFranja($event)">
+              <div class="cf-field"><label [for]="pre + 'cnivel'">Nivel recomendado</label>
+                <select [id]="pre + 'cnivel'" [ngModel]="franjaDeNivel()" (ngModelChange)="elegirFranja($event)">
                   <option value="">Sin indicar</option>
                   @for (f of franjas; track f.nombre) { <option [value]="f.nombre">{{ f.nombre }} ({{ f.desde }}-{{ f.hasta }})</option> }
                   <option value="mano">Otro rango</option>
                 </select></div>
               @if (franjaDeNivel() === 'mano' && c.nivel) {
-                <div class="cf-field"><label for="ec-cdesde">Desde</label>
-                  <input id="ec-cdesde" type="number" [min]="nivelMin" [max]="nivelMax" [(ngModel)]="c.nivel.desde" /></div>
-                <div class="cf-field"><label for="ec-chasta">Hasta</label>
-                  <input id="ec-chasta" type="number" [min]="nivelMin" [max]="nivelMax" [(ngModel)]="c.nivel.hasta" /></div>
+                <div class="cf-field"><label [for]="pre + 'cdesde'">Desde</label>
+                  <input [id]="pre + 'cdesde'" type="number" [min]="nivelMin" [max]="nivelMax" [(ngModel)]="c.nivel.desde" /></div>
+                <div class="cf-field"><label [for]="pre + 'chasta'">Hasta</label>
+                  <input [id]="pre + 'chasta'" type="number" [min]="nivelMin" [max]="nivelMax" [(ngModel)]="c.nivel.hasta" /></div>
               }
             </div>
             <div class="cf-field">
@@ -63,8 +63,8 @@
                 <button type="button" class="btn btn--outline btn--sm" (click)="anadirEtiqueta()">Añadir</button>
               </div>
             </div>
-            <div class="cf-field"><label for="ec-cnotas">Notas privadas del máster</label>
-              <textarea id="ec-cnotas" rows="5" [(ngModel)]="c.notes"></textarea></div>
+            <div class="cf-field"><label [for]="pre + 'cnotas'">Notas privadas del máster</label>
+              <textarea [id]="pre + 'cnotas'" rows="5" [(ngModel)]="c.notes"></textarea></div>
           }
 
           @case ('Historia') {
@@ -142,19 +142,19 @@
           <p class="cf-nota">Como el modo Avanzada del Generador: eliges el tipo, repartes atributos y le pones
             arma, habilidades y pasivas. Lo que no encaje con el tipo se avisa, pero se puede poner igual.</p>
           <div class="cf-field">
-            <label for="ec-nombre">Nombre del enemigo</label>
-            <input id="ec-nombre" maxlength="60" [(ngModel)]="e.nombre" />
+            <label [for]="pre + 'nombre'">Nombre del enemigo</label>
+            <input [id]="pre + 'nombre'" maxlength="60" [(ngModel)]="e.nombre" />
           </div>
           <div class="cf-row">
             <div class="cf-field">
-              <label for="ec-etipo">Tipo</label>
-              <select id="ec-etipo" [ngModel]="e.tipo" (ngModelChange)="cambiarTipoDeEnemigo($event)">
+              <label [for]="pre + 'etipo'">Tipo</label>
+              <select [id]="pre + 'etipo'" [ngModel]="e.tipo" (ngModelChange)="cambiarTipoDeEnemigo($event)">
                 @for (t of piezas()!.tipos; track t['nombre']) { <option [ngValue]="t['nombre']">{{ t['nombre'] }}</option> }
               </select>
             </div>
             <div class="cf-field">
-              <label for="ec-etier">Tier</label>
-              <select id="ec-etier" [(ngModel)]="e.tier">
+              <label [for]="pre + 'etier'">Tier</label>
+              <select [id]="pre + 'etier'" [(ngModel)]="e.tier">
                 @for (t of R.tiers; track t.valor) { <option [ngValue]="t.valor">{{ t.nombre }}</option> }
               </select>
             </div>
@@ -180,10 +180,10 @@
             <div class="cf-row ec-atributos">
               @for (a of atributosDeEnemigo; track a.clave) {
                 <div class="cf-field">
-                  <label [for]="'ec-ea-' + a.clave">{{ a.nombre }}
+                  <label [for]="pre + 'ea-' + a.clave">{{ a.nombre }}
                     <span class="mc-muted">({{ e.atributos[a.clave] - base()[a.clave] >= 0 ? '+' : '' }}{{
                       e.atributos[a.clave] - base()[a.clave] }})</span></label>
-                  <input [id]="'ec-ea-' + a.clave" type="number" [min]="atributoMin" [max]="atributoMax"
+                  <input [id]="pre + 'ea-' + a.clave" type="number" [min]="atributoMin" [max]="atributoMax"
                     [(ngModel)]="e.atributos[a.clave]" />
                 </div>
               }
@@ -192,8 +192,8 @@
           </fieldset>
 
           <div class="cf-field">
-            <label for="ec-earma">Arma</label>
-            <select id="ec-earma" [ngModel]="e.arma?.['nombre'] ?? null" (ngModelChange)="elegirArma($event)">
+            <label [for]="pre + 'earma'">Arma</label>
+            <select [id]="pre + 'earma'" [ngModel]="e.arma?.['nombre'] ?? null" (ngModelChange)="elegirArma($event)">
               <option [ngValue]="null" disabled>Elige un arma</option>
               @for (g of gruposDeArmas(); track g.clase) {
                 <optgroup [label]="g.clase + (g.pedida ? ' — la que pide su tipo' : '')">
@@ -216,25 +216,25 @@
       <!-- ─────────────────────────── CLASE ─────────────────────────── -->
       @case ('classes') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre de la clase</label>
-          <input id="ec-nombre" maxlength="60" placeholder="Ej: Guerrero, Mago, Pícaro..." [(ngModel)]="clase.nombre" />
+          <label [for]="pre + 'nombre'">Nombre de la clase</label>
+          <input [id]="pre + 'nombre'" maxlength="60" placeholder="Ej: Guerrero, Mago, Pícaro..." [(ngModel)]="clase.nombre" />
         </div>
         <div class="cf-field">
-          <label for="ec-rol">Rol</label>
-          <input id="ec-rol" maxlength="60" placeholder="Ej: Tanque, DPS, Soporte..." [(ngModel)]="clase.rol" />
+          <label [for]="pre + 'rol'">Rol</label>
+          <input [id]="pre + 'rol'" maxlength="60" placeholder="Ej: Tanque, DPS, Soporte..." [(ngModel)]="clase.rol" />
         </div>
         <div class="cf-field">
-          <label for="ec-def">Definición</label>
-          <textarea id="ec-def" rows="3" placeholder="Describe la clase y su propósito..."
+          <label [for]="pre + 'def'">Definición</label>
+          <textarea [id]="pre + 'def'" rows="3" placeholder="Describe la clase y su propósito..."
             [(ngModel)]="clase.definicion"></textarea>
         </div>
         <div class="cf-row">
-          <div class="cf-field"><label for="ec-pv">Puntos de vida</label>
-            <input id="ec-pv" type="number" min="0" [(ngModel)]="clase.pv" /></div>
-          <div class="cf-field"><label for="ec-escudo">Escudo</label>
-            <input id="ec-escudo" type="number" min="0" [(ngModel)]="clase.escudo" /></div>
-          <div class="cf-field"><label for="ec-ph">Puntos de habilidad</label>
-            <input id="ec-ph" type="number" min="0" [(ngModel)]="clase.ph" /></div>
+          <div class="cf-field"><label [for]="pre + 'pv'">Puntos de vida</label>
+            <input [id]="pre + 'pv'" type="number" min="0" [(ngModel)]="clase.pv" /></div>
+          <div class="cf-field"><label [for]="pre + 'escudo'">Escudo</label>
+            <input [id]="pre + 'escudo'" type="number" min="0" [(ngModel)]="clase.escudo" /></div>
+          <div class="cf-field"><label [for]="pre + 'ph'">Puntos de habilidad</label>
+            <input [id]="pre + 'ph'" type="number" min="0" [(ngModel)]="clase.ph" /></div>
         </div>
         <div class="cf-field">
           <span class="ec-label">Tipo</span>
@@ -246,19 +246,19 @@
           </div>
         </div>
         <div class="cf-field">
-          <label for="ec-pasiva">Habilidad pasiva</label>
-          <textarea id="ec-pasiva" rows="3" placeholder="Describe la habilidad pasiva..."
+          <label [for]="pre + 'pasiva'">Habilidad pasiva</label>
+          <textarea [id]="pre + 'pasiva'" rows="3" placeholder="Describe la habilidad pasiva..."
             [(ngModel)]="clase.pasiva"></textarea>
         </div>
         <div class="cf-field">
-          <label for="ec-hb1n">Habilidad básica 1</label>
-          <input id="ec-hb1n" maxlength="60" placeholder="Nombre (opcional)" [(ngModel)]="clase.hb1Nombre" />
+          <label [for]="pre + 'hb1n'">Habilidad básica 1</label>
+          <input [id]="pre + 'hb1n'" maxlength="60" placeholder="Nombre (opcional)" [(ngModel)]="clase.hb1Nombre" />
           <textarea rows="3" aria-label="Habilidad básica 1" placeholder="Describe la primera habilidad básica..."
             [(ngModel)]="clase.hb1"></textarea>
         </div>
         <div class="cf-field">
-          <label for="ec-hb2n">Habilidad básica 2</label>
-          <input id="ec-hb2n" maxlength="60" placeholder="Nombre (opcional)" [(ngModel)]="clase.hb2Nombre" />
+          <label [for]="pre + 'hb2n'">Habilidad básica 2</label>
+          <input [id]="pre + 'hb2n'" maxlength="60" placeholder="Nombre (opcional)" [(ngModel)]="clase.hb2Nombre" />
           <textarea rows="3" aria-label="Habilidad básica 2" placeholder="Describe la segunda habilidad básica..."
             [(ngModel)]="clase.hb2"></textarea>
         </div>
@@ -286,16 +286,16 @@
       <!-- ────────────────────────── SUBCLASE ────────────────────────── -->
       @case ('subclasses') {
         <div class="cf-field">
-          <label for="ec-padre">Clase padre</label>
-          <select id="ec-padre" [(ngModel)]="subclase.padre">
+          <label [for]="pre + 'padre'">Clase padre</label>
+          <select [id]="pre + 'padre'" [(ngModel)]="subclase.padre">
             @for (c of clasesPadre(); track c.nombre) {
               <option [ngValue]="c.nombre">{{ c.nombre }} {{ c.esMagica ? '💧' : '⚡' }}</option>
             }
           </select>
         </div>
         <div class="cf-field">
-          <label for="ec-nombre">Nombre de la subclase</label>
-          <input id="ec-nombre" maxlength="60" [(ngModel)]="subclase.nombre" />
+          <label [for]="pre + 'nombre'">Nombre de la subclase</label>
+          <input [id]="pre + 'nombre'" maxlength="60" [(ngModel)]="subclase.nombre" />
         </div>
         <div class="cf-field">
           <span class="ec-label">Armas</span>
@@ -310,21 +310,21 @@
           <fieldset class="ec-grupo">
             <legend>{{ $index === 0 ? 'Arma principal' : 'Arma secundaria' }}</legend>
             <div class="cf-row">
-              <div class="cf-field"><label [for]="'ec-at' + $index">Tipo</label>
-                <input [id]="'ec-at' + $index" maxlength="40" placeholder="Ej: Espada, Arco, Bastón..."
+              <div class="cf-field"><label [for]="pre + 'at' + $index">Tipo</label>
+                <input [id]="pre + 'at' + $index" maxlength="40" placeholder="Ej: Espada, Arco, Bastón..."
                   [(ngModel)]="a.tipo" /></div>
-              <div class="cf-field"><label [for]="'ec-an' + $index">Nombre</label>
-                <input [id]="'ec-an' + $index" maxlength="60" [(ngModel)]="a.nombre" /></div>
+              <div class="cf-field"><label [for]="pre + 'an' + $index">Nombre</label>
+                <input [id]="pre + 'an' + $index" maxlength="60" [(ngModel)]="a.nombre" /></div>
             </div>
             <div class="cf-row">
-              <div class="cf-field"><label [for]="'ec-ad' + $index">Dado de daño</label>
-                <select [id]="'ec-ad' + $index" [(ngModel)]="a.dado">
+              <div class="cf-field"><label [for]="pre + 'ad' + $index">Dado de daño</label>
+                <select [id]="pre + 'ad' + $index" [(ngModel)]="a.dado">
                   @for (d of R.dados; track d) { <option [ngValue]="d">d{{ d }}</option> }
                 </select></div>
-              <div class="cf-field"><label [for]="'ec-aa' + $index">Ataques</label>
-                <input [id]="'ec-aa' + $index" type="number" min="1" [(ngModel)]="a.ataques" /></div>
-              <div class="cf-field"><label [for]="'ec-am' + $index">Modificador</label>
-                <select [id]="'ec-am' + $index" [(ngModel)]="a.modificador">
+              <div class="cf-field"><label [for]="pre + 'aa' + $index">Ataques</label>
+                <input [id]="pre + 'aa' + $index" type="number" min="1" [(ngModel)]="a.ataques" /></div>
+              <div class="cf-field"><label [for]="pre + 'am' + $index">Modificador</label>
+                <select [id]="pre + 'am' + $index" [(ngModel)]="a.modificador">
                   @for (m of modificadoresDeArma; track m) { <option [ngValue]="m">{{ m }}</option> }
                 </select></div>
             </div>
@@ -364,44 +364,44 @@
       <!-- ─────────────────────────── RAZA ─────────────────────────── -->
       @case ('races') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre de la raza</label>
-          <input id="ec-nombre" maxlength="60" placeholder="Ej: Humano, Elfo, Enano..." [(ngModel)]="raza.nombre" />
+          <label [for]="pre + 'nombre'">Nombre de la raza</label>
+          <input [id]="pre + 'nombre'" maxlength="60" placeholder="Ej: Humano, Elfo, Enano..." [(ngModel)]="raza.nombre" />
         </div>
         <div class="cf-field">
-          <label for="ec-def">Definición</label>
-          <textarea id="ec-def" rows="3" placeholder="Describe la raza y sus características principales..."
+          <label [for]="pre + 'def'">Definición</label>
+          <textarea [id]="pre + 'def'" rows="3" placeholder="Describe la raza y sus características principales..."
             [(ngModel)]="raza.definicion"></textarea>
         </div>
         <div class="cf-field">
-          <label for="ec-pasiva">Habilidad pasiva</label>
-          <textarea id="ec-pasiva" rows="3" placeholder="Describe la habilidad pasiva de la raza..."
+          <label [for]="pre + 'pasiva'">Habilidad pasiva</label>
+          <textarea [id]="pre + 'pasiva'" rows="3" placeholder="Describe la habilidad pasiva de la raza..."
             [(ngModel)]="raza.pasiva"></textarea>
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-tam">Tamaño</label>
-            <select id="ec-tam" [(ngModel)]="raza.tamano">
+            <label [for]="pre + 'tam'">Tamaño</label>
+            <select [id]="pre + 'tam'" [(ngModel)]="raza.tamano">
               @for (t of R.tamanos; track t) { <option [ngValue]="t">{{ t }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-vel">Velocidad</label>
-            <select id="ec-vel" [(ngModel)]="raza.velocidad">
+            <label [for]="pre + 'vel'">Velocidad</label>
+            <select [id]="pre + 'vel'" [(ngModel)]="raza.velocidad">
               @for (v of R.velocidades; track v) { <option [ngValue]="v">{{ v }} pies</option> }
             </select>
           </div>
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-mas">Bonificación (+1)</label>
-            <select id="ec-mas" [(ngModel)]="raza.mas">
+            <label [for]="pre + 'mas'">Bonificación (+1)</label>
+            <select [id]="pre + 'mas'" [(ngModel)]="raza.mas">
               <option [ngValue]="null">Ninguna</option>
               @for (a of R.atributos; track a) { <option [ngValue]="a">{{ a }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-menos">Penalización (-1)</label>
-            <select id="ec-menos" [(ngModel)]="raza.menos">
+            <label [for]="pre + 'menos'">Penalización (-1)</label>
+            <select [id]="pre + 'menos'" [(ngModel)]="raza.menos">
               <option [ngValue]="null">Ninguna</option>
               @for (a of R.atributos; track a) { <option [ngValue]="a">{{ a }}</option> }
             </select>
@@ -431,36 +431,36 @@
       <!-- ────────────────────────── SUBRAZA ────────────────────────── -->
       @case ('subrazas') {
         <div class="cf-field">
-          <label for="ec-padre">Raza padre</label>
-          <select id="ec-padre" [(ngModel)]="subraza.padre">
+          <label [for]="pre + 'padre'">Raza padre</label>
+          <select [id]="pre + 'padre'" [(ngModel)]="subraza.padre">
             @for (r of razasPadre(); track r) { <option [ngValue]="r">{{ r }}</option> }
           </select>
         </div>
         <div class="cf-field">
-          <label for="ec-nombre">Nombre de la subraza</label>
-          <input id="ec-nombre" maxlength="60" placeholder="Ej: Primalga, Funguleno..." [(ngModel)]="subraza.nombre" />
+          <label [for]="pre + 'nombre'">Nombre de la subraza</label>
+          <input [id]="pre + 'nombre'" maxlength="60" placeholder="Ej: Primalga, Funguleno..." [(ngModel)]="subraza.nombre" />
         </div>
         <div class="cf-field">
-          <label for="ec-def">Definición</label>
-          <textarea id="ec-def" rows="3" placeholder="Describe la subraza brevemente..."
+          <label [for]="pre + 'def'">Definición</label>
+          <textarea [id]="pre + 'def'" rows="3" placeholder="Describe la subraza brevemente..."
             [(ngModel)]="subraza.definicion"></textarea>
         </div>
         <div class="cf-field">
-          <label for="ec-pasiva">Pasiva</label>
-          <textarea id="ec-pasiva" rows="3" placeholder="Ej: Tienes visión en la oscuridad..."
+          <label [for]="pre + 'pasiva'">Pasiva</label>
+          <textarea [id]="pre + 'pasiva'" rows="3" placeholder="Ej: Tienes visión en la oscuridad..."
             [(ngModel)]="subraza.pasiva"></textarea>
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-mas">Bonificación (+1)</label>
-            <select id="ec-mas" [(ngModel)]="subraza.mas">
+            <label [for]="pre + 'mas'">Bonificación (+1)</label>
+            <select [id]="pre + 'mas'" [(ngModel)]="subraza.mas">
               <option [ngValue]="null">Ninguna</option>
               @for (a of R.atributos; track a) { <option [ngValue]="a">{{ a }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-menos">Penalización (-1)</label>
-            <select id="ec-menos" [(ngModel)]="subraza.menos">
+            <label [for]="pre + 'menos'">Penalización (-1)</label>
+            <select [id]="pre + 'menos'" [(ngModel)]="subraza.menos">
               <option [ngValue]="null">Ninguna</option>
               @for (a of R.atributos; track a) { <option [ngValue]="a">{{ a }}</option> }
             </select>
@@ -468,15 +468,15 @@
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-tam">Tamaño</label>
-            <select id="ec-tam" [(ngModel)]="subraza.tamano">
+            <label [for]="pre + 'tam'">Tamaño</label>
+            <select [id]="pre + 'tam'" [(ngModel)]="subraza.tamano">
               <option [ngValue]="null">El de su raza</option>
               @for (t of R.tamanos; track t) { <option [ngValue]="t">{{ t }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-vel">Velocidad</label>
-            <select id="ec-vel" [(ngModel)]="subraza.velocidad">
+            <label [for]="pre + 'vel'">Velocidad</label>
+            <select [id]="pre + 'vel'" [(ngModel)]="subraza.velocidad">
               <option [ngValue]="null">La de su raza</option>
               @for (v of R.velocidades; track v) { <option [ngValue]="v">{{ v }} pies</option> }
             </select>
@@ -487,12 +487,12 @@
       <!-- ───────────────────────── ACCESORIO ───────────────────────── -->
       @case ('accessories') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre del accesorio</label>
-          <input id="ec-nombre" maxlength="60" [(ngModel)]="accesorio.nombre" />
+          <label [for]="pre + 'nombre'">Nombre del accesorio</label>
+          <input [id]="pre + 'nombre'" maxlength="60" [(ngModel)]="accesorio.nombre" />
         </div>
         <div class="cf-field">
-          <label for="ec-desc">Descripción / Efecto</label>
-          <textarea id="ec-desc" rows="3" placeholder="Describe el efecto del accesorio en el juego..."
+          <label [for]="pre + 'desc'">Descripción / Efecto</label>
+          <textarea [id]="pre + 'desc'" rows="3" placeholder="Describe el efecto del accesorio en el juego..."
             [(ngModel)]="accesorio.descripcion"></textarea>
         </div>
         <div class="cf-field">
@@ -506,18 +506,18 @@
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-precio">Precio</label>
-            <input id="ec-precio" type="number" min="0" [(ngModel)]="accesorio.precio" />
+            <label [for]="pre + 'precio'">Precio</label>
+            <input [id]="pre + 'precio'" type="number" min="0" [(ngModel)]="accesorio.precio" />
           </div>
           <div class="cf-field">
-            <label for="ec-coste">Coste de uso</label>
-            <select id="ec-coste" [(ngModel)]="accesorio.coste">
+            <label [for]="pre + 'coste'">Coste de uso</label>
+            <select [id]="pre + 'coste'" [(ngModel)]="accesorio.coste">
               @for (c of R.costes | keyvalue; track c.key) { <option [ngValue]="c.key">{{ c.value }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-limite">Límite</label>
-            <select id="ec-limite" [(ngModel)]="accesorio.limite">
+            <label [for]="pre + 'limite'">Límite</label>
+            <select [id]="pre + 'limite'" [(ngModel)]="accesorio.limite">
               @for (l of R.limites; track l.valor) { <option [ngValue]="l.valor">{{ l.nombre }}</option> }
             </select>
           </div>
@@ -527,12 +527,12 @@
       <!-- ─────────────────────────── ARMA ─────────────────────────── -->
       @case ('weapons') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre</label>
-          <input id="ec-nombre" maxlength="60" placeholder="Maza del Guardia" [(ngModel)]="arma.nombre" />
+          <label [for]="pre + 'nombre'">Nombre</label>
+          <input [id]="pre + 'nombre'" maxlength="60" placeholder="Maza del Guardia" [(ngModel)]="arma.nombre" />
         </div>
         <div class="cf-field">
-          <label for="ec-clase">Clase de arma</label>
-          <select id="ec-clase" [ngModel]="arma.tipo" (ngModelChange)="cambiarClaseDeArma($event)">
+          <label [for]="pre + 'clase'">Clase de arma</label>
+          <select [id]="pre + 'clase'" [ngModel]="arma.tipo" (ngModelChange)="cambiarClaseDeArma($event)">
             @for (c of R.clasesDeArma; track c.tipo) { <option [ngValue]="c.tipo">{{ c.tipo }}</option> }
           </select>
           <span class="cf-field__hint">
@@ -542,12 +542,12 @@
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-dado">Caras del dado</label>
-            <input id="ec-dado" type="number" min="2" [(ngModel)]="arma.dado" />
+            <label [for]="pre + 'dado'">Caras del dado</label>
+            <input [id]="pre + 'dado'" type="number" min="2" [(ngModel)]="arma.dado" />
           </div>
           <div class="cf-field">
-            <label for="ec-ataques">Nº de ataques</label>
-            <input id="ec-ataques" type="number" min="1" [(ngModel)]="arma.ataques" />
+            <label [for]="pre + 'ataques'">Nº de ataques</label>
+            <input [id]="pre + 'ataques'" type="number" min="1" [(ngModel)]="arma.ataques" />
           </div>
         </div>
         <div class="cf-field cf-field--checkbox">
@@ -566,16 +566,16 @@
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-alataque">+ a impactar</label>
-            <input id="ec-alataque" type="number" min="0" [(ngModel)]="arma.alAtaque" />
+            <label [for]="pre + 'alataque'">+ a impactar</label>
+            <input [id]="pre + 'alataque'" type="number" min="0" [(ngModel)]="arma.alAtaque" />
           </div>
           <div class="cf-field">
-            <label for="ec-aldano">+ al daño</label>
-            <input id="ec-aldano" type="number" min="0" [(ngModel)]="arma.alDano" />
+            <label [for]="pre + 'aldano'">+ al daño</label>
+            <input [id]="pre + 'aldano'" type="number" min="0" [(ngModel)]="arma.alDano" />
           </div>
           <div class="cf-field">
-            <label for="ec-precio">Precio ({{ rarezaDeArma().precioMin }}–{{ rarezaDeArma().precioMax }})</label>
-            <input id="ec-precio" type="number" min="0" [(ngModel)]="arma.precio" />
+            <label [for]="pre + 'precio'">Precio ({{ rarezaDeArma().precioMin }}–{{ rarezaDeArma().precioMax }})</label>
+            <input [id]="pre + 'precio'" type="number" min="0" [(ngModel)]="arma.precio" />
           </div>
         </div>
         @if (arma.dosManos) {
@@ -629,37 +629,37 @@
       <!-- ───────────────────────── CONDICIÓN ───────────────────────── -->
       @case ('conditions') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre</label>
-          <input id="ec-nombre" maxlength="40" placeholder="Ej: Escarcha" [(ngModel)]="condicion.name" />
+          <label [for]="pre + 'nombre'">Nombre</label>
+          <input [id]="pre + 'nombre'" maxlength="40" placeholder="Ej: Escarcha" [(ngModel)]="condicion.name" />
         </div>
         <div class="cf-field">
-          <label for="ec-desc">Qué le pasa a quien la lleva</label>
-          <textarea id="ec-desc" rows="3" [(ngModel)]="condicion.description"></textarea>
+          <label [for]="pre + 'desc'">Qué le pasa a quien la lleva</label>
+          <textarea [id]="pre + 'desc'" rows="3" [(ngModel)]="condicion.description"></textarea>
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-familia">Familia</label>
-            <select id="ec-familia" [(ngModel)]="condicion.type">
+            <label [for]="pre + 'familia'">Familia</label>
+            <select [id]="pre + 'familia'" [(ngModel)]="condicion.type">
               @for (f of R.familiasDeCondicion; track f.valor) { <option [ngValue]="f.valor">{{ f.nombre }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-dura">Cuánto dura</label>
-            <select id="ec-dura" [(ngModel)]="condicion.duration">
+            <label [for]="pre + 'dura'">Cuánto dura</label>
+            <select [id]="pre + 'dura'" [(ngModel)]="condicion.duration">
               @for (d of R.duracionesDeCondicion; track d.valor) { <option [ngValue]="d.valor">{{ d.nombre }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-salva">Con qué se salva</label>
-            <select id="ec-salva" [(ngModel)]="condicion.save">
+            <label [for]="pre + 'salva'">Con qué se salva</label>
+            <select [id]="pre + 'salva'" [(ngModel)]="condicion.save">
               <option [ngValue]="null">Ninguna</option>
               @for (s of R.salvaguardas; track s.valor) { <option [ngValue]="s.valor">{{ s.nombre }}</option> }
             </select>
           </div>
         </div>
         <div class="cf-field">
-          <label for="ec-salida">Cómo se sale de ella (opcional)</label>
-          <input id="ec-salida" placeholder="Ej: Gastar 🟢 para sacudírsela." [(ngModel)]="condicion.exitCondition" />
+          <label [for]="pre + 'salida'">Cómo se sale de ella (opcional)</label>
+          <input [id]="pre + 'salida'" placeholder="Ej: Gastar 🟢 para sacudírsela." [(ngModel)]="condicion.exitCondition" />
         </div>
         <div class="cf-field">
           <span class="ec-label">Color</span>
@@ -689,16 +689,16 @@
           </p>
           <div class="cf-row">
             <div class="cf-field">
-              <label for="ec-dano-turno">Daño por turno</label>
-              <select id="ec-dano-turno" [(ngModel)]="condicion.mecanica.dado">
+              <label [for]="pre + 'dano-turno'">Daño por turno</label>
+              <select [id]="pre + 'dano-turno'" [(ngModel)]="condicion.mecanica.dado">
                 <option [ngValue]="null">Ninguno</option>
                 @for (d of dadosDeDanoPorTurno; track d) { <option [ngValue]="d">1d{{ d }}</option> }
               </select>
             </div>
             @if (condicion.mecanica.dado != null) {
               <div class="cf-field">
-                <label for="ec-dano-cuando">Cuándo</label>
-                <select id="ec-dano-cuando" [(ngModel)]="condicion.mecanica.momento">
+                <label [for]="pre + 'dano-cuando'">Cuándo</label>
+                <select [id]="pre + 'dano-cuando'" [(ngModel)]="condicion.mecanica.momento">
                   <option ngValue="start">Al empezar</option>
                   <option ngValue="end">Al acabar</option>
                 </select>
@@ -730,27 +730,27 @@
       <!-- ───────────────────────── HABILIDAD ───────────────────────── -->
       @case ('abilities') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre</label>
-          <input id="ec-nombre" maxlength="60" [(ngModel)]="habilidad.nombre" />
+          <label [for]="pre + 'nombre'">Nombre</label>
+          <input [id]="pre + 'nombre'" maxlength="60" [(ngModel)]="habilidad.nombre" />
         </div>
         <div class="cf-field">
-          <label for="ec-desc">Qué dice</label>
-          <textarea id="ec-desc" rows="3" [(ngModel)]="habilidad.descripcion"></textarea>
+          <label [for]="pre + 'desc'">Qué dice</label>
+          <textarea [id]="pre + 'desc'" rows="3" [(ngModel)]="habilidad.descripcion"></textarea>
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-familia">Familia</label>
-            <select id="ec-familia" [(ngModel)]="habilidad.familia">
+            <label [for]="pre + 'familia'">Familia</label>
+            <select [id]="pre + 'familia'" [(ngModel)]="habilidad.familia">
               @for (f of R.familiasDeEnemigo; track f) { <option [ngValue]="f">{{ f }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-nivel">Nivel (1 a 4)</label>
-            <input id="ec-nivel" type="number" min="1" max="4" [(ngModel)]="habilidad.nivel" />
+            <label [for]="pre + 'nivel'">Nivel (1 a 4)</label>
+            <input [id]="pre + 'nivel'" type="number" min="1" max="4" [(ngModel)]="habilidad.nivel" />
           </div>
           <div class="cf-field">
-            <label for="ec-limite">Cada cuánto</label>
-            <select id="ec-limite" [(ngModel)]="habilidad.limite">
+            <label [for]="pre + 'limite'">Cada cuánto</label>
+            <select [id]="pre + 'limite'" [(ngModel)]="habilidad.limite">
               @for (l of R.cadaCuanto; track l.valor) { <option [ngValue]="l.valor">{{ l.nombre }}</option> }
             </select>
           </div>
@@ -758,14 +758,14 @@
         <div class="cf-field">
           <span class="ec-label">Lo que cuesta: {{ costeEscrito(habilidad) }}</span>
           <div class="cf-row">
-            <div class="cf-field"><label for="ec-acc">Acciones 🟢</label>
-              <input id="ec-acc" type="number" min="0" [(ngModel)]="habilidad.acciones" /></div>
-            <div class="cf-field"><label for="ec-rea">Reacción 🔶</label>
-              <input id="ec-rea" type="number" min="0" [(ngModel)]="habilidad.reaccion" /></div>
-            <div class="cf-field"><label for="ec-ene">Energía ⚡</label>
-              <input id="ec-ene" type="number" min="0" [(ngModel)]="habilidad.energia" /></div>
-            <div class="cf-field"><label for="ec-mana">Maná 💧</label>
-              <input id="ec-mana" type="number" min="0" [(ngModel)]="habilidad.mana" /></div>
+            <div class="cf-field"><label [for]="pre + 'acc'">Acciones 🟢</label>
+              <input [id]="pre + 'acc'" type="number" min="0" [(ngModel)]="habilidad.acciones" /></div>
+            <div class="cf-field"><label [for]="pre + 'rea'">Reacción 🔶</label>
+              <input [id]="pre + 'rea'" type="number" min="0" [(ngModel)]="habilidad.reaccion" /></div>
+            <div class="cf-field"><label [for]="pre + 'ene'">Energía ⚡</label>
+              <input [id]="pre + 'ene'" type="number" min="0" [(ngModel)]="habilidad.energia" /></div>
+            <div class="cf-field"><label [for]="pre + 'mana'">Maná 💧</label>
+              <input [id]="pre + 'mana'" type="number" min="0" [(ngModel)]="habilidad.mana" /></div>
           </div>
         </div>
         <div class="cf-field">
@@ -791,23 +791,23 @@
       <!-- ────────────────────────── PASIVA ────────────────────────── -->
       @case ('passives') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre</label>
-          <input id="ec-nombre" maxlength="60" [(ngModel)]="pasiva.nombre" />
+          <label [for]="pre + 'nombre'">Nombre</label>
+          <input [id]="pre + 'nombre'" maxlength="60" [(ngModel)]="pasiva.nombre" />
         </div>
         <div class="cf-field">
-          <label for="ec-desc">Qué dice</label>
-          <textarea id="ec-desc" rows="3" [(ngModel)]="pasiva.descripcion"></textarea>
+          <label [for]="pre + 'desc'">Qué dice</label>
+          <textarea [id]="pre + 'desc'" rows="3" [(ngModel)]="pasiva.descripcion"></textarea>
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-familia">Familia</label>
-            <select id="ec-familia" [(ngModel)]="pasiva.familia">
+            <label [for]="pre + 'familia'">Familia</label>
+            <select [id]="pre + 'familia'" [(ngModel)]="pasiva.familia">
               @for (f of R.familiasDeEnemigo; track f) { <option [ngValue]="f">{{ f }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-nivel">Nivel (1 a 4)</label>
-            <input id="ec-nivel" type="number" min="1" max="4" [(ngModel)]="pasiva.nivel" />
+            <label [for]="pre + 'nivel'">Nivel (1 a 4)</label>
+            <input [id]="pre + 'nivel'" type="number" min="1" max="4" [(ngModel)]="pasiva.nivel" />
           </div>
         </div>
       }
@@ -815,34 +815,34 @@
       <!-- ────────────────────── ARMA DE ENEMIGO ────────────────────── -->
       @case ('enemyWeapons') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre</label>
-          <input id="ec-nombre" maxlength="60" [(ngModel)]="armaDeEnemigo.nombre" />
+          <label [for]="pre + 'nombre'">Nombre</label>
+          <input [id]="pre + 'nombre'" maxlength="60" [(ngModel)]="armaDeEnemigo.nombre" />
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-cat">Categoría</label>
-            <select id="ec-cat" [(ngModel)]="armaDeEnemigo.categoria">
+            <label [for]="pre + 'cat'">Categoría</label>
+            <select [id]="pre + 'cat'" [(ngModel)]="armaDeEnemigo.categoria">
               @for (a of R.armamentos; track a.valor) { <option [ngValue]="a.valor">{{ a.nombre }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-mod">Atributo con el que pega</label>
-            <select id="ec-mod" [(ngModel)]="armaDeEnemigo.modificador">
+            <label [for]="pre + 'mod'">Atributo con el que pega</label>
+            <select [id]="pre + 'mod'" [(ngModel)]="armaDeEnemigo.modificador">
               @for (m of R.modificadores; track m) { <option [ngValue]="m">{{ m }}</option> }
             </select>
           </div>
         </div>
         <div class="cf-row">
-          <div class="cf-field"><label for="ec-dado">Caras del dado</label>
-            <input id="ec-dado" type="number" min="2" [(ngModel)]="armaDeEnemigo.dado" /></div>
-          <div class="cf-field"><label for="ec-ataques">Número de ataques</label>
-            <input id="ec-ataques" type="number" min="1" [(ngModel)]="armaDeEnemigo.ataques" /></div>
-          <div class="cf-field"><label for="ec-nivel">Nivel (lo que cuesta al generar)</label>
-            <input id="ec-nivel" type="number" min="1" [(ngModel)]="armaDeEnemigo.nivel" /></div>
+          <div class="cf-field"><label [for]="pre + 'dado'">Caras del dado</label>
+            <input [id]="pre + 'dado'" type="number" min="2" [(ngModel)]="armaDeEnemigo.dado" /></div>
+          <div class="cf-field"><label [for]="pre + 'ataques'">Número de ataques</label>
+            <input [id]="pre + 'ataques'" type="number" min="1" [(ngModel)]="armaDeEnemigo.ataques" /></div>
+          <div class="cf-field"><label [for]="pre + 'nivel'">Nivel (lo que cuesta al generar)</label>
+            <input [id]="pre + 'nivel'" type="number" min="1" [(ngModel)]="armaDeEnemigo.nivel" /></div>
         </div>
         <div class="cf-field">
-          <label for="ec-elem">Elemento de su daño</label>
-          <select id="ec-elem" [(ngModel)]="armaDeEnemigo.elemento">
+          <label [for]="pre + 'elem'">Elemento de su daño</label>
+          <select [id]="pre + 'elem'" [(ngModel)]="armaDeEnemigo.elemento">
             @for (e of R.todosLosElementos; track e.valor) { <option [ngValue]="e.valor">{{ e.nombre }}</option> }
           </select>
         </div>
@@ -882,23 +882,23 @@
       <!-- ────────────────────── TIPO DE ENEMIGO ────────────────────── -->
       @case ('enemyTypes') {
         <div class="cf-field">
-          <label for="ec-nombre">Nombre</label>
-          <input id="ec-nombre" maxlength="60" [(ngModel)]="tipoDeEnemigo.nombre" />
+          <label [for]="pre + 'nombre'">Nombre</label>
+          <input [id]="pre + 'nombre'" maxlength="60" [(ngModel)]="tipoDeEnemigo.nombre" />
         </div>
         <div class="cf-row">
           <div class="cf-field">
-            <label for="ec-tier">Tier</label>
-            <select id="ec-tier" [(ngModel)]="tipoDeEnemigo.tier">
+            <label [for]="pre + 'tier'">Tier</label>
+            <select [id]="pre + 'tier'" [(ngModel)]="tipoDeEnemigo.tier">
               @for (t of R.tiers; track t.valor) { <option [ngValue]="t.valor">{{ t.nombre }}</option> }
             </select>
           </div>
           <div class="cf-field">
-            <label for="ec-vel">Velocidad</label>
-            <input id="ec-vel" type="number" min="0" step="5" [(ngModel)]="tipoDeEnemigo.velocidad" />
+            <label [for]="pre + 'vel'">Velocidad</label>
+            <input [id]="pre + 'vel'" type="number" min="0" step="5" [(ngModel)]="tipoDeEnemigo.velocidad" />
           </div>
           <div class="cf-field">
-            <label for="ec-armam">Con qué pelea</label>
-            <select id="ec-armam" [(ngModel)]="tipoDeEnemigo.armamento">
+            <label [for]="pre + 'armam'">Con qué pelea</label>
+            <select [id]="pre + 'armam'" [(ngModel)]="tipoDeEnemigo.armamento">
               <option [ngValue]="null">Con cualquier cosa</option>
               @for (a of R.armamentos; track a.valor) { <option [ngValue]="a.valor">{{ a.nombre }}</option> }
             </select>
@@ -908,8 +908,8 @@
           <span class="ec-label">Atributos</span>
           <div class="cf-row">
             @for (a of atributosDeEnemigo; track a.clave) {
-              <div class="cf-field"><label [for]="'ec-at-' + a.clave">{{ a.nombre }}</label>
-                <input [id]="'ec-at-' + a.clave" type="number" [(ngModel)]="tipoDeEnemigo.atributos[a.clave]" /></div>
+              <div class="cf-field"><label [for]="pre + 'at-' + a.clave">{{ a.nombre }}</label>
+                <input [id]="pre + 'at-' + a.clave" type="number" [(ngModel)]="tipoDeEnemigo.atributos[a.clave]" /></div>
             }
           </div>
         </div>

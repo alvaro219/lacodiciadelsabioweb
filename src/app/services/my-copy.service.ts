@@ -49,6 +49,30 @@ export class MyCopyService {
     return storage.getPublicUrl(ruta).data.publicUrl;
   }
 
+  /**
+   * Avisa con la versión nueva cada vez que alguien (el móvil, otra pestaña,
+   * esta misma) cambia la copia. Necesita la tabla en Realtime
+   * (supabase/creator_backups_realtime.sql en la app). Devuelve cómo dejar
+   * de escuchar.
+   */
+  escuchar(alCambiar: (version: number | null) => void): () => void {
+    const uid = this.uid();
+    const cliente = this.supabase.authClient;
+    const canal = cliente
+      .channel(`copia_nube_${uid}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'creator_backups', filter: `user_id=eq.${uid}` },
+        // Solo se mira la versión: la fila entera puede ser grande y se vuelve a leer.
+        (cambio) => {
+          const v = Number((cambio.new as Json | undefined)?.['version']);
+          alCambiar(Number.isFinite(v) && v > 0 ? v : null);
+        },
+      )
+      .subscribe();
+    return () => void cliente.removeChannel(canal);
+  }
+
   async leer(): Promise<CopiaLeida | null> {
     const { data, error } = await this.supabase.authClient
       .from('creator_backups')
