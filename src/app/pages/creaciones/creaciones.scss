@@ -904,3 +904,30 @@
     cursor: not-allowed;
   }
 }
+
+// Las piezas de una colección se abren para verlas enteras.
+.detail-chip--abre {
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, color 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-gold, #d4af37);
+    color: var(--color-text-primary, #fff);
+  }
+}
+
+.crea-detail-modal__volver {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 0.75rem;
+  color: var(--color-gold, #d4af37);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  &:hover { text-decoration: underline; }
+}

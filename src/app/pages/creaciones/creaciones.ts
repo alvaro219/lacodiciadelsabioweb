@@ -367,7 +367,10 @@ export class Creaciones implements OnInit {
   }
 
   openDetail(post: SocialPost) { this.detailPost.set(post); }
-  closeDetail() { this.detailPost.set(null); }
+  closeDetail() {
+    this.detailPost.set(null);
+    this.coleccionDeLaPieza.set(null);
+  }
 
   /** Returns data field or fallback */
   /** El nivel recomendado de una campaña publicada, en texto. */
@@ -445,14 +448,57 @@ export class Creaciones implements OnInit {
   }
 
   /** Lo que lleva una colección, por tipos y en el orden de los tipos, como en la app. */
-  coleccion(): { tipo: string; icon: string; piezas: string[] }[] {
+  coleccion(): { tipo: string; valor: CreationType; icon: string; piezas: { nombre: string; data: Record<string, any> }[] }[] {
     const data = (this.detailPost()?.data ?? {}) as Record<string, unknown>;
     return CREATION_TYPES.filter((t) => t.value !== 'coleccion' && Array.isArray(data[t.exportKey]))
       .map((t) => ({
         tipo: t.plural,
+        valor: t.value,
         icon: t.icon,
-        piezas: (data[t.exportKey] as unknown[]).map((p) => nombreDe(p) ?? 'Sin nombre'),
+        piezas: (data[t.exportKey] as unknown[])
+          .filter((p): p is Record<string, any> => !!p && typeof p === 'object')
+          .map((p) => ({ nombre: nombreDe(p) ?? 'Sin nombre', data: p })),
       }))
       .filter((g) => g.piezas.length);
+  }
+
+  // ─── Una pieza de una colección, vista entera (como _piezaTile en la app) ───
+
+  /** La colección de la que viene la pieza que se está viendo, si es una pieza. */
+  protected readonly coleccionDeLaPieza = signal<SocialPost | null>(null);
+
+  /**
+   * Abre una pieza de la colección con el mismo detalle que una publicación
+   * suelta de su tipo: lo que lleva dentro ya tiene esa forma (subclases y
+   * subrazas, con su clase o raza padre).
+   */
+  verPieza(tipo: CreationType, nombre: string, data: Record<string, any>) {
+    const coleccion = this.detailPost();
+    if (!coleccion) return;
+    // Por si viene como la guarda la copia ({parentClassName, subclass}) y no como se publica.
+    if (data['subclass'] && typeof data['subclass'] === 'object') {
+      data = { clasePadre: data['parentClassName'] ?? '', ...data['subclass'] };
+    } else if (data['subraza'] && typeof data['subraza'] === 'object') {
+      data = { razaPadre: data['parentRaceName'] ?? '', ...data['subraza'] };
+    }
+    const imagen = [data['imagen'], data['image']].find((i) => typeof i === 'string' && i.startsWith('http'));
+    const dePaso = [data['descripcion'], data['definicion'], data['shortDescription'], data['description']]
+      .find((t) => typeof t === 'string' && t.trim());
+    this.coleccionDeLaPieza.set(coleccion);
+    this.detailPost.set({
+      ...coleccion,
+      creation_type: tipo,
+      title: nombre,
+      description: dePaso ?? '',
+      image_url: imagen ?? null,
+      tags: [],
+      data,
+    } as SocialPost);
+  }
+
+  volverALaColeccion() {
+    const coleccion = this.coleccionDeLaPieza();
+    this.coleccionDeLaPieza.set(null);
+    if (coleccion) this.detailPost.set(coleccion);
   }
 }

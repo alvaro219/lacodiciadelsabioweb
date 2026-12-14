@@ -315,6 +315,11 @@
     <div class="crea-detail-modal card" (click)="$event.stopPropagation()">
       <button class="crea-modal__close" (click)="closeDetail()">✕</button>
 
+      @if (coleccionDeLaPieza(); as col) {
+        <button type="button" class="crea-detail-modal__volver" (click)="volverALaColeccion()">
+          ← Volver a la colección «{{ col.title }}»</button>
+      }
+
       <div class="crea-detail-modal__header">
         <div class="crea-card__type-badge" [attr.data-type]="detailPost()!.creation_type">
           <span>{{ getTypeIcon(detailPost()!.creation_type) }}</span>
@@ -330,7 +335,8 @@
       }
 
       <h2 class="crea-detail-modal__title">{{ detailPost()!.title }}</h2>
-      <p class="crea-detail-modal__author">por {{ detailPost()!.username }}</p>
+      <p class="crea-detail-modal__author">por {{ detailPost()!.username }}@if (coleccionDeLaPieza(); as col) {
+        · de la colección «{{ col.title }}»}</p>
 
       @if (detailPost()!.description) {
         <p class="crea-detail-modal__desc">{{ detailPost()!.description }}</p>
@@ -759,7 +765,10 @@
                 <div class="detail-field">
                   <span class="detail-label">{{ g.icon }} {{ g.tipo }} ({{ g.piezas.length }})</span>
                   <div class="detail-chips">
-                    @for (p of g.piezas; track $index) { <span class="detail-chip">{{ p }}</span> }
+                    @for (p of g.piezas; track $index) {
+                      <button type="button" class="detail-chip detail-chip--abre" [attr.aria-label]="'Ver ' + p.nombre"
+                        (click)="verPieza(g.valor, p.nombre, p.data)">{{ p.nombre }} ›</button>
+                    }
                   </div>
                 </div>
               } @empty {
@@ -857,9 +866,14 @@
         @if (detailPost()!.creation_type === 'campana') {
           <p class="crea-detail-modal__hint">Para jugarla, descárgala desde la Comunidad de la app: se guarda en tus campañas.</p>
         }
-        <button class="btn btn--primary" (click)="onDownload(detailPost()!); closeDetail()">
-          ⬇️ Descargar JSON
-        </button>
+        @if (coleccionDeLaPieza()) {
+          <button class="btn btn--outline" (click)="volverALaColeccion()">← Volver</button>
+          <button class="btn btn--primary" (click)="onDownload(detailPost()!)">⬇️ Descargar solo esta</button>
+        } @else {
+          <button class="btn btn--primary" (click)="onDownload(detailPost()!); closeDetail()">
+            ⬇️ Descargar JSON
+          </button>
+        }
       </div>
     </div>
   </div>
