@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { SocialService } from '../../services/social.service';
 import { MyCopyService } from '../../services/my-copy.service';
 import {
-  contenidoDe, descargaDe, hayVersionNueva, laTienes, publicacionesQueTienes,
+  Procedencia, contenidoDe, descargaDe, hayVersionNueva, laTienes, publicacionesQueTienes,
 } from '../../utils/community-import';
 import type { Copia } from '../../utils/my-creations';
 import {
@@ -414,15 +414,10 @@ export class Creaciones implements OnInit {
     this.anadido.set(null);
     try {
       const contado = this.coleccionDeLaPieza() ?? post;
-      const r = await this.copias.anadir(contenidoDe(post.creation_type, post.title, post.data as any), {
-        postId: contado.id,
-        tipo: contado.creation_type,
-        titulo: contado.title,
-        autor: contado.username,
-        autorId: contado.user_id,
-        version: contado.version ?? null,
-        actualizada: contado.updated_at ?? null,
-      });
+      const r = await this.copias.anadir(
+        contenidoDe(post.creation_type, post.title, post.data as any),
+        this.procedenciaDe(contado),
+      );
       if (r.nuevas) this.miCopia.set(r.copia);
       if (r.nuevas) {
         void this.social.incrementDownloads(contado.id).catch(() => {});
@@ -445,6 +440,49 @@ export class Creaciones implements OnInit {
       );
     } catch (e: any) {
       this.anadido.set({ texto: e?.message ?? 'No se ha podido añadir.', bien: false });
+    } finally {
+      this.anadiendo.set(false);
+    }
+  }
+
+  private procedenciaDe(post: SocialPost): Procedencia {
+    return {
+      postId: post.id,
+      tipo: post.creation_type,
+      titulo: post.title,
+      autor: post.username,
+      autorId: post.user_id,
+      version: post.version ?? null,
+      actualizada: post.updated_at ?? null,
+    };
+  }
+
+  /**
+   * Trae la versión nueva de lo que se ve (una publicación entera, no una
+   * pieza suelta): lo que ha cambiado entra como «(copia)» junto a lo tuyo.
+   */
+  async traerLaVersionNueva(post: SocialPost) {
+    this.anadiendo.set(true);
+    this.anadido.set(null);
+    try {
+      const r = await this.copias.traerVersionNueva(
+        contenidoDe(post.creation_type, post.title, post.data as any),
+        this.procedenciaDe(post),
+      );
+      this.miCopia.set(r.copia);
+      const partes = [
+        r.copias ? `${r.copias} como «(copia)» junto a la tuya` : '',
+        r.nuevas ? `${r.nuevas} que no tenías` : '',
+      ].filter(Boolean);
+      this.anadido.set(
+        partes.length
+          ? { texto: `Versión nueva traída: ${partes.join(' y ')}. Lo tuyo sigue como estaba.`, bien: true }
+          : r.errores.length
+            ? { texto: r.errores[0], bien: false }
+            : { texto: 'No ha cambiado nada de lo que tienes: ya estás al día.', bien: true },
+      );
+    } catch (e: any) {
+      this.anadido.set({ texto: e?.message ?? 'No se ha podido traer.', bien: false });
     } finally {
       this.anadiendo.set(false);
     }

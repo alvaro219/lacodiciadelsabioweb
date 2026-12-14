@@ -3,7 +3,9 @@ import { SupabaseService } from './supabase.service';
 import { SocialService } from './social.service';
 import { Copia, Json, cuantas } from '../utils/my-creations';
 import { FormatoDeImagen, ImagenNoValida, extensionDe, mimeDe, prepararImagen } from '../utils/creator-image';
-import { Anadido, Procedencia, anadirALaCopia, apuntarDescarga } from '../utils/community-import';
+import {
+  Anadido, Procedencia, Traido, anadirALaCopia, apuntarDescarga, descargaDe, traerVersionNueva,
+} from '../utils/community-import';
 
 export interface CopiaLeida {
   creaciones: Copia;
@@ -109,6 +111,20 @@ export class MyCopyService {
       if (e !== nadaNuevo) throw e;
     }
     return resultado!;
+  }
+
+  /**
+   * Trae lo que trae ahora una publicación que ya tenías: lo que ha cambiado
+   * entra como «(copia)» al lado de lo tuyo, que no se toca. Siempre guarda,
+   * aunque no haya cambiado nada, para apuntar que ya tienes esta versión.
+   */
+  async traerVersionNueva(contenido: Copia, de: Procedencia): Promise<Traido> {
+    let resultado: Traido | null = null;
+    const guardada = await this.cambiar((copia) => {
+      resultado = traerVersionNueva(copia, contenido, descargaDe(copia, de.postId));
+      return apuntarDescarga(resultado.copia, de, resultado.piezas);
+    });
+    return { ...(resultado as unknown as Traido), copia: guardada.creaciones };
   }
 
   /**

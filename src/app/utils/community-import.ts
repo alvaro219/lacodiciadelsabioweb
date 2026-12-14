@@ -33,6 +33,37 @@ export const DESCARGAS = 'descargas';
 export interface PiezaDescargada {
   tipo: string;
   clave: string;
+  /** La huella de la pieza tal como se publicó ([huellaDe]): si cambia, el autor la ha cambiado. */
+  huella?: string;
+}
+
+/** Un json escrito siempre igual (claves en orden, enteros sin «.0»), como _huellaCanonica en la app. */
+function canonico(v: unknown): string {
+  if (v === null || v === undefined) return 'null';
+  if (typeof v === 'number') return Number.isInteger(v) ? `${v}` : JSON.stringify(v);
+  if (typeof v === 'string' || typeof v === 'boolean') return JSON.stringify(v);
+  if (Array.isArray(v)) return `[${v.map(canonico).join(',')}]`;
+  if (typeof v === 'object') {
+    const o = v as Record<string, unknown>;
+    const claves = Object.keys(o).filter((k) => o[k] !== undefined).sort();
+    return `{${claves.map((k) => `${JSON.stringify(k)}:${canonico(o[k])}`).join(',')}}`;
+  }
+  return 'null';
+}
+
+/**
+ * La huella de una pieza tal como viene en la publicación: FNV-1a de 32 bits
+ * sobre su json canónico. La app (huellaDe en community_downloads.dart)
+ * calcula la misma, así que da igual dónde se bajó.
+ */
+export function huellaDe(pieza: unknown): string {
+  const s = canonico(pieza);
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, '0');
 }
 
 /** De qué publicación viene. */
@@ -203,7 +234,8 @@ export function contenidoDe(tipo: CreationType, titulo: string, data: Json | nul
   }
   const clave = CREATION_TYPE_INFO[tipo]?.exportKey;
   if (!clave) return {};
-  return { [clave]: [tipo === 'campana' ? { ...d, name: d['name'] ?? titulo } : { ...d, nombre: titulo }] };
+  // La campaña se llama como la publicación, igual que en la app.
+  return { [clave]: [tipo === 'campana' ? { ...d, name: titulo } : { ...d, nombre: titulo }] };
 }
 
 /** [copia] con lo que trae [contenido] añadido, sin pisar nada de lo que ya hay. */
@@ -234,7 +266,7 @@ export function anadirALaCopia(copia: Copia, contenido: Copia, ahora = new Date(
         }
         estan.add(clave);
         suyas.push(j);
-        piezas.push({ tipo, clave: claveDe(tipo, j) });
+        piezas.push({ tipo, clave: claveDe(tipo, j), huella: huellaDe(cruda) });
         nuevas++;
       } catch (e: any) {
         errores.push(e?.message ?? 'algo no se pudo leer');
@@ -259,7 +291,9 @@ export function apuntarDescarga(
   const antes = i < 0 ? null : lista[i];
   const todas: PiezaDescargada[] = [...(Array.isArray(antes?.['piezas']) ? antes['piezas'] : [])];
   for (const p of piezas) {
-    if (!todas.some((t) => t.tipo === p.tipo && t.clave === p.clave)) todas.push(p);
+    const i = todas.findIndex((t) => t.tipo === p.tipo && t.clave === p.clave);
+    if (i < 0) todas.push(p);
+    else if (p.huella) todas[i] = p;
   }
   const registro: Json = {
     postId: de.postId,
@@ -287,6 +321,105 @@ export function hayVersionNueva(apunte: Json | null, actualizada: string | null 
   const desde = Date.parse(`${apunte['actualizadaEl'] ?? apunte['anadidaEl'] ?? ''}`);
   const ahora = Date.parse(actualizada);
   return Number.isFinite(desde) && Number.isFinite(ahora) && ahora > desde;
+}
+
+/** Lo que ha pasado al traer la versión nueva. */
+export interface Traido extends Anadido {
+  /** Las que tenías y han cambiado: entran con «(copia)» al lado de la tuya. */
+  copias: number;
+  /** Las que no han cambiado desde que las bajaste: no se tocan. */
+  iguales: number;
+}
+
+/** Lo que se le pone a la versión nueva cuando ya tienes una con ese nombre (sufijoDeCopia en la app). */
+export function sufijoDeCopia(n: number): string {
+  return n === 1 ? ' (copia)' : ` (copia ${n})`;
+}
+
+function renombrar(tipo: string, j: Json, n: number): Json {
+  const suf = sufijoDeCopia(n);
+  const dentro = tipo === 'subclasses' ? 'subclass' : tipo === 'subrazas' ? 'subraza' : null;
+  if (dentro) return { ...j, [dentro]: { ...j[dentro], nombre: `${j[dentro]['nombre']}${suf}` } };
+  if (tipo === 'campaigns') {
+    return { ...j, name: `${j['name']}${suf}`, id: `${j['id']}_copia${n === 1 ? '' : n}` };
+  }
+  const campo = 'nombre' in j ? 'nombre' : 'name';
+  return { ...j, [campo]: `${j[campo]}${suf}` };
+}
+
+/** Las razas y clases antes que lo demás: si van como copia, sus subrazas y subclases van con ellas. */
+const PRIMERO = ['races', 'classes'];
+
+/**
+ * Trae lo que trae ahora una publicación que ya bajaste, sin pisar lo tuyo:
+ *  · lo que no ha cambiado desde que lo bajaste (misma huella) se deja;
+ *  · lo que ha cambiado y tienes, entra al lado como «(copia)»;
+ *  · lo que no tienes (es nuevo o lo borraste), entra tal cual.
+ * Las subrazas y subclases de una raza o clase que entra como copia van
+ * bajo la copia. [apunte] es el de la publicación, con las huellas de lo
+ * que bajaste; los de antes de tener huellas cuentan todo como cambiado.
+ */
+export function traerVersionNueva(
+  copia: Copia, contenido: Copia, apunte: Json | null, ahora = new Date(),
+): Traido {
+  const nueva: Copia = { ...copia };
+  let nuevas = 0;
+  let copias = 0;
+  let iguales = 0;
+  const errores: string[] = [];
+  const piezas: PiezaDescargada[] = [];
+  const bajadas: PiezaDescargada[] = Array.isArray(apunte?.['piezas']) ? apunte!['piezas'] : [];
+  const padres: Record<string, Map<string, string>> = { races: new Map(), classes: new Map() };
+  const tipos = Object.keys(contenido).sort((a, b) => +!PRIMERO.includes(a) - +!PRIMERO.includes(b));
+
+  for (const tipo of tipos) {
+    const regla = REGLAS_DE_IMPORTAR[tipo];
+    const lista = contenido[tipo];
+    if (!regla || !Array.isArray(lista)) continue;
+    const suyas = [...(nueva[tipo] ?? [])];
+    const choca = (x: Json) =>
+      suyas.some((s) => claveDe(tipo, s) === claveDe(tipo, x) || regla.clave(s) === regla.clave(x));
+    for (const cruda of lista) {
+      if (!cruda || typeof cruda !== 'object') continue;
+      try {
+        const reparo = regla.reparo?.(cruda);
+        if (reparo) {
+          errores.push(reparo);
+          continue;
+        }
+        let j = regla.forma ? regla.forma(cruda, ahora) : cruda;
+        const clave = claveDe(tipo, j);
+        const huella = huellaDe(cruda);
+        if (bajadas.some((p) => p.tipo === tipo && p.clave === clave && p.huella === huella)) {
+          iguales++;
+          continue;
+        }
+        if (tipo === 'subrazas' && padres['races'].has(j['parentRaceName'])) {
+          j = { ...j, parentRaceName: padres['races'].get(j['parentRaceName']) };
+        }
+        if (tipo === 'subclasses' && padres['classes'].has(j['parentClassName'])) {
+          j = { ...j, parentClassName: padres['classes'].get(j['parentClassName']) };
+        }
+        if (choca(j)) {
+          let n = 1;
+          let otra = renombrar(tipo, j, n);
+          while (choca(otra)) otra = renombrar(tipo, j, ++n);
+          padres[tipo]?.set(`${j['nombre']}`, `${otra['nombre']}`);
+          j = otra;
+          copias++;
+          piezas.push({ tipo, clave: claveDe(tipo, j) });
+        } else {
+          nuevas++;
+        }
+        suyas.push(j);
+        piezas.push({ tipo, clave, huella });
+      } catch (e: any) {
+        errores.push(e?.message ?? 'algo no se pudo leer');
+      }
+    }
+    if (suyas.length) nueva[tipo] = suyas;
+  }
+  return { copia: nueva, nuevas, copias, iguales, yaEstaban: 0, errores, piezas };
 }
 
 /** El apunte de [postId] en [copia], o null. */

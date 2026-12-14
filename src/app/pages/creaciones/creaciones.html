@@ -104,15 +104,6 @@
                 <span>{{ getTypeIcon(post.creation_type) }}</span>
                 <span>{{ getTypeLabel(post.creation_type) }}</span>
               </div>
-              @switch (estadoEnTuCopia(post)) {
-                @case ('tuya') {
-                  <span class="crea-card__tuya" title="Tienes algo de esto en tus creaciones">✅ Tuya</span>
-                }
-                @case ('nueva') {
-                  <span class="crea-card__tuya crea-card__tuya--nueva"
-                    title="El autor la ha cambiado desde que la añadiste">🔄 Nueva versión</span>
-                }
-              }
               <span class="crea-card__date">{{ formatDate(post.created_at) }}</span>
             </div>
 
@@ -126,7 +117,19 @@
             <!-- POST BODY -->
             <div class="crea-card__body">
               <h3 class="crea-card__title">{{ post.title }}</h3>
-              <p class="crea-card__author">por {{ post.username }}</p>
+              <p class="crea-card__author">
+                por {{ post.username }}
+                @switch (estadoEnTuCopia(post)) {
+                  @case ('tuya') {
+                    <span class="crea-card__tuya"
+                      title="Tienes algo de esto en tus creaciones">· ✅ Tuya</span>
+                  }
+                  @case ('nueva') {
+                    <span class="crea-card__tuya crea-card__tuya--nueva"
+                      title="El autor la ha cambiado desde que la añadiste">· 🔄 Nueva versión</span>
+                  }
+                }
+              </p>
               <p class="crea-card__desc">{{ post.description }}</p>
 
               @if (post.tags && post.tags.length > 0) {
@@ -890,9 +893,18 @@
         @if (!anadido() && versionNueva()) {
           <p class="crea-detail-modal__anadido nueva" role="status">
             🔄 {{ (coleccionDeLaPieza() ?? detailPost())!.username }} la ha cambiado desde que la añadiste.
-            Lo tuyo sigue como estaba: si quieres la versión nueva, borra la tuya en Mis creaciones y vuelve
-            a añadirla.
+            @if (coleccionDeLaPieza(); as col) {
+              Para traerla, vuelve a la colección «{{ col.title }}».
+            } @else {
+              Al traerla, lo que haya cambiado entra como «(copia)» junto a lo tuyo, que no se toca.
+            }
           </p>
+          @if (!coleccionDeLaPieza()) {
+            <button class="btn btn--primary" [disabled]="anadiendo()"
+              (click)="traerLaVersionNueva(detailPost()!)">
+              {{ anadiendo() ? 'Trayendo…' : '🔄 Traer la versión nueva' }}
+            </button>
+          }
         }
         @if (anadido(); as a) {
           <p class="crea-detail-modal__anadido" [class.mal]="!a.bien" role="status">
