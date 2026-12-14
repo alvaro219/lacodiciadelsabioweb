@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { REGLAS } from '../data/creation-rules.data';
-import { anadirALaCopia, contenidoDe, entradaDeSubclase, entradaDeSubraza, razaDeLaComunidad } from './community-import';
+import { cuantas } from './my-creations';
+import {
+  Procedencia, anadirALaCopia, apuntarDescarga, contenidoDe, descargaDe, entradaDeSubclase, entradaDeSubraza,
+  laTienes,
+  publicacionesQueTienes, razaDeLaComunidad,
+} from './community-import';
 
 describe('Añadir lo de la Comunidad a la copia', () => {
   it('una subclase publicada con clasePadre se coloca bajo su clase', () => {
@@ -74,5 +79,59 @@ describe('Añadir lo de la Comunidad a la copia', () => {
     const r = anadirALaCopia({}, contenido);
     expect(r.nuevas).toBe(2);
     expect(r.copia['subclasses']).toEqual([{ parentClassName: 'Mago', subclass: { nombre: 'Runas' } }]);
+  });
+
+  describe('de qué publicación viene', () => {
+    const de: Procedencia = {
+      postId: 'p1', tipo: 'coleccion', titulo: 'Pack', autor: 'Ana', autorId: 'u1', version: '1.0',
+    };
+    const pack = contenidoDe('coleccion', 'Pack', {
+      passives: [{ nombre: 'Tenaz' }],
+      subclasses: [{ clasePadre: 'Mago', nombre: 'Runas' }],
+    });
+
+    it('se apunta con las piezas que entraron, y no cuenta como creación', () => {
+      const r = anadirALaCopia({ passives: [{ nombre: 'tenaz' }] }, pack);
+      expect(r.piezas).toEqual([{ tipo: 'subclasses', clave: 'Mago/Runas' }]);
+      const copia = apuntarDescarga(r.copia, de, r.piezas, new Date('2026-03-01T10:00:00Z'));
+      expect(descargaDe(copia, 'p1')).toEqual({
+        postId: 'p1', tipo: 'coleccion', titulo: 'Pack', autor: 'Ana', autorId: 'u1', version: '1.0',
+        anadidaEl: '2026-03-01T10:00:00.000Z',
+        piezas: [{ tipo: 'subclasses', clave: 'Mago/Runas' }],
+      });
+      expect(cuantas(copia)).toBe(2);
+    });
+
+    it('volver a añadir de la misma publicación suma piezas en el mismo apunte', () => {
+      let copia = apuntarDescarga({}, de, [{ tipo: 'passives', clave: 'Tenaz' }]);
+      const dos = [{ tipo: 'passives', clave: 'Tenaz' }, { tipo: 'weapons', clave: 'Hacha' }];
+      copia = apuntarDescarga(copia, de, dos);
+      expect(copia['descargas']).toHaveLength(1);
+      expect(descargaDe(copia, 'p1')!['piezas']).toHaveLength(2);
+      expect(apuntarDescarga(copia, de, [])).toBe(copia);
+    });
+
+    it('la tienes mientras siga en tu copia lo que trae', () => {
+      const r = anadirALaCopia({}, pack);
+      const copia = apuntarDescarga(r.copia, de, r.piezas);
+      expect(laTienes(copia, 'p1', pack)).toBe(true);
+      expect(publicacionesQueTienes(copia)).toEqual(new Set(['p1']));
+      // De otra publicación no.
+      expect(laTienes(copia, 'p2', pack)).toBe(false);
+      // Borrada una pieza, la colección ya no está entera, pero sigue marcada.
+      const sinRunas = { ...copia, subclasses: [] };
+      expect(laTienes(sinRunas, 'p1', pack)).toBe(false);
+      expect(publicacionesQueTienes(sinRunas).has('p1')).toBe(true);
+      // Borrado todo, ni lo uno ni lo otro.
+      expect(publicacionesQueTienes({ ...sinRunas, passives: [] }).size).toBe(0);
+    });
+
+    it('una campaña se reconoce por el id que se le dio al entrar', () => {
+      const campana = contenidoDe('campana', 'La cripta', {});
+      const r = anadirALaCopia({}, campana);
+      const copia = apuntarDescarga(r.copia, { ...de, tipo: 'campana' }, r.piezas);
+      expect(laTienes(copia, 'p1', campana)).toBe(true);
+      expect(laTienes({ ...copia, campaigns: [] }, 'p1', campana)).toBe(false);
+    });
   });
 });

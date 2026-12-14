@@ -10,7 +10,7 @@
 
 import { REGLAS } from '../data/creation-rules.data';
 import { CREATION_TYPE_INFO, CreationType } from '../models/social.model';
-import { Copia, Json, esCondicionOficial, fechaComoDart } from './my-creations';
+import { Copia, Json, claveDe, esCondicionOficial, fechaComoDart } from './my-creations';
 
 export interface Anadido {
   copia: Copia;
@@ -19,6 +19,30 @@ export interface Anadido {
   /** Las que ya tenías y se han dejado como estaban. */
   yaEstaban: number;
   errores: string[];
+  /** Las que han entrado, por tipo de la copia y su clave (la de la sincronización). */
+  piezas: PiezaDescargada[];
+}
+
+/**
+ * La lista de la copia donde se apunta de qué publicación viene lo añadido.
+ * Viaja con la copia como un tipo más, así que la app la guarda y la
+ * sincroniza igual, pero no es una creación: no cuenta ni se enseña.
+ */
+export const DESCARGAS = 'descargas';
+
+export interface PiezaDescargada {
+  tipo: string;
+  clave: string;
+}
+
+/** De qué publicación viene. */
+export interface Procedencia {
+  postId: string;
+  tipo: CreationType;
+  titulo: string;
+  autor: string;
+  autorId: string;
+  version?: string | null;
 }
 
 const texto = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : `${v}`);
@@ -186,6 +210,7 @@ export function anadirALaCopia(copia: Copia, contenido: Copia, ahora = new Date(
   let nuevas = 0;
   let yaEstaban = 0;
   const errores: string[] = [];
+  const piezas: PiezaDescargada[] = [];
   for (const [tipo, lista] of Object.entries(contenido)) {
     const regla = REGLAS_DE_IMPORTAR[tipo];
     if (!regla || !Array.isArray(lista)) continue;
@@ -207,6 +232,7 @@ export function anadirALaCopia(copia: Copia, contenido: Copia, ahora = new Date(
         }
         estan.add(clave);
         suyas.push(j);
+        piezas.push({ tipo, clave: claveDe(tipo, j) });
         nuevas++;
       } catch (e: any) {
         errores.push(e?.message ?? 'algo no se pudo leer');
@@ -214,5 +240,85 @@ export function anadirALaCopia(copia: Copia, contenido: Copia, ahora = new Date(
     }
     if (suyas.length) nueva[tipo] = suyas;
   }
-  return { copia: nueva, nuevas, yaEstaban, errores };
+  return { copia: nueva, nuevas, yaEstaban, errores, piezas };
+}
+
+/**
+ * [copia] con apuntado que [piezas] vienen de [de]. Una publicación tiene un
+ * solo apunte: si se vuelve a añadir algo de ella (otra pieza de la
+ * colección), se le suman las piezas y se pone al día.
+ */
+export function apuntarDescarga(
+  copia: Copia, de: Procedencia, piezas: PiezaDescargada[], ahora = new Date(),
+): Copia {
+  if (!piezas.length) return copia;
+  const lista = [...(copia[DESCARGAS] ?? [])];
+  const i = lista.findIndex((r) => r['postId'] === de.postId);
+  const antes = i < 0 ? null : lista[i];
+  const todas: PiezaDescargada[] = [...(Array.isArray(antes?.['piezas']) ? antes['piezas'] : [])];
+  for (const p of piezas) {
+    if (!todas.some((t) => t.tipo === p.tipo && t.clave === p.clave)) todas.push(p);
+  }
+  const registro: Json = {
+    postId: de.postId,
+    tipo: de.tipo,
+    titulo: de.titulo,
+    autor: de.autor,
+    autorId: de.autorId,
+    ...(de.version ? { version: de.version } : {}),
+    anadidaEl: ahora.toISOString(),
+    piezas: todas,
+  };
+  if (i < 0) lista.push(registro);
+  else lista[i] = registro;
+  return { ...copia, [DESCARGAS]: lista };
+}
+
+/** El apunte de [postId] en [copia], o null. */
+export function descargaDe(copia: Copia | null, postId: string): Json | null {
+  return copia?.[DESCARGAS]?.find((r) => r['postId'] === postId) ?? null;
+}
+
+/**
+ * Si lo que trae [contenido] está en tu copia y algo de ello vino de
+ * [postId]: lo que ya tenías por tu cuenta, o borraste, no lo convierte en
+ * tuyo de esa publicación.
+ */
+export function laTienes(copia: Copia | null, postId: string, contenido: Copia): boolean {
+  if (!copia || !descargaDe(copia, postId)) return false;
+  const hay = (tipo: string, clave: string) => (copia[tipo] ?? []).some((j) => claveDe(tipo, j) === clave);
+  let alguna = false;
+  for (const [tipo, lista] of Object.entries(contenido)) {
+    const regla = REGLAS_DE_IMPORTAR[tipo];
+    if (!regla) continue;
+    for (const cruda of lista) {
+      if (!cruda || typeof cruda !== 'object' || regla.reparo?.(cruda)) continue;
+      let j: Json;
+      try {
+        j = regla.forma ? regla.forma(cruda, new Date(0)) : cruda;
+      } catch {
+        continue;
+      }
+      // Las campañas se apuntan con el id que se les da al entrar: van por el apunte.
+      if (tipo === 'campaigns') continue;
+      if (!hay(tipo, claveDe(tipo, j))) return false;
+      alguna = true;
+    }
+  }
+  if (alguna) return true;
+  // Solo campañas (o nada que se pueda comprobar): basta con que siga alguna de las apuntadas.
+  const piezas = descargaDe(copia, postId)!['piezas'];
+  return Array.isArray(piezas) && piezas.some((p: PiezaDescargada) => hay(p.tipo, p.clave));
+}
+
+/** Las publicaciones de las que sigue habiendo algo en tu copia: para marcarlas en la lista. */
+export function publicacionesQueTienes(copia: Copia | null): Set<string> {
+  const out = new Set<string>();
+  for (const r of copia?.[DESCARGAS] ?? []) {
+    const piezas = Array.isArray(r['piezas']) ? r['piezas'] : [];
+    const sigue = piezas.some((p: PiezaDescargada) =>
+      (copia![p.tipo] ?? []).some((j) => claveDe(p.tipo, j) === p.clave));
+    if (sigue && typeof r['postId'] === 'string') out.add(r['postId']);
+  }
+  return out;
 }

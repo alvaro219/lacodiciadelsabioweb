@@ -104,6 +104,9 @@
                 <span>{{ getTypeIcon(post.creation_type) }}</span>
                 <span>{{ getTypeLabel(post.creation_type) }}</span>
               </div>
+              @if (tuyas().has(post.id)) {
+                <span class="crea-card__tuya" title="Tienes algo de esto en tus creaciones">✅ Tuya</span>
+              }
               <span class="crea-card__date">{{ formatDate(post.created_at) }}</span>
             </div>
 
@@ -871,6 +874,12 @@
       <div class="crea-detail-modal__actions">
         @if (detailPost()!.creation_type === 'campana') {
           <p class="crea-detail-modal__hint">Para jugarla, descárgala desde la Comunidad de la app: se guarda en tus campañas.</p>
+        }
+        @if (!anadido() && laTienesDesde(); as desde) {
+          <p class="crea-detail-modal__anadido" role="status">
+            ✅ Ya está en tus creaciones{{ desde ? ', añadida el ' + formatDate(desde) : '' }}.
+            <a routerLink="/mis-creaciones">Ver mis creaciones</a>
+          </p>
         }
         @if (anadido(); as a) {
           <p class="crea-detail-modal__anadido" [class.mal]="!a.bien" role="status">

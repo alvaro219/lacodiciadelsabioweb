@@ -1,9 +1,10 @@
-import { Component, OnInit, signal, computed, effect } from '@angular/core';
+import { Component, DestroyRef, OnInit, signal, computed, effect, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { SocialService } from '../../services/social.service';
 import { MyCopyService } from '../../services/my-copy.service';
-import { contenidoDe } from '../../utils/community-import';
+import { contenidoDe, descargaDe, laTienes, publicacionesQueTienes } from '../../utils/community-import';
+import type { Copia } from '../../utils/my-creations';
 import {
   SocialPost, SocialComment, CreationType, CreationFamily,
   CREATION_FAMILIES, CREATION_TYPES, CREATION_TYPE_INFO, nombreDe
@@ -94,7 +95,49 @@ export class Creaciones implements OnInit {
       }
       if (!loading) this.authResolved = true;
     });
+
+    // Tu copia, para marcar lo que ya tienes de la Comunidad. Se pone al día
+    // sola si cambia (desde la app, desde Mis creaciones).
+    let dejarDeOir: (() => void) | null = null;
+    let deQuien: string | null = null;
+    effect(() => {
+      const uid = this.social.currentUser()?.id ?? null;
+      if (uid === deQuien) return;
+      deQuien = uid;
+      dejarDeOir?.();
+      dejarDeOir = null;
+      this.miCopia.set(null);
+      if (!uid) return;
+      void this.cargarMiCopia();
+      dejarDeOir = this.copias.escuchar(() => void this.cargarMiCopia());
+    });
+    inject(DestroyRef).onDestroy(() => dejarDeOir?.());
   }
+
+  /** Tu copia en la nube, o null sin sesión o mientras se lee. */
+  protected readonly miCopia = signal<Copia | null>(null);
+
+  /** Las publicaciones de las que tienes algo añadido, para marcarlas. */
+  protected readonly tuyas = computed(() => publicacionesQueTienes(this.miCopia()));
+
+  private async cargarMiCopia() {
+    try {
+      const leida = await this.copias.leer();
+      this.miCopia.set(leida?.creaciones ?? {});
+    } catch {
+      // Sin la copia solo se pierde la marca; añadir sigue funcionando.
+    }
+  }
+
+  /** Si lo que se ve ya está en tus creaciones, añadido desde aquí: cuándo. */
+  protected readonly laTienesDesde = computed(() => {
+    const post = this.detailPost();
+    if (!post) return null;
+    const de = (this.coleccionDeLaPieza() ?? post).id;
+    const copia = this.miCopia();
+    if (!laTienes(copia, de, contenidoDe(post.creation_type, post.title, post.data as any))) return null;
+    return `${descargaDe(copia, de)?.['anadidaEl'] ?? ''}`;
+  });
 
   async ngOnInit() {
     this.startLoadTimeout();
@@ -354,8 +397,16 @@ export class Creaciones implements OnInit {
     this.anadiendo.set(true);
     this.anadido.set(null);
     try {
-      const r = await this.copias.anadir(contenidoDe(post.creation_type, post.title, post.data as any));
       const contado = this.coleccionDeLaPieza() ?? post;
+      const r = await this.copias.anadir(contenidoDe(post.creation_type, post.title, post.data as any), {
+        postId: contado.id,
+        tipo: contado.creation_type,
+        titulo: contado.title,
+        autor: contado.username,
+        autorId: contado.user_id,
+        version: contado.version ?? null,
+      });
+      if (r.nuevas) this.miCopia.set(r.copia);
       if (r.nuevas) {
         void this.social.incrementDownloads(contado.id).catch(() => {});
         this.posts.update((list) =>

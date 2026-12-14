@@ -941,6 +941,13 @@
 }
 
 // Lo que ha pasado al añadir a tus creaciones.
+.crea-card__tuya {
+  margin-left: auto;
+  margin-right: 0.5rem;
+  font-size: 0.75rem;
+  color: #86efac;
+}
+
 .crea-detail-modal__anadido {
   flex-basis: 100%;
   margin: 0 0 0.5rem;

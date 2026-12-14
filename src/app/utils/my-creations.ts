@@ -73,7 +73,8 @@ export function nombreDe(tipo: string, item: Json): string {
 }
 
 export function cuantas(copia: Copia): number {
-  return Object.values(copia).reduce((n, l) => n + l.length, 0);
+  // «descargas» apunta de dónde vino lo añadido de la Comunidad: no son creaciones.
+  return Object.entries(copia).reduce((n, [tipo, l]) => (tipo === 'descargas' ? n : n + l.length), 0);
 }
 
 /**

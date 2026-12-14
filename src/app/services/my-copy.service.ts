@@ -3,7 +3,7 @@ import { SupabaseService } from './supabase.service';
 import { SocialService } from './social.service';
 import { Copia, Json, cuantas } from '../utils/my-creations';
 import { FormatoDeImagen, ImagenNoValida, extensionDe, mimeDe, prepararImagen } from '../utils/creator-image';
-import { Anadido, anadirALaCopia } from '../utils/community-import';
+import { Anadido, Procedencia, anadirALaCopia, apuntarDescarga } from '../utils/community-import';
 
 export interface CopiaLeida {
   creaciones: Copia;
@@ -90,29 +90,31 @@ export class MyCopyService {
   }
 
   /**
-   * Aplica [cambio] sobre la copia de ahora y la guarda. Si otro escribe a
-   * la vez, lo vuelve a aplicar sobre lo suyo. Devuelve la copia guardada.
-   */
-  /**
    * Añade a tu copia lo que trae una publicación de la Comunidad, con las
-   * reglas de la importación de la app. Si no hay nada nuevo no escribe: no
-   * sube la versión ni hace sincronizar al móvil para nada.
+   * reglas de la importación de la app, y apunta de cuál viene. Si no hay
+   * nada nuevo no escribe: no sube la versión ni hace sincronizar al móvil
+   * para nada. La copia que devuelve es la guardada, con el apunte.
    */
-  async anadir(contenido: Copia): Promise<Anadido> {
+  async anadir(contenido: Copia, de: Procedencia): Promise<Anadido> {
     let resultado: Anadido | null = null;
     const nadaNuevo = new Error('nada nuevo');
     try {
-      await this.cambiar((copia) => {
+      const guardada = await this.cambiar((copia) => {
         resultado = anadirALaCopia(copia, contenido);
         if (!resultado.nuevas) throw nadaNuevo;
-        return resultado.copia;
+        return apuntarDescarga(resultado.copia, de, resultado.piezas);
       });
+      resultado = { ...(resultado as unknown as Anadido), copia: guardada.creaciones };
     } catch (e) {
       if (e !== nadaNuevo) throw e;
     }
     return resultado!;
   }
 
+  /**
+   * Aplica [cambio] sobre la copia de ahora y la guarda. Si otro escribe a
+   * la vez, lo vuelve a aplicar sobre lo suyo. Devuelve la copia guardada.
+   */
   async cambiar(cambio: (copia: Copia) => Copia): Promise<CopiaLeida> {
     const uid = this.uid();
     for (let intento = 1; intento <= MyCopyService.intentos; intento++) {
