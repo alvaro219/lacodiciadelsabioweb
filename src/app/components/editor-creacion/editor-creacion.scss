@@ -233,3 +233,51 @@
     color: var(--color-text-secondary);
   }
 }
+
+// La imagen de lo que se crea, con la forma con la que se verá.
+.ec-imagen {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+
+  &__muestra {
+    position: relative;
+    width: 88px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &--banner &__muestra { width: 100%; }
+
+  &__subiendo {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.55);
+    font-size: 0.8rem;
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    flex: 1;
+    min-width: 12rem;
+
+    label { cursor: pointer; }
+    .disabled { opacity: 0.5; pointer-events: none; }
+  }
+}

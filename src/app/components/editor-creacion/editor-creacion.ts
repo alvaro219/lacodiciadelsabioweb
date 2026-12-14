@@ -9,6 +9,7 @@ import { RACES } from '../../data/races.data';
 import { efectosEnPalabras } from '../../utils/effect-words';
 import { DatosDeRecetas } from '../../utils/effect-recipes';
 import { EditorEfectos } from '../editor-efectos/editor-efectos';
+import { FORMATOS_DE_IMAGEN, ImagenNoValida } from '../../utils/creator-image';
 import {
   Copia, FormAccesorio, FormArma, FormCondicion, FormRaza, FormSubraza, Json, TIPOS_EDITABLES, TipoEditable,
   accesorioDesdeForm, armaDesdeForm, claseDeArma, claveDe, condicionDesdeForm, esCondicionOficial,
@@ -22,7 +23,7 @@ import {
   ATRIBUTO_MAX, ATRIBUTO_MIN, FormEnemigo, PiezasDeEnemigo, avisoDeLimite, baseDelTipo, enemigoDesdeForm, formDeEnemigo,
   piezasConLasTuyas, presupuestoDe, puntosDe, reparoDe, vidaYEscudo,
   FRANJAS_DE_NIVEL, FormCampana, NIVEL_MAX, NIVEL_MIN, campanaDesdeForm, formDeCampana, idNuevo, mover,
-  CONTADORES_DE_MECANICA, DADOS_DE_DANO_POR_TURNO, INTERRUPTORES_DE_MECANICA,
+  CONTADORES_DE_MECANICA, DADOS_DE_DANO_POR_TURNO, INTERRUPTORES_DE_MECANICA, IMAGEN_DE, conImagen, imagenDe,
 } from '../../utils/my-creations';
 
 /**
@@ -31,9 +32,8 @@ import {
  * los creadores de la app.
  *
  * Guarda en la copia de la nube, que es la que sincroniza la app: lo que se
- * haga aquí llega al móvil la próxima vez que se sincronice. Lo que la web
- * aún no edita (lo que hace para el motor, las pasivas de un arma, las
- * imágenes) se conserva tal cual y se dice que se cambia desde la app.
+ * haga aquí llega al móvil la próxima vez que se sincronice. Lo que la web no
+ * conoce (de una app más nueva) se conserva tal cual.
  */
 @Component({
   selector: 'app-editor-creacion',
@@ -430,16 +430,6 @@ export class EditorCreacion implements OnInit {
     return conEfectosEditados(this.tipo, j, this.efectosEditados, huecosEnUso(this.subclase.dosManos));
   }
 
-  /** Lo que aún no se edita desde la web, dicho para que se sepa que sigue ahí. */
-  protected loQueNoSeEdita(): string[] {
-    const i = this.item;
-    if (!i) return [];
-    switch (this.tipo) {
-      default:
-        return [];
-    }
-  }
-
   // ─── Armas ───
 
   protected claseDeArma() {
@@ -490,7 +480,45 @@ export class EditorCreacion implements OnInit {
 
   /** La creación como quedaría, en el json de la app. */
   private comoQueda(): Json {
-    return this.conEfectos(this.sinEfectos());
+    const j = this.conEfectos(this.sinEfectos());
+    let url = this.imagenEditada();
+    // Un retrato subido es suyo: no se cambia por uno del tipo al cambiarle el tipo.
+    const antes = imagenDe(this.tipo, this.item);
+    if (url === undefined && this.tipo === 'enemies' && antes?.startsWith('http')) url = antes;
+    return url === undefined ? j : conImagen(this.tipo, j, url, this.piezas());
+  }
+
+  // ─── Imagen ───
+
+  /** La imagen puesta aquí; undefined mientras no se toque, null si se quitó. */
+  protected readonly imagenEditada = signal<string | null | undefined>(undefined);
+  protected readonly subiendoImagen = signal(false);
+
+  protected hueco() {
+    const h = IMAGEN_DE[this.tipo];
+    return h ? { ...h, formato: FORMATOS_DE_IMAGEN[h.formato] } : null;
+  }
+
+  protected imagen(): string | null {
+    const editada = this.imagenEditada();
+    return editada !== undefined ? editada : imagenDe(this.tipo, this.item);
+  }
+
+  protected async elegirImagen(ev: Event) {
+    const input = ev.target as HTMLInputElement;
+    const archivo = input.files?.[0];
+    input.value = '';
+    const hueco = this.hueco();
+    if (!archivo || !hueco) return;
+    this.subiendoImagen.set(true);
+    this.error.set('');
+    try {
+      this.imagenEditada.set(await this.copias.subirImagen(archivo, hueco.formato));
+    } catch (e) {
+      this.error.set(e instanceof ImagenNoValida ? e.message : 'No se ha podido poner la imagen. Prueba otra vez.');
+    } finally {
+      this.subiendoImagen.set(false);
+    }
   }
 
   private sinEfectos(): Json {

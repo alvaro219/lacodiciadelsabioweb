@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { SupabaseService } from './supabase.service';
 import { SocialService } from './social.service';
 import { Copia, Json, cuantas } from '../utils/my-creations';
+import { FormatoDeImagen, ImagenNoValida, extensionDe, mimeDe, prepararImagen } from '../utils/creator-image';
 
 export interface CopiaLeida {
   creaciones: Copia;
@@ -29,6 +30,23 @@ export class MyCopyService {
     const user = this.social.currentUser();
     if (!user) throw new Error('Inicia sesión para ver tus creaciones.');
     return user.id;
+  }
+
+  /**
+   * Prepara [archivo] como lo hace la app y lo sube a creator-images, en la
+   * carpeta de quien lo sube. Devuelve su dirección pública.
+   *
+   * No se borra nada al quitar o cambiar una imagen, igual que en la app: lo
+   * ya compartido sigue apuntando a la vieja.
+   */
+  async subirImagen(archivo: Blob, formato: FormatoDeImagen): Promise<string> {
+    const uid = this.uid();
+    const lista = await prepararImagen(archivo, formato);
+    const ruta = `${uid}/${formato.carpeta}/${Date.now()}.${extensionDe(formato)}`;
+    const storage = this.supabase.authClient.storage.from('creator-images');
+    const { error } = await storage.upload(ruta, lista, { contentType: mimeDe(formato), upsert: false });
+    if (error) throw new ImagenNoValida(`No se ha podido subir la imagen (${error.message}).`);
+    return storage.getPublicUrl(ruta).data.publicUrl;
   }
 
   async leer(): Promise<CopiaLeida | null> {

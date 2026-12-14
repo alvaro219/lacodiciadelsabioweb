@@ -11,6 +11,7 @@
 
 import { REGLAS } from '../data/creation-rules.data';
 import { MAGIC_CLASSES, MARTIAL_CLASSES } from '../data/catalog.data';
+import type { FormatoDeImagen } from './creator-image';
 
 export type Json = Record<string, any>;
 export type Copia = Record<string, Json[]>;
@@ -1397,6 +1398,57 @@ export function mover<T>(l: T[], i: number, paso: -1 | 1): T[] {
   const copia = [...l];
   [copia[i], copia[j]] = [copia[j], copia[i]];
   return copia;
+}
+
+// ──────────────────────────────────────────────────────────── IMÁGENES
+
+/** La forma de la imagen de cada tipo, como el SelectorDeImagen de su creador en la app. */
+export const IMAGEN_DE: Partial<Record<TipoEditable, { formato: FormatoDeImagen['nombre']; titulo: string }>> = {
+  classes: { formato: 'icono', titulo: 'Imagen (opcional)' },
+  subclasses: { formato: 'icono', titulo: 'Imagen (opcional)' },
+  races: { formato: 'icono', titulo: 'Imagen (opcional)' },
+  subrazas: { formato: 'icono', titulo: 'Imagen (opcional)' },
+  accessories: { formato: 'icono', titulo: 'Imagen (opcional)' },
+  weapons: { formato: 'icono', titulo: 'Imagen (opcional)' },
+  enemies: { formato: 'retrato', titulo: 'Retrato (opcional)' },
+  campaigns: { formato: 'banner', titulo: 'Banner (opcional)' },
+};
+
+/** La imagen que lleva [j], esté donde la guarde su tipo. */
+export function imagenDe(tipo: TipoEditable, j: Json | null | undefined): string | null {
+  if (!j) return null;
+  const v = tipo === 'subrazas' ? j['subraza']?.['imagen']
+    : tipo === 'subclasses' ? j['subclass']?.['imagen']
+      : tipo === 'enemies' ? j['image']
+        : j['imagen'];
+  return typeof v === 'string' && v ? v : null;
+}
+
+/**
+ * [j] con [url] de imagen, en su sitio. Sin imagen la clave no va, como la
+ * escribe la app; un enemigo sin retrato lleva uno de su tipo
+ * (advanced_enemy_form), que se elige con [azar].
+ */
+export function conImagen(
+  tipo: TipoEditable, j: Json, url: string | null, piezas?: PiezasDeEnemigo | null, azar = Math.random,
+): Json {
+  const poner = (o: Json, clave: string): Json => {
+    const { [clave]: _, ...sin } = o;
+    return url ? { ...sin, [clave]: url } : sin;
+  };
+  switch (tipo) {
+    case 'subrazas':
+      return { ...j, subraza: poner(j['subraza'] ?? {}, 'imagen') };
+    case 'subclasses':
+      return { ...j, subclass: poner(j['subclass'] ?? {}, 'imagen') };
+    case 'enemies': {
+      if (url) return { ...j, image: url };
+      const del: string[] = piezas?.tipos.find((t) => t['nombre'] === j['tipo'])?.['images'] ?? [];
+      return { ...j, image: del.length ? del[Math.floor(azar() * del.length)] : null };
+    }
+    default:
+      return poner(j, 'imagen');
+  }
 }
 
 // ───────────────────────────────────────────────── LO QUE HACE (EFECTOS)

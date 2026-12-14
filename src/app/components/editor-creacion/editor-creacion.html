@@ -913,6 +913,32 @@
       }
     }
 
+    @if (hueco(); as h) {
+      @if (tipo !== 'campaigns' || pestanaDeCampana() === 'General') {
+        <div class="cf-field">
+          <span class="ec-label">{{ h.titulo }}</span>
+          <div class="ec-imagen" [class.ec-imagen--banner]="h.formato.nombre === 'banner'">
+            <div class="ec-imagen__muestra" [style.aspect-ratio]="h.formato.ancho + ' / ' + h.formato.alto">
+              @if (imagen(); as url) { <img [src]="url" alt="" /> } @else { <span>🖼️</span> }
+              @if (subiendoImagen()) { <span class="ec-imagen__subiendo">Subiendo…</span> }
+            </div>
+            <div class="ec-imagen__acciones">
+              <label class="btn btn--outline btn--sm" [class.disabled]="subiendoImagen()">
+                {{ imagen() ? 'Cambiar' : 'Elegir imagen' }}
+                <input type="file" accept="image/*" hidden [disabled]="subiendoImagen()"
+                  (change)="elegirImagen($event)" />
+              </label>
+              @if (imagen()) {
+                <button type="button" class="btn btn--outline btn--sm" [disabled]="subiendoImagen()"
+                  (click)="imagenEditada.set(null)">Quitar</button>
+              }
+              <span class="cf-field__hint">{{ h.formato.consejo }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    }
+
     @if (ranuras().length) {
       <div class="cf-field">
         <span class="ec-label">Lo que hace para el motor</span>
@@ -933,14 +959,6 @@
       </div>
     }
 
-    @if (loQueNoSeEdita().length) {
-      <div class="cf-nota">
-        <strong>Lo que aún se cambia desde la app</strong> (se conserva al guardar):
-        <ul class="ec-motor">
-          @for (l of loQueNoSeEdita(); track $index) { <li>{{ l }}</li> }
-        </ul>
-      </div>
-    }
   </div>
 
   @if (error()) {
