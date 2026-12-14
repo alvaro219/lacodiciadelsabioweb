@@ -176,6 +176,9 @@ describe('Añadir lo de la Comunidad a la copia', () => {
       expect(r.iguales).toBe(4);
       expect(r.copias + r.nuevas).toBe(0);
       expect(r.copia).toEqual(bajada);
+      // Pero el apunte se pone al día, para que deje de avisar.
+      const alDia = apuntarDescarga(r.copia, { ...de, actualizada: '2026-05-01T00:00:00Z' }, r.piezas);
+      expect(hayVersionNueva(descargaDe(alDia, 'p1'), '2026-05-01T00:00:00Z')).toBe(false);
     });
 
     it('lo cambiado entra como copia, lo nuevo tal cual y lo borrado sin cambios no vuelve', () => {

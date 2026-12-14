@@ -392,6 +392,8 @@ export function traerVersionNueva(
         const huella = huellaDe(cruda);
         if (bajadas.some((p) => p.tipo === tipo && p.clave === clave && p.huella === huella)) {
           iguales++;
+          // Se apunta igual: así el apunte queda al día y deja de avisar.
+          piezas.push({ tipo, clave, huella });
           continue;
         }
         if (tipo === 'subrazas' && padres['races'].has(j['parentRaceName'])) {
