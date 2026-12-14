@@ -281,3 +281,30 @@
     .disabled { opacity: 0.5; pointer-events: none; }
   }
 }
+
+// Los iconos de la app: el elegido, del color elegido, como en el móvil.
+.ec-iconos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.ec-icono {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+
+  &:hover { color: var(--color-text-primary); }
+  &.active {
+    border-color: var(--icono);
+    background: color-mix(in srgb, var(--icono) 20%, transparent);
+    color: var(--icono);
+  }
+}

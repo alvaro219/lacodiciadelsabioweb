@@ -178,6 +178,8 @@ export interface FormRaza {
   mas: string | null;
   menos: string | null;
   color: number | null;
+  /** El punto de código del icono, o null para el de siempre. */
+  icono: number | null;
 }
 
 /** «+1 FUE», «-1 DES»: lo que la app guarda como rasgos. */
@@ -203,6 +205,7 @@ export function formDeRaza(r?: Json | null): FormRaza {
     velocidad: r?.['velocidad'] ?? 30,
     ...masYMenos(estandar?.['rasgos']),
     color: r?.['colorValue'] ?? null,
+    icono: r?.['iconCodePoint'] ?? null,
   };
 }
 
@@ -229,6 +232,7 @@ export function razaDesdeForm(f: FormRaza, anterior?: Json | null): Json {
       { ...sinVacios({ nombre, definicion, pasiva, efectosDeLaPasiva: efectos }), rasgos: rasgosDe(f.mas, f.menos) },
       ...otras,
     ],
+    iconCodePoint: f.icono,
     colorValue: f.color,
   });
 }
@@ -846,6 +850,7 @@ export interface FormClase {
   /** Mágica gasta maná (💧); marcial, energía (⚡). */
   esMagica: boolean;
   color: number | null;
+  icono: number | null;
 }
 
 export function formDeClase(c?: Json | null): FormClase {
@@ -863,6 +868,7 @@ export function formDeClase(c?: Json | null): FormClase {
     hb2: c?.['hb2'] ?? '',
     esMagica: c?.['esMagica'] ?? false,
     color: c?.['colorValue'] ?? null,
+    icono: c?.['iconCodePoint'] ?? null,
   };
 }
 
@@ -884,6 +890,7 @@ export function claseDesdeForm(f: FormClase, anterior?: Json | null): Json {
       hb1Nombre: texto(f.hb1Nombre) || null,
       hb2Nombre: texto(f.hb2Nombre) || null,
       esMagica: !!f.esMagica,
+      iconCodePoint: f.icono,
       colorValue: f.color,
     }),
     // Va siempre, aunque esté vacía: Clase.toJson la escribe así.

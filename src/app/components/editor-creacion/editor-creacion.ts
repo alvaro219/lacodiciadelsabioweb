@@ -9,6 +9,7 @@ import { RACES } from '../../data/races.data';
 import { efectosEnPalabras } from '../../utils/effect-words';
 import { DatosDeRecetas } from '../../utils/effect-recipes';
 import { EditorEfectos } from '../editor-efectos/editor-efectos';
+import { IconoMaterial, nombreDeIcono } from '../icono-material/icono-material';
 import { FORMATOS_DE_IMAGEN, ImagenNoValida } from '../../utils/creator-image';
 import {
   Copia, FormAccesorio, FormArma, FormCondicion, FormRaza, FormSubraza, Json, TIPOS_EDITABLES, TipoEditable,
@@ -37,7 +38,7 @@ import {
  */
 @Component({
   selector: 'app-editor-creacion',
-  imports: [FormsModule, KeyValuePipe, NgTemplateOutlet, EditorEfectos],
+  imports: [FormsModule, KeyValuePipe, NgTemplateOutlet, EditorEfectos, IconoMaterial],
   templateUrl: './editor-creacion.html',
   styleUrl: './editor-creacion.scss',
 })
@@ -52,6 +53,9 @@ export class EditorCreacion implements OnInit {
 
   protected readonly R = REGLAS;
   protected readonly colorCss = colorCss;
+  protected readonly nombreDeIcono = nombreDeIcono;
+  /** Con el que la app pinta el icono mientras no se elige color (Colors.blue). */
+  protected readonly azulPorDefecto = 0xff2196f3;
   protected readonly propiedades = Object.entries(WEAPON_PROPERTIES).map(([valor, p]) => ({ valor, ...p }));
 
   protected raza!: FormRaza;

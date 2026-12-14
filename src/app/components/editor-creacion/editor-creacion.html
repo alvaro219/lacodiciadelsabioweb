@@ -271,6 +271,16 @@
             }
           </div>
         </div>
+        <div class="cf-field">
+          <span class="ec-label">Icono</span>
+          <div class="ec-iconos" [style.--icono]="colorCss(clase.color ?? azulPorDefecto)">
+            @for (i of R.iconosDeClase; track i) {
+              <button type="button" class="ec-icono" [class.active]="clase.icono === i"
+                [attr.aria-label]="'Icono ' + nombreDeIcono(i)" [attr.aria-pressed]="clase.icono === i"
+                (click)="clase.icono = i"><app-icono-material [codigo]="i" /></button>
+            }
+          </div>
+        </div>
       }
 
       <!-- ────────────────────────── SUBCLASE ────────────────────────── -->
@@ -403,6 +413,16 @@
             @for (c of R.coloresDeRaza; track c) {
               <button type="button" class="ec-color" [class.active]="raza.color === c" [style.background]="colorCss(c)"
                 [attr.aria-label]="'Color ' + colorCss(c)" (click)="raza.color = c"></button>
+            }
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Icono</span>
+          <div class="ec-iconos" [style.--icono]="colorCss(raza.color ?? azulPorDefecto)">
+            @for (i of R.iconosDeRaza; track i) {
+              <button type="button" class="ec-icono" [class.active]="raza.icono === i"
+                [attr.aria-label]="'Icono ' + nombreDeIcono(i)" [attr.aria-pressed]="raza.icono === i"
+                (click)="raza.icono = i"><app-icono-material [codigo]="i" /></button>
             }
           </div>
         </div>
@@ -647,6 +667,16 @@
             @for (c of R.coloresDeCondicion; track c) {
               <button type="button" class="ec-color" [class.active]="condicion.color === c" [style.background]="colorCss(c)"
                 [attr.aria-label]="'Color ' + colorCss(c)" (click)="condicion.color = c"></button>
+            }
+          </div>
+        </div>
+        <div class="cf-field">
+          <span class="ec-label">Icono</span>
+          <div class="ec-iconos" [style.--icono]="colorCss(condicion.color)">
+            @for (i of R.iconosDeCondicion; track i) {
+              <button type="button" class="ec-icono" [class.active]="condicion.icono === i"
+                [attr.aria-label]="'Icono ' + nombreDeIcono(i)" [attr.aria-pressed]="condicion.icono === i"
+                (click)="condicion.icono = i"><app-icono-material [codigo]="i" /></button>
             }
           </div>
         </div>

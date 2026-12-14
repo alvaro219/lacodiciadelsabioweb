@@ -34,6 +34,10 @@ export interface ReglasDeCreacion {
   velocidades: number[];
   coloresDeRaza: number[];
   coloresDeClase: number[];
+  /** Los iconos que ofrece cada creador de la app, por punto de código. */
+  iconosDeRaza: number[];
+  iconosDeClase: number[];
+  iconosDeCondicion: number[];
   rarezasDeAccesorio: (Opcion & { color: string })[];
   costes: Record<string, string>;
   limites: Opcion[];
