@@ -206,56 +206,7 @@
           </div>
 
           @for (cual of piezasDelEnemigo; track cual.clave) {
-            <fieldset class="ec-grupo">
-              <legend>{{ cual.titulo }} ({{ e[cual.clave].length }})</legend>
-              @for (x of e[cual.clave]; track $index) {
-                <div class="ec-pieza">
-                  <div>
-                    <strong>{{ x['nombre'] }}</strong> <span class="mc-muted">· {{ x['tipo'] }} · nivel {{ x['nivel'] }}</span>
-                    @if (reparo(x); as r) { <div class="ec-reparo">⚠️ {{ r }}</div> }
-                  </div>
-                  <button type="button" class="btn btn--outline btn--sm" [attr.aria-label]="'Quitar ' + x['nombre']"
-                    (click)="quitarPieza(cual.clave, $index)">✕</button>
-                </div>
-              }
-              @if (buscando() === cual.clave) {
-                <div class="ec-buscador">
-                  <div class="cf-row">
-                    <input placeholder="Buscar por nombre o descripción" aria-label="Buscar" [(ngModel)]="filtro.texto" />
-                    <select aria-label="Familia" [(ngModel)]="filtro.familia">
-                      <option value="">Todas las familias</option>
-                      @for (f of familiasDelBuscador(); track f) { <option [value]="f">{{ f }}</option> }
-                    </select>
-                    <select aria-label="Nivel" [(ngModel)]="filtro.nivel">
-                      <option [ngValue]="null">Cualquier nivel</option>
-                      @for (n of [1, 2, 3, 4, 5]; track n) { <option [ngValue]="n">Nivel {{ n }}</option> }
-                    </select>
-                  </div>
-                  <label class="ec-extra"><input type="checkbox" [(ngModel)]="filtro.soloLoQueEncaja" /> Solo lo que
-                    encaja con este enemigo</label>
-                  <ul class="ec-resultados">
-                    @for (r of resultados().slice(0, 60); track r.pieza['nombre']) {
-                      <li>
-                        <div>
-                          <strong>{{ r.pieza['nombre'] }}</strong>
-                          <span class="mc-muted">· {{ r.pieza['tipo'] }} · nivel {{ r.pieza['nivel'] }}
-                            @if (r.pieza['coste']) { · {{ r.pieza['coste'] }} }</span>
-                          <div class="ec-coste">{{ r.pieza['descripcion'] }}</div>
-                          @if (r.reparo) { <div class="ec-reparo">⚠️ {{ r.reparo }}</div> }
-                        </div>
-                        <button type="button" class="btn btn--primary btn--sm" (click)="anadirPieza(r.pieza)">Añadir</button>
-                      </li>
-                    } @empty {
-                      <li class="mc-muted">Nada con esos filtros.</li>
-                    }
-                  </ul>
-                  <button type="button" class="btn btn--outline btn--sm" (click)="buscando.set(null)">Cerrar el buscador</button>
-                </div>
-              } @else {
-                <button type="button" class="btn btn--outline btn--sm" (click)="abrirBuscador(cual.clave)">
-                  + Añadir {{ cual.una }}</button>
-              }
-            </fieldset>
+            <ng-container *ngTemplateOutlet="bloqueDePiezas; context: { $implicit: cual }" />
           }
         } @else if (!error()) {
           <p class="mc-muted">Cargando las habilidades y armas de enemigo…</p>
@@ -644,6 +595,15 @@
             </div>
           </div>
         }
+
+        <!-- Se cogen del catálogo, lo oficial y lo tuyo, como en la app: una pasiva es la misma venga de donde venga. -->
+        @if (piezas()) {
+          @for (cual of piezasDelArma; track cual.clave) {
+            <ng-container *ngTemplateOutlet="bloqueDePiezas; context: { $implicit: cual }" />
+          }
+        } @else if (!error()) {
+          <p class="mc-muted">Cargando las pasivas y habilidades que puede conceder…</p>
+        }
       }
 
       <!-- ───────────────────────── CONDICIÓN ───────────────────────── -->
@@ -690,6 +650,51 @@
             }
           </div>
         </div>
+
+        <fieldset class="ec-grupo">
+          <legend>Y lo que solo puede hacer una condición</legend>
+          <p class="ec-ayuda">
+            Lo que declares aquí lo aplica el motor sin que nadie se acuerde. Lo que no, se queda en su texto y lo
+            lleva la mesa.
+          </p>
+          <div class="cf-row">
+            <div class="cf-field">
+              <label for="ec-dano-turno">Daño por turno</label>
+              <select id="ec-dano-turno" [(ngModel)]="condicion.mecanica.dado">
+                <option [ngValue]="null">Ninguno</option>
+                @for (d of dadosDeDanoPorTurno; track d) { <option [ngValue]="d">1d{{ d }}</option> }
+              </select>
+            </div>
+            @if (condicion.mecanica.dado != null) {
+              <div class="cf-field">
+                <label for="ec-dano-cuando">Cuándo</label>
+                <select id="ec-dano-cuando" [(ngModel)]="condicion.mecanica.momento">
+                  <option ngValue="start">Al empezar</option>
+                  <option ngValue="end">Al acabar</option>
+                </select>
+              </div>
+            }
+          </div>
+          @for (c of contadoresDeMecanica; track c.clave) {
+            <div class="ec-contador">
+              <div>
+                <span>{{ c.etiqueta }}</span>
+                @if (c.ayuda) { <small>{{ c.ayuda }}</small> }
+              </div>
+              <button type="button" [disabled]="condicion.mecanica[c.clave] <= c.min"
+                [attr.aria-label]="'Menos: ' + c.etiqueta" (click)="condicion.mecanica[c.clave] = condicion.mecanica[c.clave] - 1">−</button>
+              <b>{{ condicion.mecanica[c.clave] > 0 ? '+' : '' }}{{ condicion.mecanica[c.clave] }}</b>
+              <button type="button" [disabled]="condicion.mecanica[c.clave] >= c.max"
+                [attr.aria-label]="'Más: ' + c.etiqueta" (click)="condicion.mecanica[c.clave] = condicion.mecanica[c.clave] + 1">+</button>
+            </div>
+          }
+          @for (s of interruptoresDeMecanica; track s.clave) {
+            <label class="ec-interruptor">
+              <input type="checkbox" [(ngModel)]="condicion.mecanica[s.clave]" />
+              <span>{{ s.etiqueta }} <small>{{ s.ayuda }}</small></span>
+            </label>
+          }
+        </fieldset>
       }
 
       <!-- ───────────────────────── HABILIDAD ───────────────────────── -->
@@ -957,3 +962,59 @@
     </app-editor-efectos>
   }
 }
+
+<!-- Las habilidades o pasivas puestas y su buscador: las de un enemigo o las que concede un arma. -->
+<ng-template #bloqueDePiezas let-cual>
+    <fieldset class="ec-grupo">
+      <legend>{{ cual.titulo }} ({{ puestas(cual.clave).length }})</legend>
+      @for (x of puestas(cual.clave); track $index) {
+        <div class="ec-pieza">
+          <div>
+            <strong>{{ x['nombre'] }}</strong> <span class="mc-muted">· {{ x['tipo'] }} · nivel {{ x['nivel'] }}</span>
+            @if (reparo(x); as r) { <div class="ec-reparo">⚠️ {{ r }}</div> }
+          </div>
+          <button type="button" class="btn btn--outline btn--sm" [attr.aria-label]="'Quitar ' + x['nombre']"
+            (click)="quitarPieza(cual.clave, $index)">✕</button>
+        </div>
+      }
+      @if (buscando() === cual.clave) {
+        <div class="ec-buscador">
+          <div class="cf-row">
+            <input placeholder="Buscar por nombre o descripción" aria-label="Buscar" [(ngModel)]="filtro.texto" />
+            <select aria-label="Familia" [(ngModel)]="filtro.familia">
+              <option value="">Todas las familias</option>
+              @for (f of familiasDelBuscador(); track f) { <option [value]="f">{{ f }}</option> }
+            </select>
+            <select aria-label="Nivel" [(ngModel)]="filtro.nivel">
+              <option [ngValue]="null">Cualquier nivel</option>
+              @for (n of [1, 2, 3, 4, 5]; track n) { <option [ngValue]="n">Nivel {{ n }}</option> }
+            </select>
+          </div>
+          @if (enemigo) {
+            <label class="ec-extra"><input type="checkbox" [(ngModel)]="filtro.soloLoQueEncaja" /> Solo lo que
+              encaja con este enemigo</label>
+          }
+          <ul class="ec-resultados">
+            @for (r of resultados().slice(0, 60); track r.pieza['nombre']) {
+              <li>
+                <div>
+                  <strong>{{ r.pieza['nombre'] }}</strong>
+                  <span class="mc-muted">· {{ r.pieza['tipo'] }} · nivel {{ r.pieza['nivel'] }}
+                    @if (r.pieza['coste']) { · {{ r.pieza['coste'] }} }</span>
+                  <div class="ec-coste">{{ r.pieza['descripcion'] }}</div>
+                  @if (r.reparo) { <div class="ec-reparo">⚠️ {{ r.reparo }}</div> }
+                </div>
+                <button type="button" class="btn btn--primary btn--sm" (click)="anadirPieza(r.pieza)">Añadir</button>
+              </li>
+            } @empty {
+              <li class="mc-muted">Nada con esos filtros.</li>
+            }
+          </ul>
+          <button type="button" class="btn btn--outline btn--sm" (click)="buscando.set(null)">Cerrar el buscador</button>
+        </div>
+      } @else {
+        <button type="button" class="btn btn--outline btn--sm" (click)="abrirBuscador(cual.clave)">
+          + Añadir {{ cual.una }}</button>
+      }
+    </fieldset>
+</ng-template>

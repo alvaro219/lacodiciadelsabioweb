@@ -86,9 +86,10 @@ describe('crear desde la web', () => {
   it('un arma lleva su «+1 a impactar» como las del catálogo y conserva sus pasivas', () => {
     const clase = REGLAS.clasesDeArma.find((c) => !c.secundaria)!;
     const pasivas = [{ nombre: 'Filo', descripcion: 'x' }];
+    const antes = { nombre: 'Aguja', pasivas, imagen: 'https://x/a.webp' };
     const arma = armaDesdeForm(
-      { ...formDeArma(), nombre: 'Aguja', tipo: clase.tipo, rareza: 'raro', precio: 130, alAtaque: 1, alDano: 1 },
-      { nombre: 'Aguja', pasivas, imagen: 'https://x/a.webp' },
+      { ...formDeArma(antes), tipo: clase.tipo, rareza: 'raro', precio: 130, alAtaque: 1, alDano: 1 },
+      antes,
     );
     expect(arma['modificador']).toBe(clase.modificador);
     expect(arma['efectos']).toEqual([{ tipo: 'MejoraAtaque', aQuien: 'quienLaUsa', sumaAlAtaque: 1, sumaAlDano: 1 }]);

@@ -334,6 +334,9 @@ export interface FormArma {
   alAtaque: number;
   alDano: number;
   extras: DanoExtra[];
+  /** Lo que concede por llevarla: pasivas y habilidades enteras, como las guarda la app. */
+  pasivas: Json[];
+  habilidades: Json[];
 }
 
 /** La mejora de quien la usa que guardan las del catálogo («+1 a impactar»). */
@@ -370,6 +373,8 @@ export function formDeArma(a?: Json | null): FormArma {
       element: d['element'] ?? REGLAS.elementos[0].valor,
       attacks: d['attacks'] ?? 1,
     })),
+    pasivas: [...(a?.['pasivas'] ?? [])],
+    habilidades: [...(a?.['habilidades'] ?? [])],
   };
 }
 
@@ -404,6 +409,8 @@ export function armaDesdeForm(f: FormArma, anterior?: Json | null): Json {
       ? f.extras.map((d) => sinVacios({ die: d.die, element: d.element, attacks: d.attacks === 1 ? null : d.attacks }))
       : null,
     efectos: [...(sumaAlgo ? [mejora] : []), ...otros],
+    pasivas: [...(f.pasivas ?? [])],
+    habilidades: [...(f.habilidades ?? [])],
     rareza: rareza.valor,
     precio: Math.max(0, entero(f.precio, 0)) || null,
   });
@@ -427,6 +434,126 @@ export interface FormCondicion {
   save: string | null;
   exitCondition: string;
   color: number;
+  /** El punto de código del icono, como lo guarda la app. */
+  icono: number;
+  mecanica: MecanicaDeCondicion;
+}
+
+/**
+ * «Lo que solo puede hacer una condición» (MecanicaDeCondicion en la app):
+ * lo que el motor le aplica solo a quien la lleva.
+ */
+export interface MecanicaDeCondicion {
+  /** El dado del daño por turno, o null si no hace daño. */
+  dado: number | null;
+  momento: 'start' | 'end';
+  escudoAlEmpezar: number;
+  margenAlRecibir: number;
+  margenAlAtacar: number;
+  sumaALasSalvaciones: number;
+  teAtacanConVentaja: boolean;
+  desventajaEnTodo: boolean;
+  desventajaEnHabilidades: boolean;
+  ventajaEnSalvaciones: boolean;
+  desventajaEnSalvaciones: boolean;
+  teCortaLaAccion: boolean;
+}
+
+/** Los contadores, con los topes del formulario de la app. */
+export const CONTADORES_DE_MECANICA: {
+  clave: 'escudoAlEmpezar' | 'margenAlRecibir' | 'margenAlAtacar' | 'sumaALasSalvaciones';
+  etiqueta: string;
+  min: number;
+  max: number;
+  ayuda?: string;
+}[] = [
+  { clave: 'escudoAlEmpezar', etiqueta: 'Escudo al empezar tu turno', min: -3, max: 3 },
+  {
+    clave: 'margenAlRecibir', etiqueta: 'Margen cuando te atacan', min: -2, max: 2,
+    ayuda: 'En negativo te duele más. Nunca deja el margen por debajo de 1.',
+  },
+  {
+    clave: 'margenAlAtacar', etiqueta: 'Margen cuando atacas', min: -2, max: 2,
+    ayuda: 'En positivo pegas más flojo.',
+  },
+  {
+    clave: 'sumaALasSalvaciones', etiqueta: 'Suma a tus salvaciones', min: -3, max: 3,
+    ayuda: 'Mueve el número. No es lo mismo que la desventaja, que tira dos dados.',
+  },
+];
+
+export const INTERRUPTORES_DE_MECANICA: {
+  clave: 'teAtacanConVentaja' | 'desventajaEnTodo' | 'desventajaEnHabilidades'
+    | 'ventajaEnSalvaciones' | 'desventajaEnSalvaciones' | 'teCortaLaAccion';
+  etiqueta: string;
+  ayuda: string;
+}[] = [
+  { clave: 'teAtacanConVentaja', etiqueta: 'Te atacan con ventaja', ayuda: 'Como «Derribado».' },
+  { clave: 'desventajaEnTodo', etiqueta: 'Tiras todo con desventaja', ayuda: 'Como «Aturdido».' },
+  {
+    clave: 'desventajaEnHabilidades', etiqueta: 'Tus habilidades, con desventaja',
+    ayuda: 'Como «Cegar»: estorba al conjuro, no al mandoble.',
+  },
+  { clave: 'ventajaEnSalvaciones', etiqueta: 'Ventaja en tus salvaciones', ayuda: 'Como «Inspirado».' },
+  { clave: 'desventajaEnSalvaciones', etiqueta: 'Desventaja en tus salvaciones', ayuda: 'Como «Desprevenido».' },
+  {
+    clave: 'teCortaLaAccion', etiqueta: 'Te corta la acción',
+    ayuda: 'Como «Parálisis»: hay que salvarse para hacer algo. Pide una salvación arriba.',
+  },
+];
+
+export const DADOS_DE_DANO_POR_TURNO = [4, 6, 8, 10, 12];
+
+/** Como MecanicaDeCondicion.fromJson: lo que no venga se queda en su valor de siempre. */
+export function mecanicaDesdeJson(m: unknown): MecanicaDeCondicion {
+  const j = (m && typeof m === 'object' ? m : {}) as Json;
+  const n = (k: string) => Math.trunc(Number(j[k])) || 0;
+  const dano = j['dano'] && typeof j['dano'] === 'object' ? j['dano'] : null;
+  return {
+    dado: dano ? Math.trunc(Number(dano['dado'])) || 6 : null,
+    momento: dano && `${dano['momento']}` === 'start' ? 'start' : 'end',
+    escudoAlEmpezar: n('escudoAlEmpezar'),
+    margenAlRecibir: n('margenAlRecibir'),
+    margenAlAtacar: n('margenAlAtacar'),
+    sumaALasSalvaciones: n('sumaALasSalvaciones'),
+    teAtacanConVentaja: j['teAtacanConVentaja'] === true,
+    desventajaEnTodo: j['desventajaEnTodo'] === true,
+    desventajaEnHabilidades: j['desventajaEnHabilidades'] === true,
+    ventajaEnSalvaciones: j['ventajaEnSalvaciones'] === true,
+    desventajaEnSalvaciones: j['desventajaEnSalvaciones'] === true,
+    teCortaLaAccion: j['teCortaLaAccion'] === true,
+  };
+}
+
+const CLAVES_DE_MECANICA = [
+  'dano', 'escudoAlEmpezar', 'teAtacanConVentaja', 'desventajaEnTodo', 'desventajaEnHabilidades',
+  'ventajaEnSalvaciones', 'desventajaEnSalvaciones', 'sumaALasSalvaciones', 'margenAlRecibir',
+  'margenAlAtacar', 'teCortaLaAccion',
+];
+
+/**
+ * Como MecanicaDeCondicion.toJson: solo lo que dice algo, o null si no dice
+ * nada. Lo que trajera [antes] que la web no conoce (de una app más nueva) se
+ * queda.
+ */
+export function mecanicaAJson(m: MecanicaDeCondicion, antes?: unknown): Json | null {
+  const n = (v: number) => Math.trunc(Number(v)) || 0;
+  const j: Json = {};
+  if (antes && typeof antes === 'object') {
+    for (const [k, v] of Object.entries(antes)) if (!CLAVES_DE_MECANICA.includes(k)) j[k] = v;
+  }
+  if (m.dado != null) j['dano'] = { dado: m.dado, momento: m.momento };
+  if (n(m.escudoAlEmpezar)) j['escudoAlEmpezar'] = n(m.escudoAlEmpezar);
+  if (m.teAtacanConVentaja) j['teAtacanConVentaja'] = true;
+  if (m.desventajaEnTodo) j['desventajaEnTodo'] = true;
+  if (m.desventajaEnHabilidades) j['desventajaEnHabilidades'] = true;
+  if (m.ventajaEnSalvaciones) j['ventajaEnSalvaciones'] = true;
+  if (m.desventajaEnSalvaciones) j['desventajaEnSalvaciones'] = true;
+  if (n(m.sumaALasSalvaciones)) j['sumaALasSalvaciones'] = n(m.sumaALasSalvaciones);
+  if (n(m.margenAlRecibir)) j['margenAlRecibir'] = n(m.margenAlRecibir);
+  if (n(m.margenAlAtacar)) j['margenAlAtacar'] = n(m.margenAlAtacar);
+  if (m.teCortaLaAccion) j['teCortaLaAccion'] = true;
+  return Object.keys(j).length ? j : null;
 }
 
 export function formDeCondicion(c?: Json | null): FormCondicion {
@@ -438,6 +565,8 @@ export function formDeCondicion(c?: Json | null): FormCondicion {
     save: c?.['save'] ?? null,
     exitCondition: c?.['exitCondition'] ?? '',
     color: c?.['gradientColors']?.[0] ?? REGLAS.coloresDeCondicion[0],
+    icono: c?.['iconCodePoint'] ?? REGLAS.iconoDeCondicion,
+    mecanica: mecanicaDesdeJson(c?.['mecanica']),
   };
 }
 
@@ -452,8 +581,9 @@ export function condicionDesdeForm(f: FormCondicion, anterior?: Json | null): Js
     duration: f.duration,
     save: f.save,
     exitCondition: texto(f.exitCondition) || null,
-    iconCodePoint: anterior?.['iconCodePoint'] ?? REGLAS.iconoDeCondicion,
+    iconCodePoint: f.icono ?? REGLAS.iconoDeCondicion,
     gradientColors: Array.isArray(colores) && colores[0] === f.color ? colores : [f.color, f.color, f.color],
+    mecanica: mecanicaAJson(f.mecanica, anterior?.['mecanica']),
   });
 }
 

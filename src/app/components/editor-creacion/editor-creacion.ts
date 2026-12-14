@@ -1,12 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
-import { KeyValuePipe } from '@angular/common';
+import { KeyValuePipe, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MyCopyService, CopiaLeida } from '../../services/my-copy.service';
 import { SocialService } from '../../services/social.service';
 import { REGLAS, colorCss } from '../../data/creation-rules.data';
 import { WEAPON_PROPERTIES } from '../../data/properties.data';
 import { RACES } from '../../data/races.data';
-import { efectosEnPalabras, mecanicaEnPalabras } from '../../utils/effect-words';
+import { efectosEnPalabras } from '../../utils/effect-words';
 import { DatosDeRecetas } from '../../utils/effect-recipes';
 import { EditorEfectos } from '../editor-efectos/editor-efectos';
 import {
@@ -22,6 +22,7 @@ import {
   ATRIBUTO_MAX, ATRIBUTO_MIN, FormEnemigo, PiezasDeEnemigo, avisoDeLimite, baseDelTipo, enemigoDesdeForm, formDeEnemigo,
   piezasConLasTuyas, presupuestoDe, puntosDe, reparoDe, vidaYEscudo,
   FRANJAS_DE_NIVEL, FormCampana, NIVEL_MAX, NIVEL_MIN, campanaDesdeForm, formDeCampana, idNuevo, mover,
+  CONTADORES_DE_MECANICA, DADOS_DE_DANO_POR_TURNO, INTERRUPTORES_DE_MECANICA,
 } from '../../utils/my-creations';
 
 /**
@@ -36,7 +37,7 @@ import {
  */
 @Component({
   selector: 'app-editor-creacion',
-  imports: [FormsModule, KeyValuePipe, EditorEfectos],
+  imports: [FormsModule, KeyValuePipe, NgTemplateOutlet, EditorEfectos],
   templateUrl: './editor-creacion.html',
   styleUrl: './editor-creacion.scss',
 })
@@ -67,6 +68,10 @@ export class EditorCreacion implements OnInit {
   protected enemigo: FormEnemigo | null = null;
   protected campana!: FormCampana;
 
+  protected readonly dadosDeDanoPorTurno = DADOS_DE_DANO_POR_TURNO;
+  protected readonly contadoresDeMecanica = CONTADORES_DE_MECANICA;
+  protected readonly interruptoresDeMecanica = INTERRUPTORES_DE_MECANICA;
+
   protected readonly franjas = FRANJAS_DE_NIVEL;
   protected readonly nivelMin = NIVEL_MIN;
   protected readonly nivelMax = NIVEL_MAX;
@@ -80,6 +85,10 @@ export class EditorCreacion implements OnInit {
   protected readonly piezasDelEnemigo = [
     { clave: 'habilidades' as const, titulo: 'Habilidades', una: 'habilidad' },
     { clave: 'pasivas' as const, titulo: 'Pasivas', una: 'pasiva' },
+  ];
+  protected readonly piezasDelArma = [
+    { clave: 'pasivas' as const, titulo: 'Pasivas que concede', una: 'pasiva' },
+    { clave: 'habilidades' as const, titulo: 'Habilidades que concede', una: 'habilidad' },
   ];
   protected readonly atributoMin = ATRIBUTO_MIN;
   protected readonly atributoMax = ATRIBUTO_MAX;
@@ -112,7 +121,7 @@ export class EditorCreacion implements OnInit {
     this.subclase = formDeSubclase(this.tipo === 'subclasses' ? this.item : null);
     if (!this.subraza.padre) this.subraza.padre = this.razasPadre()[0] ?? '';
     if (!this.subclase.padre) this.subclase.padre = this.clasesPadre()[0]?.nombre ?? '';
-    if (this.tipo === 'enemies') this.cargarPiezas();
+    if (this.tipo === 'enemies' || this.tipo === 'weapons') this.cargarPiezas();
   }
 
   protected get editando(): boolean {
@@ -156,7 +165,7 @@ export class EditorCreacion implements OnInit {
     try {
       const oficiales = (await import('../../data/game/enemy-pieces.json')).default as unknown as PiezasDeEnemigo;
       const piezas = piezasConLasTuyas(oficiales, this.copia);
-      this.enemigo = formDeEnemigo(this.item, piezas);
+      if (this.tipo === 'enemies') this.enemigo = formDeEnemigo(this.item, piezas);
       this.piezas.set(piezas);
     } catch {
       this.error.set('No se pudieron cargar las habilidades y armas de enemigo. Prueba otra vez.');
@@ -212,13 +221,24 @@ export class EditorCreacion implements OnInit {
     this.enemigo!.arma = this.piezas()!.armas.find((a) => a.arma['nombre'] === nombre)?.arma ?? null;
   }
 
+  /** Por qué no le encaja a este enemigo. Un arma lo concede a quien la lleve, así que no tiene reparos. */
   protected reparo(pieza: Json): string | null {
-    return reparoDe(pieza, this.enemigo!, this.piezas()!);
+    return this.enemigo ? reparoDe(pieza, this.enemigo, this.piezas()!) : null;
+  }
+
+  /** Las habilidades o pasivas puestas: las del enemigo o las que concede el arma. */
+  protected puestas(cual: 'habilidades' | 'pasivas'): Json[] {
+    return this.tipo === 'weapons' ? this.arma[cual] : this.enemigo![cual];
+  }
+
+  private ponerPuestas(cual: 'habilidades' | 'pasivas', lista: Json[]) {
+    if (this.tipo === 'weapons') this.arma[cual] = lista;
+    else this.enemigo![cual] = lista;
   }
 
   protected abrirBuscador(cual: 'habilidades' | 'pasivas') {
-    const familias: string[] =
-      this.piezas()!.tipos.find((t) => t['nombre'] === this.enemigo!.tipo)?.['familiasQuePide'] ?? [];
+    const familias: string[] = !this.enemigo ? []
+      : this.piezas()!.tipos.find((t) => t['nombre'] === this.enemigo!.tipo)?.['familiasQuePide'] ?? [];
     // Arranca en la familia que pide el tipo cuando pide una sola, como en la app.
     this.filtro = { texto: '', familia: familias.length === 1 ? familias[0] : '', nivel: null, soloLoQueEncaja: false };
     this.buscando.set(cual);
@@ -234,7 +254,7 @@ export class EditorCreacion implements OnInit {
   protected resultados(): { pieza: Json; reparo: string | null }[] {
     const cual = this.buscando();
     if (!cual) return [];
-    const puestas = new Set(this.enemigo![cual].map((x) => x['nombre']));
+    const puestas = new Set(this.puestas(cual).map((x) => x['nombre']));
     const texto = this.filtro.texto.trim().toLowerCase();
     return this.piezas()![cual]
       .filter((x) => !puestas.has(x['nombre']))
@@ -251,11 +271,11 @@ export class EditorCreacion implements OnInit {
 
   protected anadirPieza(pieza: Json) {
     const cual = this.buscando()!;
-    this.enemigo![cual] = [...this.enemigo![cual], pieza];
+    this.ponerPuestas(cual, [...this.puestas(cual), pieza]);
   }
 
   protected quitarPieza(cual: 'habilidades' | 'pasivas', i: number) {
-    this.enemigo![cual] = this.enemigo![cual].filter((_, j) => j !== i);
+    this.ponerPuestas(cual, this.puestas(cual).filter((_, j) => j !== i));
   }
 
   // ─── Campañas ───
@@ -415,13 +435,6 @@ export class EditorCreacion implements OnInit {
     const i = this.item;
     if (!i) return [];
     switch (this.tipo) {
-      case 'conditions':
-        return mecanicaEnPalabras(i['mecanica']);
-      case 'weapons':
-        return [
-          ...((i['pasivas'] ?? []) as Json[]).map((p) => `Pasiva: ${p['nombre']}`),
-          ...((i['habilidades'] ?? []) as Json[]).map((h) => `Habilidad: ${h['nombre']}`),
-        ];
       default:
         return [];
     }
