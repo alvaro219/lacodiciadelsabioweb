@@ -529,22 +529,25 @@
               }
 
               <!-- Habilidades -->
-              @for (key of habKeys(); track key) {
-                @if (hab(key)) {
-                  <div class="detail-ability">
-                    <span class="detail-ability__name">
-                      {{ hab(key).nombre || habLabel(key) }}
-                      @if (hab(key).esReaccion) { <span class="detail-badge">Reacción</span> }
-                    </span>
-                    @if (hab(key).coste || hab(key).acciones) {
-                      <div class="detail-ability__meta">
-                        @if (hab(key).coste) { <span>Coste: {{ hab(key).coste }}</span> }
-                        @if (hab(key).acciones) { <span>Acciones: {{ hab(key).acciones }}</span> }
-                      </div>
-                    }
-                    <p class="detail-ability__desc">{{ hab(key).descripcion }}</p>
-                  </div>
-                }
+              @for (h of habilidadesDeSubclase(); track h.etiqueta) {
+                <div class="detail-ability">
+                  <span class="detail-ability__name">
+                    {{ h.nombre || h.etiqueta }}
+                    @if (h.nombre) { <span class="detail-badge">{{ h.etiqueta }}</span> }
+                  </span>
+                  @if (h.coste) {
+                    <div class="detail-ability__meta"><span>Coste: {{ h.coste }}</span></div>
+                  }
+                  <p class="detail-ability__desc">{{ h.texto }}</p>
+                  @if (h.mejorada) {
+                    <p class="detail-ability__desc"><strong>Mejorada:</strong> {{ h.mejorada }}</p>
+                  }
+                  @if (h.hace.length) {
+                    <ul class="detail-ability__hace">
+                      @for (l of h.hace; track $index) { <li>{{ l }}</li> }
+                    </ul>
+                  }
+                </div>
               }
             </div>
           }

@@ -9,6 +9,7 @@ import {
 import { PublicarCreacion } from '../../components/publicar-creacion/publicar-creacion';
 import { condicionEnPalabras, efectosEnPalabras } from '../../utils/effect-words';
 import { leerNivel, textoDeNivel } from '../../models/nivel-recomendado';
+import { HUECOS, huecosEnUso, separarCoste } from '../../utils/my-creations';
 
 @Component({
   selector: 'app-creaciones',
@@ -387,9 +388,57 @@ export class Creaciones implements OnInit {
     return (this.detailPost()?.data as any)?.habilidades?.[key] ?? null;
   }
 
-  /** Returns subclass weapon object */
+  /**
+   * Un arma de la subclase. Subclase.toJson las guarda dentro de «armas»; las
+   * publicaciones viejas, sueltas.
+   */
   arma(key: string): any {
-    return (this.detailPost()?.data as any)?.[key] ?? null;
+    const data = this.detailPost()?.data as any;
+    return data?.armas?.[key] ?? data?.[key] ?? null;
+  }
+
+  /**
+   * Las habilidades de la subclase, como las guarda la app (hap1…had con su
+   * coste delante, su nombre en hap1Nombre…), en el orden de los huecos y solo
+   * las que usa su estilo. Las publicaciones viejas traen «habilidades».
+   */
+  habilidadesDeSubclase(): { etiqueta: string; nombre: string; coste: string; texto: string; mejorada: string; hace: string[] }[] {
+    const data = (this.detailPost()?.data ?? {}) as any;
+    const viejas = data.habilidades;
+    if (viejas && typeof viejas === 'object') {
+      return Object.entries(viejas)
+        .filter(([, h]: [string, any]) => h && (h.nombre || h.descripcion))
+        .map(([k, h]: [string, any]) => ({
+          etiqueta: this.habLabel(k),
+          nombre: h.nombre ?? '',
+          coste: [h.coste, h.acciones ? `Acciones: ${h.acciones}` : ''].filter(Boolean).join(' · '),
+          texto: h.descripcion ?? '',
+          mejorada: '',
+          hace: [],
+        }));
+    }
+    const enUso = new Set(huecosEnUso(!!data.usaDosManos));
+    const partir = (conCoste: unknown) => {
+      const todo = typeof conCoste === 'string' ? conCoste.trim() : '';
+      const { texto } = separarCoste(todo);
+      return { coste: todo.slice(0, todo.length - texto.length).trim(), texto: texto.trim() };
+    };
+    return HUECOS.filter((h) => enUso.has(h.hueco))
+      .map((h) => {
+        const base = partir(data[h.hueco]);
+        const mejor = partir(data[`${h.hueco}Mejorada`]);
+        return {
+          etiqueta: h.nombre,
+          nombre: `${data[`${h.hueco}Nombre`] ?? ''}`.trim(),
+          coste: base.coste,
+          texto: base.texto,
+          mejorada: mejor.texto && mejor.texto !== base.texto ? mejor.texto : '',
+          hace: ((data.efectos?.[h.hueco] ?? []) as unknown[])
+            .map((e) => efectosEnPalabras([e as any]))
+            .filter(Boolean),
+        };
+      })
+      .filter((h) => h.nombre || h.texto);
   }
 
   /** Get all subclass ability keys that exist */

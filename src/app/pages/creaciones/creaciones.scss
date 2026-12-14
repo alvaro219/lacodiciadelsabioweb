@@ -931,3 +931,11 @@
 
   &:hover { text-decoration: underline; }
 }
+
+// Lo que hace cada habilidad de una subclase para el motor, en frases.
+.detail-ability__hace {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary, #cbd5e1);
+}
