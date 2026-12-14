@@ -389,6 +389,16 @@ export class Creaciones implements OnInit {
   }
 
   /**
+   * Los rasgos de una raza. Raza.toJson los guarda en su primera subraza (la
+   * estándar, que es la raza misma); las publicaciones viejas, arriba.
+   */
+  rasgosDeRaza(): string[] {
+    const data = (this.detailPost()?.data ?? {}) as any;
+    const r = Array.isArray(data.rasgos) && data.rasgos.length ? data.rasgos : data.subrazas?.[0]?.rasgos;
+    return Array.isArray(r) ? r.map(String) : [];
+  }
+
+  /**
    * Un arma de la subclase. Subclase.toJson las guarda dentro de «armas»; las
    * publicaciones viejas, sueltas.
    */

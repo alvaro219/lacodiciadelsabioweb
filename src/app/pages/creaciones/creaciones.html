@@ -369,11 +369,11 @@
                   </div>
                 }
               </div>
-              @if (d('rasgos')?.length) {
+              @if (rasgosDeRaza().length) {
                 <div class="detail-field">
                   <span class="detail-label">Rasgos</span>
                   <div class="detail-chips">
-                    @for (r of d('rasgos'); track r) {
+                    @for (r of rasgosDeRaza(); track r) {
                       <span class="detail-chip">{{ r }}</span>
                     }
                   </div>
@@ -398,16 +398,16 @@
                 </div>
               }
               <div class="detail-row">
-                @if (d('tamanoOverride')) {
+                @if (d('tamano') ?? d('tamanoOverride')) {
                   <div class="detail-field">
                     <span class="detail-label">Tamaño</span>
-                    <span class="detail-value">{{ d('tamanoOverride') }}</span>
+                    <span class="detail-value">{{ d('tamano') ?? d('tamanoOverride') }}</span>
                   </div>
                 }
-                @if (d('velocidadOverride')) {
+                @if (d('velocidad') ?? d('velocidadOverride')) {
                   <div class="detail-field">
                     <span class="detail-label">Velocidad</span>
-                    <span class="detail-value">{{ d('velocidadOverride') }} m</span>
+                    <span class="detail-value">{{ d('velocidad') ?? d('velocidadOverride') }} m</span>
                   </div>
                 }
               </div>
