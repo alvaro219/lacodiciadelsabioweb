@@ -1,0 +1,30 @@
+@if (entry(); as e) {
+  <article class="wiki container">
+    <a routerLink="/mundo" class="wiki__back">← El mundo de Magna</a>
+    <span class="wiki__kicker">{{ e.tipo }} · {{ e.lugar }}</span>
+    <h1 class="wiki__title">{{ e.titulo }}</h1>
+    <p class="wiki__lead">{{ e.subtitulo }}</p>
+    @if (pais(); as p) {
+      <p class="wiki__meta">Sucede en <a [routerLink]="['/mundo/paises', p.id]">{{ p.nombre }}</a>, {{ p.isla }}.</p>
+    }
+    <div class="wiki__text">
+      @for (p of parrafos(); track $index) {
+        <p class="pre-line">{{ p }}</p>
+      }
+    </div>
+
+    <nav class="wiki__more" aria-label="Más lore">
+      <h2>Más lore de Magna</h2>
+      <ul>
+        @for (o of otros(); track o.id) {
+          <li><a [routerLink]="['/mundo/lore', o.id]">{{ o.titulo }}</a> <span>· {{ o.tipo }}</span></li>
+        }
+      </ul>
+    </nav>
+  </article>
+} @else {
+  <div class="wiki container">
+    <a routerLink="/mundo" class="wiki__back">← El mundo de Magna</a>
+    <h1 class="wiki__title">No se encuentra este relato</h1>
+  </div>
+}

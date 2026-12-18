@@ -1,0 +1,53 @@
+@if (pais(); as p) {
+  <article class="wiki container" [style.--accent]="p.color">
+    <a routerLink="/mundo" class="wiki__back">← El mundo de Magna</a>
+    <span class="wiki__kicker">País de {{ p.isla }}</span>
+    <h1 class="wiki__title">{{ p.nombre }}</h1>
+    <p class="wiki__lead">{{ p.descripcion }}</p>
+
+    @if (region(); as r) {
+      <section class="wiki__section">
+        <h2>Lugares de {{ p.nombre }}</h2>
+        @for (l of r.lugares; track l.nombre) {
+          <div class="wiki__place">
+            <h3>{{ iconoDeLugar[l.tipo] }} {{ l.nombre }} <span>· {{ l.etiqueta }}</span></h3>
+            <p>{{ l.descripcion }}</p>
+            @if (l.fuentes.length) {
+              <p class="wiki__meta">Aparece en: {{ l.fuentes.join(' · ') }}</p>
+            }
+          </div>
+        }
+        @if (r.nota) {
+          <p class="wiki__meta">{{ r.nota }}</p>
+        }
+      </section>
+    }
+
+    @if (relatos().length) {
+      <section class="wiki__section">
+        <h2>Relatos de {{ p.nombre }}</h2>
+        <ul>
+          @for (e of relatos(); track e.id) {
+            <li><a [routerLink]="['/mundo/lore', e.id]">{{ e.titulo }}</a> <span>· {{ e.subtitulo }}</span></li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (vecinos().length) {
+      <nav class="wiki__more" aria-label="Otros países">
+        <h2>Otros países de {{ p.isla }}</h2>
+        <ul>
+          @for (v of vecinos(); track v.id) {
+            <li><a [routerLink]="['/mundo/paises', v.id]">{{ v.nombre }}</a></li>
+          }
+        </ul>
+      </nav>
+    }
+  </article>
+} @else {
+  <div class="wiki container">
+    <a routerLink="/mundo" class="wiki__back">← El mundo de Magna</a>
+    <h1 class="wiki__title">No se encuentra este país</h1>
+  </div>
+}

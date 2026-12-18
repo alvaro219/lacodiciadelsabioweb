@@ -40,7 +40,8 @@ export class ClassDetail {
           image: cls.preset?.avatar,
         });
       }
-      window.scrollTo({ top: 0 });
+      // Al generar la página al compilar no hay ventana que mover.
+      if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
     });
   }
 

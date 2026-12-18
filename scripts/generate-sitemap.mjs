@@ -1,6 +1,8 @@
 // generate-sitemap.mjs
 // Genera el sitemap de la web: páginas fijas, fichas de clases y razas (del
-// catálogo de la app) y las novedades publicadas (de Supabase).
+// catálogo de la app), los relatos y países del mundo, y las novedades
+// publicadas (de Supabase). Con barra al final: es la dirección que sirve
+// GitHub Pages para las páginas generadas al compilar.
 //
 //   npm run sitemap          → public/sitemap.xml (se sube con la web)
 //   node scripts/generate-sitemap.mjs --dist
@@ -63,7 +65,7 @@ async function fetchNovedades() {
 }
 
 const entry = (loc, lastmod, changefreq, priority) => `  <url>
-    <loc>${BASE_URL}${loc}</loc>
+    <loc>${BASE_URL}${loc}/</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
@@ -72,11 +74,15 @@ const entry = (loc, lastmod, changefreq, priority) => `  <url>
 const today = new Date().toISOString().split('T')[0];
 const catalog = JSON.parse(readFileSync(join(root, 'src/app/data/game/catalog.json'), 'utf8'));
 const novedades = await fetchNovedades();
+const lore = JSON.parse(readFileSync(join(root, 'src/app/data/game/lore.json'), 'utf8'));
+const world = JSON.parse(readFileSync(join(root, 'src/app/data/game/world.json'), 'utf8'));
 
 const urls = [
   ...STATIC_ROUTES.map((r) => entry(r.url, today, r.changefreq, r.priority)),
   ...catalog.clases.map((c) => entry(`/clases/${slugify(c.nombre)}`, today, 'monthly', '0.7')),
   ...catalog.razas.map((r) => entry(`/razas/${slugify(r)}`, today, 'monthly', '0.7')),
+  ...world.paises.map((p) => entry(`/mundo/paises/${p.id}`, today, 'monthly', '0.7')),
+  ...lore.map((e) => entry(`/mundo/lore/${e.id}`, today, 'monthly', '0.7')),
   ...novedades.map((n) => entry(`/novedades/${novedadSlug(n.title, n.id)}`, (n.published_at ?? today).split('T')[0], 'monthly', '0.8')),
 ];
 

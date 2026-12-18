@@ -20,7 +20,8 @@ export class GuideDetail {
       const g = this.gameData.getGuideById(params['id']);
       this.guide.set(g);
       this.activeSection.set(null);
-      window.scrollTo({ top: 0 });
+      // Al generar la página al compilar no hay ventana que mover.
+      if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
     });
   }
 
