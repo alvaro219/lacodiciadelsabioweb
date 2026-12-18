@@ -93,6 +93,19 @@
                 [ngModel]="formBody()" (ngModelChange)="formBody.set($event)" name="body"></textarea>
             </div>
 
+            <div class="admin__field">
+              <label>Enlazar a una novedad <span style="font-weight:400;color:var(--color-text-muted)">(rellena el enlace)</span></label>
+              <select [ngModel]="novedadEnlazada()?.id ?? ''" (ngModelChange)="enlazarNovedad($event)" name="novedad">
+                <option value="">— Ninguna —</option>
+                @for (n of novedades(); track n.id) {
+                  <option [value]="n.id">{{ n.title }} · {{ n.published_at | date:'dd/MM/yyyy' }}</option>
+                }
+              </select>
+              @if (novedadSaleDespues()) {
+                <small style="color: var(--color-gold)">⚠️ Esa novedad sale el {{ novedadEnlazada()!.published_at | date:'dd/MM/yyyy HH:mm' }}, después que la alerta: hasta entonces el enlace no abrirá nada.</small>
+              }
+            </div>
+
             <div class="admin__row">
               <div class="admin__field">
                 <label>Tipo</label>
