@@ -5,6 +5,7 @@ import { NovedadService } from '../../services/novedad.service';
 import { SeoService } from '../../services/seo.service';
 import { Novedad } from '../../models/novedad.model';
 import { slugify } from '../../utils/game.utils';
+import { novedadSlug } from '../../utils/novedad-link';
 
 /** Etiqueta de las novedades para el filtro. «Guía» y «Guia» son la misma (mismo slug). */
 interface TagOption {
@@ -161,11 +162,7 @@ export class Novedades implements OnInit, OnDestroy {
   }
 
   buildSlug(title: string, id: string): string {
-    const base = title.toLowerCase()
-      .normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
-    return `${base}-${id.slice(0, 8)}`;
+    return novedadSlug(title, id);
   }
 
   ngOnDestroy() {

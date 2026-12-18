@@ -7,6 +7,7 @@ import { SupabaseService } from '../../services/supabase.service';
 import { Novedad } from '../../models/novedad.model';
 import { MarkdownPipe } from '../../pipes/markdown.pipe';
 import { imagenesUsadas, pesoDeLaImagen } from '../../utils/novedad-images';
+import { novedadSlug } from '../../utils/novedad-link';
 
 /** Cuándo sale: ya, en una fecha, o (al editar una ya publicada) cuando salió. */
 type Cuando = 'ahora' | 'programar' | 'mantener';
@@ -488,13 +489,7 @@ export class AdminNovedades implements OnInit {
 
   /** La dirección pública de una novedad, la misma que usa la página de novedades. */
   protected slug(nov: Novedad): string {
-    const base = nov.title
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
-    return `${base}-${nov.id!.slice(0, 8)}`;
+    return novedadSlug(nov.title, nov.id!);
   }
 
   deleteNovedad(nov: Novedad) {

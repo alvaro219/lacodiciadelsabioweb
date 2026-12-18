@@ -8,6 +8,7 @@ import { SocialService } from '../../services/social.service';
 import { SeoService } from '../../services/seo.service';
 import { Novedad, NovComment } from '../../models/novedad.model';
 import { slugify } from '../../utils/game.utils';
+import { esLaNovedad, novedadSlug } from '../../utils/novedad-link';
 
 @Component({
   selector: 'app-novedad-detail',
@@ -60,7 +61,8 @@ export class NovedadDetail implements OnInit {
           title: found.title,
           description: found.synopsis ?? this.stripMarkdown(found.body),
           image: found.image_url,
-          slug
+          // La dirección de ahora, aunque se haya llegado por un enlace con el título viejo.
+          slug: novedadSlug(found.title, found.id!)
         });
         const list = await this.novedadService.getComments(found.id!);
         this.comments.set(list);
@@ -73,17 +75,13 @@ export class NovedadDetail implements OnInit {
     }
   }
 
+  /** Por el principio del id: un enlace viejo sigue valiendo aunque cambie el título. */
   private findBySlug(slug: string): Novedad | undefined {
-    return this.novedadService.novedades().find(n => this.buildSlug(n.title, n.id!) === slug)
-      ?? this.novedadService.novedades().find(n => n.id === slug);
+    return this.novedadService.novedades().find(n => esLaNovedad(slug, n));
   }
 
   buildSlug(title: string, id: string): string {
-    const base = title.toLowerCase()
-      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
-    return `${base}-${id.slice(0, 8)}`;
+    return novedadSlug(title, id);
   }
 
   formatUsername(username: string): string {

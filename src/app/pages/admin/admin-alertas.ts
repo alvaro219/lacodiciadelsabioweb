@@ -1,10 +1,13 @@
-import { Component, signal, OnInit } from '@angular/core';
+import { Component, computed, signal, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
 import { AlertaService } from '../../services/alerta.service';
 import { SupabaseService } from '../../services/supabase.service';
 import { Alerta, TipoDeAlerta, TIPOS_DE_ALERTA } from '../../models/alerta.model';
+import { NovedadService } from '../../services/novedad.service';
+import { Novedad } from '../../models/novedad.model';
+import { novedadDelEnlace, novedadUrl } from '../../utils/novedad-link';
 
 /** En qué punto de su vida está una alerta, para la tabla. */
 type Estado = 'programada' | 'visible' | 'caducada';
@@ -41,6 +44,18 @@ export class AdminAlertas implements OnInit {
   /** Vacío es «no caduca». */
   protected readonly formExpiresAt = signal('');
 
+  /** Las novedades, también las programadas, para enlazar una sin copiar su dirección. */
+  protected readonly novedades = signal<Novedad[]>([]);
+  /** La novedad a la que lleva el enlace, si lleva a una. */
+  protected readonly novedadEnlazada = computed(() => novedadDelEnlace(this.formLink(), this.novedades()));
+  /** Si la novedad enlazada sale después que la alerta: el enlace no abriría nada hasta entonces. */
+  protected readonly novedadSaleDespues = computed(() => {
+    const nov = this.novedadEnlazada();
+    if (!nov?.published_at) return false;
+    const salida = this.formPublishedAt() ? Date.parse(this.formPublishedAt()) : Date.now();
+    return Date.parse(nov.published_at) > salida;
+  });
+
   protected readonly showConfirm = signal(false);
   protected readonly confirmTitle = signal('');
   protected readonly confirmMessage = signal('');
@@ -49,6 +64,7 @@ export class AdminAlertas implements OnInit {
 
   constructor(
     private alertaService: AlertaService,
+    private novedadService: NovedadService,
     private supabase: SupabaseService
   ) {}
 
@@ -94,10 +110,22 @@ export class AdminAlertas implements OnInit {
 
   private async cargar() {
     this.loading.set(true);
+    this.cargarNovedades();
     const { alertas, error } = await this.alertaService.todas();
     this.alertas.set(alertas);
     this.listError.set(error ?? '');
     this.loading.set(false);
+  }
+
+  private async cargarNovedades() {
+    await this.novedadService.loadForAdmin();
+    this.novedades.set(this.novedadService.novedades());
+  }
+
+  /** Elegir una novedad rellena el enlace con su dirección; «ninguna» lo deja vacío. */
+  protected enlazarNovedad(id: string) {
+    const nov = this.novedades().find(n => n.id === id);
+    this.formLink.set(nov ? novedadUrl(nov) : '');
   }
 
   protected estado(a: Alerta): Estado {
