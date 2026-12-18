@@ -80,7 +80,7 @@ export class World implements OnDestroy {
   }
 
   ngOnDestroy() {
-    cancelAnimationFrame(this.animacion);
+    if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.animacion);
   }
 
   protected select(id: string) {
@@ -118,7 +118,7 @@ export class World implements OnDestroy {
     const destino = this.dentro({ x: px - ((px - v.x) * w) / v.w, y: py - ((py - v.y) * h) / v.h, w, h });
     if (animado) this.irA(destino);
     else {
-      cancelAnimationFrame(this.animacion);
+      if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.animacion);
       this.vista.set(destino);
     }
   }
@@ -187,7 +187,7 @@ export class World implements OnDestroy {
       svg.setPointerCapture?.(e.pointerId);
     }
     this.fueArrastre = true;
-    cancelAnimationFrame(this.animacion);
+    if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.animacion);
     this.vista.set(this.dentro({ ...v, x: v.x - (dx / r.width) * v.w, y: v.y - (dy / r.height) * v.h }));
   }
 
@@ -229,7 +229,7 @@ export class World implements OnDestroy {
 
   /** Lleva la vista a la caja, con una transición suave (o de golpe si el sistema pide menos movimiento). */
   private irA(destino: Caja) {
-    cancelAnimationFrame(this.animacion);
+    if (typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.animacion);
     const reducido = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducido || typeof requestAnimationFrame === 'undefined') {
       this.vista.set(destino);

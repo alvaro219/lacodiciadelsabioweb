@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 import { GAME_STATS } from '../data/stats.data';
 
@@ -8,6 +9,8 @@ const DEFAULT_IMAGE = `${BASE_URL}/assets/og-image.jpg`;
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
+  private readonly document = inject(DOCUMENT);
+
   constructor(private title: Title, private meta: Meta) {}
 
   setDefault() {
@@ -50,6 +53,17 @@ export class SeoService {
 
   private set(opts: { title: string; description: string; url: string; image: string }) {
     this.title.setTitle(opts.title);
+    // Cada página es la suya: si todas dicen que la buena es la portada, Google
+    // se queda solo con la portada. Con barra al final, que es la dirección que
+    // sirve GitHub Pages (sin ella, redirige).
+    const canonica = opts.url.endsWith('/') ? opts.url : opts.url + '/';
+    let link = this.document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = this.document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      this.document.head.appendChild(link);
+    }
+    link.setAttribute('href', canonica);
 
     const tags: { name?: string; property?: string; content: string }[] = [
       { name: 'description',          content: opts.description },

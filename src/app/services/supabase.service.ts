@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { createClient, SupabaseClient, Session } from '@supabase/supabase-js';
 import { environment } from '../../environments/environment';
 
@@ -11,11 +12,14 @@ export class SupabaseService {
   private writeClient: SupabaseClient;
 
   constructor() {
+    // Al generar las páginas al compilar no hay sesión ni navegador: sin esto,
+    // el refresco de la sesión deja un temporizador vivo y la página no acaba.
+    const enElNavegador = isPlatformBrowser(inject(PLATFORM_ID));
     this.supabase = createClient(environment.supabaseUrl, environment.supabaseKey, {
       auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true,
+        persistSession: enElNavegador,
+        autoRefreshToken: enElNavegador,
+        detectSessionInUrl: enElNavegador,
         flowType: 'implicit'
       }
     });

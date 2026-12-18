@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Cada mañana, después de la hora a la que salen las novedades programadas
+  # (10:00 en España): así cada una tiene su página generada para Google.
+  schedule:
+    - cron: '20 9 * * *'
 
 permissions:
   contents: read

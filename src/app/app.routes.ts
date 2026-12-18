@@ -7,13 +7,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/home/home').then(m => m.Home)
   },
   {
+    // Sin título fijo: lo pone la página con el nombre de la clase.
     path: 'clases/:id',
-    title: 'Clases — La Codicia del Sabio',
     loadComponent: () => import('./pages/class-detail/class-detail').then(m => m.ClassDetail)
   },
   {
     path: 'razas/:id',
-    title: 'Razas — La Codicia del Sabio',
     loadComponent: () => import('./pages/race-detail/race-detail').then(m => m.RaceDetail)
   },
   {
@@ -50,6 +49,14 @@ export const routes: Routes = [
     path: 'mundo',
     title: 'El mundo de Magna — La Codicia del Sabio',
     loadComponent: () => import('./pages/world/world').then(m => m.World)
+  },
+  {
+    path: 'mundo/lore/:id',
+    loadComponent: () => import('./pages/lore-entry/lore-entry').then(m => m.LoreEntry)
+  },
+  {
+    path: 'mundo/paises/:id',
+    loadComponent: () => import('./pages/country/country').then(m => m.Country)
   },
   {
     path: 'manuales',

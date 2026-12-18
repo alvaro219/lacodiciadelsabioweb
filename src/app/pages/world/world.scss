@@ -360,3 +360,16 @@
     color: var(--color-text-muted);
   }
 }
+
+.lore-card {
+  text-decoration: none;
+
+  &:hover { color: inherit; }
+}
+
+.country-panel__page {
+  display: block;
+  margin-top: var(--space-md);
+  font-weight: 700;
+  color: var(--color-gold);
+}
