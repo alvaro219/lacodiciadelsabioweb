@@ -284,34 +284,9 @@
     white-space: pre-wrap;
   }
 
+  // Los títulos y negritas del texto van en styles.scss (.md-rich).
   &__text--rich {
     white-space: normal;
-
-    .md-h1 {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
-      color: var(--color-text-primary);
-      margin: 1.2em 0 0.4em;
-      line-height: 1.2;
-    }
-
-    .md-h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-      color: var(--color-gold);
-      margin: 1em 0 0.35em;
-      line-height: 1.25;
-    }
-
-    .md-h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--color-text-primary);
-      margin: 0.9em 0 0.3em;
-    }
-
-    strong { color: var(--color-text-primary); font-weight: 700; }
-    em     { color: var(--color-text-secondary); font-style: italic; }
   }
 }
 

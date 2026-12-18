@@ -124,7 +124,7 @@
                 @if (preview()) {
                   <div class="nf__preview">
                     @if (formBody().trim()) {
-                      <div [innerHTML]="formBody() | markdown"></div>
+                      <div class="md-rich" [innerHTML]="formBody() | markdown"></div>
                     } @else {
                       <p class="nf__empty">Aún no hay texto.</p>
                     }
