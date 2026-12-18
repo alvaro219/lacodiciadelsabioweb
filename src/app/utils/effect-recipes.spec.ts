@@ -4,7 +4,9 @@ import {
   DatosDeRecetas, Json, construir, construirRequisito, paraEditar, paraEditarRequisito, porDefectoDe,
 } from './effect-recipes';
 
-const D = datos as unknown as DatosDeRecetas;
+// Los requisitos llegan con el motor de la 5ª Temporada: con los datos de una app anterior no hay.
+const D0 = datos as unknown as Partial<DatosDeRecetas>;
+const D = { ...D0, requisitos: D0.requisitos ?? [] } as DatosDeRecetas;
 const TODOS = casos as unknown as { receta: string; datos: Json; resultado: Json | null; esRequisito?: boolean }[];
 const CASOS = TODOS.filter((c) => !c.esRequisito);
 const REQUISITOS = TODOS.filter((c) => c.esRequisito);
@@ -42,7 +44,7 @@ describe('las recetas de efectos de la web', () => {
       return JSON.stringify(web === null ? null : ordena(web)) !== JSON.stringify(c.resultado === null ? null : ordena(c.resultado));
     }).map((c) => ({ receta: c.receta, datos: c.datos, app: c.resultado, web: construirRequisito(c.receta, c.datos) }));
     expect(fallos.slice(0, 5)).toEqual([]);
-    expect(REQUISITOS.filter((c) => c.resultado).length).toBeGreaterThan(50);
+    if (D.requisitos.length) expect(REQUISITOS.filter((c) => c.resultado).length).toBeGreaterThan(50);
   });
 
   it('lo que sale de un requisito se puede volver a editar', () => {

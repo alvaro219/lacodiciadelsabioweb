@@ -37,7 +37,9 @@ interface Vocab {
   condiciones: string[];
 }
 
-const V = vocabJson as Vocab;
+// Las listas de los requisitos llegan con el motor de la 5ª Temporada: con los datos de una app
+// anterior no vienen, y quedan vacías.
+const V: Vocab = { deQueBando: {}, alrededorDe: {}, queCondiciones: {}, ...(vocabJson as unknown as Partial<Vocab>) } as Vocab;
 const CONDICIONES = new Set(V.condiciones.map((c) => c.toLowerCase()));
 
 // ── Lo de dentro: lectura de valores, como en ability_effect_json.dart ──
