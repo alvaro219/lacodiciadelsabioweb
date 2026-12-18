@@ -147,3 +147,48 @@
     color: var(--color-text-muted);
   }
 }
+
+// ===== LAS QUE SE CONSIGUEN =====
+.weap-loot .filters {
+  margin-bottom: var(--space-lg);
+}
+
+.weapon-card--loot {
+  border-left: 3px solid var(--rarity-color);
+
+  .weapon-card__name {
+    color: color-mix(in srgb, var(--rarity-color) 75%, white);
+  }
+}
+
+.weapon-card__rarity {
+  color: var(--rarity-color);
+  font-weight: 700;
+}
+
+.weapon-card__price {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-gold);
+
+  .coin {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.weapon-card__grant {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: var(--space-xs) 0 0;
+
+  strong {
+    color: color-mix(in srgb, var(--rarity-color) 75%, white);
+  }
+}
+
+.weapon-card__empty {
+  color: var(--color-text-muted);
+}
