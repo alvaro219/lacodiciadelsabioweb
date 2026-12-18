@@ -27,6 +27,9 @@ interface Vocab {
   terreno: Record<string, string>;
   aQueTirada: Record<string, string>;
   conQue: Record<string, string>;
+  deQueBando: Record<string, string>;
+  alrededorDe: Record<string, string>;
+  queCondiciones: Record<string, string>;
   salvaguarda: Record<string, string>;
   salvaguardaImpone: Record<string, string>;
   elemento: Record<string, string>;
@@ -95,6 +98,60 @@ function alcance(c: unknown): Datos | null {
   return { pies, forma: formas.includes(a['forma']) ? a['forma'] : 'objetivo', radio: entero(a['radio']) };
 }
 
+/** requisitoDesdeJson: lo que pide una condición de la pelea, o null si no se entiende. */
+export function leerRequisito(c: unknown): Datos | null {
+  if (!c || typeof c !== 'object') return null;
+  const j = c as Datos;
+  const tipo = `${j['tipo']}`;
+  const alrededorDe = de(V.alrededorDe, j['alrededorDe']) ?? 'ti';
+  switch (tipo) {
+    case 'HayCerca': {
+      const pies = entero(j['pies']);
+      if (pies === null) return null;
+      return {
+        tipo, pies, bando: de(V.deQueBando, j['bando']) ?? 'elMismo', nombre: texto(j['nombre']),
+        minimo: entero(j['minimo']) ?? 1, alrededorDe,
+      };
+    }
+    case 'SigueEnPie': {
+      const nombres = textos(j['nombres']);
+      return nombres.length ? { tipo, nombres } : null;
+    }
+    case 'ElObjetivoEstaA': {
+      const masDe = entero(j['masDe']);
+      const hasta = entero(j['hasta']);
+      if (masDe === null && hasta === null) return null;
+      return { tipo, masDe, hasta, sinMapa: j['sinMapa'] === true };
+    }
+    case 'ElObjetivoSeLlama':
+      return typeof j['nombre'] === 'string' && j['nombre'] ? { tipo, nombre: j['nombre'] } : null;
+    case 'Lleva':
+      return typeof j['condicion'] === 'string' && j['condicion'] ? { tipo, condicion: j['condicion'], alrededorDe } : null;
+    case 'ElAliadoEstaA': {
+      const hasta = entero(j['hasta']);
+      return hasta === null ? null : { tipo, hasta };
+    }
+    case 'LlevasEsteTurno':
+      return {
+        tipo,
+        golpesAlObjetivo: entero(j['golpesAlObjetivo']),
+        ataquesAlObjetivo: entero(j['ataquesAlObjetivo']),
+        pies: entero(j['pies']),
+        habilidades: entero(j['habilidades']),
+        magicas: entero(j['magicas']),
+        sinHaberAtacado: j['sinHaberAtacado'] === true,
+      };
+    case 'ElObjetivoEsTuPresa':
+    case 'DentroDeTuAura':
+    case 'NoTeHanHechoDano':
+      return { tipo };
+  }
+  return null;
+}
+
+/** Qué condiciones cuenta (_cuales en la app). */
+const cuales = (v: unknown, siNo: string) => de(V.queCondiciones, v) ?? siNo;
+
 /** efectoDesdeJson: lo mismo que acepta la app, con sus valores por defecto. */
 export function leer(j: Datos): Efecto | null {
   const tipo = `${j['tipo']}`;
@@ -105,7 +162,12 @@ export function leer(j: Datos): Efecto | null {
       const amount = entero(j['amount']);
       const die = entero(j['die']);
       if (amount === null || die === null) return null;
-      return e({ amount, die, element: elemento(j['element']) ?? 'neutral', autoHit: j['autoHit'] === true });
+      const tambien = tipo === 'Damage' && Array.isArray(j['tambien'])
+        ? (j['tambien'] as Datos[])
+          .filter((t) => t && typeof t === 'object' && entero(t['die']) !== null)
+          .map((t) => ({ die: entero(t['die'])!, attacks: entero(t['attacks']) ?? 1, element: elemento(t['element']) ?? 'neutral' }))
+        : [];
+      return e({ amount, die, element: elemento(j['element']) ?? 'neutral', autoHit: j['autoHit'] === true, tambien });
     }
     case 'Escalado': {
       const d = j['dano'];
@@ -126,8 +188,20 @@ export function leer(j: Datos): Efecto | null {
     }
     case 'TopeDeDanoPorGolpe': {
       const cuanto = entero(j['cuanto']);
-      return cuanto === null || cuanto < 1 ? null : e({ cuanto });
+      return cuanto === null || cuanto < 1 ? null : e({ cuanto, salvoEnArea: j['salvoEnArea'] === true });
     }
+    case 'DivideElDano':
+      return e({ soloCon: de(V.conQue, j['soloCon']), nada: j['nada'] === true });
+    case 'MientrasSufra':
+      return typeof j['condicion'] === 'string' && j['condicion']
+        ? e({ condicion: j['condicion'], hace: lista(j['hace']) })
+        : null;
+    case 'MinimoEnCritico':
+      return e({ minimo: entero(j['minimo']) ?? 1, soloCon: de(V.conQue, j['soloCon']) });
+    case 'EsquivasUnAtaque':
+      return e({ unaVezPor: de(V.cadaCuanto, j['unaVezPor']) ?? 'ronda' });
+    case 'AciertaSinTirar':
+      return e({ soloCon: de(V.conQue, j['soloCon']), unaVezPor: de(V.cadaCuanto, j['unaVezPor']) ?? 'combate' });
     case 'PuedesNoGastarMana':
       return e({ desde: entero(j['desde']) ?? 11 });
     case 'VuelvesDeCaer':
@@ -171,7 +245,10 @@ export function leer(j: Datos): Efecto | null {
       // Una condición que el juego no conoce no se pone.
       if (!CONDICIONES.has(name.toLowerCase())) return null;
       const toSelf = j['toSelf'] === true;
-      return e({ name, turns: entero(j['turns']), toSelf, onDamage: !toSelf && j['onDamage'] === true });
+      return e({
+        name, turns: entero(j['turns']), toSelf, onDamage: !toSelf && j['onDamage'] === true,
+        sinSalvacion: toSelf && j['sinSalvacion'] === true,
+      });
     }
     case 'LeavesPending': {
       const r = j['roll'];
@@ -187,6 +264,7 @@ export function leer(j: Datos): Efecto | null {
           source: typeof r['source'] === 'string' ? r['source'] : null,
           aQueTirada: r['aQueTirada'] === 'salvacion' ? 'salvacion' : 'ataque',
           soloCon: de(V.conQue, r['soloCon']),
+          salvoContraQuienLaPone: r['salvoContraQuienLaPone'] === true,
         },
         toSelf: j['toSelf'] === true,
       });
@@ -236,7 +314,17 @@ export function leer(j: Datos): Efecto | null {
         unaVezPor: de(V.cadaCuanto, j['unaVezPor']),
         conQue: de(V.conQue, j['conQue']),
         contra: de(V.aQuien, j['contra']),
+        soloSi: leerRequisito(j['soloSi']),
       });
+    }
+    case 'SiSeCumple': {
+      // Sin una condición que se entienda no hay rama que elegir.
+      const requisito = leerRequisito(j['requisito']);
+      return requisito ? e({ requisito, then: lista(j['then']), otherwise: lista(j['otherwise']) }) : null;
+    }
+    case 'TeQuedaPuesto': {
+      const hace = lista(j['hace']);
+      return hace.length ? e({ hace, turnos: entero(j['turnos']) ?? 1 }) : null;
     }
     case 'MejoraAtaque': {
       const aQuien = de(V.aQuien, j['aQuien']);
@@ -282,6 +370,7 @@ export function leer(j: Datos): Efecto | null {
         escala: de(V.escala, j['escala']),
         paraAliados: j['paraAliados'] === true,
         aQuien: de(V.aQuien, j['aQuien']) ?? 'quienLaUsa',
+        enTuSiguienteTurno: j['enTuSiguienteTurno'] === true,
       });
     }
     case 'Recupera': {
@@ -326,9 +415,26 @@ export function leer(j: Datos): Efecto | null {
       return condiciones.length ? e({ condiciones }) : null;
     }
     case 'VentajaEnSalvacion': {
+      if (j['contraLaMagia'] === true) return e({ contra: [], contraLaMagia: true });
       const contra = textos(j['contra']);
-      return contra.length ? e({ contra }) : null;
+      return contra.length ? e({ contra, contraLaMagia: false }) : null;
     }
+    case 'RebajaLaMagia':
+      return e({
+        mana: entero(j['mana']) ?? 0,
+        sinMana: j['sinMana'] === true,
+        acciones: entero(j['acciones']) ?? 0,
+        multiplicaElDano: entero(j['multiplicaElDano']) ?? 1,
+        unaVezPor: de(V.cadaCuanto, j['unaVezPor']),
+        laPrimeraDelCombate: j['laPrimeraDelCombate'] === true,
+        soloLaQueYaUsaste: j['soloLaQueYaUsaste'] === true,
+        siEmpiezasConMana: entero(j['siEmpiezasConMana']),
+      });
+    case 'EncareceLaMagia':
+      return e({ mana: entero(j['mana']) ?? 1, pies: entero(j['pies']) ?? 10 });
+    case 'TusAreasNoCogenALosTuyos':
+    case 'IgnoraResistencias':
+      return e({ soloCon: de(V.conQue, j['soloCon']) });
     case 'Salvacion': {
       const cual = de(V.salvaguarda, j['cual']);
       if (!cual) return null;
@@ -378,9 +484,53 @@ export function leer(j: Datos): Efecto | null {
       });
     }
     case 'AtaqueDeOportunidad':
-      return e({ conQue: de(V.conQue, j['conQue']) });
-    case 'AtacasVariasVeces':
-      return e({ veces: entero(j['veces']) ?? 1 });
+      return e({ conQue: de(V.conQue, j['conQue']), aOtro: j['aOtro'] === true });
+    case 'AtaquesSeparados':
+      return e({
+        veces: entero(j['veces']) ?? 2, aDistintos: j['aDistintos'] === true, siSeReparten: entero(j['siSeReparten']),
+      });
+    case 'AtacasVariasVeces': {
+      const escala = de(V.escala, j['escala']);
+      return escala ? e({ veces: 1, escala }) : e({ veces: entero(j['veces']) ?? 1, escala: null });
+    }
+    case 'DanoFijo':
+      return e({
+        cuanto: entero(j['cuanto']) ?? 1, escala: de(V.escala, j['escala']), element: elemento(j['element']) ?? 'neutral',
+      });
+    case 'RepitesLaTirada':
+      return e({ unaVezPor: de(V.cadaCuanto, j['unaVezPor']) });
+    case 'AlargaLasCondiciones': {
+      const turnos = entero(j['turnos']);
+      return turnos === null ? null : e({ turnos, cuales: cuales(j['cuales'], 'todas'), aTi: j['aTi'] === true });
+    }
+    case 'QuitaSusCondiciones':
+      return e({ cuales: cuales(j['cuales'], 'perjudiciales'), aTi: j['aTi'] === true });
+    case 'ConvierteSusCondiciones':
+      return e({ cuales: cuales(j['cuales'], 'perjudiciales'), cuantas: entero(j['cuantas']) });
+    case 'BajaLaVidaMaxima': {
+      const cuanto = entero(j['cuanto']);
+      return cuanto === null ? null : e({ cuanto });
+    }
+    case 'TiraLaMezcla':
+      return e({ cuantos: entero(j['cuantos']) ?? 2 });
+    case 'SegunLaMezcla':
+      return e({ armonica: lista(j['armonica']), disonante: lista(j['disonante']), dominante: lista(j['dominante']) });
+    case 'DanoDeLaMezcla': {
+      const die = entero(j['die']);
+      return die === null ? null
+        : e({ die, soloDominante: j['soloDominante'] === true, escala: de(V.escala, j['escala']) });
+    }
+    case 'SintoniaDeLaMezcla': {
+      const cuanto = entero(j['cuanto']);
+      return cuanto === null ? null : e({
+        cuanto, soloDominante: j['soloDominante'] === true, aQuien: de(V.aQuien, j['aQuien']) ?? 'quienLaUsa',
+        paraAliados: j['paraAliados'] === true,
+      });
+    }
+    case 'PierdeTodoSuEscudo':
+      return e({ aTi: j['aTi'] === true });
+    case 'VentajaAlImponer':
+      return e({ soloConMagia: j['soloConMagia'] === true });
     case 'BajaElCritico':
       return e({ desde: entero(j['desde']) ?? 20, soloCon: de(V.conQue, j['soloCon']) });
     case 'RecibesElGolpeEnSuLugar':
@@ -400,13 +550,16 @@ export function leer(j: Datos): Efecto | null {
     case 'TeQuitasUnaCondicion':
       return e({ aQuien: de(V.aQuien, j['aQuien']) ?? 'quienLaUsa' });
     case 'ProtegeTuUltimoCorazon':
-    case 'PierdeTodoSuEscudo':
+    case 'SinDano':
+    case 'TambienAOtroAliado':
+    case 'VuelveAComoEstaba':
+    case 'CortaLaAccion':
+    case 'NoTePuedenMover':
     case 'MataAlInstante':
     case 'CaesInconsciente':
     case 'TusInvocacionesReplican':
     case 'AciertaSolo':
     case 'SinModificadoresNegativos':
-    case 'VentajaAlImponer':
     case 'DesventajaAlImponer':
     case 'PasaleLoQueSufres':
     case 'AbsorbesSusCondiciones':
@@ -452,8 +605,66 @@ function etiquetaDePendiente(r: Datos): string {
   const donde =
     r['aQueTirada'] === 'salvacion' ? V.aQueTirada['salvacion'] : r['incoming'] ? 'contra ti' : 'al atacar';
   const solo = r['soloCon'] ? ` (solo ${V.conQue[r['soloCon']]})` : '';
-  return `${MODO[r['mode']]} ${donde}${solo}${r['source'] ? ` · ${r['source']}` : ''}`;
+  const salvo = r['salvoContraQuienLaPone'] ? ' salvo contra quien la puso' : '';
+  return `${MODO[r['mode']]} ${donde}${solo}${salvo}${r['source'] ? ` · ${r['source']}` : ''}`;
 }
+
+/** comoSeLeeElRequisito: lo que pide, para leerlo detrás de un «si». */
+export function requisitoEnPalabras(r: Datos): string {
+  switch (r['tipo']) {
+    case 'HayCerca':
+      return `hay ${r['minimo'] === 1 ? 'alguien' : `${r['minimo']} o más`}`
+        + (r['nombre'] === null ? '' : ` «${r['nombre']}»`) + ` ${V.deQueBando[r['bando']]}`
+        + ` a ${r['pies']} pies de ${V.alrededorDe[r['alrededorDe']]}`;
+    case 'SigueEnPie':
+      return `sigue en pie ${(r['nombres'] as string[]).map((n) => `«${n}»`).join(' o ')}`;
+    case 'ElObjetivoEstaA':
+      return [
+        ...(r['masDe'] !== null ? [`el objetivo está a más de ${r['masDe']} pies`] : []),
+        ...(r['hasta'] !== null ? [`el objetivo está a ${r['hasta']} pies o menos`] : []),
+      ].join(' y ');
+    case 'ElObjetivoSeLlama':
+      return `el objetivo es «${r['nombre']}»`;
+    case 'Lleva':
+      return `${r['alrededorDe'] === 'ti' ? 'llevas' : 'el objetivo lleva'} «${r['condicion']}»`;
+    case 'ElObjetivoEsTuPresa':
+      return 'el objetivo es tu presa';
+    case 'DentroDeTuAura':
+      return 'está dentro de tu Aura';
+    case 'ElAliadoEstaA':
+      return `el aliado está a ${r['hasta']} pies o menos`;
+    case 'LlevasEsteTurno':
+      return [
+        ...(r['golpesAlObjetivo'] !== null ? [`ya le has acertado ${r['golpesAlObjetivo']} vez este turno`] : []),
+        ...(r['ataquesAlObjetivo'] !== null ? [`ya le has atacado ${r['ataquesAlObjetivo']} vez este turno`] : []),
+        ...(r['pies'] !== null ? [`te has movido ${r['pies']} pies este turno`] : []),
+        ...(r['habilidades'] !== null ? [`ya has usado ${r['habilidades']} habilidad este turno`] : []),
+        ...(r['magicas'] !== null ? [`ya has usado ${r['magicas']} habilidad mágica este turno`] : []),
+        ...(r['sinHaberAtacado'] ? ['es tu primer ataque del turno'] : []),
+      ].join(' y ');
+    case 'NoTeHanHechoDano':
+      return 'no te han hecho daño desde tu último turno';
+  }
+  return '';
+}
+
+/** _rebaja en la app. */
+function rebajaEnPalabras(e: Datos): string {
+  const que = [
+    ...(e['sinMana'] ? ['no gasta 💧'] : e['mana'] > 0 ? [`cuesta ${e['mana']} 💧 menos`] : []),
+    ...(e['acciones'] > 0 ? [`cuesta ${e['acciones']} 🟢 menos`] : []),
+    ...(e['multiplicaElDano'] > 1 ? [`hace ×${e['multiplicaElDano']} de daño`] : []),
+  ].join(' y ');
+  const cuando = [
+    ...(e['laPrimeraDelCombate'] ? ['la primera del combate'] : []),
+    ...(e['soloLaQueYaUsaste'] ? ['repitiendo una ya usada este turno'] : []),
+    ...(e['siEmpiezasConMana'] !== null ? [`si empiezas el turno con ${e['siEmpiezasConMana']} 💧`] : []),
+    ...(e['unaVezPor'] !== null ? [`1 vez ${V.cadaCuanto[e['unaVezPor']]}`] : []),
+  ].join(', ');
+  return `Tu habilidad mágica ${que}${cuando ? ` (${cuando})` : ''}`;
+}
+
+const soloConEtiqueta = (c: string | null, plural = '') => (c === null ? '' : ` ${V.conQue[c]}${plural}`);
 
 function loQueMejora(e: Datos): string {
   const partes: string[] = [];
@@ -480,6 +691,7 @@ export function enPalabras(e: Efecto): string {
   switch (e.tipo) {
     case 'Damage':
       return `Daño ${e['amount']}d${e['die']}${delElemento(e['element'])}`
+        + ((e['tambien'] ?? []) as Datos[]).map((t) => ` + ${t['attacks']}d${t['die']}${delElemento(t['element'])}`).join('')
         + (e['autoHit'] ? ', acierta solo' : '');
     case 'WeaponDamage':
       return `Daño de su arma ${e['amount']}d${e['die']}${delElemento(e['element'])}`;
@@ -492,7 +704,21 @@ export function enPalabras(e: Efecto): string {
     case 'TopeDeVidaPorGolpe':
       return `No pierdes más de ${corazones(e['corazones'])} por golpe`;
     case 'TopeDeDanoPorGolpe':
-      return `No sufres más de ${e['cuanto']} de daño por golpe`;
+      return `No sufres más de ${e['cuanto']} de daño por golpe${e['salvoEnArea'] ? ', salvo en área' : ''}`;
+    case 'DivideElDano':
+      return e['nada']
+        ? `No recibes daño${soloConEtiqueta(e['soloCon'])}`
+        : `Recibes la mitad del daño${soloConEtiqueta(e['soloCon'])}`;
+    case 'MientrasSufra':
+      return `Mientras sufra «${e['condicion']}»: ${juntos(e['hace'])}`;
+    case 'MinimoEnCritico':
+      return `Tus críticos${soloConEtiqueta(e['soloCon'])} hacen al menos ${e['minimo']}`;
+    case 'EsquivasUnAtaque':
+      return `Esquivas un ataque ${V.cadaCuanto[e['unaVezPor']]}`;
+    case 'AciertaSinTirar':
+      return `Un ataque${soloConEtiqueta(e['soloCon'])} acierta sin tirar, 1 vez ${V.cadaCuanto[e['unaVezPor']]}`;
+    case 'SinDano':
+      return 'El golpe no hace daño';
     case 'ProtegeTuUltimoCorazon':
       return 'Con dos ❤️ o más, no pierdes el último';
     case 'PuedesNoGastarMana':
@@ -507,7 +733,7 @@ export function enPalabras(e: Efecto): string {
     case 'MultiplicaEsteGolpe':
       return `Este golpe hace ×${e['veces']} de daño`;
     case 'PierdeTodoSuEscudo':
-      return 'Pierde todo su 🛡️';
+      return e['aTi'] ? 'Pierdes todo tu 🛡️' : 'Pierde todo su 🛡️';
     case 'SegunLosDados':
       return `Tiras ${e['dados']}d${e['caras']} y cuentas los de ${e['desde']}+: `
         + (e['tramos'] as Datos[])
@@ -568,7 +794,14 @@ export function enPalabras(e: Efecto): string {
         + (e['esReaccion'] ? ' · reacción' : '')
         + (e['unaVezPor'] === null ? '' : ` · 1 vez ${V.cadaCuanto[e['unaVezPor']]}`)
         + (e['conQue'] === null ? '' : ` · solo ${V.conQue[e['conQue']]}`)
-        + (e['contra'] === null ? '' : ` · a ${etiquetaDeAQuien(e['contra'])}`);
+        + (e['contra'] === null ? '' : ` · a ${etiquetaDeAQuien(e['contra'])}`)
+        + (e['soloSi'] === null ? '' : ` · si ${requisitoEnPalabras(e['soloSi'])}`);
+    case 'SiSeCumple':
+      return `Si ${requisitoEnPalabras(e['requisito'])}: ${juntos(e['then'])}`
+        + (e['otherwise'].length ? `; si no, ${juntos(e['otherwise'])}` : '');
+    case 'TeQuedaPuesto':
+      return 'Te queda puesto '
+        + `${e['turnos'] === 1 ? 'hasta tu próximo turno' : `${e['turnos']} turnos`}: ${juntos(e['hace'])}`;
     case 'MejoraAtaque':
       return `Mejora a ${etiquetaDeAQuien(e['aQuien'])}: ${loQueMejora(e)}`
         + (e['turnos'] === null ? '' : ` (${e['turnos']} turno(s))`)
@@ -588,7 +821,8 @@ export function enPalabras(e: Efecto): string {
     case 'GanaEscudo':
       return `${e['cuanto']}${e['dado'] === null ? '' : `d${e['dado']}`} 🛡️ `
         + (e['paraAliados'] ? 'para los tuyos' : `para ${etiquetaDeAQuien(e['aQuien'])}`)
-        + (e['escala'] === null ? '' : ` ${V.escala[e['escala']]}`);
+        + (e['escala'] === null ? '' : ` ${V.escala[e['escala']]}`)
+        + (e['enTuSiguienteTurno'] ? ', al empezar tu siguiente turno' : '');
     case 'Recupera':
       return e['todo']
         ? `Recupera todo su ${V.recurso[e['recurso']]}`
@@ -613,7 +847,17 @@ export function enPalabras(e: Efecto): string {
     case 'Inmune':
       return `Inmune a ${(e['condiciones'] as string[]).join(', ')}`;
     case 'VentajaEnSalvacion':
-      return `Ventaja en salvaciones contra ${(e['contra'] as string[]).join(', ')}`;
+      return e['contraLaMagia']
+        ? 'Ventaja en salvaciones contra la magia'
+        : `Ventaja en salvaciones contra ${(e['contra'] as string[]).join(', ')}`;
+    case 'RebajaLaMagia':
+      return rebajaEnPalabras(e);
+    case 'EncareceLaMagia':
+      return `A los enemigos a ${e['pies']} pies, la magia les cuesta ${e['mana']} 💧 más`;
+    case 'TusAreasNoCogenALosTuyos':
+      return `Tus áreas${soloConEtiqueta(e['soloCon'], 's')} no cogen a los tuyos`;
+    case 'IgnoraResistencias':
+      return `Tus golpes${soloConEtiqueta(e['soloCon'], 's')} se saltan las resistencias de elemento`;
     case 'Salvacion':
       return `Salvación de ${comoSeLeeSalvacion(e)}`;
     case 'Alcance':
@@ -643,9 +887,21 @@ export function enPalabras(e: Efecto): string {
       return `un aura de ${e['pies']} pies: ${e['suma'] > 0 ? '+' : ''}${e['suma']} a las tiradas de ${que}`;
     }
     case 'AtaqueDeOportunidad':
-      return 'un ataque de oportunidad' + (e['conQue'] === null ? '' : ` ${V.conQue[e['conQue']]}`);
+      return 'un ataque de oportunidad' + (e['conQue'] === null ? '' : ` ${V.conQue[e['conQue']]}`)
+        + (e['aOtro'] ? ' contra otro' : '');
+    case 'TambienAOtroAliado':
+      return 'Y a un segundo aliado';
+    case 'AtaquesSeparados':
+      return `${e['veces']} ataques, cada uno con su tirada`
+        + (e['aDistintos'] ? ', a quien elijas' : '')
+        + (e['siSeReparten'] === null ? '' : ` (${e['siSeReparten']} si se reparten)`);
     case 'AtacasVariasVeces':
-      return `Golpea ${e['veces']} veces`;
+      return e['escala'] === null ? `Golpea ${e['veces']} veces` : `Golpea una vez ${V.escala[e['escala']]}`;
+    case 'VuelveAComoEstaba':
+      return 'Vuelve a como estaba al empezar su último turno';
+    case 'DanoFijo':
+      return `${e['cuanto']} de daño${e['element'] === 'neutral' ? '' : ` de ${nombreDe(e['element'])}`}`
+        + (e['escala'] === null ? '' : ` ${V.escala[e['escala']]}`);
     case 'BajaElCritico':
       return `Hace crítico desde ${e['desde']}${e['soloCon'] === null ? '' : ` ${V.conQue[e['soloCon']]}`}`;
     case 'DadosDeMasEnCritico':
@@ -671,10 +927,38 @@ export function enPalabras(e: Efecto): string {
       return `Un atributo al azar ${e['cuanto'] > 0 ? 'sube' : 'baja'} ${Math.abs(e['cuanto'])}`;
     case 'AciertaSolo':
       return 'Acierta sin tirar';
+    case 'RepitesLaTirada':
+      return 'Si fallas, puedes repetir la tirada'
+        + (e['unaVezPor'] === null ? '' : ` (1 vez ${V.cadaCuanto[e['unaVezPor']]})`);
+    case 'CortaLaAccion':
+      return 'Le corta la acción';
+    case 'AlargaLasCondiciones':
+      return `+${e['turnos']} turno${e['turnos'] === 1 ? '' : 's'} a las condiciones `
+        + `${e['aTi'] ? 'que llevas' : 'del objetivo'} (${V.queCondiciones[e['cuales']]})`;
+    case 'QuitaSusCondiciones':
+      return `Quita las condiciones ${e['aTi'] ? 'que llevas' : 'del objetivo'} (${V.queCondiciones[e['cuales']]})`;
+    case 'ConvierteSusCondiciones':
+      return `Convierte en potenciadoras ${e['cuantas'] === null ? 'las' : e['cuantas']} `
+        + `condiciones del objetivo (${V.queCondiciones[e['cuales']]})`;
+    case 'BajaLaVidaMaxima':
+      return `Baja ${e['cuanto']} ❤️ su vida máxima hasta tu siguiente turno`;
+    case 'NoTePuedenMover':
+      return 'No te pueden empujar ni arrastrar';
+    case 'TiraLaMezcla':
+      return `Tira ${e['cuantos']}d6 para tu mezcla${e['cuantos'] > 2 ? ' y eliges dos' : ''}`;
+    case 'SegunLaMezcla':
+      return `Según tu mezcla: armónica, ${juntos(e['armonica'])}; `
+        + `disonante, ${juntos(e['disonante'])}; dominante, ${juntos(e['dominante'])}`;
+    case 'DanoDeLaMezcla':
+      return `1d${e['die']} ${e['soloDominante'] ? 'del elemento dominante' : 'de cada elemento de la mezcla'}`
+        + (e['escala'] === null ? '' : ` ${V.escala[e['escala']]}`);
+    case 'SintoniaDeLaMezcla':
+      return `Sintonía ${e['cuanto']} con `
+        + `${e['soloDominante'] ? 'el elemento dominante' : 'los elementos de la mezcla'}`;
     case 'SinModificadoresNegativos':
       return 'Sin modificadores negativos';
     case 'VentajaAlImponer':
-      return 'Ventaja al imponer su salvación';
+      return e['soloConMagia'] ? 'Ventaja al imponer sus salvaciones mágicas' : 'Ventaja al imponer su salvación';
     case 'DesventajaAlImponer':
       return 'Desventaja al imponer su salvación';
     case 'PasaleLoQueSufres':

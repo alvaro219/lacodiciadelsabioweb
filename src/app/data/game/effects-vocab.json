@@ -24,7 +24,15 @@
     "alIrARecibirUnAliado": "cuando un aliado va a recibir un impacto",
     "alIntentarIrseDeTuAlcance": "cuando alguien intenta irse de tu alcance",
     "alDarEscudoAUnAliado": "cuando le das 🛡️ a un aliado",
-    "alBajarDeLaMitad": "al bajar de la mitad de tu vida"
+    "alBajarDeLaMitad": "al bajar de la mitad de tu vida",
+    "alFallarleAUnAliado": "cuando le fallan un ataque a un aliado",
+    "alAtacarAUnAliado": "cuando atacan a un aliado",
+    "alAtacarLosTuyos": "cuando uno de los tuyos ataca a un enemigo",
+    "alEntrarEnTuAlcance": "cuando alguien entra en tu alcance",
+    "alFallarUnaSalvacionContraTi": "cuando fallan una salvación contra ti",
+    "alApuntarATuInvocacion": "cuando atacan a una invocación tuya",
+    "alIrAUsarAlgoUnEnemigo": "cuando un enemigo va a usar una habilidad",
+    "alCaerPorUnGolpe": "al caer por un golpe"
   },
   "aQuien": {
     "quienLaUsa": "quien la usa",
@@ -62,7 +70,8 @@
     "invocacionEnPie": "por cada invocación en pie",
     "accionOmitida": "por cada acción omitida",
     "enemigoHerido": "por cada enemigo herido",
-    "mitadDeTuVidaMaxima": "la mitad de tu ❤️ total"
+    "mitadDeTuVidaMaxima": "la mitad de tu ❤️ total",
+    "escudoPropio": "por cada 🛡️ que tienes"
   },
   "terreno": {
     "normal": "Normal",
@@ -78,6 +87,22 @@
     "cuerpoACuerpo": "cuerpo a cuerpo",
     "aDistancia": "a distancia",
     "magica": "mágica"
+  },
+  "deQueBando": {
+    "elMismo": "de su bando",
+    "elOtro": "del bando de enfrente",
+    "cualquiera": "de cualquier bando"
+  },
+  "alrededorDe": {
+    "ti": "ti",
+    "elObjetivo": "el objetivo"
+  },
+  "queCondiciones": {
+    "todas": "todas",
+    "perjudiciales": "las perjudiciales",
+    "potenciadoras": "las potenciadoras",
+    "debilitantes": "las debilitantes",
+    "restrictivas": "las restrictivas"
   },
   "salvaguarda": {
     "fortaleza": "Fortaleza",

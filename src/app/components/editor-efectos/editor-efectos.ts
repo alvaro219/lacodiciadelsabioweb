@@ -1,9 +1,16 @@
 import { Component, EventEmitter, Input, OnInit, Output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { efectosEnPalabras } from '../../utils/effect-words';
+import { efectosEnPalabras, leerRequisito as leerParaPalabras, requisitoEnPalabras } from '../../utils/effect-words';
 import {
-  CampoDeReceta, DatosDeRecetas, Json, Plantilla, Receta, construir, paraEditar, porDefectoDe,
+  CampoDeReceta, DatosDeRecetas, Json, Plantilla, Receta, construir, construirRequisito, paraEditar,
+  paraEditarRequisito, porDefectoDe,
 } from '../../utils/effect-recipes';
+
+/** Lo puesto en un campo de requisito: cuál se pide y con qué datos. */
+interface RequisitoAbierto {
+  receta: Receta | null;
+  valores: Json;
+}
 
 /** El formulario abierto: una receta con sus valores, para añadir, cambiar uno o seguir un ejemplo. */
 interface Formulario {
@@ -13,6 +20,8 @@ interface Formulario {
   indice: number | null;
   /** Si se va siguiendo un ejemplo: por qué paso va y lo hecho hasta ahora. */
   ejemplo: { plantilla: Plantilla; paso: number; hechos: Json[] } | null;
+  /** Los campos de requisito, con su receta y sus datos a la vista. */
+  requisitos: Record<string, RequisitoAbierto>;
 }
 
 /**
@@ -83,7 +92,7 @@ export class EditorEfectos implements OnInit {
   // ─── Abrir el formulario ───
 
   protected elegirReceta(receta: Receta) {
-    this.abrir({ receta, valores: porDefectoDe(receta), indice: null, ejemplo: null });
+    this.abrir({ receta, valores: porDefectoDe(receta), indice: null, ejemplo: null, requisitos: {} });
   }
 
   protected editar(i: number) {
@@ -93,7 +102,7 @@ export class EditorEfectos implements OnInit {
         + 'vuelve a añadirlo.');
       return;
     }
-    this.abrir({ receta: p.receta, valores: { ...p.valores }, indice: i, ejemplo: null });
+    this.abrir({ receta: p.receta, valores: { ...p.valores }, indice: i, ejemplo: null, requisitos: {} });
   }
 
   protected seguirEjemplo(plantilla: Plantilla) {
@@ -104,10 +113,19 @@ export class EditorEfectos implements OnInit {
     const paso = ejemplo.plantilla.pasos[ejemplo.paso];
     const receta = this.datos.recetas.find((r) => r.nombre === paso.receta);
     if (!receta) return;
-    this.abrir({ receta, valores: { ...porDefectoDe(receta), ...paso.valores }, indice: null, ejemplo });
+    this.abrir({
+      receta, valores: { ...porDefectoDe(receta), ...paso.valores }, indice: null, ejemplo, requisitos: {},
+    });
   }
 
   private abrir(f: Formulario) {
+    // Lo que ya trae cada campo de requisito se abre con su receta y sus datos.
+    for (const c of f.receta.campos) {
+      if (c.tipo !== 'requisito') continue;
+      const puesto = f.valores[c.clave] as Json | null;
+      const p = puesto ? paraEditarRequisito(puesto, this.datos.requisitos) : null;
+      f.requisitos[c.clave] = p ? { receta: p.receta, valores: { ...p.valores } } : { receta: null, valores: {} };
+    }
     this.aviso.set('');
     this.formulario = f;
     this.vista.set('formulario');
@@ -118,7 +136,34 @@ export class EditorEfectos implements OnInit {
   /** Lo que daría con lo puesto, o null si falta algo. */
   protected resultado(): Json | null {
     const f = this.formulario;
-    return f ? construir(f.receta.nombre, f.valores) : null;
+    if (!f) return null;
+    const valores = { ...f.valores };
+    for (const [clave, r] of Object.entries(f.requisitos)) valores[clave] = this.requisitoDe(r);
+    return construir(f.receta.nombre, valores);
+  }
+
+  /** El requisito que da lo puesto en un campo, o null. */
+  protected requisitoDe(r: RequisitoAbierto | undefined): Json | null {
+    return r?.receta ? construirRequisito(r.receta.nombre, r.valores) : null;
+  }
+
+  /** Cómo se lee el requisito de un campo, para enseñarlo debajo. */
+  protected requisitoEnPalabras(r: RequisitoAbierto | undefined): string {
+    const hecho = this.requisitoDe(r);
+    const leido = hecho ? leerParaPalabras(hecho) : null;
+    return leido ? requisitoEnPalabras(leido) : '';
+  }
+
+  /** Cambiar qué se pide empieza con los datos de esa receta. */
+  protected elegirRequisito(clave: string, nombre: string | null) {
+    const receta = this.datos.requisitos.find((r) => r.nombre === nombre) ?? null;
+    this.formulario!.requisitos[clave] = { receta, valores: receta ? porDefectoDe(receta) : {} };
+  }
+
+  /** Un número de un requisito: como ponerEntero, en sus datos. */
+  protected ponerEnteroDelRequisito(clave: string, sub: string, v: unknown) {
+    const n = v === null || v === '' || v === undefined ? null : Number(v);
+    this.formulario!.requisitos[clave].valores[sub] = n == null || Number.isNaN(n) ? null : n;
   }
 
   /** Un número escrito: vacío es «sin poner», y con decimales no vale (como un int en la app). */
@@ -140,6 +185,8 @@ export class EditorEfectos implements OnInit {
     const f = this.formulario;
     const efecto = this.resultado();
     if (!f || !efecto) return;
+    // Lo puesto en los requisitos se queda en los valores, por si se vuelve a él.
+    for (const [clave, r] of Object.entries(f.requisitos)) f.valores[clave] = this.requisitoDe(r);
     if (f.ejemplo) {
       const hechos = [...f.ejemplo.hechos, efecto];
       if (f.ejemplo.paso + 1 < f.ejemplo.plantilla.pasos.length) {

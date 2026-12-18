@@ -141,6 +141,23 @@
   font-size: 0.85rem;
 }
 
+.ef-requisito {
+  border-left: 3px solid var(--color-border, rgba(127, 127, 127, 0.35));
+  padding-left: 0.75rem;
+}
+
+.ef-requisito__campos {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.ef-requisito__previa {
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
 .ef-previa {
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);

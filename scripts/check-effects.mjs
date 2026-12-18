@@ -49,6 +49,12 @@ try {
       recorre(e.hace);
       recorre(e.then);
       recorre(e.otherwise);
+      recorre(e.armonica);
+      recorre(e.disonante);
+      recorre(e.dominante);
+      // Los requisitos de un «si…» también cuentan como vistos.
+      if (e.requisito) vistos.add(e.requisito.tipo);
+      if (e.soloSi) vistos.add(e.soloSi.tipo);
       for (const t of e.tramos ?? []) recorre(t.hace);
       for (const o of e.opciones ?? []) recorre(o.hace);
     }

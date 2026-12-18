@@ -138,6 +138,95 @@
           "tipo": "interruptor",
           "porDefecto": null,
           "ayuda": "Para lo que no falla, como un sello que revienta."
+        },
+        {
+          "clave": "tambienDie",
+          "etiqueta": "Y un dado de otro elemento",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Nada",
+              "valor": null
+            },
+            {
+              "etiqueta": "d4",
+              "valor": 4
+            },
+            {
+              "etiqueta": "d6",
+              "valor": 6
+            },
+            {
+              "etiqueta": "d8",
+              "valor": 8
+            },
+            {
+              "etiqueta": "d10",
+              "valor": 10
+            },
+            {
+              "etiqueta": "d12",
+              "valor": 12
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "«1d6 de fuego y 1d6 de hielo»."
+        },
+        {
+          "clave": "tambienElement",
+          "etiqueta": "De qué elemento",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Neutro",
+              "valor": "neutral"
+            },
+            {
+              "etiqueta": "Fuego",
+              "valor": "fuego"
+            },
+            {
+              "etiqueta": "Agua",
+              "valor": "agua"
+            },
+            {
+              "etiqueta": "Rayo",
+              "valor": "rayo"
+            },
+            {
+              "etiqueta": "Aire",
+              "valor": "aire"
+            },
+            {
+              "etiqueta": "Natural",
+              "valor": "natural"
+            },
+            {
+              "etiqueta": "Artificial",
+              "valor": "artificial"
+            },
+            {
+              "etiqueta": "Luz",
+              "valor": "luz"
+            },
+            {
+              "etiqueta": "Oscuridad",
+              "valor": "oscuridad"
+            },
+            {
+              "etiqueta": "Espacio",
+              "valor": "espacio"
+            },
+            {
+              "etiqueta": "Tiempo",
+              "valor": "tiempo"
+            },
+            {
+              "etiqueta": "Realidad",
+              "valor": "realidad"
+            }
+          ],
+          "porDefecto": "neutral"
         }
       ]
     },
@@ -502,6 +591,12 @@
             }
           ],
           "porDefecto": null
+        },
+        {
+          "clave": "sinSalvacion",
+          "etiqueta": "No te la puedes quitar tirando",
+          "tipo": "interruptor",
+          "porDefecto": null
         }
       ]
     },
@@ -535,6 +630,85 @@
             }
           ],
           "porDefecto": "yo"
+        },
+        {
+          "clave": "escala",
+          "etiqueta": "Sube con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Siempre lo mismo",
+              "valor": null
+            },
+            {
+              "etiqueta": "Por cada 💧 gastado",
+              "valor": "manaGastado"
+            },
+            {
+              "etiqueta": "Por cada ⚡ gastado",
+              "valor": "energiaGastada"
+            },
+            {
+              "etiqueta": "Por cada 💧 que te queda",
+              "valor": "manaRestante"
+            },
+            {
+              "etiqueta": "Por cada ⚡ que te queda",
+              "valor": "energiaRestante"
+            },
+            {
+              "etiqueta": "Por cada condición del objetivo",
+              "valor": "condicionDelObjetivo"
+            },
+            {
+              "etiqueta": "Por cada elemento al que sea débil",
+              "valor": "debilidadDelObjetivo"
+            },
+            {
+              "etiqueta": "Por cada condición propia",
+              "valor": "condicionPropia"
+            },
+            {
+              "etiqueta": "Por cada condición absorbida",
+              "valor": "condicionAbsorbida"
+            },
+            {
+              "etiqueta": "Por cada tramo recorrido",
+              "valor": "distanciaRecorrida"
+            },
+            {
+              "etiqueta": "Por cada aliado cerca",
+              "valor": "aliadoCerca"
+            },
+            {
+              "etiqueta": "Por cada invocación en pie",
+              "valor": "invocacionEnPie"
+            },
+            {
+              "etiqueta": "Por cada acción omitida",
+              "valor": "accionOmitida"
+            },
+            {
+              "etiqueta": "Por cada enemigo herido",
+              "valor": "enemigoHerido"
+            },
+            {
+              "etiqueta": "La mitad de tu ❤️ total",
+              "valor": "mitadDeTuVidaMaxima"
+            },
+            {
+              "etiqueta": "Por cada 🛡️ que tienes",
+              "valor": "escudoPropio"
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "Si sube con algo, el número de arriba es cuántos por cada vez."
+        },
+        {
+          "clave": "enTuSiguienteTurno",
+          "etiqueta": "Llega al empezar tu siguiente turno",
+          "tipo": "interruptor",
+          "porDefecto": null
         }
       ]
     },
@@ -1167,6 +1341,38 @@
             {
               "etiqueta": "al bajar de la mitad de tu vida",
               "valor": "alBajarDeLaMitad"
+            },
+            {
+              "etiqueta": "cuando le fallan un ataque a un aliado",
+              "valor": "alFallarleAUnAliado"
+            },
+            {
+              "etiqueta": "cuando atacan a un aliado",
+              "valor": "alAtacarAUnAliado"
+            },
+            {
+              "etiqueta": "cuando uno de los tuyos ataca a un enemigo",
+              "valor": "alAtacarLosTuyos"
+            },
+            {
+              "etiqueta": "cuando alguien entra en tu alcance",
+              "valor": "alEntrarEnTuAlcance"
+            },
+            {
+              "etiqueta": "cuando fallan una salvación contra ti",
+              "valor": "alFallarUnaSalvacionContraTi"
+            },
+            {
+              "etiqueta": "cuando atacan a una invocación tuya",
+              "valor": "alApuntarATuInvocacion"
+            },
+            {
+              "etiqueta": "cuando un enemigo va a usar una habilidad",
+              "valor": "alIrAUsarAlgoUnEnemigo"
+            },
+            {
+              "etiqueta": "al caer por un golpe",
+              "valor": "alCaerPorUnGolpe"
             }
           ],
           "porDefecto": "alRecibirUnAtaque"
@@ -1274,6 +1480,13 @@
           ],
           "porDefecto": null,
           "ayuda": "Para lo que solo salta con una forma de pegar."
+        },
+        {
+          "clave": "soloSi",
+          "etiqueta": "Solo si…",
+          "tipo": "requisito",
+          "porDefecto": null,
+          "ayuda": "Opcional: lo que se mira al saltar."
         }
       ]
     },
@@ -2164,7 +2377,14 @@
       "nombre": "Pierde todo su 🛡️",
       "ayuda": "Al objetivo se le va todo el escudo.",
       "grupo": "alObjetivo",
-      "campos": []
+      "campos": [
+        {
+          "clave": "aTi",
+          "etiqueta": "A ti, no al objetivo",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
     },
     {
       "nombre": "Mata en el acto",
@@ -2367,6 +2587,12 @@
           "etiqueta": "Daño como mucho",
           "tipo": "entero",
           "porDefecto": 2
+        },
+        {
+          "clave": "salvoEnArea",
+          "etiqueta": "Las áreas entran enteras",
+          "tipo": "interruptor",
+          "porDefecto": null
         }
       ]
     },
@@ -2581,6 +2807,1241 @@
       ]
     },
     {
+      "nombre": "Solo si…",
+      "ayuda": "Hace una cosa si se cumple algo y otra si no: «si hay otra termita cerca…».",
+      "grupo": "cuando",
+      "campos": [
+        {
+          "clave": "requisito",
+          "etiqueta": "Si…",
+          "tipo": "requisito",
+          "porDefecto": null
+        },
+        {
+          "clave": "then",
+          "etiqueta": "Entonces…",
+          "tipo": "efectos",
+          "porDefecto": null
+        },
+        {
+          "clave": "otherwise",
+          "etiqueta": "Si no…",
+          "tipo": "efectos",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Te queda puesto un rato",
+      "ayuda": "Algo que llevas unos turnos, como una pasiva prestada: «hasta tu próximo turno…».",
+      "grupo": "cuando",
+      "campos": [
+        {
+          "clave": "hace",
+          "etiqueta": "Lo que llevas",
+          "tipo": "efectos",
+          "porDefecto": null
+        },
+        {
+          "clave": "turnos",
+          "etiqueta": "Turnos",
+          "tipo": "entero",
+          "porDefecto": 1,
+          "ayuda": "Con 1 se va al empezar tu siguiente turno."
+        }
+      ]
+    },
+    {
+      "nombre": "Ataque de oportunidad",
+      "ayuda": "Un golpe con el arma fuera de tu turno. Va dentro de «Cuando pase algo».",
+      "grupo": "cuando",
+      "campos": [
+        {
+          "clave": "conQue",
+          "etiqueta": "Con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Cualquier golpe",
+              "valor": null
+            },
+            {
+              "etiqueta": "Cuerpo a cuerpo",
+              "valor": "cuerpoACuerpo"
+            },
+            {
+              "etiqueta": "A distancia",
+              "valor": "aDistancia"
+            },
+            {
+              "etiqueta": "Mágico (gasta 💧)",
+              "valor": "magica"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "aOtro",
+          "etiqueta": "A otro, no al que lo provoca",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Le cortas la acción",
+      "ayuda": "Quien iba a usar algo no llega a hacerlo, y lo pagado se pierde. Va dentro de «Cuando pase algo».",
+      "grupo": "cuando",
+      "campos": []
+    },
+    {
+      "nombre": "Mientras sufra una condición",
+      "ayuda": "El objetivo lleva algo encima mientras le dure el estado: «mientras esté Congelado…».",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "condicion",
+          "etiqueta": "Mientras sufra",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Derribado",
+              "valor": "Derribado"
+            },
+            {
+              "etiqueta": "Inmóvil",
+              "valor": "Inmóvil"
+            },
+            {
+              "etiqueta": "Miedo",
+              "valor": "Miedo"
+            },
+            {
+              "etiqueta": "Incapacitar",
+              "valor": "Incapacitar"
+            },
+            {
+              "etiqueta": "Mudez",
+              "valor": "Mudez"
+            },
+            {
+              "etiqueta": "Provocado",
+              "valor": "Provocado"
+            },
+            {
+              "etiqueta": "Confusión",
+              "valor": "Confusión"
+            },
+            {
+              "etiqueta": "Desprevenido",
+              "valor": "Desprevenido"
+            },
+            {
+              "etiqueta": "Parálisis",
+              "valor": "Parálisis"
+            },
+            {
+              "etiqueta": "Entumecido",
+              "valor": "Entumecido"
+            },
+            {
+              "etiqueta": "Aturdido",
+              "valor": "Aturdido"
+            },
+            {
+              "etiqueta": "Cegar",
+              "valor": "Cegar"
+            },
+            {
+              "etiqueta": "Frágil",
+              "valor": "Frágil"
+            },
+            {
+              "etiqueta": "Ralentizado",
+              "valor": "Ralentizado"
+            },
+            {
+              "etiqueta": "Debilidad",
+              "valor": "Debilidad"
+            },
+            {
+              "etiqueta": "Montar",
+              "valor": "Montar"
+            },
+            {
+              "etiqueta": "Invisibilidad",
+              "valor": "Invisibilidad"
+            },
+            {
+              "etiqueta": "Impulso",
+              "valor": "Impulso"
+            },
+            {
+              "etiqueta": "Égida",
+              "valor": "Égida"
+            },
+            {
+              "etiqueta": "Invulnerable",
+              "valor": "Invulnerable"
+            },
+            {
+              "etiqueta": "Vigorizado",
+              "valor": "Vigorizado"
+            },
+            {
+              "etiqueta": "Acelerado",
+              "valor": "Acelerado"
+            },
+            {
+              "etiqueta": "Coraje",
+              "valor": "Coraje"
+            },
+            {
+              "etiqueta": "Armonía",
+              "valor": "Armonía"
+            },
+            {
+              "etiqueta": "Kiai",
+              "valor": "Kiai"
+            },
+            {
+              "etiqueta": "Postura",
+              "valor": "Postura"
+            },
+            {
+              "etiqueta": "Volar",
+              "valor": "Volar"
+            },
+            {
+              "etiqueta": "Regeneración",
+              "valor": "Regeneración"
+            },
+            {
+              "etiqueta": "Inspirado",
+              "valor": "Inspirado"
+            },
+            {
+              "etiqueta": "Envenenamiento",
+              "valor": "Envenenamiento"
+            },
+            {
+              "etiqueta": "Quemadura",
+              "valor": "Quemadura"
+            },
+            {
+              "etiqueta": "Hemorragia",
+              "valor": "Hemorragia"
+            },
+            {
+              "etiqueta": "Rabia",
+              "valor": "Rabia"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "hace",
+          "etiqueta": "Lleva…",
+          "tipo": "efectos",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Daño fijo",
+      "ayuda": "Daño sin dados: «tanto daño como 🛡️ te quede».",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "cuanto",
+          "etiqueta": "Cuánto",
+          "tipo": "entero",
+          "porDefecto": 1,
+          "ayuda": "Si sube con algo, cuánto por cada vez."
+        },
+        {
+          "clave": "escala",
+          "etiqueta": "Sube con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Siempre lo mismo",
+              "valor": null
+            },
+            {
+              "etiqueta": "Por cada 💧 gastado",
+              "valor": "manaGastado"
+            },
+            {
+              "etiqueta": "Por cada ⚡ gastado",
+              "valor": "energiaGastada"
+            },
+            {
+              "etiqueta": "Por cada 💧 que te queda",
+              "valor": "manaRestante"
+            },
+            {
+              "etiqueta": "Por cada ⚡ que te queda",
+              "valor": "energiaRestante"
+            },
+            {
+              "etiqueta": "Por cada condición del objetivo",
+              "valor": "condicionDelObjetivo"
+            },
+            {
+              "etiqueta": "Por cada elemento al que sea débil",
+              "valor": "debilidadDelObjetivo"
+            },
+            {
+              "etiqueta": "Por cada condición propia",
+              "valor": "condicionPropia"
+            },
+            {
+              "etiqueta": "Por cada condición absorbida",
+              "valor": "condicionAbsorbida"
+            },
+            {
+              "etiqueta": "Por cada tramo recorrido",
+              "valor": "distanciaRecorrida"
+            },
+            {
+              "etiqueta": "Por cada aliado cerca",
+              "valor": "aliadoCerca"
+            },
+            {
+              "etiqueta": "Por cada invocación en pie",
+              "valor": "invocacionEnPie"
+            },
+            {
+              "etiqueta": "Por cada acción omitida",
+              "valor": "accionOmitida"
+            },
+            {
+              "etiqueta": "Por cada enemigo herido",
+              "valor": "enemigoHerido"
+            },
+            {
+              "etiqueta": "La mitad de tu ❤️ total",
+              "valor": "mitadDeTuVidaMaxima"
+            },
+            {
+              "etiqueta": "Por cada 🛡️ que tienes",
+              "valor": "escudoPropio"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "element",
+          "etiqueta": "Elemento",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Neutro",
+              "valor": "neutral"
+            },
+            {
+              "etiqueta": "Fuego",
+              "valor": "fuego"
+            },
+            {
+              "etiqueta": "Agua",
+              "valor": "agua"
+            },
+            {
+              "etiqueta": "Rayo",
+              "valor": "rayo"
+            },
+            {
+              "etiqueta": "Aire",
+              "valor": "aire"
+            },
+            {
+              "etiqueta": "Natural",
+              "valor": "natural"
+            },
+            {
+              "etiqueta": "Artificial",
+              "valor": "artificial"
+            },
+            {
+              "etiqueta": "Luz",
+              "valor": "luz"
+            },
+            {
+              "etiqueta": "Oscuridad",
+              "valor": "oscuridad"
+            },
+            {
+              "etiqueta": "Espacio",
+              "valor": "espacio"
+            },
+            {
+              "etiqueta": "Tiempo",
+              "valor": "tiempo"
+            },
+            {
+              "etiqueta": "Realidad",
+              "valor": "realidad"
+            }
+          ],
+          "porDefecto": "neutral"
+        }
+      ]
+    },
+    {
+      "nombre": "Golpea varias veces",
+      "ayuda": "Suma los dados de varios golpes en una sola tirada.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "veces",
+          "etiqueta": "Cuántas veces",
+          "tipo": "entero",
+          "porDefecto": 2
+        },
+        {
+          "clave": "escala",
+          "etiqueta": "O una vez…",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Siempre lo mismo",
+              "valor": null
+            },
+            {
+              "etiqueta": "Por cada 💧 gastado",
+              "valor": "manaGastado"
+            },
+            {
+              "etiqueta": "Por cada ⚡ gastado",
+              "valor": "energiaGastada"
+            },
+            {
+              "etiqueta": "Por cada 💧 que te queda",
+              "valor": "manaRestante"
+            },
+            {
+              "etiqueta": "Por cada ⚡ que te queda",
+              "valor": "energiaRestante"
+            },
+            {
+              "etiqueta": "Por cada condición del objetivo",
+              "valor": "condicionDelObjetivo"
+            },
+            {
+              "etiqueta": "Por cada elemento al que sea débil",
+              "valor": "debilidadDelObjetivo"
+            },
+            {
+              "etiqueta": "Por cada condición propia",
+              "valor": "condicionPropia"
+            },
+            {
+              "etiqueta": "Por cada condición absorbida",
+              "valor": "condicionAbsorbida"
+            },
+            {
+              "etiqueta": "Por cada tramo recorrido",
+              "valor": "distanciaRecorrida"
+            },
+            {
+              "etiqueta": "Por cada aliado cerca",
+              "valor": "aliadoCerca"
+            },
+            {
+              "etiqueta": "Por cada invocación en pie",
+              "valor": "invocacionEnPie"
+            },
+            {
+              "etiqueta": "Por cada acción omitida",
+              "valor": "accionOmitida"
+            },
+            {
+              "etiqueta": "Por cada enemigo herido",
+              "valor": "enemigoHerido"
+            },
+            {
+              "etiqueta": "La mitad de tu ❤️ total",
+              "valor": "mitadDeTuVidaMaxima"
+            },
+            {
+              "etiqueta": "Por cada 🛡️ que tienes",
+              "valor": "escudoPropio"
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "Si sube con algo, el número de arriba no cuenta."
+        }
+      ]
+    },
+    {
+      "nombre": "Ataques separados",
+      "ayuda": "Varios ataques con el arma, cada uno con su tirada: «tres ataques consecutivos».",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "veces",
+          "etiqueta": "Cuántos",
+          "tipo": "entero",
+          "porDefecto": 2
+        },
+        {
+          "clave": "aDistintos",
+          "etiqueta": "Cada uno a quien quieras",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "siSeReparten",
+          "etiqueta": "Cuántos si se reparten",
+          "tipo": "entero",
+          "porDefecto": null,
+          "ayuda": "«Tres al mismo o dos a distintos» es 2. Vacío si no cambia."
+        }
+      ]
+    },
+    {
+      "nombre": "Este golpe no hace daño",
+      "ayuda": "Acierta y deja lo demás puesto, pero sin daño.",
+      "grupo": "alObjetivo",
+      "campos": []
+    },
+    {
+      "nombre": "Baja su ❤️ máxima",
+      "ayuda": "Hasta que empiece su turno tiene menos ❤️ de máximo.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "cuanto",
+          "etiqueta": "Cuánto",
+          "tipo": "entero",
+          "porDefecto": 1
+        }
+      ]
+    },
+    {
+      "nombre": "Alarga sus condiciones",
+      "ayuda": "Suma turnos a las condiciones con plazo que ya lleve.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "turnos",
+          "etiqueta": "Turnos de más",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "cuales",
+          "etiqueta": "Cuáles",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Todas",
+              "valor": "todas"
+            },
+            {
+              "etiqueta": "Las perjudiciales",
+              "valor": "perjudiciales"
+            },
+            {
+              "etiqueta": "Las potenciadoras",
+              "valor": "potenciadoras"
+            },
+            {
+              "etiqueta": "Las debilitantes",
+              "valor": "debilitantes"
+            },
+            {
+              "etiqueta": "Las restrictivas",
+              "valor": "restrictivas"
+            }
+          ],
+          "porDefecto": "todas"
+        },
+        {
+          "clave": "aTi",
+          "etiqueta": "Las tuyas, no las del objetivo",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Quita condiciones",
+      "ayuda": "«Se os quita la condición perjudicial que estuvierais sufriendo».",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "cuales",
+          "etiqueta": "Cuáles",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Todas",
+              "valor": "todas"
+            },
+            {
+              "etiqueta": "Las perjudiciales",
+              "valor": "perjudiciales"
+            },
+            {
+              "etiqueta": "Las potenciadoras",
+              "valor": "potenciadoras"
+            },
+            {
+              "etiqueta": "Las debilitantes",
+              "valor": "debilitantes"
+            },
+            {
+              "etiqueta": "Las restrictivas",
+              "valor": "restrictivas"
+            }
+          ],
+          "porDefecto": "perjudiciales"
+        },
+        {
+          "clave": "aTi",
+          "etiqueta": "Las tuyas, no las del objetivo",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Cambia sus condiciones",
+      "ayuda": "Le cambia condiciones perjudiciales por potenciadoras, con los turnos que le quedaban.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "cuales",
+          "etiqueta": "Cuáles",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Todas",
+              "valor": "todas"
+            },
+            {
+              "etiqueta": "Las perjudiciales",
+              "valor": "perjudiciales"
+            },
+            {
+              "etiqueta": "Las potenciadoras",
+              "valor": "potenciadoras"
+            },
+            {
+              "etiqueta": "Las debilitantes",
+              "valor": "debilitantes"
+            },
+            {
+              "etiqueta": "Las restrictivas",
+              "valor": "restrictivas"
+            }
+          ],
+          "porDefecto": "perjudiciales"
+        },
+        {
+          "clave": "cuantas",
+          "etiqueta": "Cuántas",
+          "tipo": "entero",
+          "porDefecto": null,
+          "ayuda": "Vacío: todas las que lleve."
+        }
+      ]
+    },
+    {
+      "nombre": "Tira la mezcla",
+      "ayuda": "Tira el Acorde: los d6 que deciden los dos elementos de la mezcla para todo el combate.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "cuantos",
+          "etiqueta": "Cuántos d6",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "2d6",
+              "valor": 2
+            },
+            {
+              "etiqueta": "3d6 (se eligen dos)",
+              "valor": 3
+            }
+          ],
+          "porDefecto": 2
+        }
+      ]
+    },
+    {
+      "nombre": "Según la mezcla",
+      "ayuda": "Hace una cosa u otra según cómo sea la mezcla.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "armonica",
+          "etiqueta": "Si es armónica",
+          "tipo": "efectos",
+          "porDefecto": null
+        },
+        {
+          "clave": "disonante",
+          "etiqueta": "Si es disonante",
+          "tipo": "efectos",
+          "porDefecto": null
+        },
+        {
+          "clave": "dominante",
+          "etiqueta": "Si es dominante",
+          "tipo": "efectos",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Daño de la mezcla",
+      "ayuda": "Un dado de daño por cada elemento de la mezcla.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "die",
+          "etiqueta": "De qué dado",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "d4",
+              "valor": 4
+            },
+            {
+              "etiqueta": "d6",
+              "valor": 6
+            },
+            {
+              "etiqueta": "d8",
+              "valor": 8
+            },
+            {
+              "etiqueta": "d10",
+              "valor": 10
+            },
+            {
+              "etiqueta": "d12",
+              "valor": 12
+            }
+          ],
+          "porDefecto": 6
+        },
+        {
+          "clave": "soloDominante",
+          "etiqueta": "Solo el dominante",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "escala",
+          "etiqueta": "Sube con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Siempre lo mismo",
+              "valor": null
+            },
+            {
+              "etiqueta": "Por cada 💧 gastado",
+              "valor": "manaGastado"
+            },
+            {
+              "etiqueta": "Por cada ⚡ gastado",
+              "valor": "energiaGastada"
+            },
+            {
+              "etiqueta": "Por cada 💧 que te queda",
+              "valor": "manaRestante"
+            },
+            {
+              "etiqueta": "Por cada ⚡ que te queda",
+              "valor": "energiaRestante"
+            },
+            {
+              "etiqueta": "Por cada condición del objetivo",
+              "valor": "condicionDelObjetivo"
+            },
+            {
+              "etiqueta": "Por cada elemento al que sea débil",
+              "valor": "debilidadDelObjetivo"
+            },
+            {
+              "etiqueta": "Por cada condición propia",
+              "valor": "condicionPropia"
+            },
+            {
+              "etiqueta": "Por cada condición absorbida",
+              "valor": "condicionAbsorbida"
+            },
+            {
+              "etiqueta": "Por cada tramo recorrido",
+              "valor": "distanciaRecorrida"
+            },
+            {
+              "etiqueta": "Por cada aliado cerca",
+              "valor": "aliadoCerca"
+            },
+            {
+              "etiqueta": "Por cada invocación en pie",
+              "valor": "invocacionEnPie"
+            },
+            {
+              "etiqueta": "Por cada acción omitida",
+              "valor": "accionOmitida"
+            },
+            {
+              "etiqueta": "Por cada enemigo herido",
+              "valor": "enemigoHerido"
+            },
+            {
+              "etiqueta": "La mitad de tu ❤️ total",
+              "valor": "mitadDeTuVidaMaxima"
+            },
+            {
+              "etiqueta": "Por cada 🛡️ que tienes",
+              "valor": "escudoPropio"
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "También a otro aliado",
+      "ayuda": "Lo que va al aliado elegido llega también a un segundo.",
+      "grupo": "aTi",
+      "campos": []
+    },
+    {
+      "nombre": "Vuelve a como estaba",
+      "ayuda": "El aliado vuelve a como estaba al empezar su último turno: ❤️, 🛡️, condiciones, ⚡ y 💧.",
+      "grupo": "aTi",
+      "campos": []
+    },
+    {
+      "nombre": "Sintonía de la mezcla",
+      "ayuda": "Sintonía de los elementos de la mezcla.",
+      "grupo": "aTi",
+      "campos": [
+        {
+          "clave": "cuanto",
+          "etiqueta": "Cuánta",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "soloDominante",
+          "etiqueta": "Solo el dominante",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "aQuien",
+          "etiqueta": "Para quién",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Para ti",
+              "valor": "quienLaUsa"
+            },
+            {
+              "etiqueta": "Para el objetivo",
+              "valor": "elObjetivo"
+            }
+          ],
+          "porDefecto": "quienLaUsa"
+        },
+        {
+          "clave": "paraAliados",
+          "etiqueta": "Para los tuyos",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Repites la tirada",
+      "ayuda": "Al fallar un ataque, puedes volver a tirar.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "unaVezPor",
+          "etiqueta": "Con tope",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Sin tope",
+              "valor": null
+            },
+            {
+              "etiqueta": "1 vez por turno",
+              "valor": "turno"
+            },
+            {
+              "etiqueta": "1 vez por ronda",
+              "valor": "ronda"
+            },
+            {
+              "etiqueta": "1 vez por combate",
+              "valor": "combate"
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Esquivas un ataque",
+      "ayuda": "Un ataque que te acierta no te hace nada.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "unaVezPor",
+          "etiqueta": "Cada cuánto",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "1 vez por turno",
+              "valor": "turno"
+            },
+            {
+              "etiqueta": "1 vez por ronda",
+              "valor": "ronda"
+            },
+            {
+              "etiqueta": "1 vez por combate",
+              "valor": "combate"
+            }
+          ],
+          "porDefecto": "ronda"
+        }
+      ]
+    },
+    {
+      "nombre": "Aciertas sin tirar",
+      "ayuda": "Un ataque que acierta solo, sin tirada.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "soloCon",
+          "etiqueta": "Solo con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Cualquier golpe",
+              "valor": null
+            },
+            {
+              "etiqueta": "Cuerpo a cuerpo",
+              "valor": "cuerpoACuerpo"
+            },
+            {
+              "etiqueta": "A distancia",
+              "valor": "aDistancia"
+            },
+            {
+              "etiqueta": "Mágico (gasta 💧)",
+              "valor": "magica"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "unaVezPor",
+          "etiqueta": "Cada cuánto",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "1 vez por turno",
+              "valor": "turno"
+            },
+            {
+              "etiqueta": "1 vez por ronda",
+              "valor": "ronda"
+            },
+            {
+              "etiqueta": "1 vez por combate",
+              "valor": "combate"
+            }
+          ],
+          "porDefecto": "combate"
+        }
+      ]
+    },
+    {
+      "nombre": "Mínimo en crítico",
+      "ayuda": "Tus críticos hacen al menos tanto daño.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "minimo",
+          "etiqueta": "Al menos",
+          "tipo": "entero",
+          "porDefecto": 5
+        },
+        {
+          "clave": "soloCon",
+          "etiqueta": "Solo con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Cualquier golpe",
+              "valor": null
+            },
+            {
+              "etiqueta": "Cuerpo a cuerpo",
+              "valor": "cuerpoACuerpo"
+            },
+            {
+              "etiqueta": "A distancia",
+              "valor": "aDistancia"
+            },
+            {
+              "etiqueta": "Mágico (gasta 💧)",
+              "valor": "magica"
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Recibes la mitad",
+      "ayuda": "Te llega la mitad del daño, antes que ninguna otra cuenta.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "soloCon",
+          "etiqueta": "Solo de lo",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Cualquier golpe",
+              "valor": null
+            },
+            {
+              "etiqueta": "Cuerpo a cuerpo",
+              "valor": "cuerpoACuerpo"
+            },
+            {
+              "etiqueta": "A distancia",
+              "valor": "aDistancia"
+            },
+            {
+              "etiqueta": "Mágico (gasta 💧)",
+              "valor": "magica"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "nada",
+          "etiqueta": "No recibes ninguno",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "No te pueden mover",
+      "ayuda": "No te empujan ni te arrastran.",
+      "grupo": "siempre",
+      "campos": []
+    },
+    {
+      "nombre": "Tu magia cuesta menos",
+      "ayuda": "Lo que gasta 💧 te sale más barato o pega más. Cuándo vale, abajo.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "mana",
+          "etiqueta": "💧 menos",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "sinMana",
+          "etiqueta": "No gasta 💧",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "acciones",
+          "etiqueta": "🟢 menos",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "multiplicaElDano",
+          "etiqueta": "Daño",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Lo normal",
+              "valor": 1
+            },
+            {
+              "etiqueta": "El doble",
+              "valor": 2
+            },
+            {
+              "etiqueta": "El triple",
+              "valor": 3
+            }
+          ],
+          "porDefecto": 1
+        },
+        {
+          "clave": "unaVezPor",
+          "etiqueta": "Con tope",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Sin tope",
+              "valor": null
+            },
+            {
+              "etiqueta": "1 vez por turno",
+              "valor": "turno"
+            },
+            {
+              "etiqueta": "1 vez por ronda",
+              "valor": "ronda"
+            },
+            {
+              "etiqueta": "1 vez por combate",
+              "valor": "combate"
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "La de una vez por combate la decide quien juega."
+        },
+        {
+          "clave": "laPrimeraDelCombate",
+          "etiqueta": "Solo la primera del combate",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "soloLaQueYaUsaste",
+          "etiqueta": "Solo al repetir una ya usada este turno",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "siEmpiezasConMana",
+          "etiqueta": "Si empiezas el turno con tantos 💧 o más",
+          "tipo": "entero",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Su magia cuesta más",
+      "ayuda": "A los enemigos cerca de ti, lo que gasta 💧 les cuesta más.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "mana",
+          "etiqueta": "💧 de más",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "pies",
+          "etiqueta": "A cuántos pies",
+          "tipo": "entero",
+          "porDefecto": 10
+        }
+      ]
+    },
+    {
+      "nombre": "Tus áreas no cogen a los tuyos",
+      "ayuda": "Tus áreas solo cogen a los de enfrente.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "soloCon",
+          "etiqueta": "Solo las",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Cualquier golpe",
+              "valor": null
+            },
+            {
+              "etiqueta": "Cuerpo a cuerpo",
+              "valor": "cuerpoACuerpo"
+            },
+            {
+              "etiqueta": "A distancia",
+              "valor": "aDistancia"
+            },
+            {
+              "etiqueta": "Mágico (gasta 💧)",
+              "valor": "magica"
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Ignoras resistencias",
+      "ayuda": "Tus golpes no se llevan las resistencias de elemento del objetivo; su debilidad sí cuenta.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "soloCon",
+          "etiqueta": "Solo con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Cualquier golpe",
+              "valor": null
+            },
+            {
+              "etiqueta": "Cuerpo a cuerpo",
+              "valor": "cuerpoACuerpo"
+            },
+            {
+              "etiqueta": "A distancia",
+              "valor": "aDistancia"
+            },
+            {
+              "etiqueta": "Mágico (gasta 💧)",
+              "valor": "magica"
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Ventaja contra la magia",
+      "ayuda": "Ventaja en las salvaciones contra lo que gasta 💧.",
+      "grupo": "siempre",
+      "campos": []
+    },
+    {
+      "nombre": "Ventaja al imponer",
+      "ayuda": "Quien se salva de lo tuyo tira con desventaja.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "soloConMagia",
+          "etiqueta": "Solo lo que gasta 💧",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
       "nombre": "A mano",
       "ayuda": "Lo que el juego no sabe resolver: se avisa en la mesa.",
       "grupo": "aMano",
@@ -2593,6 +4054,351 @@
           "ayuda": "Se lee tal cual cuando se usa la habilidad."
         }
       ]
+    }
+  ],
+  "requisitos": [
+    {
+      "nombre": "Hay alguien cerca",
+      "ayuda": "«Mientras haya otra termita a 10 pies», «dos o más de los tuyos».",
+      "campos": [
+        {
+          "clave": "pies",
+          "etiqueta": "A cuántos pies",
+          "tipo": "entero",
+          "porDefecto": 10
+        },
+        {
+          "clave": "bando",
+          "etiqueta": "De qué bando",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "De su bando",
+              "valor": "elMismo"
+            },
+            {
+              "etiqueta": "Del bando de enfrente",
+              "valor": "elOtro"
+            },
+            {
+              "etiqueta": "De cualquier bando",
+              "valor": "cualquiera"
+            }
+          ],
+          "porDefecto": "elMismo"
+        },
+        {
+          "clave": "nombre",
+          "etiqueta": "Que se llame",
+          "tipo": "texto",
+          "porDefecto": null,
+          "ayuda": "Vacío: cualquiera. «Termita» cuenta a todas."
+        },
+        {
+          "clave": "minimo",
+          "etiqueta": "Cuántos como mínimo",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "alrededorDe",
+          "etiqueta": "Alrededor de",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Ti",
+              "valor": "ti"
+            },
+            {
+              "etiqueta": "El objetivo",
+              "valor": "elObjetivo"
+            }
+          ],
+          "porDefecto": "ti"
+        }
+      ]
+    },
+    {
+      "nombre": "Lleva una condición",
+      "ayuda": "«Mientras tengas Coraje…», «si el objetivo está Derribado…».",
+      "campos": [
+        {
+          "clave": "condicion",
+          "etiqueta": "Cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Derribado",
+              "valor": "Derribado"
+            },
+            {
+              "etiqueta": "Inmóvil",
+              "valor": "Inmóvil"
+            },
+            {
+              "etiqueta": "Miedo",
+              "valor": "Miedo"
+            },
+            {
+              "etiqueta": "Incapacitar",
+              "valor": "Incapacitar"
+            },
+            {
+              "etiqueta": "Mudez",
+              "valor": "Mudez"
+            },
+            {
+              "etiqueta": "Provocado",
+              "valor": "Provocado"
+            },
+            {
+              "etiqueta": "Confusión",
+              "valor": "Confusión"
+            },
+            {
+              "etiqueta": "Desprevenido",
+              "valor": "Desprevenido"
+            },
+            {
+              "etiqueta": "Parálisis",
+              "valor": "Parálisis"
+            },
+            {
+              "etiqueta": "Entumecido",
+              "valor": "Entumecido"
+            },
+            {
+              "etiqueta": "Aturdido",
+              "valor": "Aturdido"
+            },
+            {
+              "etiqueta": "Cegar",
+              "valor": "Cegar"
+            },
+            {
+              "etiqueta": "Frágil",
+              "valor": "Frágil"
+            },
+            {
+              "etiqueta": "Ralentizado",
+              "valor": "Ralentizado"
+            },
+            {
+              "etiqueta": "Debilidad",
+              "valor": "Debilidad"
+            },
+            {
+              "etiqueta": "Montar",
+              "valor": "Montar"
+            },
+            {
+              "etiqueta": "Invisibilidad",
+              "valor": "Invisibilidad"
+            },
+            {
+              "etiqueta": "Impulso",
+              "valor": "Impulso"
+            },
+            {
+              "etiqueta": "Égida",
+              "valor": "Égida"
+            },
+            {
+              "etiqueta": "Invulnerable",
+              "valor": "Invulnerable"
+            },
+            {
+              "etiqueta": "Vigorizado",
+              "valor": "Vigorizado"
+            },
+            {
+              "etiqueta": "Acelerado",
+              "valor": "Acelerado"
+            },
+            {
+              "etiqueta": "Coraje",
+              "valor": "Coraje"
+            },
+            {
+              "etiqueta": "Armonía",
+              "valor": "Armonía"
+            },
+            {
+              "etiqueta": "Kiai",
+              "valor": "Kiai"
+            },
+            {
+              "etiqueta": "Postura",
+              "valor": "Postura"
+            },
+            {
+              "etiqueta": "Volar",
+              "valor": "Volar"
+            },
+            {
+              "etiqueta": "Regeneración",
+              "valor": "Regeneración"
+            },
+            {
+              "etiqueta": "Inspirado",
+              "valor": "Inspirado"
+            },
+            {
+              "etiqueta": "Envenenamiento",
+              "valor": "Envenenamiento"
+            },
+            {
+              "etiqueta": "Quemadura",
+              "valor": "Quemadura"
+            },
+            {
+              "etiqueta": "Hemorragia",
+              "valor": "Hemorragia"
+            },
+            {
+              "etiqueta": "Rabia",
+              "valor": "Rabia"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "alrededorDe",
+          "etiqueta": "Quién la lleva",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Tú",
+              "valor": "ti"
+            },
+            {
+              "etiqueta": "El objetivo",
+              "valor": "elObjetivo"
+            }
+          ],
+          "porDefecto": "ti"
+        }
+      ]
+    },
+    {
+      "nombre": "El objetivo está a",
+      "ayuda": "A qué distancia está el objetivo. Sin mapa no se puede medir.",
+      "campos": [
+        {
+          "clave": "masDe",
+          "etiqueta": "A más de (pies)",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "A tantos o menos (pies)",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "sinMapa",
+          "etiqueta": "Sin mapa, cuenta como que sí",
+          "tipo": "interruptor",
+          "porDefecto": null,
+          "ayuda": "Para lo que es un alcance: jugando con tarjetas lo mira la mesa."
+        }
+      ]
+    },
+    {
+      "nombre": "El objetivo se llama",
+      "ayuda": "«Solo a las Termitas Soldado»: vale con que lo lleve en el nombre.",
+      "campos": [
+        {
+          "clave": "nombre",
+          "etiqueta": "Nombre",
+          "tipo": "texto",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Sigue en pie",
+      "ayuda": "«Mientras Samael esté consciente».",
+      "campos": [
+        {
+          "clave": "nombres",
+          "etiqueta": "Quién",
+          "tipo": "texto",
+          "porDefecto": null,
+          "ayuda": "Varios, separados por comas: vale cualquiera."
+        }
+      ]
+    },
+    {
+      "nombre": "Lo que llevas este turno",
+      "ayuda": "Lo hecho desde que empezó tu turno. Cada número es un mínimo.",
+      "campos": [
+        {
+          "clave": "golpesAlObjetivo",
+          "etiqueta": "Veces que ya le has acertado",
+          "tipo": "entero",
+          "porDefecto": null,
+          "ayuda": "«Cuando le aciertas dos veces» es 1: esta es la segunda."
+        },
+        {
+          "clave": "ataquesAlObjetivo",
+          "etiqueta": "Veces que ya le has atacado",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "pies",
+          "etiqueta": "Pies que te has movido",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "habilidades",
+          "etiqueta": "Habilidades que ya has usado",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "magicas",
+          "etiqueta": "Habilidades mágicas (💧) que ya has usado",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "sinHaberAtacado",
+          "etiqueta": "Es tu primer ataque del turno",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "El aliado está a",
+      "ayuda": "El aliado por el que salta está a esa distancia de ti o menos.",
+      "campos": [
+        {
+          "clave": "hasta",
+          "etiqueta": "Pies",
+          "tipo": "entero",
+          "porDefecto": 30
+        }
+      ]
+    },
+    {
+      "nombre": "El objetivo es tu presa",
+      "ayuda": "El que marcaste con algo que dura hasta que cambies de objetivo.",
+      "campos": []
+    },
+    {
+      "nombre": "Dentro de tu aura",
+      "ayuda": "Tienes tu Aura puesta y el objetivo está dentro.",
+      "campos": []
+    },
+    {
+      "nombre": "No te han hecho daño",
+      "ayuda": "Nadie te ha hecho daño desde que empezó tu último turno.",
+      "campos": []
     }
   ],
   "plantillas": [
