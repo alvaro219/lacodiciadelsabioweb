@@ -30,6 +30,13 @@ const TYPE_LABELS: Record<string, string> = Object.fromEntries(CREATION_TYPES.ma
 export class MyCreations {
   protected readonly pestana = signal<'creadas' | 'publicadas'>('creadas');
 
+  /**
+   * La web deja crear desde antes de que salga la app que sincroniza (la 1.3.0, el 25/12/2026).
+   * Hasta entonces la app de Google Play sube su copia entera y pisaría lo hecho aquí: se avisa.
+   * Se deja unos días más, lo que tarda la gente en actualizar.
+   */
+  protected readonly antesDeLaAppQueSincroniza = () => Date.now() < Date.UTC(2027, 0, 8);
+
   // ─── Lo publicado ───
   protected posts = signal<SocialPost[]>([]);
   protected loading = signal(true);

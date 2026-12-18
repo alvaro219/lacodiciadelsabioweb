@@ -292,6 +292,17 @@
   font-size: 0.9rem;
 }
 
+.mc-espera {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(234, 179, 8, 0.1);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  border-radius: var(--radius-md);
+  color: #fde68a;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .mc-error .btn { margin-left: var(--space-sm); }
 
 // ===== LO CREADO =====
