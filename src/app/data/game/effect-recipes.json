@@ -714,7 +714,7 @@
     },
     {
       "nombre": "Curar o recuperar",
-      "ayuda": "Devuelve ❤️, ⚡ o 💧.",
+      "ayuda": "Devuelve ❤️, ⚡, 💧 o 🛡️, sin pasar del máximo.",
       "grupo": "aTi",
       "campos": [
         {
@@ -739,9 +739,14 @@
             {
               "etiqueta": "💧 Maná",
               "valor": "mana"
+            },
+            {
+              "etiqueta": "🛡️ Escudo",
+              "valor": "escudo"
             }
           ],
-          "porDefecto": "vida"
+          "porDefecto": "vida",
+          "ayuda": "El 🛡️ se rellena hasta su máximo; para ganar por encima, «Escudo»."
         },
         {
           "clave": "todo",

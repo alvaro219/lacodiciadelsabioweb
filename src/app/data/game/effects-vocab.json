@@ -54,7 +54,8 @@
   "recurso": {
     "vida": "❤️",
     "mana": "💧",
-    "energia": "⚡"
+    "energia": "⚡",
+    "escudo": "🛡️"
   },
   "escala": {
     "manaGastado": "por cada 💧 gastado",

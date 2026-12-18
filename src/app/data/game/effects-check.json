@@ -15407,6 +15407,16 @@
       "efecto": [
         {
           "tipo": "Recupera",
+          "amount": 1,
+          "recurso": "escudo"
+        }
+      ],
+      "texto": "Recupera 1 🛡️"
+    },
+    {
+      "efecto": [
+        {
+          "tipo": "Recupera",
           "amount": 0,
           "todo": true
         }

@@ -4559,6 +4559,19 @@
     "receta": "Curar o recuperar",
     "datos": {
       "amount": 1,
+      "recurso": "escudo",
+      "todo": null
+    },
+    "resultado": {
+      "tipo": "Recupera",
+      "amount": 1,
+      "recurso": "escudo"
+    }
+  },
+  {
+    "receta": "Curar o recuperar",
+    "datos": {
+      "amount": 1,
       "recurso": "vida",
       "todo": true
     },
@@ -4667,6 +4680,19 @@
       "tipo": "Recupera",
       "amount": 1,
       "recurso": "mana"
+    }
+  },
+  {
+    "receta": "Curar o recuperar",
+    "datos": {
+      "amount": 1,
+      "recurso": "escudo",
+      "todo": null
+    },
+    "resultado": {
+      "tipo": "Recupera",
+      "amount": 1,
+      "recurso": "escudo"
     }
   },
   {
