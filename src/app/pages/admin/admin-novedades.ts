@@ -6,6 +6,7 @@ import { NovedadService } from '../../services/novedad.service';
 import { SupabaseService } from '../../services/supabase.service';
 import { Novedad } from '../../models/novedad.model';
 import { MarkdownPipe } from '../../pipes/markdown.pipe';
+import { imagenesUsadas, pesoDeLaImagen } from '../../utils/novedad-images';
 
 /** Cuándo sale: ya, en una fecha, o (al editar una ya publicada) cuando salió. */
 type Cuando = 'ahora' | 'programar' | 'mantener';
@@ -75,6 +76,14 @@ export class AdminNovedades implements OnInit {
     return [...cuenta.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t).slice(0, 12);
   });
   protected readonly tagList = computed(() => splitTags(this.formTags()));
+
+  /** El selector de imágenes ya usadas, para no subir otra vez la misma. */
+  protected readonly showGallery = signal(false);
+  /** Lo que pesa cada imagen: las que pesan igual son copias de la misma. */
+  private readonly pesos = signal<ReadonlyMap<string, number>>(new Map());
+  protected readonly usedImages = computed(() =>
+    imagenesUsadas(this.novedades(), this.tagList(), this.pesos()),
+  );
 
   protected readonly scheduledLabel = computed(() => {
     const d = new Date(this.formPublishAt());
@@ -195,6 +204,7 @@ export class AdminNovedades implements OnInit {
     this.formError.set('');
     this.preview.set(false);
     this.showImageUrl.set(false);
+    this.showGallery.set(false);
     this.inicial = JSON.stringify(this.estado());
     this.showForm.set(true);
     setTimeout(() => document.getElementById('form-title')?.focus(), 0);
@@ -367,6 +377,28 @@ export class AdminNovedades implements OnInit {
   removeImage() {
     this.formImageUrl.set('');
     this.onChange();
+  }
+
+  /**
+   * Abre o cierra las imágenes ya usadas. La primera vez mira lo que pesa
+   * cada una (sin descargarlas) para juntar las copias repetidas.
+   */
+  toggleGallery() {
+    this.showGallery.update((v) => !v);
+    if (this.showGallery() && this.pesos().size === 0) this.medirImagenes();
+  }
+
+  chooseImage(url: string) {
+    this.formImageUrl.set(url);
+    this.showGallery.set(false);
+    this.formError.set('');
+    this.onChange();
+  }
+
+  private async medirImagenes() {
+    const urls = [...new Set(this.novedades().map((n) => n.image_url?.trim()).filter((u): u is string => !!u))];
+    const medidas = await Promise.all(urls.map(async (u) => [u, await pesoDeLaImagen(u)] as const));
+    this.pesos.set(new Map(medidas.filter((m): m is readonly [string, number] => m[1] !== null)));
   }
 
   // ── Etiquetas ─────────────────────────────────────────────

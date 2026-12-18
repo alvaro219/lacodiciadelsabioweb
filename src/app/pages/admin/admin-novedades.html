@@ -164,6 +164,30 @@
               } @else if (!formImageUrl()) {
                 <button type="button" class="nf__link" (click)="showImageUrl.set(true)">o usa la dirección de una imagen</button>
               }
+              @if (usedImages().length) {
+                <button type="button" class="nf__link" (click)="toggleGallery()" [attr.aria-expanded]="showGallery()">
+                  {{ showGallery() ? 'Ocultar las imágenes ya usadas' : '🖼️ Elegir una imagen ya usada' }}
+                </button>
+              }
+              @if (showGallery()) {
+                <div class="nf__gallery" role="listbox" aria-label="Imágenes ya usadas">
+                  @for (img of usedImages(); track img.url) {
+                    <button type="button" class="nf__pick" role="option"
+                      [class.nf__pick--match]="img.coincidencias > 0"
+                      [class.nf__pick--on]="img.url === formImageUrl()"
+                      [attr.aria-selected]="img.url === formImageUrl()"
+                      [title]="img.titulos.join('\n')"
+                      (click)="chooseImage(img.url)">
+                      <img [src]="img.url" alt="" loading="lazy" />
+                      <span class="nf__pick-title">{{ img.titulos[0] }}</span>
+                      <small>
+                        @if (img.coincidencias > 0) { ✓ Encaja con las etiquetas · }
+                        {{ img.titulos.length === 1 ? '1 novedad' : img.titulos.length + ' novedades' }}
+                      </small>
+                    </button>
+                  }
+                </div>
+              }
             </div>
 
             <div class="admin__field">
