@@ -193,6 +193,54 @@
     &:hover { color: var(--color-text-primary); }
   }
 
+  // Las imágenes ya usadas: las que encajan con las etiquetas, primero.
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-sm);
+    max-height: 340px;
+    overflow-y: auto;
+    padding: var(--space-xs);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+  }
+
+  &__pick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.35rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--color-text-secondary);
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: calc(var(--radius-md) - 2px);
+    }
+
+    small { color: var(--color-text-muted); font-size: 0.72rem; }
+
+    &:hover { border-color: rgba(240, 192, 64, 0.5); }
+    &--match { background: rgba(240, 192, 64, 0.06); }
+    &--on { border-color: var(--color-gold); }
+  }
+
+  &__pick-title {
+    font-size: 0.78rem;
+    line-height: 1.25;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
   &__chips {
     display: flex;
     flex-wrap: wrap;
