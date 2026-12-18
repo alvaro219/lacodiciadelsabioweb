@@ -51,6 +51,7 @@ for (const r of read('races')) for (const a of r.avatares.slice(0, 8)) images.ad
 for (const e of read('enemies')) if (e.image) images.add(e.image);
 for (const a of read('accessories')) if (a.imagen) images.add(a.imagen);
 for (const w of Object.values(read('weapons'))) if (w) images.add(w);
+for (const w of read('loot-weapons')) if (w.imagen) images.add(w.imagen);
 // El avatar del personaje preparado Omnimek, por si su raza se queda sin avatares.
 images.add('assets/avatars/omnimek/omnimek/sticker_noble_unknow_man_01.webp');
 

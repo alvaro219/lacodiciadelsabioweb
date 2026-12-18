@@ -15,6 +15,7 @@
     <div class="page-hero__stats">
       <span><strong>{{ primaryWeapons.length }}</strong>principales</span>
       <span><strong>{{ secondaryWeapons.length }}</strong>secundarias</span>
+      <span><strong>{{ lootCount }}</strong>que se consiguen</span>
       <span><strong>{{ weaponAbilities.length }}</strong>propiedades</span>
     </div>
   </div>
@@ -88,3 +89,70 @@
     </div>
   </section>
 }
+
+<!-- LAS QUE SE CONSIGUEN -->
+<section class="weap-list weap-loot section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Armas que se <span class="gradient-text">Consiguen</span></h2>
+      <p>Las que se compran o se ganan jugando, de común a legendaria. Cada una es de una clase de arma y lleva sus propiedades.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-chip" [class.active]="rarity() === 'todas'" (click)="rarity.set('todas')">Todas</button>
+      @for (r of rarities; track r.id) {
+        <button class="filter-chip" [style.--chip-color]="r.color" [class.active]="rarity() === r.id" (click)="rarity.set(r.id)">
+          {{ r.label }}
+        </button>
+      }
+    </div>
+
+    <div class="weap-list__grid">
+      @for (weapon of lootWeapons(); track weapon.id) {
+        <article class="weapon-card weapon-card--loot" [style.--rarity-color]="rarityOf[weapon.rarity].color">
+          <div class="weapon-card__art">
+            @if (weapon.image) {
+              <img [src]="weapon.image" [alt]="weapon.name" loading="lazy" width="96" height="96" />
+            }
+          </div>
+          <div class="weapon-card__body">
+            <div class="weapon-card__header">
+              <h3 class="weapon-card__name">{{ weapon.name }}</h3>
+              <span class="weapon-card__damage">{{ weapon.damage }}</span>
+            </div>
+            <div class="weapon-card__meta">
+              <span class="weapon-card__rarity">{{ rarityOf[weapon.rarity].label }}</span>
+              <span>{{ weapon.type }}</span>
+              <span>Suma {{ weapon.modifier }}</span>
+              <span>{{ weapon.hands }}</span>
+              @if (weapon.element) { <span>{{ weapon.element }}</span> }
+              @if (weapon.price) {
+                <span class="weapon-card__price">
+                  <img class="coin" src="assets/game/accessories/gold_loot_04.webp" alt="monedas" width="14" height="14" />
+                  {{ weapon.price }}
+                </span>
+              }
+            </div>
+            @if (weapon.properties.length || weapon.bonuses.length) {
+              <div class="weapon-card__tags">
+                @for (p of weapon.properties; track p) {
+                  <span class="tag" [style.--tag-color]="propertyColor[p]">{{ p }}</span>
+                }
+                @for (b of weapon.bonuses; track b) {
+                  <span class="tag">{{ b }}</span>
+                }
+              </div>
+            }
+            @for (g of weapon.grants; track g.name) {
+              <p class="weapon-card__grant">
+                <strong>{{ g.name }}@if (g.cost) { · {{ g.cost }}}:</strong> {{ g.text }}
+              </p>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p class="weapon-card__empty">No hay armas de esa rareza.</p>
+      }
+    </div>
+  </div>
+</section>

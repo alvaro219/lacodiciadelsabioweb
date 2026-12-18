@@ -1,0 +1,1649 @@
+[
+  {
+    "nombre": "Matadragones Reforzada",
+    "tipo": "Matadragones",
+    "dado": "1d12",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "comun",
+    "precio": 50,
+    "propiedades": [
+      "Pesada",
+      "Colosal"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_76.webp"
+  },
+  {
+    "nombre": "Matadragones de Cazamonstruos",
+    "tipo": "Matadragones",
+    "dado": "1d12",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "raro",
+    "precio": 270,
+    "propiedades": [
+      "Pesada",
+      "Colosal"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_21.webp"
+  },
+  {
+    "nombre": "Partecráneos",
+    "tipo": "Matadragones",
+    "dado": "1d12",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "epico",
+    "precio": 750,
+    "propiedades": [
+      "Colosal"
+    ],
+    "etiquetas": [
+      "impactar +2",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_46.webp"
+  },
+  {
+    "nombre": "Alma Encarcelada de Draco",
+    "tipo": "Matadragones",
+    "dado": "1d12",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "legendario",
+    "precio": 2500,
+    "propiedades": [
+      "Colosal",
+      "Amplia"
+    ],
+    "etiquetas": [
+      "impactar +2",
+      "daño +2"
+    ],
+    "concede": [
+      {
+        "nombre": "Alma Encarcelada",
+        "coste": "",
+        "dicho": "1 vez por turno, mientras tengas \"Rabia\", obtienes 🛡️ al hacer daño."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/magma_sword.webp"
+  },
+  {
+    "nombre": "Mandoble Reforzado",
+    "tipo": "Mandoble",
+    "dado": "1d10",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "comun",
+    "precio": 50,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_06.webp"
+  },
+  {
+    "nombre": "Mandoble de Vigilante",
+    "tipo": "Mandoble",
+    "dado": "1d10",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "raro",
+    "precio": 270,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_12.webp"
+  },
+  {
+    "nombre": "Hoja Espiritual de Hojacero",
+    "tipo": "Mandoble",
+    "dado": "1d10",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "epico",
+    "precio": 750,
+    "propiedades": [],
+    "etiquetas": [
+      "+1d4 Aire",
+      "impactar +2",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_27.webp"
+  },
+  {
+    "nombre": "Llama Eterna de Ember",
+    "tipo": "Mandoble",
+    "dado": "1d10",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "legendario",
+    "precio": 2500,
+    "propiedades": [],
+    "etiquetas": [
+      "+1d6 Fuego",
+      "impactar +2",
+      "daño +2"
+    ],
+    "concede": [
+      {
+        "nombre": "Llama Eterna",
+        "coste": "",
+        "dicho": "Tus ataques aplican \"Quemadura\"."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/sword_41.webp"
+  },
+  {
+    "nombre": "Rifle Reforzado",
+    "tipo": "Rifle",
+    "dado": "1d8",
+    "modificador": "Percepción",
+    "dosManos": true,
+    "rareza": "comun",
+    "precio": 50,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/rifle_01.webp"
+  },
+  {
+    "nombre": "Rifle Rúnico",
+    "tipo": "Rifle",
+    "dado": "1d8",
+    "modificador": "Percepción",
+    "dosManos": true,
+    "rareza": "raro",
+    "precio": 270,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/rifle_01.webp"
+  },
+  {
+    "nombre": "Héraut d'Honneur",
+    "tipo": "Rifle",
+    "dado": "1d8",
+    "modificador": "Percepción",
+    "dosManos": true,
+    "rareza": "epico",
+    "precio": 750,
+    "propiedades": [
+      "A distancia",
+      "Encadenante"
+    ],
+    "etiquetas": [
+      "impactar +2",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/rifle_01.webp"
+  },
+  {
+    "nombre": "Dactilófago",
+    "tipo": "Rifle",
+    "dado": "1d8",
+    "modificador": "Percepción",
+    "dosManos": true,
+    "rareza": "legendario",
+    "precio": 2500,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +2",
+      "daño +2"
+    ],
+    "concede": [
+      {
+        "nombre": "Bocado del Dactilófago",
+        "coste": "🟢, ❤️",
+        "dicho": "Realizas un disparo que provoca \"Hemorragia 3\". Si el objetivo ya sufría \"Hemorragia\", le haces además 1d4 de daño de más."
+      }
+    ],
+    "imagen": "assets/weapons/rifle_01.webp"
+  },
+  {
+    "nombre": "Arco Corto Reforzado",
+    "tipo": "Arco Corto",
+    "dado": "1d8",
+    "modificador": "Percepción",
+    "dosManos": true,
+    "rareza": "comun",
+    "precio": 50,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/bow_03.webp"
+  },
+  {
+    "nombre": "Arco Corto de la Cazadora",
+    "tipo": "Arco Corto",
+    "dado": "1d8",
+    "modificador": "Percepción",
+    "dosManos": true,
+    "rareza": "raro",
+    "precio": 270,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/bow_07.webp"
+  },
+  {
+    "nombre": "Bannbogen",
+    "tipo": "Arco Corto",
+    "dado": "1d8",
+    "modificador": "Percepción",
+    "dosManos": true,
+    "rareza": "epico",
+    "precio": 750,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "+1d6 Luz",
+      "impactar +2",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/bow_18.webp"
+  },
+  {
+    "nombre": "Castigo del Gigante",
+    "tipo": "Arco Corto",
+    "dado": "1d8",
+    "modificador": "Percepción",
+    "dosManos": true,
+    "rareza": "legendario",
+    "precio": 2500,
+    "propiedades": [
+      "A distancia",
+      "Precisa"
+    ],
+    "etiquetas": [
+      "impactar +2",
+      "daño +2"
+    ],
+    "concede": [
+      {
+        "nombre": "Castigo del Gigante",
+        "coste": "🟢 · 1 vez por combate",
+        "dicho": "Marcas a un objetivo: tus tiradas de daño contra él obtienen +2."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/bow_06.webp"
+  },
+  {
+    "nombre": "Lanza Reforzada",
+    "tipo": "Lanza",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "comun",
+    "precio": 50,
+    "propiedades": [
+      "Alcance"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_20.webp"
+  },
+  {
+    "nombre": "Lanza de Guardián",
+    "tipo": "Lanza",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "raro",
+    "precio": 270,
+    "propiedades": [
+      "Alcance"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_33.webp"
+  },
+  {
+    "nombre": "Umbra de Corrupción",
+    "tipo": "Lanza",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "epico",
+    "precio": 750,
+    "propiedades": [
+      "Alcance"
+    ],
+    "etiquetas": [
+      "+1d4 Oscuridad",
+      "impactar +2",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_19.webp"
+  },
+  {
+    "nombre": "Señor de las Mareas",
+    "tipo": "Lanza",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "legendario",
+    "precio": 2500,
+    "propiedades": [
+      "Alcance"
+    ],
+    "etiquetas": [
+      "+1d6 Agua",
+      "impactar +2",
+      "daño +2"
+    ],
+    "concede": [
+      {
+        "nombre": "Señor de las Mareas",
+        "coste": "🟢🟢 · 1 vez por turno",
+        "dicho": "Levantas una ola de 20 pies de ancho y 30 de largo que causa 1d6 de daño de Agua y derriba a cualquiera que alcance."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/sword_59.webp"
+  },
+  {
+    "nombre": "Maza Reforzada",
+    "tipo": "Maza",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/mace_05.webp"
+  },
+  {
+    "nombre": "Maza del Escudero",
+    "tipo": "Maza",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/mace_06.webp"
+  },
+  {
+    "nombre": "Cambiador de Fases",
+    "tipo": "Maza",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Encadenante"
+    ],
+    "etiquetas": [
+      "+1d4 Agua",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/mace_39.webp"
+  },
+  {
+    "nombre": "Hacedora de Milagros",
+    "tipo": "Maza",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Motivante"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Hacedora de Milagros",
+        "coste": "🟢🟢 · 1 vez por combate",
+        "dicho": "Saltas hasta 15 pies y caes sobre la zona: 1d6 de daño de Luz a los enemigos y \"Regeneración 2\" a ti y a los tuyos a 10 pies."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/mace_08.webp"
+  },
+  {
+    "nombre": "Hacha Reforzada",
+    "tipo": "Hacha",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/axe_04.webp"
+  },
+  {
+    "nombre": "Hacha Prístina",
+    "tipo": "Hacha",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/axe_06.webp"
+  },
+  {
+    "nombre": "Tlamakixtiltepoztli",
+    "tipo": "Hacha",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Purificadora"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/axe_17.webp"
+  },
+  {
+    "nombre": "Esparcedor de Ruina",
+    "tipo": "Hacha",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [],
+    "etiquetas": [
+      "+1d4 Oscuridad",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Esparcir la Ruina",
+        "coste": "",
+        "dicho": "Al derrotar a un enemigo, estalla e inflige 1d6 de daño a los que tenga al lado."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/axe_42.webp"
+  },
+  {
+    "nombre": "Sable Reforzado",
+    "tipo": "Sable",
+    "dado": "1d8",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/sword_51.webp"
+  },
+  {
+    "nombre": "Sable de Aristócrata",
+    "tipo": "Sable",
+    "dado": "1d8",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/sword_51.webp"
+  },
+  {
+    "nombre": "Sabia Diavolului",
+    "tipo": "Sable",
+    "dado": "1d8",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Sangrante"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/sword_51.webp"
+  },
+  {
+    "nombre": "Colmillo de Zazail",
+    "tipo": "Sable",
+    "dado": "1d8",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [],
+    "etiquetas": [
+      "+1d6 Tiempo",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Colmillo de Zazail",
+        "coste": "",
+        "dicho": "1 vez por turno, al derrotar a un enemigo recuperas 🟢."
+      }
+    ],
+    "imagen": "assets/weapons/sword_51.webp"
+  },
+  {
+    "nombre": "Martillo de Guerra Reforzado",
+    "tipo": "Martillo de Guerra",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/mace_32.webp"
+  },
+  {
+    "nombre": "Martillo de Guerra de Caballero",
+    "tipo": "Martillo de Guerra",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/brass_mace.webp"
+  },
+  {
+    "nombre": "Inquiesa d'Acciaio",
+    "tipo": "Martillo de Guerra",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Contundente"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/mace_26.webp"
+  },
+  {
+    "nombre": "Fracturador Sempiterno",
+    "tipo": "Martillo de Guerra",
+    "dado": "1d8",
+    "modificador": "Fuerza",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Fracturar",
+        "coste": "🟢🟢 · 1 vez por turno",
+        "dicho": "Golpeas a melé y, si le hieres, le dejas \"Ralentizado 2\" y \"Aturdido 2\"."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/mace_25.webp"
+  },
+  {
+    "nombre": "Bastón Reforzado",
+    "tipo": "Bastón",
+    "dado": "1d6",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/staff_cropless_10.webp"
+  },
+  {
+    "nombre": "Bastón Ornamentado",
+    "tipo": "Bastón",
+    "dado": "1d6",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/staff_cropless_03.webp"
+  },
+  {
+    "nombre": "Convalarias del Sepulcro",
+    "tipo": "Bastón",
+    "dado": "1d6",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Flujo",
+      "Alentadora"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/staff_cropless_05.webp"
+  },
+  {
+    "nombre": "Revelación de Ip Mong Yee",
+    "tipo": "Bastón",
+    "dado": "1d6",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Revelación",
+        "coste": "",
+        "dicho": "Tú y los tuyos a 10 pies obtenéis Resistencia 1 a Luz y a Oscuridad."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/staff_cropless_06.webp"
+  },
+  {
+    "nombre": "Pistola Reforzada",
+    "tipo": "Pistola",
+    "dado": "1d6",
+    "modificador": "Percepción",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/gun_01.webp"
+  },
+  {
+    "nombre": "Pistola de Contrabandista",
+    "tipo": "Pistola",
+    "dado": "1d6",
+    "modificador": "Percepción",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/gun_01.webp"
+  },
+  {
+    "nombre": "Abordaje Coralino",
+    "tipo": "Pistola",
+    "dado": "1d6",
+    "modificador": "Percepción",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "A distancia",
+      "Precisa"
+    ],
+    "etiquetas": [
+      "+1d4 Agua",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/gun_01.webp"
+  },
+  {
+    "nombre": "Ojo Inquisidor de Thrax",
+    "tipo": "Pistola",
+    "dado": "1d6",
+    "modificador": "Percepción",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "A distancia",
+      "Amplia",
+      "Encadenante"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Ojo de Thrax",
+        "coste": "",
+        "dicho": "Mientras tengas \"Rabia\", tus ataques hacen 1d6 de daño de más y provocan \"Miedo 2\"."
+      },
+      {
+        "nombre": "Ojo Inquisidor",
+        "coste": "🟢 · 1 vez por combate",
+        "dicho": "Entras en \"Rabia\"."
+      }
+    ],
+    "imagen": "assets/weapons/gun_01.webp"
+  },
+  {
+    "nombre": "Ballesta de Mano Reforzada",
+    "tipo": "Ballesta de Mano",
+    "dado": "1d6",
+    "modificador": "Percepción",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/crossbow_04.webp"
+  },
+  {
+    "nombre": "Ballesta de Mano de Caballería",
+    "tipo": "Ballesta de Mano",
+    "dado": "1d6",
+    "modificador": "Percepción",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/crossbow_10.webp"
+  },
+  {
+    "nombre": "Miniatronador",
+    "tipo": "Ballesta de Mano",
+    "dado": "1d6",
+    "modificador": "Percepción",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "A distancia"
+    ],
+    "etiquetas": [
+      "+1d4 Rayo",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/crossbow_08.webp"
+  },
+  {
+    "nombre": "Dominio Carmesí",
+    "tipo": "Ballesta de Mano",
+    "dado": "1d6",
+    "modificador": "Percepción",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "A distancia",
+      "Incisiva"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Dominio Carmesí",
+        "coste": "🔶",
+        "dicho": "Un enemigo entra o va a salir de tu alcance de ataque: le disparas y, si le hieres, le dejas \"Inmóvil\"."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/crossbow_02.webp"
+  },
+  {
+    "nombre": "Daga Reforzada",
+    "tipo": "Daga",
+    "dado": "1d6",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "Ágil"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/dagger_05.webp"
+  },
+  {
+    "nombre": "Daga Circense",
+    "tipo": "Daga",
+    "dado": "1d6",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "Ágil"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/dagger_21.webp"
+  },
+  {
+    "nombre": "Punza Oculta",
+    "tipo": "Daga",
+    "dado": "1d6",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Ágil",
+      "Ladrona"
+    ],
+    "etiquetas": [
+      "+1d4 Artificial",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/dagger_23.webp"
+  },
+  {
+    "nombre": "Filo del Amante",
+    "tipo": "Daga",
+    "dado": "1d6",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Ágil"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Takotsubo",
+        "coste": "",
+        "dicho": "La primera vez que inflijas daño a cualquier enemigo durante el combate inflige 1d6 de daño extra."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/dagger_41.webp"
+  },
+  {
+    "nombre": "Espada Corta Reforzada",
+    "tipo": "Espada Corta",
+    "dado": "1d6",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "Precisa"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_37.webp"
+  },
+  {
+    "nombre": "Espada Corta Imperial",
+    "tipo": "Espada Corta",
+    "dado": "1d6",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "Precisa"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_35.webp"
+  },
+  {
+    "nombre": "Mutila Genomas Tectónico",
+    "tipo": "Espada Corta",
+    "dado": "1d6",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Precisa",
+      "Contundente"
+    ],
+    "etiquetas": [
+      "+1d4 Natural",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/sword_73.webp"
+  },
+  {
+    "nombre": "Rectitud y Catarsis",
+    "tipo": "Espada Corta",
+    "dado": "1d6",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Precisa"
+    ],
+    "etiquetas": [
+      "+1d6 Luz",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Rectitud y Catarsis",
+        "coste": "",
+        "dicho": "Obtienes Resistencia 1 a Oscuridad y absorbes el daño de Luz."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/sword_11.webp"
+  },
+  {
+    "nombre": "Flautaespada Reforzada",
+    "tipo": "Flautaespada",
+    "dado": "1d6",
+    "modificador": "Carisma",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "Alentadora"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/dagger_12.webp"
+  },
+  {
+    "nombre": "Flautaespada de la Corte",
+    "tipo": "Flautaespada",
+    "dado": "1d6",
+    "modificador": "Carisma",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "Alentadora"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/dagger_26.webp"
+  },
+  {
+    "nombre": "Battuta di Piacere",
+    "tipo": "Flautaespada",
+    "dado": "1d6",
+    "modificador": "Carisma",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Alentadora",
+      "Debilitante"
+    ],
+    "etiquetas": [
+      "+1d4 Aire",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/dagger_27.webp"
+  },
+  {
+    "nombre": "El Rey de las Ratas",
+    "tipo": "Flautaespada",
+    "dado": "1d6",
+    "modificador": "Carisma",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Alentadora"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "El Rey de las Ratas",
+        "coste": "",
+        "dicho": "Cuando un enemigo intente golpearte, recibe \"Confusión 1\"."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/dagger_31.webp"
+  },
+  {
+    "nombre": "Nudilleras Reforzadas",
+    "tipo": "Nudilleras",
+    "dado": "2d4",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "comun",
+    "precio": 50,
+    "propiedades": [
+      "Contundente"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/knucle_gloves_01.webp"
+  },
+  {
+    "nombre": "Nudilleras del Coliseo",
+    "tipo": "Nudilleras",
+    "dado": "2d4",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "raro",
+    "precio": 270,
+    "propiedades": [
+      "Contundente"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/knucle_gloves_01.webp"
+  },
+  {
+    "nombre": "Crimen y Castigo",
+    "tipo": "Nudilleras",
+    "dado": "2d4",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "epico",
+    "precio": 750,
+    "propiedades": [
+      "Contundente"
+    ],
+    "etiquetas": [
+      "+1d4 Oscuridad",
+      "+1d4 Luz",
+      "impactar +2",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/knucle_gloves_01.webp"
+  },
+  {
+    "nombre": "El Salvador",
+    "tipo": "Nudilleras",
+    "dado": "2d4",
+    "modificador": "Fuerza",
+    "dosManos": true,
+    "rareza": "legendario",
+    "precio": 2500,
+    "propiedades": [
+      "Contundente",
+      "Motivante",
+      "Sorpresiva"
+    ],
+    "etiquetas": [
+      "impactar +2",
+      "daño +2"
+    ],
+    "concede": [
+      {
+        "nombre": "El Salvador",
+        "coste": "🟢🟢 · 1 vez por combate",
+        "dicho": "Libras a un aliado a 10 pies de una condición negativa que esté sufriendo."
+      }
+    ],
+    "imagen": "assets/weapons/knucle_gloves_01.webp"
+  },
+  {
+    "nombre": "Tomo Reforzado",
+    "tipo": "Tomo",
+    "dado": "1d4",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/book_03_red.webp"
+  },
+  {
+    "nombre": "Tomo Refractante",
+    "tipo": "Tomo",
+    "dado": "1d4",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/book_05_white.webp"
+  },
+  {
+    "nombre": "Nacidos de la Niebla",
+    "tipo": "Tomo",
+    "dado": "1d4",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "+1d4 Artificial",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/book_03_brown.webp"
+  },
+  {
+    "nombre": "La Princesa Prometida",
+    "tipo": "Tomo",
+    "dado": "1d4",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "La Princesa Prometida",
+        "coste": "🟢 · 1 vez por combate",
+        "dicho": "Los enemigos a 25 pies quedan \"Provocado 2\" contra ti o contra un aliado que elijas."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/book_04_white.webp"
+  },
+  {
+    "nombre": "Guante Arcano Reforzado",
+    "tipo": "Guante Arcano",
+    "dado": "1d4",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/arcane_gloves_01.webp"
+  },
+  {
+    "nombre": "Guante Arcano de Prolífico",
+    "tipo": "Guante Arcano",
+    "dado": "1d4",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/arcane_gloves_01.webp"
+  },
+  {
+    "nombre": "Alquimista de Acero",
+    "tipo": "Guante Arcano",
+    "dado": "1d4",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Flujo",
+      "Contundente"
+    ],
+    "etiquetas": [
+      "+1d4 Artificial",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/arcane_gloves_01.webp"
+  },
+  {
+    "nombre": "Transmutar la Verdad",
+    "tipo": "Guante Arcano",
+    "dado": "1d4",
+    "modificador": "Inteligencia",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Flujo"
+    ],
+    "etiquetas": [
+      "+1d6 Natural",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Transmutar la Verdad",
+        "coste": "🟢, ❤️ · 1 vez por turno",
+        "dicho": "Sacrificas ❤️ y haces 1d10 de daño a todos los que estén a 10 pies de ti."
+      }
+    ],
+    "imagen": "assets/weapons/arcane_gloves_01.webp"
+  },
+  {
+    "nombre": "Escudo Reforzado",
+    "tipo": "Escudo",
+    "dado": "1d4",
+    "modificador": "Constitución",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "Defensora"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/shield_47.webp"
+  },
+  {
+    "nombre": "Escudo de Centinela",
+    "tipo": "Escudo",
+    "dado": "1d4",
+    "modificador": "Constitución",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "Defensora"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/shield_28.webp"
+  },
+  {
+    "nombre": "Fortaleza Inexpugnable",
+    "tipo": "Escudo",
+    "dado": "1d4",
+    "modificador": "Constitución",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Defensora",
+      "Resguardante",
+      "Motivante"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/shield_19.webp"
+  },
+  {
+    "nombre": "Bastión de Pureza",
+    "tipo": "Escudo",
+    "dado": "1d4",
+    "modificador": "Constitución",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Defensora"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Bastión de Pureza",
+        "coste": "🔶",
+        "dicho": "Cuando a un aliado le van a poner una condición, tira su salvación con ventaja."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/shield_22.webp"
+  },
+  {
+    "nombre": "Rodela Reforzada",
+    "tipo": "Rodela",
+    "dado": "1d4",
+    "modificador": "Constitución",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "Resguardante"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/shield_48.webp"
+  },
+  {
+    "nombre": "Rodela del Cantón",
+    "tipo": "Rodela",
+    "dado": "1d4",
+    "modificador": "Constitución",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "Resguardante"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/mejoradas/shield_14.webp"
+  },
+  {
+    "nombre": "Deflector de Comesueños",
+    "tipo": "Rodela",
+    "dado": "1d4",
+    "modificador": "Constitución",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "Resguardante"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Deflector de Comesueños",
+        "coste": "",
+        "dicho": "Eres inmune a \"Miedo\" y a \"Confusión\"."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/shield_37.webp"
+  },
+  {
+    "nombre": "El Calvario de Montoya",
+    "tipo": "Rodela",
+    "dado": "1d4",
+    "modificador": "Constitución",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "Resguardante"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "El Calvario de Montoya",
+        "coste": "",
+        "dicho": "Cada vez que un aliado va a sufrir daño, obtienes \"Acelerado 1\"."
+      }
+    ],
+    "imagen": "assets/weapons/mejoradas/shield_16.webp"
+  },
+  {
+    "nombre": "Cartas Reforzada",
+    "tipo": "Cartas",
+    "dado": "1d4",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "comun",
+    "precio": 25,
+    "propiedades": [
+      "A distancia",
+      "Debilitante",
+      "Ladrona"
+    ],
+    "etiquetas": [
+      "impactar +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/cards_01.webp"
+  },
+  {
+    "nombre": "Cartas del Tarot",
+    "tipo": "Cartas",
+    "dado": "1d4",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "raro",
+    "precio": 135,
+    "propiedades": [
+      "A distancia",
+      "Debilitante",
+      "Ladrona"
+    ],
+    "etiquetas": [
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/cards_01.webp"
+  },
+  {
+    "nombre": "Reina de Corazones",
+    "tipo": "Cartas",
+    "dado": "1d4",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "epico",
+    "precio": 375,
+    "propiedades": [
+      "A distancia",
+      "Debilitante",
+      "Ladrona",
+      "Incisiva",
+      "Motivante"
+    ],
+    "etiquetas": [
+      "+1d4 Artificial",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [],
+    "imagen": "assets/weapons/cards_01.webp"
+  },
+  {
+    "nombre": "Aniquilación del Éxodo",
+    "tipo": "Cartas",
+    "dado": "1d4",
+    "modificador": "Destreza",
+    "dosManos": false,
+    "rareza": "legendario",
+    "precio": 1250,
+    "propiedades": [
+      "A distancia",
+      "Debilitante",
+      "Ladrona"
+    ],
+    "etiquetas": [
+      "+1d6 Artificial",
+      "impactar +1",
+      "daño +1"
+    ],
+    "concede": [
+      {
+        "nombre": "Aniquilación del Éxodo",
+        "coste": "💧💧💧💧💧, 🟢🟢🟢 · 1 vez por día",
+        "dicho": "Lanza 5 dados de 6 caras y cuenta la cantidad en la que sacaste 4+. Con 2 a 3 haces 3d4 de daño al objetivo que veas. Con 4, haces 3d6 de daño al objetivo que veas. Con 5, mata instantáneamente al objetivo que veas. Caes inconsciente."
+      }
+    ],
+    "imagen": "assets/weapons/cards_01.webp"
+  }
+]
