@@ -92,6 +92,15 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  // La web es oscura entera: así los desplegables, casillas y barras nativos
+  // también lo son, y no salen listas blancas con la letra clara del tema.
+  color-scheme: dark;
+}
+
+option,
+optgroup {
+  background-color: var(--color-bg-medium);
+  color: var(--color-text-primary);
 }
 
 body {

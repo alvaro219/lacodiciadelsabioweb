@@ -1,7 +1,8 @@
 .mc-page {
   max-width: 900px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-lg);
+  // Por debajo de la barra de arriba, como el resto de páginas.
+  padding: calc(var(--navbar-height) + var(--space-xl)) var(--space-lg) var(--space-xl);
 }
 
 .mc-header {
@@ -220,4 +221,120 @@
 .btn--sm {
   padding: 0.3rem 0.7rem;
   font-size: 0.8rem;
+}
+
+// ===== PESTAÑAS =====
+.mc-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: var(--space-lg);
+}
+
+.mc-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+
+  &:hover { color: var(--color-text-primary); }
+  &.active { color: var(--color-gold); border-bottom-color: var(--color-gold); }
+}
+
+.mc-intro {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin: 0 0 var(--space-lg);
+}
+
+.mc-muted { color: var(--color-text-muted); font-size: 0.85rem; }
+.mc-centro { text-align: center; margin: var(--space-sm) 0 0; }
+
+// ===== CREAR =====
+.mc-crear {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-sm);
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px dashed rgba(240, 192, 64, 0.4);
+    background: rgba(240, 192, 64, 0.04);
+    color: var(--color-text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    &:hover:not(:disabled) { border-style: solid; border-color: var(--color-gold); background: rgba(240, 192, 64, 0.1); }
+    &:disabled { opacity: 0.45; cursor: not-allowed; }
+  }
+
+  &__icon { font-size: 1.2rem; }
+}
+
+.mc-aviso {
+  margin: var(--space-lg) 0 0;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  border-radius: var(--radius-md);
+  color: #86efac;
+  font-size: 0.9rem;
+}
+
+.mc-espera {
+  margin: var(--space-md) 0 0;
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(234, 179, 8, 0.1);
+  border: 1px solid rgba(234, 179, 8, 0.35);
+  border-radius: var(--radius-md);
+  color: #fde68a;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.mc-error .btn { margin-left: var(--space-sm); }
+
+// ===== LO CREADO =====
+.mc-grupo {
+  margin-top: var(--space-xl);
+
+  &__title {
+    font-size: 1.1rem;
+    margin: 0 0 var(--space-sm);
+  }
+}
+
+.mc-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.mc-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  &__text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  &__name { font-weight: 700; color: var(--color-text-primary); }
+  &__sub { font-size: 0.78rem; color: var(--color-text-muted); }
+  &__actions { display: flex; gap: var(--space-xs); flex-shrink: 0; }
 }

@@ -8,6 +8,7 @@
     <div class="crea-hero__actions">
       <a routerLink="/eventos" class="btn btn--outline btn--lg">Ver Eventos</a>
       @if (currentUser()) {
+        <a routerLink="/mis-creaciones" class="btn btn--outline btn--lg">✏️ Crear</a>
         <button class="btn btn--primary btn--lg" (click)="showCreacionForm.set(true)">+ Publicar</button>
       } @else {
         <button class="btn btn--primary btn--lg" (click)="showLoginForm.set(true)">🔑 Acceder para publicar</button>
@@ -116,7 +117,19 @@
             <!-- POST BODY -->
             <div class="crea-card__body">
               <h3 class="crea-card__title">{{ post.title }}</h3>
-              <p class="crea-card__author">por {{ post.username }}</p>
+              <p class="crea-card__author">
+                por {{ post.username }}
+                @switch (estadoEnTuCopia(post)) {
+                  @case ('tuya') {
+                    <span class="crea-card__tuya"
+                      title="Tienes algo de esto en tus creaciones">· ✅ Tuya</span>
+                  }
+                  @case ('nueva') {
+                    <span class="crea-card__tuya crea-card__tuya--nueva"
+                      title="El autor la ha cambiado desde que la añadiste">· 🔄 Nueva versión</span>
+                  }
+                }
+              </p>
               <p class="crea-card__desc">{{ post.description }}</p>
 
               @if (post.tags && post.tags.length > 0) {
@@ -303,6 +316,9 @@
         <li>Ve a Crear → Importar</li>
         <li>Selecciona el archivo JSON descargado</li>
       </ol>
+      <p class="crea-modal__hint">
+        La próxima vez no hace falta el archivo: con «➕ Añadir a mis creaciones» le llega sola a la app.
+      </p>
       <button class="btn btn--primary" (click)="closeDownload()">Entendido</button>
     </div>
   </div>
@@ -313,6 +329,11 @@
   <div class="crea-modal-backdrop" (click)="closeDetail()">
     <div class="crea-detail-modal card" (click)="$event.stopPropagation()">
       <button class="crea-modal__close" (click)="closeDetail()">✕</button>
+
+      @if (coleccionDeLaPieza(); as col) {
+        <button type="button" class="crea-detail-modal__volver" (click)="volverALaColeccion()">
+          ← Volver a la colección «{{ col.title }}»</button>
+      }
 
       <div class="crea-detail-modal__header">
         <div class="crea-card__type-badge" [attr.data-type]="detailPost()!.creation_type">
@@ -329,7 +350,8 @@
       }
 
       <h2 class="crea-detail-modal__title">{{ detailPost()!.title }}</h2>
-      <p class="crea-detail-modal__author">por {{ detailPost()!.username }}</p>
+      <p class="crea-detail-modal__author">por {{ detailPost()!.username }}@if (coleccionDeLaPieza(); as col) {
+        · de la colección «{{ col.title }}»}</p>
 
       @if (detailPost()!.description) {
         <p class="crea-detail-modal__desc">{{ detailPost()!.description }}</p>
@@ -362,11 +384,11 @@
                   </div>
                 }
               </div>
-              @if (d('rasgos')?.length) {
+              @if (rasgosDeRaza().length) {
                 <div class="detail-field">
                   <span class="detail-label">Rasgos</span>
                   <div class="detail-chips">
-                    @for (r of d('rasgos'); track r) {
+                    @for (r of rasgosDeRaza(); track r) {
                       <span class="detail-chip">{{ r }}</span>
                     }
                   </div>
@@ -391,16 +413,16 @@
                 </div>
               }
               <div class="detail-row">
-                @if (d('tamanoOverride')) {
+                @if (d('tamano') ?? d('tamanoOverride')) {
                   <div class="detail-field">
                     <span class="detail-label">Tamaño</span>
-                    <span class="detail-value">{{ d('tamanoOverride') }}</span>
+                    <span class="detail-value">{{ d('tamano') ?? d('tamanoOverride') }}</span>
                   </div>
                 }
-                @if (d('velocidadOverride')) {
+                @if (d('velocidad') ?? d('velocidadOverride')) {
                   <div class="detail-field">
                     <span class="detail-label">Velocidad</span>
-                    <span class="detail-value">{{ d('velocidadOverride') }} m</span>
+                    <span class="detail-value">{{ d('velocidad') ?? d('velocidadOverride') }} m</span>
                   </div>
                 }
               </div>
@@ -522,22 +544,25 @@
               }
 
               <!-- Habilidades -->
-              @for (key of habKeys(); track key) {
-                @if (hab(key)) {
-                  <div class="detail-ability">
-                    <span class="detail-ability__name">
-                      {{ hab(key).nombre || habLabel(key) }}
-                      @if (hab(key).esReaccion) { <span class="detail-badge">Reacción</span> }
-                    </span>
-                    @if (hab(key).coste || hab(key).acciones) {
-                      <div class="detail-ability__meta">
-                        @if (hab(key).coste) { <span>Coste: {{ hab(key).coste }}</span> }
-                        @if (hab(key).acciones) { <span>Acciones: {{ hab(key).acciones }}</span> }
-                      </div>
-                    }
-                    <p class="detail-ability__desc">{{ hab(key).descripcion }}</p>
-                  </div>
-                }
+              @for (h of habilidadesDeSubclase(); track h.etiqueta) {
+                <div class="detail-ability">
+                  <span class="detail-ability__name">
+                    {{ h.nombre || h.etiqueta }}
+                    @if (h.nombre) { <span class="detail-badge">{{ h.etiqueta }}</span> }
+                  </span>
+                  @if (h.coste) {
+                    <div class="detail-ability__meta"><span>Coste: {{ h.coste }}</span></div>
+                  }
+                  <p class="detail-ability__desc">{{ h.texto }}</p>
+                  @if (h.mejorada) {
+                    <p class="detail-ability__desc"><strong>Mejorada:</strong> {{ h.mejorada }}</p>
+                  }
+                  @if (h.hace.length) {
+                    <ul class="detail-ability__hace">
+                      @for (l of h.hace; track $index) { <li>{{ l }}</li> }
+                    </ul>
+                  }
+                </div>
               }
             </div>
           }
@@ -758,7 +783,10 @@
                 <div class="detail-field">
                   <span class="detail-label">{{ g.icon }} {{ g.tipo }} ({{ g.piezas.length }})</span>
                   <div class="detail-chips">
-                    @for (p of g.piezas; track $index) { <span class="detail-chip">{{ p }}</span> }
+                    @for (p of g.piezas; track $index) {
+                      <button type="button" class="detail-chip detail-chip--abre" [attr.aria-label]="'Ver ' + p.nombre"
+                        (click)="verPieza(g.valor, p.nombre, p.data)">{{ p.nombre }} ›</button>
+                    }
                   </div>
                 </div>
               } @empty {
@@ -856,8 +884,46 @@
         @if (detailPost()!.creation_type === 'campana') {
           <p class="crea-detail-modal__hint">Para jugarla, descárgala desde la Comunidad de la app: se guarda en tus campañas.</p>
         }
-        <button class="btn btn--primary" (click)="onDownload(detailPost()!); closeDetail()">
-          ⬇️ Descargar JSON
+        @if (!anadido() && !versionNueva() && laTienesDesde(); as desde) {
+          <p class="crea-detail-modal__anadido" role="status">
+            ✅ Ya está en tus creaciones{{ desde ? ', añadida el ' + formatDate(desde) : '' }}.
+            <a routerLink="/mis-creaciones">Ver mis creaciones</a>
+          </p>
+        }
+        @if (!anadido() && versionNueva()) {
+          <p class="crea-detail-modal__anadido nueva" role="status">
+            🔄 {{ (coleccionDeLaPieza() ?? detailPost())!.username }} la ha cambiado desde que la añadiste.
+            @if (coleccionDeLaPieza(); as col) {
+              Para traerla, vuelve a la colección «{{ col.title }}».
+            } @else {
+              Al traerla, lo que haya cambiado entra como «(copia)» junto a lo tuyo, que no se toca.
+            }
+          </p>
+          @if (!coleccionDeLaPieza()) {
+            <button class="btn btn--primary" [disabled]="anadiendo()"
+              (click)="traerLaVersionNueva(detailPost()!)">
+              {{ anadiendo() ? 'Trayendo…' : '🔄 Traer la versión nueva' }}
+            </button>
+          }
+        }
+        @if (anadido(); as a) {
+          <p class="crea-detail-modal__anadido" [class.mal]="!a.bien" role="status">
+            {{ a.bien ? '✅' : '⚠️' }} {{ a.texto }}
+            @if (a.bien) { <a routerLink="/mis-creaciones">Ver mis creaciones</a> }
+          </p>
+        }
+        @if (coleccionDeLaPieza()) {
+          <button class="btn btn--outline" (click)="volverALaColeccion()">← Volver</button>
+        }
+        <!-- Como «Descargar» en la app: va directo a tu copia y le llega sola a la app. -->
+        <button class="btn btn--primary" [disabled]="anadiendo()"
+          (click)="anadirAMisCreaciones(detailPost()!)">
+          {{ anadiendo() ? 'Añadiendo…' : currentUser()
+            ? (coleccionDeLaPieza() ? '➕ Añadir solo esta' : '➕ Añadir a mis creaciones')
+            : '🔑 Accede para añadirla a tus creaciones' }}
+        </button>
+        <button class="btn btn--outline" (click)="onDownload(detailPost()!)">
+          ⬇️ {{ coleccionDeLaPieza() ? 'Descargar solo esta' : 'Descargar JSON' }}
         </button>
       </div>
     </div>

@@ -37,8 +37,8 @@
     @if (paso() === 1 && tipo(); as t) {
       @if (sinCopia()) {
         <div class="cf-nota">
-          No tienes copia en la nube todavía. En la app, entra en tu perfil y sube la copia de tus creaciones:
-          después podrás publicarlas desde aquí.
+          Aún no tienes creaciones en la nube. Crea algo en «Mis creaciones» o abre la app con la sesión
+          iniciada para que se sincronice lo que tengas en el móvil: después podrás publicarlo desde aquí.
         </div>
       } @else if (t === 'coleccion') {
         <p class="pc-intro">Marca todo lo que va en la colección.</p>
@@ -78,7 +78,7 @@
           <div class="pc-vacio">
             <span>📭</span>
             <p>No tienes {{ info[t].plural.toLowerCase() }} personalizadas en tu copia.</p>
-            <p class="pc-muted">Crea una primero en el apartado «Crear Contenido» de la app.</p>
+            <p class="pc-muted">Crea una primero en «Mis creaciones» o en «Crear Contenido» de la app.</p>
           </div>
         }
       }

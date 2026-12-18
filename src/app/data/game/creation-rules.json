@@ -1,0 +1,1225 @@
+{
+  "atributos": [
+    "FUE",
+    "DES",
+    "CON",
+    "INT",
+    "PER",
+    "CAR"
+  ],
+  "tamanos": [
+    "pequeño",
+    "mediano",
+    "grande"
+  ],
+  "velocidades": [
+    25,
+    30,
+    35
+  ],
+  "coloresDeRaza": [
+    4287317267,
+    4281257073,
+    4287997350,
+    4294826037,
+    4280790624,
+    4293295650,
+    4279672965,
+    4292039680,
+    4286549133,
+    4281637083,
+    4285156499,
+    4293348412,
+    4288371126,
+    4279942300,
+    4280910009,
+    4294155282,
+    4290787627,
+    4287513773,
+    4281089616,
+    4281616734
+  ],
+  "coloresDeClase": [
+    4286262463,
+    4282107860,
+    4291318591,
+    4292388900,
+    4281179747,
+    4294937130,
+    4283291314,
+    4292886127,
+    4284110537,
+    4285156499,
+    4293348412,
+    4281637083,
+    4279942300,
+    4288371126,
+    4294155282,
+    4280910009,
+    4290787627,
+    4287513773,
+    4281089616,
+    4281616734
+  ],
+  "iconosDeRaza": [
+    58513,
+    58395,
+    58952,
+    59097,
+    58862,
+    57696,
+    58527,
+    984282,
+    58596,
+    59088,
+    58529,
+    58607,
+    984330,
+    58258,
+    57444,
+    984301,
+    58414,
+    985043,
+    57399,
+    57621,
+    57938,
+    985180,
+    58735,
+    985039,
+    57582,
+    58840,
+    58488,
+    58003
+  ],
+  "iconosDeClase": [
+    58774,
+    57820,
+    57531,
+    59070,
+    58116,
+    58258,
+    58513,
+    58607,
+    984431,
+    58067,
+    58389,
+    57488,
+    57582,
+    59107,
+    57399,
+    58529,
+    984330,
+    58414,
+    984482,
+    984301,
+    58735,
+    985180,
+    58714,
+    984413,
+    58343,
+    58840,
+    57621,
+    58003
+  ],
+  "iconosDeCondicion": [
+    58774,
+    57820,
+    57531,
+    59070,
+    58116,
+    58258,
+    58513,
+    58607,
+    984431,
+    58067,
+    58389,
+    57488,
+    57582,
+    59107,
+    57399,
+    58529,
+    984330,
+    58414,
+    984482,
+    984301,
+    58735,
+    985180,
+    58714,
+    984413,
+    58343,
+    58840,
+    57621,
+    58003,
+    58395,
+    58952,
+    59097,
+    58862,
+    57776,
+    57671,
+    57928,
+    983783,
+    63160,
+    62872,
+    983490,
+    983403,
+    983118,
+    983734,
+    983048
+  ],
+  "rarezasDeAccesorio": [
+    {
+      "valor": "comun",
+      "nombre": "Común",
+      "color": "#4CAF50"
+    },
+    {
+      "valor": "raro",
+      "nombre": "Raro",
+      "color": "#2196F3"
+    },
+    {
+      "valor": "epico",
+      "nombre": "Épico",
+      "color": "#9C27B0"
+    },
+    {
+      "valor": "legendario",
+      "nombre": "Legendario",
+      "color": "#FFC107"
+    }
+  ],
+  "costes": {
+    "": "Nada: está puesto",
+    "🔶": "🔶 Reacción",
+    "🟢": "🟢 Una acción",
+    "🟢🟢": "🟢🟢 Dos acciones"
+  },
+  "limites": [
+    {
+      "valor": "none",
+      "nombre": "Sin límite"
+    },
+    {
+      "valor": "oncePerTurn",
+      "nombre": "1 vez por turno"
+    },
+    {
+      "valor": "oncePerCombat",
+      "nombre": "1 vez por combate"
+    },
+    {
+      "valor": "oncePerDay",
+      "nombre": "1 vez por día"
+    }
+  ],
+  "clasesDeArma": [
+    {
+      "tipo": "Arco Corto",
+      "modificador": "Percepción",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Ballesta de Mano",
+      "modificador": "Percepción",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Bastón",
+      "modificador": "Inteligencia",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Daga",
+      "modificador": "Destreza",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Escudo",
+      "modificador": "Constitución",
+      "secundaria": true,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Espada Corta",
+      "modificador": "Destreza",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Flautaespada",
+      "modificador": "Carisma",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Guante Arcano",
+      "modificador": "Inteligencia",
+      "secundaria": true,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Hacha",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Lanza",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Mandoble",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 10,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Martillo de Guerra",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Matadragones",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 12,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Maza",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Nudilleras",
+      "modificador": "Fuerza",
+      "secundaria": false,
+      "dado": 4,
+      "ataques": 2,
+      "dosManos": true
+    },
+    {
+      "tipo": "Pistola",
+      "modificador": "Percepción",
+      "secundaria": false,
+      "dado": 6,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Rifle",
+      "modificador": "Percepción",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": true
+    },
+    {
+      "tipo": "Rodela",
+      "modificador": "Constitución",
+      "secundaria": true,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Sable",
+      "modificador": "Destreza",
+      "secundaria": false,
+      "dado": 8,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Tomo",
+      "modificador": "Inteligencia",
+      "secundaria": true,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    },
+    {
+      "tipo": "Cartas",
+      "modificador": "Destreza",
+      "secundaria": false,
+      "dado": 4,
+      "ataques": 1,
+      "dosManos": false
+    }
+  ],
+  "rarezasDeArma": [
+    {
+      "valor": "comun",
+      "nombre": "Común",
+      "color": "#4CAF50",
+      "precioMin": 20,
+      "precioMax": 30,
+      "elemento": false,
+      "loQueLleva": {
+        "unaMano": "+1 a impactar.",
+        "secundaria": "+1 a impactar.",
+        "dosManos": "+1 a impactar."
+      }
+    },
+    {
+      "valor": "raro",
+      "nombre": "Raro",
+      "color": "#2196F3",
+      "precioMin": 120,
+      "precioMax": 150,
+      "elemento": false,
+      "loQueLleva": {
+        "unaMano": "+1 a impactar y una propiedad.",
+        "secundaria": "+1 a impactar y una propiedad.",
+        "dosManos": "+1 a impactar y +1 al daño."
+      }
+    },
+    {
+      "valor": "epico",
+      "nombre": "Épico",
+      "color": "#9C27B0",
+      "precioMin": 350,
+      "precioMax": 400,
+      "elemento": true,
+      "loQueLleva": {
+        "unaMano": "+1 a impactar, +1 al daño, y una propiedad o daño elemental.",
+        "secundaria": "+1 a impactar, +1 al daño y una propiedad.",
+        "dosManos": "+2 a impactar, +1 al daño, y una propiedad o daño elemental."
+      }
+    },
+    {
+      "valor": "legendario",
+      "nombre": "Legendario",
+      "color": "#FF9800",
+      "precioMin": 1000,
+      "precioMax": 1500,
+      "elemento": true,
+      "loQueLleva": {
+        "unaMano": "+1 a impactar, +1 al daño, una propiedad, y daño elemental, una habilidad o una pasiva.",
+        "secundaria": "+1 a impactar, +1 al daño, y una propiedad, daño elemental, una habilidad o una pasiva.",
+        "dosManos": "+2 a impactar, +2 al daño, una propiedad, daño elemental y una habilidad o una pasiva."
+      }
+    }
+  ],
+  "dados": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "elementos": [
+    {
+      "valor": "fuego",
+      "nombre": "Fuego"
+    },
+    {
+      "valor": "agua",
+      "nombre": "Agua"
+    },
+    {
+      "valor": "rayo",
+      "nombre": "Rayo"
+    },
+    {
+      "valor": "aire",
+      "nombre": "Aire"
+    },
+    {
+      "valor": "natural",
+      "nombre": "Natural"
+    },
+    {
+      "valor": "artificial",
+      "nombre": "Artificial"
+    },
+    {
+      "valor": "luz",
+      "nombre": "Luz"
+    },
+    {
+      "valor": "oscuridad",
+      "nombre": "Oscuridad"
+    }
+  ],
+  "familiasDeCondicion": [
+    {
+      "valor": "restriction",
+      "nombre": "Restricción"
+    },
+    {
+      "valor": "debilitation",
+      "nombre": "Debilitación"
+    },
+    {
+      "valor": "potentiation",
+      "nombre": "Potenciación"
+    },
+    {
+      "valor": "harmful",
+      "nombre": "Dañino"
+    }
+  ],
+  "duracionesDeCondicion": [
+    {
+      "valor": "momentary",
+      "nombre": "Momentánea"
+    },
+    {
+      "valor": "temporal",
+      "nombre": "Temporal"
+    },
+    {
+      "valor": "persistent",
+      "nombre": "Persistente"
+    }
+  ],
+  "salvaguardas": [
+    {
+      "valor": "fortaleza",
+      "nombre": "Fortaleza"
+    },
+    {
+      "valor": "agilidad",
+      "nombre": "Agilidad"
+    },
+    {
+      "valor": "voluntad",
+      "nombre": "Voluntad"
+    }
+  ],
+  "coloresDeCondicion": [
+    4294157898,
+    4292893788,
+    4287524824,
+    4283079667,
+    4282367887,
+    4292374440,
+    4286549133,
+    4290787627
+  ],
+  "iconoDeCondicion": 58774,
+  "condicionesOficiales": [
+    "Derribado",
+    "Inmóvil",
+    "Miedo",
+    "Incapacitar",
+    "Mudez",
+    "Provocado",
+    "Confusión",
+    "Desprevenido",
+    "Parálisis",
+    "Entumecido",
+    "Aturdido",
+    "Cegar",
+    "Frágil",
+    "Ralentizado",
+    "Debilidad",
+    "Montar",
+    "Invisibilidad",
+    "Impulso",
+    "Égida",
+    "Invulnerable",
+    "Vigorizado",
+    "Acelerado",
+    "Coraje",
+    "Armonía",
+    "Kiai",
+    "Postura",
+    "Volar",
+    "Regeneración",
+    "Inspirado",
+    "Envenenamiento",
+    "Quemadura",
+    "Hemorragia",
+    "Rabia"
+  ],
+  "subclasesOficiales": [
+    "Explorador",
+    "Ladrón",
+    "Duelista",
+    "Mago",
+    "Arcanista",
+    "Astrónomo",
+    "Guerrero",
+    "Artista Marcial",
+    "Bárbaro",
+    "Paladín",
+    "Cruzado",
+    "Penitente",
+    "Druida",
+    "Monje",
+    "Chamán",
+    "Ingeniero",
+    "Maquinista",
+    "Operador",
+    "Clérigo",
+    "Oráculo",
+    "Restaurador",
+    "Bardo",
+    "Cartomante",
+    "Bailarín",
+    "Brujo",
+    "Arúspice",
+    "Arlequín",
+    "Alquimista",
+    "Genetista",
+    "Hematurgo",
+    "Forjador",
+    "Prismático",
+    "Convergente"
+  ],
+  "habilidadesOficiales": [
+    "Golpe Rápido",
+    "Golpe Bajo",
+    "Golpe Preciso",
+    "Carga Brutal",
+    "Golpe Contundente",
+    "Mordisco Feroz",
+    "Tajo Profundo",
+    "Ataque Giratorio",
+    "Salto Aplastante",
+    "Golpe Terremoto",
+    "Ira Frenética",
+    "Mordida Tóxica",
+    "Embestida Devastadora",
+    "Defensa",
+    "Esquiva",
+    "Grito Desconcertante",
+    "Marca del Cazador",
+    "Amenaza",
+    "Aullido Coordinado",
+    "Cadena de Sombras",
+    "Señuelo",
+    "Grito de Guerra",
+    "Sombra Deslizante",
+    "Red de Acero",
+    "Golpe Debilitante",
+    "Aullido Aterrador",
+    "Grillete de Sombras",
+    "Desestabilización Mental",
+    "Disparo Trazador",
+    "Retirada Táctica",
+    "Disparo Preciso",
+    "Ráfaga de Flechas",
+    "Disparo Perforante",
+    "Lluvia de Flechas",
+    "Disparo Inmovilizador",
+    "Tiro Certero Mortal",
+    "Andanada Final",
+    "Chispa Arcana",
+    "Escudo Mágico",
+    "Descarga Ignea",
+    "Ligadura Arcana",
+    "Onda de Aguacero",
+    "Velo de Sombras",
+    "Conjuro Oscuro",
+    "Rayo Sombrío",
+    "Carga Explosiva",
+    "Condena",
+    "Tormenta Arcana",
+    "Sacrificio de Poder",
+    "Finta",
+    "Derribo",
+    "Ataque preciso",
+    "Zarpazo Feroz",
+    "Rugido Salvaje",
+    "Provocar",
+    "Bloqueo con Escudo",
+    "Golpe de Escudo",
+    "Marcar",
+    "Trampa",
+    "Fragmentación",
+    "Maldición ralentizante",
+    "Ataque poderoso",
+    "Emboscada",
+    "Pócima Inestable",
+    "Poción de Transmutación",
+    "Marca de sangre",
+    "Maldición incesante",
+    "Crecimiento incontrolado",
+    "Ataque Doble +",
+    "Cuchillada Sorpresa",
+    "Esquiva Élfica",
+    "Llamarada Infernal",
+    "Maldición de la Muerte",
+    "Golpe Devastador",
+    "Escudo de Rocas",
+    "Reconstrucción",
+    "Tajo Rompepiedras",
+    "Postura de Defensa",
+    "Desprender la Corrupción",
+    "Disparo Cargado",
+    "Ataque Doble",
+    "Comandar Tropas",
+    "Constricción",
+    "Embestida Acuática",
+    "Llamada de las Profundidades",
+    "Corriente Traicionera",
+    "Embestida Subterránea",
+    "Arrastrar Bajo la Arena",
+    "Tormenta de Arena",
+    "Orden al Devorador",
+    "Ráfaga de Viento",
+    "Ciclón",
+    "Descarga Eléctrica",
+    "Barrera de Viento",
+    "Cuchillas de Aire",
+    "Corte del Viento",
+    "Danza de la Espada",
+    "Destello Sagrado",
+    "Palabra de Sometimiento",
+    "Columna de Luz",
+    "Alarma de Feromonas",
+    "Mordisco Cizallante",
+    "Formación de Túnel",
+    "Embestida de Mandíbulas",
+    "Guardia de la Antesala",
+    "Llamada de la Colonia",
+    "Aguijonazo Ponzoñoso",
+    "Estruendo Real",
+    "Llanto de la Soledad",
+    "Devoradora de Memorias",
+    "Embestida de Cabezas",
+    "Golpe Desesperado",
+    "Orden de Abordaje",
+    "Golpe de Garfio",
+    "Carga",
+    "Estocada del Capitán",
+    "Canto de Batalla",
+    "Dentellada",
+    "Golpe Intimidante",
+    "Intimidar",
+    "Escudo de Escamas",
+    "Golpe de Lanza",
+    "Tajo de Marea",
+    "Muro de Agua",
+    "Estallido Coralino",
+    "Anclaje",
+    "Ola de Presión",
+    "Prisión de Agua",
+    "Tentáculo de Arrastre",
+    "Esporas Urticantes",
+    "Frenesí de Mordiscos",
+    "Nube Oscura",
+    "Golpe de Marea",
+    "¡Fuego!",
+    "Escudo de Marea",
+    "Tentáculo de Marea",
+    "Lamento del Abismo",
+    "Ceniza Cegadora",
+    "Azote de Cadena",
+    "Voz de Aliento",
+    "Hombro con Hombro",
+    "Relevo en la Línea",
+    "Segundo Aliento",
+    "Escudo Compartido",
+    "Llamada a Filas",
+    "Baluarte",
+    "Aliento Renovado",
+    "Cambiar de Puesto",
+    "Afinar la Puntería",
+    "Terreno Elevado",
+    "Presa Elegida",
+    "Segunda Oportunidad",
+    "Sello Menor",
+    "Cerrar Filas",
+    "Trampa de Púas",
+    "Bengala",
+    "Descarga de Virotes",
+    "Saeta Perforante",
+    "Andanada",
+    "Lengua de Fuego",
+    "Granizo",
+    "Descarga en Cadena",
+    "Tajo Barredor",
+    "Aliento Ardiente",
+    "Pisotón Sísmico",
+    "Presa Aplastante",
+    "Embestida Arrolladora",
+    "Zarpazo Desgarrador",
+    "Savia Pegajosa",
+    "Nube Tóxica",
+    "Garras de Piedra",
+    "Marchitar",
+    "Dardo Paralizante",
+    "Palabra de Reunión",
+    "Resuello"
+  ],
+  "pasivasOficiales": [
+    "Piel Gruesa",
+    "Resistencia Natural",
+    "Sangre Fría",
+    "Regeneración",
+    "Contraataque",
+    "Estabilidad",
+    "Furia Sangrienta",
+    "Armadura Natural",
+    "Sed de Batalla",
+    "Piel de Piedra",
+    "Tenacidad Brutal",
+    "Reflejos Rápidos",
+    "Ligereza",
+    "Presencia Inquietante",
+    "Movimiento Evasivo",
+    "Manipulador",
+    "Reacción Rápida",
+    "Aura de Miedo",
+    "Control de Multitudes",
+    "Presencia Dominante",
+    "Maestro de las Sombras",
+    "Voluntad Inquebrantable",
+    "Visión Nocturna",
+    "Sentidos Agudos",
+    "Puntería Letal",
+    "Paso Ligero",
+    "Instinto Depredador",
+    "Ojo de Halcón",
+    "Recarga Rápida",
+    "Tirador Implacable",
+    "Instinto Letal",
+    "Maestría en el Tiro",
+    "Ojo del Francotirador",
+    "Canalización Arcana",
+    "Reserva de Maná",
+    "Mente Estudiosa",
+    "Escudo Elemental",
+    "Resistencia Mágica",
+    "Dominio Elemental",
+    "Regeneración Arcana",
+    "Aura de Dolor",
+    "Sobrecarga Mágica",
+    "Presencia Arcana",
+    "Olfato Agudo",
+    "Experiencia Silvana",
+    "Pelaje Grueso",
+    "Entrenamiento Militar",
+    "Formación de Escudo",
+    "Ataque Coordinado",
+    "Fervor",
+    "Presencia protectora",
+    "Presencia inspiradora",
+    "Paso trapero",
+    "Dagas envenenadas",
+    "Gracia Élfica",
+    "Resistencia Mental",
+    "Aura de Maldición",
+    "Impermutable",
+    "Ira En Crisis",
+    "Fuerza Latente",
+    "Líder Nato",
+    "Puntería Élfica",
+    "Criatura de las Profundidades",
+    "Pies de Mar",
+    "Escamas Lazuri",
+    "Nado en Arena",
+    "Sentido Sísmico",
+    "Vínculo Bestial",
+    "Forma Etérea",
+    "Poder de la Gema",
+    "Paranoia del Ermitaño",
+    "Fusión con el Viento",
+    "Lamento del Centinela",
+    "Fe Inquebrantable",
+    "Escudo Humano",
+    "Aura de Autoridad",
+    "Portal de Escape",
+    "Instinto de Colonia",
+    "Caparazón Quitinoso",
+    "Sentido de Vibración",
+    "Caparazón Reforzado",
+    "Corpulencia Real",
+    "Vulnerabilidad al Veneno del Guisante",
+    "Resistencia Arcana",
+    "Piel de Escamas",
+    "Mente Incomprensible",
+    "Presencia de la Marea",
+    "Hecho en la mar",
+    "Veterano del Abordaje",
+    "Caparazón",
+    "Líder Pirata",
+    "Réplica",
+    "Respiración Acuática",
+    "Olfato de Sangre",
+    "Matón Callejero",
+    "Lealtad a Razgrand",
+    "Presencia de Mando",
+    "Cuerpo Poroso",
+    "Cuerpo Líquido",
+    "Marea Creciente",
+    "Naturaleza Acuosa",
+    "Enraizada",
+    "Enjambre",
+    "Capitán de barco",
+    "Ajusticiar",
+    "Forma Abisal",
+    "Regeneración Acuática",
+    "Vínculo con la Gema",
+    "Cadenas de los Pilares",
+    "Forma de Dragón",
+    "Sellado por un Lema",
+    "Grito de Aviso",
+    "Espaldas Cubiertas",
+    "Instinto de Manada",
+    "Guardián de Flanco",
+    "Aura de Entereza",
+    "Estandarte Viviente",
+    "Último Bastión",
+    "Nunca Acorralado",
+    "Foco Sereno",
+    "Mirada Torva",
+    "Pisada Pesada",
+    "Zancadilla",
+    "Hedor",
+    "Juego Sucio",
+    "Mal de Ojo",
+    "Ladrón de Ímpetu",
+    "Veneno Persistente",
+    "Aura Corrosiva",
+    "Terror Imponente",
+    "Marca de la Ruina",
+    "Campo de Interferencia",
+    "Puño de Hierro",
+    "Arrollador",
+    "Acoso",
+    "Agarre Firme",
+    "Golpe Encadenado",
+    "Segundo Golpe",
+    "Brecha",
+    "Furia Imparable",
+    "Masacre",
+    "Torbellino Constante",
+    "Verdugo",
+    "Cólera Final",
+    "Conducto Menor",
+    "Alcance Arcano",
+    "Eco Menor",
+    "Trama Estable",
+    "Reflujo Arcano",
+    "Saber Prohibido",
+    "Gesto Mínimo",
+    "Conjuro Veloz",
+    "Cascada Arcana",
+    "Resonancia",
+    "Tormenta Interior",
+    "Elemento Desatado",
+    "Trama Rota",
+    "Disparo en Movimiento",
+    "Fuego de Supresión",
+    "Escamas Ardientes",
+    "Aura Mefítica",
+    "Tiro Curvo",
+    "Retirada Fluida",
+    "Lluvia Precisa",
+    "Ojo Infalible"
+  ],
+  "accesoriosOficiales": [
+    "Silbato de Explorador",
+    "Bolsa de Semillas",
+    "Anillo de Hierro",
+    "Capa Oscura",
+    "Botines Flexibles",
+    "Faja de Trabajo",
+    "Cuaderno de Notas",
+    "Perneras Reforzadas",
+    "Máscara Teatral",
+    "Catalejo de Investigador",
+    "Guantes de Lanzador",
+    "Bastón de Mando",
+    "Broche Diplomático",
+    "Rodillera Reforzada",
+    "Cantimplora de Viaje",
+    "Dados Trucados",
+    "Talismán de Robustez",
+    "Brazalete de Rapidez",
+    "Medallón de Valentía",
+    "Brazalete Gélido",
+    "Colgante Incandescente",
+    "Amuleto de Cerámica",
+    "Brújula Hidráulica",
+    "Cinturón de Cuero",
+    "Guantes de Piel",
+    "Medalla de Autoridad",
+    "Insignia de Honor",
+    "Mitones de Herrero",
+    "Botas Ligeras",
+    "Arnés de Vigilancia",
+    "Libro Prohibido",
+    "Gorra de Viajero",
+    "Bolsa de Seda",
+    "Reloj de Bolsillo",
+    "Pendientes de Rubí",
+    "Pendientes de Topacio",
+    "Pendientes de Esmeralda",
+    "Pendientes de Aguamarina",
+    "Anillo de Zafiro",
+    "Anillo de Amatista",
+    "Anillo de Jade",
+    "Capa de Asalto",
+    "Protector de Emergencia",
+    "Sello de Caridad",
+    "Cinto Belicoso",
+    "Amuleto de Madera",
+    "Plegaria Redentora",
+    "Inmutabilidad Perfecta",
+    "Juramento del Guía",
+    "Renovación Eterna",
+    "Doppelganger",
+    "Fulgor Radiante",
+    "Sello de Devoción"
+  ],
+  "familiasDeEnemigo": [
+    "Luchador",
+    "Apoyo",
+    "Disruptor",
+    "Tirador",
+    "Hechicero"
+  ],
+  "modificadores": [
+    "Fuerza",
+    "Destreza",
+    "Inteligencia",
+    "Percepción",
+    "Constitución",
+    "Carisma"
+  ],
+  "tiers": [
+    {
+      "valor": "minion",
+      "nombre": "Minion"
+    },
+    {
+      "valor": "normal",
+      "nombre": "Normal"
+    },
+    {
+      "valor": "miniBoss",
+      "nombre": "Mini Boss"
+    },
+    {
+      "valor": "boss",
+      "nombre": "Boss"
+    }
+  ],
+  "armamentos": [
+    {
+      "valor": "natural",
+      "nombre": "Naturales"
+    },
+    {
+      "valor": "ligera",
+      "nombre": "Ligeras"
+    },
+    {
+      "valor": "mediana",
+      "nombre": "Medianas"
+    },
+    {
+      "valor": "pesada",
+      "nombre": "Pesadas"
+    },
+    {
+      "valor": "distancia",
+      "nombre": "A distancia"
+    },
+    {
+      "valor": "magica",
+      "nombre": "Mágicas"
+    }
+  ],
+  "facciones": [
+    {
+      "valor": "todos",
+      "nombre": "Todos"
+    },
+    {
+      "valor": "orden",
+      "nombre": "Orden"
+    },
+    {
+      "valor": "naturaleza",
+      "nombre": "Naturaleza"
+    },
+    {
+      "valor": "caos",
+      "nombre": "Caos"
+    }
+  ],
+  "entornos": [
+    {
+      "valor": "agua",
+      "nombre": "Acuático"
+    },
+    {
+      "valor": "arena",
+      "nombre": "Arenoso"
+    },
+    {
+      "valor": "colonia",
+      "nombre": "De colonia"
+    },
+    {
+      "valor": "barco",
+      "nombre": "Marinero"
+    }
+  ],
+  "todosLosElementos": [
+    {
+      "valor": "neutral",
+      "nombre": "Neutro"
+    },
+    {
+      "valor": "fuego",
+      "nombre": "Fuego"
+    },
+    {
+      "valor": "agua",
+      "nombre": "Agua"
+    },
+    {
+      "valor": "rayo",
+      "nombre": "Rayo"
+    },
+    {
+      "valor": "aire",
+      "nombre": "Aire"
+    },
+    {
+      "valor": "natural",
+      "nombre": "Natural"
+    },
+    {
+      "valor": "artificial",
+      "nombre": "Artificial"
+    },
+    {
+      "valor": "luz",
+      "nombre": "Luz"
+    },
+    {
+      "valor": "oscuridad",
+      "nombre": "Oscuridad"
+    },
+    {
+      "valor": "espacio",
+      "nombre": "Espacio"
+    },
+    {
+      "valor": "tiempo",
+      "nombre": "Tiempo"
+    },
+    {
+      "valor": "realidad",
+      "nombre": "Realidad"
+    }
+  ],
+  "alcances": [
+    {
+      "valor": "range5",
+      "nombre": "5 pies"
+    },
+    {
+      "valor": "range10",
+      "nombre": "10 pies"
+    },
+    {
+      "valor": "range15",
+      "nombre": "15 pies"
+    },
+    {
+      "valor": "range20",
+      "nombre": "20 pies"
+    },
+    {
+      "valor": "range30",
+      "nombre": "30 pies"
+    },
+    {
+      "valor": "range60",
+      "nombre": "60 pies"
+    },
+    {
+      "valor": "cone15",
+      "nombre": "Cono de 15"
+    },
+    {
+      "valor": "cone30",
+      "nombre": "Cono de 30"
+    }
+  ],
+  "formasDePegar": [
+    {
+      "valor": "melee",
+      "nombre": "Cuerpo a cuerpo"
+    },
+    {
+      "valor": "ranged",
+      "nombre": "A distancia"
+    },
+    {
+      "valor": "fullAttack",
+      "nombre": "Ataque completo"
+    },
+    {
+      "valor": "mainAttack",
+      "nombre": "Ataque principal"
+    },
+    {
+      "valor": "area",
+      "nombre": "Área"
+    }
+  ],
+  "cadaCuanto": [
+    {
+      "valor": "none",
+      "nombre": "Sin límite"
+    },
+    {
+      "valor": "oncePerTurn",
+      "nombre": "1/Turno"
+    },
+    {
+      "valor": "oncePerCombat",
+      "nombre": "1/Combate"
+    },
+    {
+      "valor": "oncePerDay",
+      "nombre": "1/Día"
+    }
+  ]
+}

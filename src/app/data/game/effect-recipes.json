@@ -1,0 +1,2709 @@
+{
+  "grupos": [
+    {
+      "clave": "aQuien",
+      "titulo": "A quién y cómo se libra",
+      "ayuda": "Lo primero: a quién coge y si puede evitarlo."
+    },
+    {
+      "clave": "alObjetivo",
+      "titulo": "Qué le hace al objetivo",
+      "ayuda": "Daño, estados y golpes especiales."
+    },
+    {
+      "clave": "aTi",
+      "titulo": "Qué te da a ti o a los tuyos",
+      "ayuda": "Curas, 🛡️, estados propios, moverte, invocar."
+    },
+    {
+      "clave": "cuando",
+      "titulo": "Cuándo salta",
+      "ayuda": "Para lo que espera a que pase algo."
+    },
+    {
+      "clave": "siempre",
+      "titulo": "Siempre activo",
+      "ayuda": "Sobre todo para pasivas: lo que vale mientras lo tengas."
+    },
+    {
+      "clave": "coste",
+      "titulo": "Requisitos y costes",
+      "ayuda": "Lo que hace falta o se paga para usarla."
+    },
+    {
+      "clave": "aMano",
+      "titulo": "Lo demás",
+      "ayuda": "Lo que el juego no sabe resolver."
+    }
+  ],
+  "recetas": [
+    {
+      "nombre": "Daño",
+      "ayuda": "Tira dados de daño: «2d6 de fuego».",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "amount",
+          "etiqueta": "Cuántos dados",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "die",
+          "etiqueta": "De qué dado",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "d4",
+              "valor": 4
+            },
+            {
+              "etiqueta": "d6",
+              "valor": 6
+            },
+            {
+              "etiqueta": "d8",
+              "valor": 8
+            },
+            {
+              "etiqueta": "d10",
+              "valor": 10
+            },
+            {
+              "etiqueta": "d12",
+              "valor": 12
+            }
+          ],
+          "porDefecto": 6
+        },
+        {
+          "clave": "element",
+          "etiqueta": "Elemento",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Neutro",
+              "valor": "neutral"
+            },
+            {
+              "etiqueta": "Fuego",
+              "valor": "fuego"
+            },
+            {
+              "etiqueta": "Agua",
+              "valor": "agua"
+            },
+            {
+              "etiqueta": "Rayo",
+              "valor": "rayo"
+            },
+            {
+              "etiqueta": "Aire",
+              "valor": "aire"
+            },
+            {
+              "etiqueta": "Natural",
+              "valor": "natural"
+            },
+            {
+              "etiqueta": "Artificial",
+              "valor": "artificial"
+            },
+            {
+              "etiqueta": "Luz",
+              "valor": "luz"
+            },
+            {
+              "etiqueta": "Oscuridad",
+              "valor": "oscuridad"
+            },
+            {
+              "etiqueta": "Espacio",
+              "valor": "espacio"
+            },
+            {
+              "etiqueta": "Tiempo",
+              "valor": "tiempo"
+            },
+            {
+              "etiqueta": "Realidad",
+              "valor": "realidad"
+            }
+          ],
+          "porDefecto": "neutral"
+        },
+        {
+          "clave": "autoHit",
+          "etiqueta": "Acierta sin tirar",
+          "tipo": "interruptor",
+          "porDefecto": null,
+          "ayuda": "Para lo que no falla, como un sello que revienta."
+        }
+      ]
+    },
+    {
+      "nombre": "Condición al objetivo",
+      "ayuda": "Le pone un estado: «Quemadura», «Derribado»…",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "name",
+          "etiqueta": "Cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Derribado",
+              "valor": "Derribado"
+            },
+            {
+              "etiqueta": "Inmóvil",
+              "valor": "Inmóvil"
+            },
+            {
+              "etiqueta": "Miedo",
+              "valor": "Miedo"
+            },
+            {
+              "etiqueta": "Incapacitar",
+              "valor": "Incapacitar"
+            },
+            {
+              "etiqueta": "Mudez",
+              "valor": "Mudez"
+            },
+            {
+              "etiqueta": "Provocado",
+              "valor": "Provocado"
+            },
+            {
+              "etiqueta": "Confusión",
+              "valor": "Confusión"
+            },
+            {
+              "etiqueta": "Desprevenido",
+              "valor": "Desprevenido"
+            },
+            {
+              "etiqueta": "Parálisis",
+              "valor": "Parálisis"
+            },
+            {
+              "etiqueta": "Entumecido",
+              "valor": "Entumecido"
+            },
+            {
+              "etiqueta": "Aturdido",
+              "valor": "Aturdido"
+            },
+            {
+              "etiqueta": "Cegar",
+              "valor": "Cegar"
+            },
+            {
+              "etiqueta": "Frágil",
+              "valor": "Frágil"
+            },
+            {
+              "etiqueta": "Ralentizado",
+              "valor": "Ralentizado"
+            },
+            {
+              "etiqueta": "Debilidad",
+              "valor": "Debilidad"
+            },
+            {
+              "etiqueta": "Montar",
+              "valor": "Montar"
+            },
+            {
+              "etiqueta": "Invisibilidad",
+              "valor": "Invisibilidad"
+            },
+            {
+              "etiqueta": "Impulso",
+              "valor": "Impulso"
+            },
+            {
+              "etiqueta": "Égida",
+              "valor": "Égida"
+            },
+            {
+              "etiqueta": "Invulnerable",
+              "valor": "Invulnerable"
+            },
+            {
+              "etiqueta": "Vigorizado",
+              "valor": "Vigorizado"
+            },
+            {
+              "etiqueta": "Acelerado",
+              "valor": "Acelerado"
+            },
+            {
+              "etiqueta": "Coraje",
+              "valor": "Coraje"
+            },
+            {
+              "etiqueta": "Armonía",
+              "valor": "Armonía"
+            },
+            {
+              "etiqueta": "Kiai",
+              "valor": "Kiai"
+            },
+            {
+              "etiqueta": "Postura",
+              "valor": "Postura"
+            },
+            {
+              "etiqueta": "Volar",
+              "valor": "Volar"
+            },
+            {
+              "etiqueta": "Regeneración",
+              "valor": "Regeneración"
+            },
+            {
+              "etiqueta": "Inspirado",
+              "valor": "Inspirado"
+            },
+            {
+              "etiqueta": "Envenenamiento",
+              "valor": "Envenenamiento"
+            },
+            {
+              "etiqueta": "Quemadura",
+              "valor": "Quemadura"
+            },
+            {
+              "etiqueta": "Hemorragia",
+              "valor": "Hemorragia"
+            },
+            {
+              "etiqueta": "Rabia",
+              "valor": "Rabia"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "turns",
+          "etiqueta": "Cuánto dura",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Sin plazo",
+              "valor": null
+            },
+            {
+              "etiqueta": "1 turno",
+              "valor": 1
+            },
+            {
+              "etiqueta": "2 turnos",
+              "valor": 2
+            },
+            {
+              "etiqueta": "3 turnos",
+              "valor": 3
+            },
+            {
+              "etiqueta": "4 turnos",
+              "valor": 4
+            },
+            {
+              "etiqueta": "5 turnos",
+              "valor": 5
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "onDamage",
+          "etiqueta": "Solo si le haces daño",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Condición a ti",
+      "ayuda": "Te pones tú un estado: «Coraje», «Volar»…",
+      "grupo": "aTi",
+      "campos": [
+        {
+          "clave": "name",
+          "etiqueta": "Cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Derribado",
+              "valor": "Derribado"
+            },
+            {
+              "etiqueta": "Inmóvil",
+              "valor": "Inmóvil"
+            },
+            {
+              "etiqueta": "Miedo",
+              "valor": "Miedo"
+            },
+            {
+              "etiqueta": "Incapacitar",
+              "valor": "Incapacitar"
+            },
+            {
+              "etiqueta": "Mudez",
+              "valor": "Mudez"
+            },
+            {
+              "etiqueta": "Provocado",
+              "valor": "Provocado"
+            },
+            {
+              "etiqueta": "Confusión",
+              "valor": "Confusión"
+            },
+            {
+              "etiqueta": "Desprevenido",
+              "valor": "Desprevenido"
+            },
+            {
+              "etiqueta": "Parálisis",
+              "valor": "Parálisis"
+            },
+            {
+              "etiqueta": "Entumecido",
+              "valor": "Entumecido"
+            },
+            {
+              "etiqueta": "Aturdido",
+              "valor": "Aturdido"
+            },
+            {
+              "etiqueta": "Cegar",
+              "valor": "Cegar"
+            },
+            {
+              "etiqueta": "Frágil",
+              "valor": "Frágil"
+            },
+            {
+              "etiqueta": "Ralentizado",
+              "valor": "Ralentizado"
+            },
+            {
+              "etiqueta": "Debilidad",
+              "valor": "Debilidad"
+            },
+            {
+              "etiqueta": "Montar",
+              "valor": "Montar"
+            },
+            {
+              "etiqueta": "Invisibilidad",
+              "valor": "Invisibilidad"
+            },
+            {
+              "etiqueta": "Impulso",
+              "valor": "Impulso"
+            },
+            {
+              "etiqueta": "Égida",
+              "valor": "Égida"
+            },
+            {
+              "etiqueta": "Invulnerable",
+              "valor": "Invulnerable"
+            },
+            {
+              "etiqueta": "Vigorizado",
+              "valor": "Vigorizado"
+            },
+            {
+              "etiqueta": "Acelerado",
+              "valor": "Acelerado"
+            },
+            {
+              "etiqueta": "Coraje",
+              "valor": "Coraje"
+            },
+            {
+              "etiqueta": "Armonía",
+              "valor": "Armonía"
+            },
+            {
+              "etiqueta": "Kiai",
+              "valor": "Kiai"
+            },
+            {
+              "etiqueta": "Postura",
+              "valor": "Postura"
+            },
+            {
+              "etiqueta": "Volar",
+              "valor": "Volar"
+            },
+            {
+              "etiqueta": "Regeneración",
+              "valor": "Regeneración"
+            },
+            {
+              "etiqueta": "Inspirado",
+              "valor": "Inspirado"
+            },
+            {
+              "etiqueta": "Envenenamiento",
+              "valor": "Envenenamiento"
+            },
+            {
+              "etiqueta": "Quemadura",
+              "valor": "Quemadura"
+            },
+            {
+              "etiqueta": "Hemorragia",
+              "valor": "Hemorragia"
+            },
+            {
+              "etiqueta": "Rabia",
+              "valor": "Rabia"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "turns",
+          "etiqueta": "Cuánto dura",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Sin plazo",
+              "valor": null
+            },
+            {
+              "etiqueta": "1 turno",
+              "valor": 1
+            },
+            {
+              "etiqueta": "2 turnos",
+              "valor": 2
+            },
+            {
+              "etiqueta": "3 turnos",
+              "valor": 3
+            },
+            {
+              "etiqueta": "4 turnos",
+              "valor": 4
+            },
+            {
+              "etiqueta": "5 turnos",
+              "valor": 5
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Escudo",
+      "ayuda": "Reparte 🛡️, a ti o a los tuyos.",
+      "grupo": "aTi",
+      "campos": [
+        {
+          "clave": "cuanto",
+          "etiqueta": "Cuántos 🛡️",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "aQuien",
+          "etiqueta": "Para quién",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Para ti",
+              "valor": "yo"
+            },
+            {
+              "etiqueta": "Para el objetivo",
+              "valor": "objetivo"
+            },
+            {
+              "etiqueta": "Para los tuyos",
+              "valor": "tuyos"
+            }
+          ],
+          "porDefecto": "yo"
+        }
+      ]
+    },
+    {
+      "nombre": "Curar o recuperar",
+      "ayuda": "Devuelve ❤️, ⚡ o 💧.",
+      "grupo": "aTi",
+      "campos": [
+        {
+          "clave": "amount",
+          "etiqueta": "Cuánto",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "recurso",
+          "etiqueta": "De qué",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "❤️ Vida",
+              "valor": "vida"
+            },
+            {
+              "etiqueta": "⚡ Energía",
+              "valor": "energia"
+            },
+            {
+              "etiqueta": "💧 Maná",
+              "valor": "mana"
+            }
+          ],
+          "porDefecto": "vida"
+        },
+        {
+          "clave": "todo",
+          "etiqueta": "Todo lo que le falte",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Alcance",
+      "ayuda": "A quién coge: a uno, un área o todo lo que te rodea.",
+      "grupo": "aQuien",
+      "campos": [
+        {
+          "clave": "pies",
+          "etiqueta": "Pies",
+          "tipo": "entero",
+          "porDefecto": 30
+        },
+        {
+          "clave": "forma",
+          "etiqueta": "Forma",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "A uno",
+              "valor": "objetivo"
+            },
+            {
+              "etiqueta": "Un área",
+              "valor": "area"
+            },
+            {
+              "etiqueta": "A tu alrededor",
+              "valor": "alrededor"
+            },
+            {
+              "etiqueta": "Un cono",
+              "valor": "cono"
+            }
+          ],
+          "porDefecto": "objetivo"
+        },
+        {
+          "clave": "radio",
+          "etiqueta": "Radio del área",
+          "tipo": "entero",
+          "porDefecto": null,
+          "ayuda": "Solo para un área o un cono."
+        },
+        {
+          "clave": "incluyeAliados",
+          "etiqueta": "También coge a los tuyos",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "seApuntaAUnAliado",
+          "etiqueta": "Se apunta a un aliado",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Salvación",
+      "ayuda": "Pide una tirada para librarse. La CD es 10 más tu atributo.",
+      "grupo": "aQuien",
+      "campos": [
+        {
+          "clave": "cual",
+          "etiqueta": "Cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Fortaleza (la impone tu Fuerza)",
+              "valor": "fortaleza"
+            },
+            {
+              "etiqueta": "Agilidad (la impone tu Percepción)",
+              "valor": "agilidad"
+            },
+            {
+              "etiqueta": "Voluntad (la impone tu Carisma)",
+              "valor": "voluntad"
+            }
+          ],
+          "porDefecto": "fortaleza"
+        },
+        {
+          "clave": "mitadSiSalva",
+          "etiqueta": "Quien la supera sufre la mitad",
+          "tipo": "interruptor",
+          "porDefecto": null,
+          "ayuda": "Si no, quien la supera se libra del todo."
+        }
+      ]
+    },
+    {
+      "nombre": "Mejora",
+      "ayuda": "Cambia números: +1 a impactar, +2 al daño, +1 de DA…",
+      "grupo": "aTi",
+      "campos": [
+        {
+          "clave": "aQuien",
+          "etiqueta": "A quién",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "A ti",
+              "valor": "quienLaUsa"
+            },
+            {
+              "etiqueta": "Al objetivo",
+              "valor": "elObjetivo"
+            },
+            {
+              "etiqueta": "A tu invocación",
+              "valor": "tuInvocacion"
+            }
+          ],
+          "porDefecto": "quienLaUsa"
+        },
+        {
+          "clave": "sumaAlAtaque",
+          "etiqueta": "A la tirada de ataque",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "sumaAlDano",
+          "etiqueta": "Al daño",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "sumaDa",
+          "etiqueta": "A la DA",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "sumaAlMovimiento",
+          "etiqueta": "Al movimiento (pies)",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "dadoExtra",
+          "etiqueta": "Dados de daño de más",
+          "tipo": "entero",
+          "porDefecto": null,
+          "ayuda": "«+1d6 a sus ataques» es 1."
+        },
+        {
+          "clave": "carasExtra",
+          "etiqueta": "De qué dado",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "d4",
+              "valor": 4
+            },
+            {
+              "etiqueta": "d6",
+              "valor": 6
+            },
+            {
+              "etiqueta": "d8",
+              "valor": 8
+            },
+            {
+              "etiqueta": "d10",
+              "valor": 10
+            },
+            {
+              "etiqueta": "d12",
+              "valor": 12
+            }
+          ],
+          "porDefecto": 6
+        },
+        {
+          "clave": "elementoExtra",
+          "etiqueta": "De qué elemento",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Neutro",
+              "valor": "neutral"
+            },
+            {
+              "etiqueta": "Fuego",
+              "valor": "fuego"
+            },
+            {
+              "etiqueta": "Agua",
+              "valor": "agua"
+            },
+            {
+              "etiqueta": "Rayo",
+              "valor": "rayo"
+            },
+            {
+              "etiqueta": "Aire",
+              "valor": "aire"
+            },
+            {
+              "etiqueta": "Natural",
+              "valor": "natural"
+            },
+            {
+              "etiqueta": "Artificial",
+              "valor": "artificial"
+            },
+            {
+              "etiqueta": "Luz",
+              "valor": "luz"
+            },
+            {
+              "etiqueta": "Oscuridad",
+              "valor": "oscuridad"
+            },
+            {
+              "etiqueta": "Espacio",
+              "valor": "espacio"
+            },
+            {
+              "etiqueta": "Tiempo",
+              "valor": "tiempo"
+            },
+            {
+              "etiqueta": "Realidad",
+              "valor": "realidad"
+            }
+          ],
+          "porDefecto": "neutral"
+        },
+        {
+          "clave": "dadoExtraComoElArma",
+          "etiqueta": "Un dado de más como el de su arma",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "subeElDado",
+          "etiqueta": "Sube el dado de daño (escalones)",
+          "tipo": "entero",
+          "porDefecto": null,
+          "ayuda": "d6 → d8 es un escalón. El d12 es el techo."
+        },
+        {
+          "clave": "sumaAlAtaqueTuAtributo",
+          "etiqueta": "Suma tu Mod. de… al ataque",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Nada",
+              "valor": null
+            },
+            {
+              "etiqueta": "Fuerza",
+              "valor": "Fuerza"
+            },
+            {
+              "etiqueta": "Destreza",
+              "valor": "Destreza"
+            },
+            {
+              "etiqueta": "Constitución",
+              "valor": "Constitución"
+            },
+            {
+              "etiqueta": "Inteligencia",
+              "valor": "Inteligencia"
+            },
+            {
+              "etiqueta": "Percepción",
+              "valor": "Percepción"
+            },
+            {
+              "etiqueta": "Carisma",
+              "valor": "Carisma"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "multiplicaElDano",
+          "etiqueta": "Multiplica el daño",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "No",
+              "valor": null
+            },
+            {
+              "etiqueta": "El doble",
+              "valor": 2
+            },
+            {
+              "etiqueta": "El triple",
+              "valor": 3
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "Se multiplica antes de lo que aguante el objetivo."
+        },
+        {
+          "clave": "turnos",
+          "etiqueta": "Cuánto dura",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Sin plazo",
+              "valor": null
+            },
+            {
+              "etiqueta": "1 turno",
+              "valor": 1
+            },
+            {
+              "etiqueta": "2 turnos",
+              "valor": 2
+            },
+            {
+              "etiqueta": "3 turnos",
+              "valor": 3
+            },
+            {
+              "etiqueta": "4 turnos",
+              "valor": 4
+            },
+            {
+              "etiqueta": "5 turnos",
+              "valor": 5
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "hastaQueAcierte",
+          "etiqueta": "Se gasta al acertar",
+          "tipo": "interruptor",
+          "porDefecto": null,
+          "ayuda": "«La siguiente vez que aciertes…»: dura hasta la próxima acción ofensiva que acierte."
+        },
+        {
+          "clave": "soloCon",
+          "etiqueta": "Solo con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Cualquier ataque",
+              "valor": null
+            },
+            {
+              "etiqueta": "Cuerpo a cuerpo",
+              "valor": "cuerpoACuerpo"
+            },
+            {
+              "etiqueta": "A distancia",
+              "valor": "aDistancia"
+            },
+            {
+              "etiqueta": "Mágico",
+              "valor": "magica"
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "Para lo que solo vale con una forma de pegar."
+        }
+      ]
+    },
+    {
+      "nombre": "Mover al objetivo",
+      "ayuda": "Lo empuja o lo arrastra por el mapa.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "pies",
+          "etiqueta": "Pies",
+          "tipo": "entero",
+          "porDefecto": 5
+        },
+        {
+          "clave": "hacia",
+          "etiqueta": "Hacia dónde",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Hacia ti",
+              "valor": "quienLaUsa"
+            },
+            {
+              "etiqueta": "Lejos de ti",
+              "valor": "lejosDeQuienLaUsa"
+            },
+            {
+              "etiqueta": "Al centro del área",
+              "valor": "elCentroDelArea"
+            }
+          ],
+          "porDefecto": "lejosDeQuienLaUsa"
+        }
+      ]
+    },
+    {
+      "nombre": "Te desplazas",
+      "ayuda": "Te mueves tú, sin gastar acción.",
+      "grupo": "aTi",
+      "campos": [
+        {
+          "clave": "pies",
+          "etiqueta": "Pies",
+          "tipo": "entero",
+          "porDefecto": 10
+        },
+        {
+          "clave": "hasta",
+          "etiqueta": "A por alguien",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "A donde quieras",
+              "valor": null
+            },
+            {
+              "etiqueta": "Hasta el objetivo",
+              "valor": "elObjetivo"
+            },
+            {
+              "etiqueta": "Hasta el enemigo más cercano",
+              "valor": "elEnemigoMasCercano"
+            },
+            {
+              "etiqueta": "Hasta el aliado más cercano",
+              "valor": "elAliadoMasCercano"
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "Con alguien elegido, el juego te lleva hasta él."
+        }
+      ]
+    },
+    {
+      "nombre": "Invocación",
+      "ayuda": "Mete una criatura en el combate, con su turno.",
+      "grupo": "aTi",
+      "campos": [
+        {
+          "clave": "name",
+          "etiqueta": "Cómo se llama",
+          "tipo": "texto",
+          "porDefecto": null
+        },
+        {
+          "clave": "health",
+          "etiqueta": "Vida",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "da",
+          "etiqueta": "DA",
+          "tipo": "entero",
+          "porDefecto": 10
+        },
+        {
+          "clave": "die",
+          "etiqueta": "Dado de ataque",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "No ataca",
+              "valor": null
+            },
+            {
+              "etiqueta": "d4",
+              "valor": 4
+            },
+            {
+              "etiqueta": "d6",
+              "valor": 6
+            },
+            {
+              "etiqueta": "d8",
+              "valor": 8
+            },
+            {
+              "etiqueta": "d10",
+              "valor": 10
+            },
+            {
+              "etiqueta": "d12",
+              "valor": 12
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "Sin dado no ataca: está ahí para otra cosa."
+        },
+        {
+          "clave": "attacks",
+          "etiqueta": "Cuántos ataques",
+          "tipo": "entero",
+          "porDefecto": 1
+        }
+      ]
+    },
+    {
+      "nombre": "Cuando pase algo",
+      "ayuda": "Deja algo esperando: «cuando te atacan», «al empezar tu turno»…",
+      "grupo": "cuando",
+      "campos": [
+        {
+          "clave": "cuando",
+          "etiqueta": "Cuándo salta",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "al usarla",
+              "valor": "alUsarla"
+            },
+            {
+              "etiqueta": "al empezar tu turno",
+              "valor": "alEmpezarTuTurno"
+            },
+            {
+              "etiqueta": "al acabar tu turno",
+              "valor": "alAcabarTuTurno"
+            },
+            {
+              "etiqueta": "al empezar su turno",
+              "valor": "alEmpezarSuTurno"
+            },
+            {
+              "etiqueta": "cuando te atacan",
+              "valor": "alRecibirUnAtaque"
+            },
+            {
+              "etiqueta": "cuando te fallan un ataque",
+              "valor": "alFallarteUnAtaque"
+            },
+            {
+              "etiqueta": "cuando otro usa una habilidad",
+              "valor": "alUsarAlgoOtro"
+            },
+            {
+              "etiqueta": "cuando aciertas un ataque",
+              "valor": "alAcertarTu"
+            },
+            {
+              "etiqueta": "cuando fallas un ataque",
+              "valor": "alFallarTu"
+            },
+            {
+              "etiqueta": "cuando haces un crítico",
+              "valor": "alHacerCritico"
+            },
+            {
+              "etiqueta": "cuando atacan al objetivo",
+              "valor": "alAtacarAlObjetivo"
+            },
+            {
+              "etiqueta": "cuando atacas",
+              "valor": "alAtacarTu"
+            },
+            {
+              "etiqueta": "al entrar en la zona",
+              "valor": "alPisarLaZona"
+            },
+            {
+              "etiqueta": "al ser derrotado",
+              "valor": "alSerDerrotado"
+            },
+            {
+              "etiqueta": "al derribar a alguien",
+              "valor": "alDerribarA"
+            },
+            {
+              "etiqueta": "al empezar su turno cerca de ti",
+              "valor": "alEmpezarSuTurnoCerca"
+            },
+            {
+              "etiqueta": "cuando un aliado va a recibir un impacto",
+              "valor": "alIrARecibirUnAliado"
+            },
+            {
+              "etiqueta": "cuando alguien intenta irse de tu alcance",
+              "valor": "alIntentarIrseDeTuAlcance"
+            },
+            {
+              "etiqueta": "cuando le das 🛡️ a un aliado",
+              "valor": "alDarEscudoAUnAliado"
+            },
+            {
+              "etiqueta": "al bajar de la mitad de tu vida",
+              "valor": "alBajarDeLaMitad"
+            }
+          ],
+          "porDefecto": "alRecibirUnAtaque"
+        },
+        {
+          "clave": "hace",
+          "etiqueta": "Y entonces…",
+          "tipo": "efectos",
+          "porDefecto": null
+        },
+        {
+          "clave": "repite",
+          "etiqueta": "Salta cada vez",
+          "tipo": "interruptor",
+          "porDefecto": null,
+          "ayuda": "Si no, salta una vez y se va."
+        },
+        {
+          "clave": "hastaElFinalDelCombate",
+          "etiqueta": "Dura todo el combate",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "esReaccion",
+          "etiqueta": "Es una reacción (cuesta 🔶)",
+          "tipo": "interruptor",
+          "porDefecto": null,
+          "ayuda": "Se ofrece en su momento y la usa quien juega."
+        },
+        {
+          "clave": "unaVezPor",
+          "etiqueta": "Con tope",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Sin tope",
+              "valor": null
+            },
+            {
+              "etiqueta": "1 vez por turno",
+              "valor": "turno"
+            },
+            {
+              "etiqueta": "1 vez por ronda",
+              "valor": "ronda"
+            },
+            {
+              "etiqueta": "1 vez por combate",
+              "valor": "combate"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "contra",
+          "etiqueta": "A quién le cae",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Al que provoca el momento",
+              "valor": null
+            },
+            {
+              "etiqueta": "A ti",
+              "valor": "quienLaUsa"
+            },
+            {
+              "etiqueta": "Al enemigo más cercano",
+              "valor": "elEnemigoMasCercano"
+            },
+            {
+              "etiqueta": "Al aliado más cercano",
+              "valor": "elAliadoMasCercano"
+            },
+            {
+              "etiqueta": "A tu invocación",
+              "valor": "tuInvocacion"
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "Lo normal es a quien te ataca, te falla o pisa la zona."
+        },
+        {
+          "clave": "conQue",
+          "etiqueta": "Solo con",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Cualquier golpe",
+              "valor": null
+            },
+            {
+              "etiqueta": "Cuerpo a cuerpo",
+              "valor": "cuerpoACuerpo"
+            },
+            {
+              "etiqueta": "A distancia",
+              "valor": "aDistancia"
+            },
+            {
+              "etiqueta": "Mágico",
+              "valor": "magica"
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "Para lo que solo salta con una forma de pegar."
+        }
+      ]
+    },
+    {
+      "nombre": "Ventaja o desventaja",
+      "ayuda": "En esta tirada, en tu próxima, en la del objetivo o en las que te hagan.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "modo",
+          "etiqueta": "Cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Ventaja",
+              "valor": "advantage"
+            },
+            {
+              "etiqueta": "Desventaja",
+              "valor": "disadvantage"
+            }
+          ],
+          "porDefecto": "advantage"
+        },
+        {
+          "clave": "para",
+          "etiqueta": "Para qué tirada",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Esta misma",
+              "valor": "esta"
+            },
+            {
+              "etiqueta": "Tu próxima tirada",
+              "valor": "tuya"
+            },
+            {
+              "etiqueta": "La próxima del objetivo",
+              "valor": "objetivo"
+            },
+            {
+              "etiqueta": "Los ataques contra ti",
+              "valor": "contraTi"
+            }
+          ],
+          "porDefecto": "esta"
+        },
+        {
+          "clave": "uses",
+          "etiqueta": "Cuántas tiradas",
+          "tipo": "entero",
+          "porDefecto": 1,
+          "ayuda": "Vacío: todas mientras dure."
+        },
+        {
+          "clave": "turnsLeft",
+          "etiqueta": "Cuánto dura",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Sin plazo",
+              "valor": null
+            },
+            {
+              "etiqueta": "1 turno",
+              "valor": 1
+            },
+            {
+              "etiqueta": "2 turnos",
+              "valor": 2
+            },
+            {
+              "etiqueta": "3 turnos",
+              "valor": 3
+            },
+            {
+              "etiqueta": "4 turnos",
+              "valor": 4
+            },
+            {
+              "etiqueta": "5 turnos",
+              "valor": 5
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Contra el escudo",
+      "ayuda": "Lo atraviesa y pega a la vida, o le hace el doble al 🛡️.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "loAtraviesa",
+          "etiqueta": "Atraviesa el escudo",
+          "tipo": "interruptor",
+          "porDefecto": null
+        },
+        {
+          "clave": "multiplica",
+          "etiqueta": "Al escudo le hace",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Lo normal",
+              "valor": 1
+            },
+            {
+              "etiqueta": "El doble",
+              "valor": 2
+            },
+            {
+              "etiqueta": "El triple",
+              "valor": 3
+            }
+          ],
+          "porDefecto": 1
+        }
+      ]
+    },
+    {
+      "nombre": "Requisito",
+      "ayuda": "Solo se puede usar si tienes una condición: «Debes tener \"Rabia\"».",
+      "grupo": "coste",
+      "campos": [
+        {
+          "clave": "condition",
+          "etiqueta": "Cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Derribado",
+              "valor": "Derribado"
+            },
+            {
+              "etiqueta": "Inmóvil",
+              "valor": "Inmóvil"
+            },
+            {
+              "etiqueta": "Miedo",
+              "valor": "Miedo"
+            },
+            {
+              "etiqueta": "Incapacitar",
+              "valor": "Incapacitar"
+            },
+            {
+              "etiqueta": "Mudez",
+              "valor": "Mudez"
+            },
+            {
+              "etiqueta": "Provocado",
+              "valor": "Provocado"
+            },
+            {
+              "etiqueta": "Confusión",
+              "valor": "Confusión"
+            },
+            {
+              "etiqueta": "Desprevenido",
+              "valor": "Desprevenido"
+            },
+            {
+              "etiqueta": "Parálisis",
+              "valor": "Parálisis"
+            },
+            {
+              "etiqueta": "Entumecido",
+              "valor": "Entumecido"
+            },
+            {
+              "etiqueta": "Aturdido",
+              "valor": "Aturdido"
+            },
+            {
+              "etiqueta": "Cegar",
+              "valor": "Cegar"
+            },
+            {
+              "etiqueta": "Frágil",
+              "valor": "Frágil"
+            },
+            {
+              "etiqueta": "Ralentizado",
+              "valor": "Ralentizado"
+            },
+            {
+              "etiqueta": "Debilidad",
+              "valor": "Debilidad"
+            },
+            {
+              "etiqueta": "Montar",
+              "valor": "Montar"
+            },
+            {
+              "etiqueta": "Invisibilidad",
+              "valor": "Invisibilidad"
+            },
+            {
+              "etiqueta": "Impulso",
+              "valor": "Impulso"
+            },
+            {
+              "etiqueta": "Égida",
+              "valor": "Égida"
+            },
+            {
+              "etiqueta": "Invulnerable",
+              "valor": "Invulnerable"
+            },
+            {
+              "etiqueta": "Vigorizado",
+              "valor": "Vigorizado"
+            },
+            {
+              "etiqueta": "Acelerado",
+              "valor": "Acelerado"
+            },
+            {
+              "etiqueta": "Coraje",
+              "valor": "Coraje"
+            },
+            {
+              "etiqueta": "Armonía",
+              "valor": "Armonía"
+            },
+            {
+              "etiqueta": "Kiai",
+              "valor": "Kiai"
+            },
+            {
+              "etiqueta": "Postura",
+              "valor": "Postura"
+            },
+            {
+              "etiqueta": "Volar",
+              "valor": "Volar"
+            },
+            {
+              "etiqueta": "Regeneración",
+              "valor": "Regeneración"
+            },
+            {
+              "etiqueta": "Inspirado",
+              "valor": "Inspirado"
+            },
+            {
+              "etiqueta": "Envenenamiento",
+              "valor": "Envenenamiento"
+            },
+            {
+              "etiqueta": "Quemadura",
+              "valor": "Quemadura"
+            },
+            {
+              "etiqueta": "Hemorragia",
+              "valor": "Hemorragia"
+            },
+            {
+              "etiqueta": "Rabia",
+              "valor": "Rabia"
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Coste de más",
+      "ayuda": "Lo que pagas además de ⚡ o 💧: «sacrificas 🛡️», «pierdes ❤️».",
+      "grupo": "coste",
+      "campos": [
+        {
+          "clave": "vida",
+          "etiqueta": "❤️",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "escudo",
+          "etiqueta": "🛡️",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "deTuInvocacion",
+          "etiqueta": "Lo paga tu invocación",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Suma a una tirada",
+      "ayuda": "«+1 a tiradas de Fortaleza», o tu Mod. de un atributo.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "que",
+          "etiqueta": "A qué tirada",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Fuerza",
+              "valor": "Fuerza"
+            },
+            {
+              "etiqueta": "Destreza",
+              "valor": "Destreza"
+            },
+            {
+              "etiqueta": "Constitución",
+              "valor": "Constitución"
+            },
+            {
+              "etiqueta": "Inteligencia",
+              "valor": "Inteligencia"
+            },
+            {
+              "etiqueta": "Percepción",
+              "valor": "Percepción"
+            },
+            {
+              "etiqueta": "Carisma",
+              "valor": "Carisma"
+            },
+            {
+              "etiqueta": "Fortaleza",
+              "valor": "Fortaleza"
+            },
+            {
+              "etiqueta": "Agilidad",
+              "valor": "Agilidad"
+            },
+            {
+              "etiqueta": "Voluntad",
+              "valor": "Voluntad"
+            },
+            {
+              "etiqueta": "Iniciativa",
+              "valor": "Iniciativa"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "cuanto",
+          "etiqueta": "Cuánto",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "tuAtributo",
+          "etiqueta": "O tu Mod. de…",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Un número",
+              "valor": null
+            },
+            {
+              "etiqueta": "Fuerza",
+              "valor": "Fuerza"
+            },
+            {
+              "etiqueta": "Destreza",
+              "valor": "Destreza"
+            },
+            {
+              "etiqueta": "Constitución",
+              "valor": "Constitución"
+            },
+            {
+              "etiqueta": "Inteligencia",
+              "valor": "Inteligencia"
+            },
+            {
+              "etiqueta": "Percepción",
+              "valor": "Percepción"
+            },
+            {
+              "etiqueta": "Carisma",
+              "valor": "Carisma"
+            }
+          ],
+          "porDefecto": null,
+          "ayuda": "«Sumas tu Mod. Carisma a tu Voluntad»."
+        }
+      ]
+    },
+    {
+      "nombre": "Cómo tiras",
+      "ayuda": "Ventaja o desventaja fija en una tirada: «ventaja en Voluntad».",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "que",
+          "etiqueta": "En qué tirada",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Fuerza",
+              "valor": "Fuerza"
+            },
+            {
+              "etiqueta": "Destreza",
+              "valor": "Destreza"
+            },
+            {
+              "etiqueta": "Constitución",
+              "valor": "Constitución"
+            },
+            {
+              "etiqueta": "Inteligencia",
+              "valor": "Inteligencia"
+            },
+            {
+              "etiqueta": "Percepción",
+              "valor": "Percepción"
+            },
+            {
+              "etiqueta": "Carisma",
+              "valor": "Carisma"
+            },
+            {
+              "etiqueta": "Fortaleza",
+              "valor": "Fortaleza"
+            },
+            {
+              "etiqueta": "Agilidad",
+              "valor": "Agilidad"
+            },
+            {
+              "etiqueta": "Voluntad",
+              "valor": "Voluntad"
+            },
+            {
+              "etiqueta": "Iniciativa",
+              "valor": "Iniciativa"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "modo",
+          "etiqueta": "Cómo",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Ventaja",
+              "valor": "advantage"
+            },
+            {
+              "etiqueta": "Desventaja",
+              "valor": "disadvantage"
+            }
+          ],
+          "porDefecto": "advantage"
+        }
+      ]
+    },
+    {
+      "nombre": "Inmunidad",
+      "ayuda": "No te pueden poner una condición.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "name",
+          "etiqueta": "A cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Derribado",
+              "valor": "Derribado"
+            },
+            {
+              "etiqueta": "Inmóvil",
+              "valor": "Inmóvil"
+            },
+            {
+              "etiqueta": "Miedo",
+              "valor": "Miedo"
+            },
+            {
+              "etiqueta": "Incapacitar",
+              "valor": "Incapacitar"
+            },
+            {
+              "etiqueta": "Mudez",
+              "valor": "Mudez"
+            },
+            {
+              "etiqueta": "Provocado",
+              "valor": "Provocado"
+            },
+            {
+              "etiqueta": "Confusión",
+              "valor": "Confusión"
+            },
+            {
+              "etiqueta": "Desprevenido",
+              "valor": "Desprevenido"
+            },
+            {
+              "etiqueta": "Parálisis",
+              "valor": "Parálisis"
+            },
+            {
+              "etiqueta": "Entumecido",
+              "valor": "Entumecido"
+            },
+            {
+              "etiqueta": "Aturdido",
+              "valor": "Aturdido"
+            },
+            {
+              "etiqueta": "Cegar",
+              "valor": "Cegar"
+            },
+            {
+              "etiqueta": "Frágil",
+              "valor": "Frágil"
+            },
+            {
+              "etiqueta": "Ralentizado",
+              "valor": "Ralentizado"
+            },
+            {
+              "etiqueta": "Debilidad",
+              "valor": "Debilidad"
+            },
+            {
+              "etiqueta": "Montar",
+              "valor": "Montar"
+            },
+            {
+              "etiqueta": "Invisibilidad",
+              "valor": "Invisibilidad"
+            },
+            {
+              "etiqueta": "Impulso",
+              "valor": "Impulso"
+            },
+            {
+              "etiqueta": "Égida",
+              "valor": "Égida"
+            },
+            {
+              "etiqueta": "Invulnerable",
+              "valor": "Invulnerable"
+            },
+            {
+              "etiqueta": "Vigorizado",
+              "valor": "Vigorizado"
+            },
+            {
+              "etiqueta": "Acelerado",
+              "valor": "Acelerado"
+            },
+            {
+              "etiqueta": "Coraje",
+              "valor": "Coraje"
+            },
+            {
+              "etiqueta": "Armonía",
+              "valor": "Armonía"
+            },
+            {
+              "etiqueta": "Kiai",
+              "valor": "Kiai"
+            },
+            {
+              "etiqueta": "Postura",
+              "valor": "Postura"
+            },
+            {
+              "etiqueta": "Volar",
+              "valor": "Volar"
+            },
+            {
+              "etiqueta": "Regeneración",
+              "valor": "Regeneración"
+            },
+            {
+              "etiqueta": "Inspirado",
+              "valor": "Inspirado"
+            },
+            {
+              "etiqueta": "Envenenamiento",
+              "valor": "Envenenamiento"
+            },
+            {
+              "etiqueta": "Quemadura",
+              "valor": "Quemadura"
+            },
+            {
+              "etiqueta": "Hemorragia",
+              "valor": "Hemorragia"
+            },
+            {
+              "etiqueta": "Rabia",
+              "valor": "Rabia"
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Ventaja contra una condición",
+      "ayuda": "Te salvas de ella con ventaja: «resistente al veneno».",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "name",
+          "etiqueta": "Contra cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Derribado",
+              "valor": "Derribado"
+            },
+            {
+              "etiqueta": "Inmóvil",
+              "valor": "Inmóvil"
+            },
+            {
+              "etiqueta": "Miedo",
+              "valor": "Miedo"
+            },
+            {
+              "etiqueta": "Incapacitar",
+              "valor": "Incapacitar"
+            },
+            {
+              "etiqueta": "Mudez",
+              "valor": "Mudez"
+            },
+            {
+              "etiqueta": "Provocado",
+              "valor": "Provocado"
+            },
+            {
+              "etiqueta": "Confusión",
+              "valor": "Confusión"
+            },
+            {
+              "etiqueta": "Desprevenido",
+              "valor": "Desprevenido"
+            },
+            {
+              "etiqueta": "Parálisis",
+              "valor": "Parálisis"
+            },
+            {
+              "etiqueta": "Entumecido",
+              "valor": "Entumecido"
+            },
+            {
+              "etiqueta": "Aturdido",
+              "valor": "Aturdido"
+            },
+            {
+              "etiqueta": "Cegar",
+              "valor": "Cegar"
+            },
+            {
+              "etiqueta": "Frágil",
+              "valor": "Frágil"
+            },
+            {
+              "etiqueta": "Ralentizado",
+              "valor": "Ralentizado"
+            },
+            {
+              "etiqueta": "Debilidad",
+              "valor": "Debilidad"
+            },
+            {
+              "etiqueta": "Montar",
+              "valor": "Montar"
+            },
+            {
+              "etiqueta": "Invisibilidad",
+              "valor": "Invisibilidad"
+            },
+            {
+              "etiqueta": "Impulso",
+              "valor": "Impulso"
+            },
+            {
+              "etiqueta": "Égida",
+              "valor": "Égida"
+            },
+            {
+              "etiqueta": "Invulnerable",
+              "valor": "Invulnerable"
+            },
+            {
+              "etiqueta": "Vigorizado",
+              "valor": "Vigorizado"
+            },
+            {
+              "etiqueta": "Acelerado",
+              "valor": "Acelerado"
+            },
+            {
+              "etiqueta": "Coraje",
+              "valor": "Coraje"
+            },
+            {
+              "etiqueta": "Armonía",
+              "valor": "Armonía"
+            },
+            {
+              "etiqueta": "Kiai",
+              "valor": "Kiai"
+            },
+            {
+              "etiqueta": "Postura",
+              "valor": "Postura"
+            },
+            {
+              "etiqueta": "Volar",
+              "valor": "Volar"
+            },
+            {
+              "etiqueta": "Regeneración",
+              "valor": "Regeneración"
+            },
+            {
+              "etiqueta": "Inspirado",
+              "valor": "Inspirado"
+            },
+            {
+              "etiqueta": "Envenenamiento",
+              "valor": "Envenenamiento"
+            },
+            {
+              "etiqueta": "Quemadura",
+              "valor": "Quemadura"
+            },
+            {
+              "etiqueta": "Hemorragia",
+              "valor": "Hemorragia"
+            },
+            {
+              "etiqueta": "Rabia",
+              "valor": "Rabia"
+            }
+          ],
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Te duele menos",
+      "ayuda": "Le quitas daño a cada golpe que recibes.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "cuanto",
+          "etiqueta": "Cuánto le quitas",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "minimo",
+          "etiqueta": "Lo que llega siempre",
+          "tipo": "entero",
+          "porDefecto": 0
+        },
+        {
+          "clave": "element",
+          "etiqueta": "Solo de un elemento",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "De cualquiera",
+              "valor": null
+            },
+            {
+              "etiqueta": "Neutro",
+              "valor": "neutral"
+            },
+            {
+              "etiqueta": "Fuego",
+              "valor": "fuego"
+            },
+            {
+              "etiqueta": "Agua",
+              "valor": "agua"
+            },
+            {
+              "etiqueta": "Rayo",
+              "valor": "rayo"
+            },
+            {
+              "etiqueta": "Aire",
+              "valor": "aire"
+            },
+            {
+              "etiqueta": "Natural",
+              "valor": "natural"
+            },
+            {
+              "etiqueta": "Artificial",
+              "valor": "artificial"
+            },
+            {
+              "etiqueta": "Luz",
+              "valor": "luz"
+            },
+            {
+              "etiqueta": "Oscuridad",
+              "valor": "oscuridad"
+            },
+            {
+              "etiqueta": "Espacio",
+              "valor": "espacio"
+            },
+            {
+              "etiqueta": "Tiempo",
+              "valor": "tiempo"
+            },
+            {
+              "etiqueta": "Realidad",
+              "valor": "realidad"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "unaVezPor",
+          "etiqueta": "Solo el primer golpe",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "De todos",
+              "valor": null
+            },
+            {
+              "etiqueta": "De cada ronda",
+              "valor": "ronda"
+            },
+            {
+              "etiqueta": "De cada combate",
+              "valor": "combate"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "soloFisico",
+          "etiqueta": "Solo lo físico",
+          "tipo": "interruptor",
+          "porDefecto": null,
+          "ayuda": "No reduce lo mágico."
+        }
+      ]
+    },
+    {
+      "nombre": "Este golpe hace más daño",
+      "ayuda": "«Inflige daño doble»: solo el golpe de esta habilidad.",
+      "grupo": "alObjetivo",
+      "campos": [
+        {
+          "clave": "veces",
+          "etiqueta": "Por cuánto",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "El doble",
+              "valor": 2
+            },
+            {
+              "etiqueta": "El triple",
+              "valor": 3
+            }
+          ],
+          "porDefecto": 2
+        }
+      ]
+    },
+    {
+      "nombre": "Pierde todo su 🛡️",
+      "ayuda": "Al objetivo se le va todo el escudo.",
+      "grupo": "alObjetivo",
+      "campos": []
+    },
+    {
+      "nombre": "Mata en el acto",
+      "ayuda": "El objetivo cae sin tirar daño, y nada lo reduce.",
+      "grupo": "alObjetivo",
+      "campos": []
+    },
+    {
+      "nombre": "Caes inconsciente",
+      "ayuda": "Quien la usa se queda a 0 ❤️.",
+      "grupo": "coste",
+      "campos": []
+    },
+    {
+      "nombre": "Nadie se cura a tu lado",
+      "ayuda": "Los enemigos que tengas cerca no recuperan ❤️.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "pies",
+          "etiqueta": "A cuántos pies",
+          "tipo": "entero",
+          "porDefecto": 5
+        }
+      ]
+    },
+    {
+      "nombre": "Estorbas sus salvaciones",
+      "ayuda": "Los enemigos cerca de ti se salvan con desventaja de una condición.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "name",
+          "etiqueta": "De cuál",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Derribado",
+              "valor": "Derribado"
+            },
+            {
+              "etiqueta": "Inmóvil",
+              "valor": "Inmóvil"
+            },
+            {
+              "etiqueta": "Miedo",
+              "valor": "Miedo"
+            },
+            {
+              "etiqueta": "Incapacitar",
+              "valor": "Incapacitar"
+            },
+            {
+              "etiqueta": "Mudez",
+              "valor": "Mudez"
+            },
+            {
+              "etiqueta": "Provocado",
+              "valor": "Provocado"
+            },
+            {
+              "etiqueta": "Confusión",
+              "valor": "Confusión"
+            },
+            {
+              "etiqueta": "Desprevenido",
+              "valor": "Desprevenido"
+            },
+            {
+              "etiqueta": "Parálisis",
+              "valor": "Parálisis"
+            },
+            {
+              "etiqueta": "Entumecido",
+              "valor": "Entumecido"
+            },
+            {
+              "etiqueta": "Aturdido",
+              "valor": "Aturdido"
+            },
+            {
+              "etiqueta": "Cegar",
+              "valor": "Cegar"
+            },
+            {
+              "etiqueta": "Frágil",
+              "valor": "Frágil"
+            },
+            {
+              "etiqueta": "Ralentizado",
+              "valor": "Ralentizado"
+            },
+            {
+              "etiqueta": "Debilidad",
+              "valor": "Debilidad"
+            },
+            {
+              "etiqueta": "Montar",
+              "valor": "Montar"
+            },
+            {
+              "etiqueta": "Invisibilidad",
+              "valor": "Invisibilidad"
+            },
+            {
+              "etiqueta": "Impulso",
+              "valor": "Impulso"
+            },
+            {
+              "etiqueta": "Égida",
+              "valor": "Égida"
+            },
+            {
+              "etiqueta": "Invulnerable",
+              "valor": "Invulnerable"
+            },
+            {
+              "etiqueta": "Vigorizado",
+              "valor": "Vigorizado"
+            },
+            {
+              "etiqueta": "Acelerado",
+              "valor": "Acelerado"
+            },
+            {
+              "etiqueta": "Coraje",
+              "valor": "Coraje"
+            },
+            {
+              "etiqueta": "Armonía",
+              "valor": "Armonía"
+            },
+            {
+              "etiqueta": "Kiai",
+              "valor": "Kiai"
+            },
+            {
+              "etiqueta": "Postura",
+              "valor": "Postura"
+            },
+            {
+              "etiqueta": "Volar",
+              "valor": "Volar"
+            },
+            {
+              "etiqueta": "Regeneración",
+              "valor": "Regeneración"
+            },
+            {
+              "etiqueta": "Inspirado",
+              "valor": "Inspirado"
+            },
+            {
+              "etiqueta": "Envenenamiento",
+              "valor": "Envenenamiento"
+            },
+            {
+              "etiqueta": "Quemadura",
+              "valor": "Quemadura"
+            },
+            {
+              "etiqueta": "Hemorragia",
+              "valor": "Hemorragia"
+            },
+            {
+              "etiqueta": "Rabia",
+              "valor": "Rabia"
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "pies",
+          "etiqueta": "A cuántos pies",
+          "tipo": "entero",
+          "porDefecto": 5
+        }
+      ]
+    },
+    {
+      "nombre": "Tope de ❤️ por golpe",
+      "ayuda": "No pierdes más de tantos ❤️ de un solo golpe.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "corazones",
+          "etiqueta": "❤️ como mucho",
+          "tipo": "entero",
+          "porDefecto": 2
+        }
+      ]
+    },
+    {
+      "nombre": "Tope de daño por golpe",
+      "ayuda": "Ningún golpe te hace más de tanto, contando el 🛡️. Lo prohibido entra entero.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "cuanto",
+          "etiqueta": "Daño como mucho",
+          "tipo": "entero",
+          "porDefecto": 2
+        }
+      ]
+    },
+    {
+      "nombre": "Protege tu último ❤️",
+      "ayuda": "Con dos ❤️ o más, ningún golpe te deja a 0.",
+      "grupo": "siempre",
+      "campos": []
+    },
+    {
+      "nombre": "Se usa como habilidad",
+      "ayuda": "Para una pasiva que se gasta: «una vez por día, puedes gastar 🟢 y…».",
+      "grupo": "cuando",
+      "campos": [
+        {
+          "clave": "acciones",
+          "etiqueta": "🟢 que cuesta",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "energia",
+          "etiqueta": "⚡ que cuesta",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "mana",
+          "etiqueta": "💧 que cuesta",
+          "tipo": "entero",
+          "porDefecto": null
+        },
+        {
+          "clave": "unaVezAlDia",
+          "etiqueta": "Una vez al día",
+          "tipo": "interruptor",
+          "porDefecto": null,
+          "ayuda": "Vuelve con el descanso largo."
+        },
+        {
+          "clave": "hace",
+          "etiqueta": "Y hace…",
+          "tipo": "efectos",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "Vuelves de caer",
+      "ayuda": "La primera vez al día que llegas a 0 ❤️, vuelves; al acabar tu turno sufres daño.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "vida",
+          "etiqueta": "❤️ con los que vuelves",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "dano",
+          "etiqueta": "Daño al acabar tu turno",
+          "tipo": "entero",
+          "porDefecto": 1,
+          "ayuda": "0 si no sufres nada."
+        },
+        {
+          "clave": "siSacas",
+          "etiqueta": "Si sacas en un d20",
+          "tipo": "entero",
+          "porDefecto": null,
+          "ayuda": "Vacío: vuelve sin tirar."
+        },
+        {
+          "clave": "unaVezAlDia",
+          "etiqueta": "Solo la primera vez al día",
+          "tipo": "interruptor",
+          "porDefecto": true
+        }
+      ]
+    },
+    {
+      "nombre": "Puede no gastar 💧",
+      "ayuda": "Al usar algo que cuesta 💧 tiras un d20, y con lo que digas o más no lo gastas.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "desde",
+          "etiqueta": "Desde",
+          "tipo": "entero",
+          "porDefecto": 11
+        }
+      ]
+    },
+    {
+      "nombre": "Ganas 🟢",
+      "ayuda": "🟢 de más hasta el final de tu turno. Va dentro de «Cuando pase algo».",
+      "grupo": "aTi",
+      "campos": [
+        {
+          "clave": "cuantas",
+          "etiqueta": "Cuántas",
+          "tipo": "entero",
+          "porDefecto": 1
+        }
+      ]
+    },
+    {
+      "nombre": "Resistencia a un elemento",
+      "ayuda": "«Resistencia a Fuego 2»: le quitas eso a cada trozo de ese elemento.",
+      "grupo": "siempre",
+      "campos": [
+        {
+          "clave": "element",
+          "etiqueta": "Elemento",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Neutro",
+              "valor": "neutral"
+            },
+            {
+              "etiqueta": "Fuego",
+              "valor": "fuego"
+            },
+            {
+              "etiqueta": "Agua",
+              "valor": "agua"
+            },
+            {
+              "etiqueta": "Rayo",
+              "valor": "rayo"
+            },
+            {
+              "etiqueta": "Aire",
+              "valor": "aire"
+            },
+            {
+              "etiqueta": "Natural",
+              "valor": "natural"
+            },
+            {
+              "etiqueta": "Artificial",
+              "valor": "artificial"
+            },
+            {
+              "etiqueta": "Luz",
+              "valor": "luz"
+            },
+            {
+              "etiqueta": "Oscuridad",
+              "valor": "oscuridad"
+            },
+            {
+              "etiqueta": "Espacio",
+              "valor": "espacio"
+            },
+            {
+              "etiqueta": "Tiempo",
+              "valor": "tiempo"
+            },
+            {
+              "etiqueta": "Realidad",
+              "valor": "realidad"
+            }
+          ],
+          "porDefecto": "fuego"
+        },
+        {
+          "clave": "cuanto",
+          "etiqueta": "Cuánto",
+          "tipo": "entero",
+          "porDefecto": 1
+        },
+        {
+          "clave": "turnos",
+          "etiqueta": "Cuánto dura",
+          "tipo": "opcion",
+          "opciones": [
+            {
+              "etiqueta": "Sin plazo",
+              "valor": null
+            },
+            {
+              "etiqueta": "1 turno",
+              "valor": 1
+            },
+            {
+              "etiqueta": "2 turnos",
+              "valor": 2
+            },
+            {
+              "etiqueta": "3 turnos",
+              "valor": 3
+            },
+            {
+              "etiqueta": "4 turnos",
+              "valor": 4
+            },
+            {
+              "etiqueta": "5 turnos",
+              "valor": 5
+            }
+          ],
+          "porDefecto": null
+        },
+        {
+          "clave": "paraAliados",
+          "etiqueta": "Para los tuyos",
+          "tipo": "interruptor",
+          "porDefecto": null
+        }
+      ]
+    },
+    {
+      "nombre": "A mano",
+      "ayuda": "Lo que el juego no sabe resolver: se avisa en la mesa.",
+      "grupo": "aMano",
+      "campos": [
+        {
+          "clave": "porQue",
+          "etiqueta": "Qué hay que hacer",
+          "tipo": "texto",
+          "porDefecto": null,
+          "ayuda": "Se lee tal cual cuando se usa la habilidad."
+        }
+      ]
+    }
+  ],
+  "plantillas": [
+    {
+      "nombre": "Un golpe con daño",
+      "ayuda": "A uno, cuerpo a cuerpo: 1d8 de daño.",
+      "pasos": [
+        {
+          "receta": "Alcance",
+          "valores": {
+            "pies": 5,
+            "forma": "objetivo"
+          }
+        },
+        {
+          "receta": "Daño",
+          "valores": {
+            "amount": 1,
+            "die": 8
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "Una explosión",
+      "ayuda": "Un área; quien supera Agilidad sufre la mitad de 3d6 de fuego.",
+      "pasos": [
+        {
+          "receta": "Alcance",
+          "valores": {
+            "pies": 60,
+            "forma": "area",
+            "radio": 20
+          }
+        },
+        {
+          "receta": "Salvación",
+          "valores": {
+            "cual": "agilidad",
+            "mitadSiSalva": true
+          }
+        },
+        {
+          "receta": "Daño",
+          "valores": {
+            "amount": 3,
+            "die": 6,
+            "element": "fuego"
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "Dejarlo aturdido",
+      "ayuda": "Si falla Voluntad, queda Aturdido 1 turno.",
+      "pasos": [
+        {
+          "receta": "Alcance",
+          "valores": {
+            "pies": 30,
+            "forma": "objetivo"
+          }
+        },
+        {
+          "receta": "Salvación",
+          "valores": {
+            "cual": "voluntad"
+          }
+        },
+        {
+          "receta": "Condición al objetivo",
+          "valores": {
+            "name": "Aturdido",
+            "turns": 1
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "Curar a un aliado",
+      "ayuda": "A uno de los tuyos: le devuelve 4 ❤️.",
+      "pasos": [
+        {
+          "receta": "Alcance",
+          "valores": {
+            "pies": 30,
+            "forma": "objetivo",
+            "seApuntaAUnAliado": true
+          }
+        },
+        {
+          "receta": "Curar o recuperar",
+          "valores": {
+            "amount": 4,
+            "recurso": "vida"
+          }
+        }
+      ]
+    },
+    {
+      "nombre": "Protegerte",
+      "ayuda": "Ganas 2 🛡️.",
+      "pasos": [
+        {
+          "receta": "Escudo",
+          "valores": {
+            "cuanto": 2,
+            "aQuien": "yo"
+          }
+        }
+      ]
+    }
+  ]
+}

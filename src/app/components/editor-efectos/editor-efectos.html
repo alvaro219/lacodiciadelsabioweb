@@ -1,0 +1,178 @@
+<div class="ef-overlay" [style.z-index]="300 + nivel * 2" (click)="cerrar()"></div>
+<div class="cf-modal ef-modal card" role="dialog" aria-modal="true" [style.z-index]="301 + nivel * 2">
+  <button class="cf-close" (click)="cerrar()" aria-label="Cerrar">✕</button>
+  <h3 class="cf-title">{{ titulo }}</h3>
+
+  @switch (vista()) {
+
+    <!-- ─────────────────────────── LA LISTA ─────────────────────────── -->
+    @case ('lista') {
+      <div class="cf-nota">
+        Lo que el juego resuelve solo; el texto se escribe aparte.
+        <ol class="ef-pasos">
+          <li>A quién: «Alcance» (a uno, un área, a tu alrededor).</li>
+          <li>Si se puede librar: «Salvación». Si no, impacta con la tirada de ataque.</li>
+          <li>Qué le pasa: «Daño», «Condición al objetivo», «Curar»…</li>
+          <li>Lo que el juego no sepa hacer: «A mano», y se avisa en la mesa.</li>
+        </ol>
+      </div>
+
+      @if (aviso()) { <div class="cf-error">{{ aviso() }}</div> }
+
+      @if (lista().length) {
+        <ol class="ef-lista">
+          @for (e of lista(); track $index; let i = $index, ultimo = $last) {
+            <li>
+              <span class="ef-num">{{ i + 1 }}</span>
+              <button type="button" class="ef-texto" (click)="editar(i)">{{ enPalabras(e) }}</button>
+              <span class="ef-acciones">
+                <button type="button" class="btn btn--outline btn--sm" [disabled]="i === 0" aria-label="Subir"
+                  (click)="subir(i, -1)">↑</button>
+                <button type="button" class="btn btn--outline btn--sm" [disabled]="ultimo" aria-label="Bajar"
+                  (click)="subir(i, 1)">↓</button>
+                <button type="button" class="btn btn--outline btn--sm" aria-label="Editar" (click)="editar(i)">✏️</button>
+                <button type="button" class="btn btn--danger btn--sm" aria-label="Quitar" (click)="quitar(i)">🗑️</button>
+              </span>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="ef-vacio">Todavía no hace nada por su cuenta.</p>
+        <p class="mc-muted">Lo más fácil para empezar: uno parecido ya montado. Te lleva por cada pieza con los números
+          puestos; cámbialos a tu gusto.</p>
+        <div class="ef-ejemplos">
+          @for (p of datos.plantillas; track p.nombre) {
+            <button type="button" class="ef-ejemplo" (click)="seguirEjemplo(p)">
+              <strong>{{ p.nombre }}</strong><span>{{ p.ayuda }}</span>
+            </button>
+          }
+        </div>
+        <button type="button" class="ef-todas" (click)="vista.set('paleta')">
+          O pieza a pieza: <strong>ver las {{ datos.recetas.length }} piezas</strong> (daño, alcance, salvación,
+          mejoras, condiciones, «cuando pase algo»…)
+        </button>
+      }
+
+      <div class="cf-actions">
+        <button class="btn btn--outline" (click)="vista.set('paleta')">+ Añadir pieza</button>
+        <button class="btn btn--primary" (click)="cerrar()">Listo</button>
+      </div>
+    }
+
+    <!-- ─────────────────────────── LA PALETA ─────────────────────────── -->
+    @case ('paleta') {
+      <section class="ef-grupo">
+        <h4>Ejemplos completos</h4>
+        <p class="mc-muted">Varias piezas seguidas, con los números puestos.</p>
+        <div class="ef-chips">
+          @for (p of datos.plantillas; track p.nombre) {
+            <button type="button" class="ec-chip" [title]="p.ayuda" (click)="seguirEjemplo(p)">{{ p.nombre }}</button>
+          }
+        </div>
+      </section>
+      @for (g of datos.grupos; track g.clave) {
+        @if (recetasDe(g.clave).length) {
+          <section class="ef-grupo">
+            <h4>{{ g.titulo }}</h4>
+            <p class="mc-muted">{{ g.ayuda }}</p>
+            <ul class="ef-recetas">
+              @for (r of recetasDe(g.clave); track r.nombre) {
+                <li>
+                  <button type="button" (click)="elegirReceta(r)">
+                    <strong>{{ r.nombre }}</strong><span>{{ r.ayuda }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      }
+      <div class="cf-actions">
+        <button class="btn btn--outline" (click)="vista.set('lista')">Volver</button>
+      </div>
+    }
+
+    <!-- ───────────────────────── EL FORMULARIO ───────────────────────── -->
+    @case ('formulario') {
+      @if (formulario; as f) {
+        @if (f.ejemplo) {
+          <p class="ef-paso">{{ f.ejemplo.plantilla.nombre }} · paso {{ f.ejemplo.paso + 1 }} de
+            {{ f.ejemplo.plantilla.pasos.length }}</p>
+        }
+        <h4 class="ef-receta">{{ f.receta.nombre }}</h4>
+        <p class="mc-muted">{{ f.receta.ayuda }}</p>
+
+        <div class="cf-fields">
+          @for (c of f.receta.campos; track c.clave) {
+            @switch (c.tipo) {
+              @case ('entero') {
+                <div class="cf-field">
+                  <label [for]="'ef-' + nivel + '-' + c.clave">{{ c.etiqueta }}</label>
+                  <input [id]="'ef-' + nivel + '-' + c.clave" type="number" step="1" [ngModel]="f.valores[c.clave]"
+                    (ngModelChange)="ponerEntero(c.clave, $event)" />
+                  @if (c.ayuda) { <span class="cf-field__hint">{{ c.ayuda }}</span> }
+                </div>
+              }
+              @case ('texto') {
+                <div class="cf-field">
+                  <label [for]="'ef-' + nivel + '-' + c.clave">{{ c.etiqueta }}</label>
+                  <input [id]="'ef-' + nivel + '-' + c.clave" maxlength="200" [(ngModel)]="f.valores[c.clave]" />
+                  @if (c.ayuda) { <span class="cf-field__hint">{{ c.ayuda }}</span> }
+                </div>
+              }
+              @case ('opcion') {
+                <div class="cf-field">
+                  <label [for]="'ef-' + nivel + '-' + c.clave">{{ c.etiqueta }}</label>
+                  <select [id]="'ef-' + nivel + '-' + c.clave" [(ngModel)]="f.valores[c.clave]">
+                    @if (c.porDefecto == null && !hayNulo(c)) { <option [ngValue]="null" disabled>Elige</option> }
+                    @for (op of c.opciones ?? []; track $index) { <option [ngValue]="op.valor">{{ op.etiqueta }}</option> }
+                  </select>
+                  @if (c.ayuda) { <span class="cf-field__hint">{{ c.ayuda }}</span> }
+                </div>
+              }
+              @case ('interruptor') {
+                <div class="cf-field cf-field--checkbox">
+                  <label><input type="checkbox" [(ngModel)]="f.valores[c.clave]" /> {{ c.etiqueta }}</label>
+                  @if (c.ayuda) { <span class="cf-field__hint">{{ c.ayuda }}</span> }
+                </div>
+              }
+              @case ('efectos') {
+                <div class="cf-field">
+                  <span class="ec-label">{{ c.etiqueta }}</span>
+                  @if (piezasDe(c.clave).length) {
+                    <ul class="ef-dentro">
+                      @for (e of piezasDe(c.clave); track $index) { <li>{{ enPalabras(e) }}</li> }
+                    </ul>
+                  } @else {
+                    <span class="cf-field__hint">Todavía nada.</span>
+                  }
+                  <button type="button" class="btn btn--outline btn--sm" (click)="anidado.set(c)">
+                    {{ piezasDe(c.clave).length ? 'Cambiar' : 'Elegir qué hace' }}</button>
+                </div>
+              }
+            }
+          }
+        </div>
+
+        <div class="ef-previa" [class.vacia]="!resultado()">
+          @if (resultado(); as r) { Quedará: <strong>{{ enPalabras(r) }}</strong> }
+          @else { Faltan datos para que haga algo. }
+        </div>
+
+        <div class="cf-actions">
+          <button class="btn btn--outline" (click)="cancelarFormulario()">Cancelar</button>
+          <button class="btn btn--primary" [disabled]="!resultado()" (click)="aceptar()">
+            {{ f.ejemplo && f.ejemplo.paso + 1 < f.ejemplo.plantilla.pasos.length ? 'Siguiente'
+              : f.indice != null ? 'Cambiar' : 'Añadir' }}
+          </button>
+        </div>
+      }
+    }
+  }
+</div>
+
+@if (anidado(); as campo) {
+  <app-editor-efectos [titulo]="titulo + ' · ' + campo.etiqueta" [efectos]="piezasDe(campo.clave)" [datos]="datos"
+    [nivel]="nivel + 1" (listo)="alTerminarAnidado(campo, $event)">
+  </app-editor-efectos>
+}

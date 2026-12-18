@@ -1,0 +1,160 @@
+// La ventana de crear y publicar: el fondo, la caja, los campos y los
+// botones. La usan Publicar en la Comunidad y el editor de Mis creaciones,
+// para que se vean igual.
+
+.cf-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 200;
+  backdrop-filter: blur(2px);
+}
+
+.cf-modal {
+  position: fixed;
+  top: calc(50% + var(--navbar-height) / 2);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 201;
+  width: min(680px, 95vw);
+  max-height: calc(100vh - var(--navbar-height) - 2 * var(--space-md));
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  // Los desplegables y casillas nativos, en oscuro: si no, el navegador abre
+  // la lista en blanco con la letra clara del tema y no se lee.
+  color-scheme: dark;
+
+  // Todos los campos igual, estén o no dentro de un .cf-field (los de las
+  // habilidades de una subclase, los encuentros de una campaña…).
+  input:not([type='checkbox']):not([type='radio']), textarea, select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    font-family: var(--font-body);
+    width: 100%;
+    transition: border-color var(--transition-fast);
+
+    &::placeholder { color: var(--color-text-muted); }
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-gold);
+    }
+  }
+
+  textarea { resize: vertical; min-height: 70px; }
+
+  option, optgroup {
+    background: var(--color-bg-medium);
+    color: var(--color-text-primary);
+  }
+
+  input[type='checkbox'] { accent-color: var(--color-purple); }
+}
+
+.cf-close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+  &:hover { color: var(--color-text-primary); }
+}
+
+.cf-title {
+  font-size: 1.3rem;
+  margin: 0;
+  padding-right: var(--space-2xl);
+}
+
+
+// ===== FIELDS =====
+.cf-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.cf-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.cf-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+
+  label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  &__hint {
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+  }
+
+  &--checkbox {
+    flex-direction: row;
+    align-items: center;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    input[type='checkbox'] {
+      width: auto;
+      accent-color: var(--color-purple);
+    }
+  }
+}
+
+
+// ===== ACTIONS =====
+.cf-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+// ===== ERROR =====
+.cf-nota {
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.3);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.cf-error {
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: var(--radius-sm);
+  color: #f87171;
+  font-size: 0.85rem;
+  padding: var(--space-sm) var(--space-md);
+}
+
+

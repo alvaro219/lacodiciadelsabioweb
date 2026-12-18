@@ -1,0 +1,174 @@
+// La caja es la misma que la del editor de creaciones; esta va por encima.
+@use '../modal-de-creacion';
+
+.ef-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ef-modal { width: min(640px, 94vw); }
+
+.ec-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.ec-chip {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-secondary);
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  &:hover { border-color: var(--color-gold); color: var(--color-text-primary); }
+}
+
+.ef-pasos {
+  margin: var(--space-xs) 0 0;
+  padding-left: 1.2rem;
+}
+
+.ef-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-sm);
+  }
+}
+
+.ef-num {
+  flex: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ef-texto {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.ef-acciones {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.ef-vacio {
+  text-align: center;
+  font-weight: 600;
+  margin: var(--space-sm) 0 0;
+}
+
+.ef-ejemplos,
+.ef-recetas {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.ef-recetas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ef-ejemplo,
+.ef-recetas button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+
+  span { font-size: 0.8rem; color: var(--color-text-secondary); }
+  &:hover { border-color: var(--color-gold); }
+}
+
+.ef-grupo {
+  h4 { margin: 0; font-size: 0.95rem; color: var(--color-gold); }
+  p { margin: 2px 0 var(--space-sm); font-size: 0.8rem; }
+}
+
+.ef-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ef-paso {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-gold);
+}
+
+.ef-receta { margin: 0; }
+
+.ef-dentro {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.ef-previa {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid rgba(76, 175, 80, 0.35);
+  font-size: 0.88rem;
+
+  &.vacia {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-secondary);
+  }
+}
+
+.mc-muted { color: var(--color-text-secondary); font-size: 0.85rem; }
+
+.ef-todas {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px dashed color-mix(in srgb, var(--color-gold) 60%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-gold) 6%, transparent);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: center;
+  cursor: pointer;
+
+  strong { color: var(--color-gold); }
+  &:hover { border-style: solid; }
+}
