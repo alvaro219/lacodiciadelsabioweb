@@ -136,68 +136,6 @@
                   @if (c.ayuda) { <span class="cf-field__hint">{{ c.ayuda }}</span> }
                 </div>
               }
-              @case ('requisito') {
-                @if (f.requisitos[c.clave]; as r) {
-                  <div class="cf-field ef-requisito">
-                    <label [for]="'ef-' + nivel + '-' + c.clave">{{ c.etiqueta }}</label>
-                    <select [id]="'ef-' + nivel + '-' + c.clave" [ngModel]="r.receta?.nombre ?? null"
-                      (ngModelChange)="elegirRequisito(c.clave, $event)">
-                      <option [ngValue]="null">{{ c.clave === 'requisito' ? 'Elige qué se pide' : 'Siempre (sin requisito)' }}</option>
-                      @for (q of datos.requisitos; track q.nombre) { <option [ngValue]="q.nombre">{{ q.nombre }}</option> }
-                    </select>
-                    @if (c.ayuda) { <span class="cf-field__hint">{{ c.ayuda }}</span> }
-                    @if (r.receta; as q) {
-                      <span class="cf-field__hint">{{ q.ayuda }}</span>
-                      <div class="ef-requisito__campos">
-                        @for (sc of q.campos; track sc.clave) {
-                          @switch (sc.tipo) {
-                            @case ('entero') {
-                              <div class="cf-field">
-                                <label [for]="'ef-' + nivel + '-' + c.clave + '-' + sc.clave">{{ sc.etiqueta }}</label>
-                                <input [id]="'ef-' + nivel + '-' + c.clave + '-' + sc.clave" type="number" step="1"
-                                  [ngModel]="r.valores[sc.clave]"
-                                  (ngModelChange)="ponerEnteroDelRequisito(c.clave, sc.clave, $event)" />
-                                @if (sc.ayuda) { <span class="cf-field__hint">{{ sc.ayuda }}</span> }
-                              </div>
-                            }
-                            @case ('texto') {
-                              <div class="cf-field">
-                                <label [for]="'ef-' + nivel + '-' + c.clave + '-' + sc.clave">{{ sc.etiqueta }}</label>
-                                <input [id]="'ef-' + nivel + '-' + c.clave + '-' + sc.clave" maxlength="200"
-                                  [(ngModel)]="r.valores[sc.clave]" />
-                                @if (sc.ayuda) { <span class="cf-field__hint">{{ sc.ayuda }}</span> }
-                              </div>
-                            }
-                            @case ('opcion') {
-                              <div class="cf-field">
-                                <label [for]="'ef-' + nivel + '-' + c.clave + '-' + sc.clave">{{ sc.etiqueta }}</label>
-                                <select [id]="'ef-' + nivel + '-' + c.clave + '-' + sc.clave" [(ngModel)]="r.valores[sc.clave]">
-                                  @if (sc.porDefecto == null && !hayNulo(sc)) { <option [ngValue]="null" disabled>Elige</option> }
-                                  @for (op of sc.opciones ?? []; track $index) {
-                                    <option [ngValue]="op.valor">{{ op.etiqueta }}</option>
-                                  }
-                                </select>
-                                @if (sc.ayuda) { <span class="cf-field__hint">{{ sc.ayuda }}</span> }
-                              </div>
-                            }
-                            @case ('interruptor') {
-                              <div class="cf-field cf-field--checkbox">
-                                <label><input type="checkbox" [(ngModel)]="r.valores[sc.clave]" /> {{ sc.etiqueta }}</label>
-                                @if (sc.ayuda) { <span class="cf-field__hint">{{ sc.ayuda }}</span> }
-                              </div>
-                            }
-                          }
-                        }
-                      </div>
-                      @if (requisitoEnPalabras(r); as leido) {
-                        <span class="ef-requisito__previa">Si {{ leido }}</span>
-                      } @else {
-                        <span class="cf-field__hint">Faltan datos para este requisito.</span>
-                      }
-                    }
-                  </div>
-                }
-              }
               @case ('efectos') {
                 <div class="cf-field">
                   <span class="ec-label">{{ c.etiqueta }}</span>

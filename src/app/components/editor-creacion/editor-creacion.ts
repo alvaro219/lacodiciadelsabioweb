@@ -461,8 +461,6 @@ export class EditorCreacion implements OnInit {
       this.cargandoEfectos.set(true);
       try {
         const datos = (await import('../../data/game/effect-recipes.json')).default as unknown as DatosDeRecetas;
-        // Sin requisitos si los datos vienen de una app anterior al motor de la 5ª Temporada.
-        datos.requisitos ??= [];
         this.recetas.set(datos);
       } catch {
         this.error.set('No se pudo abrir el editor de efectos. Prueba otra vez.');

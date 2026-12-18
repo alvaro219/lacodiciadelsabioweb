@@ -9,7 +9,7 @@
 
 export type Json = Record<string, any>;
 
-export type TipoDeCampo = 'entero' | 'texto' | 'opcion' | 'interruptor' | 'efectos' | 'requisito';
+export type TipoDeCampo = 'entero' | 'texto' | 'opcion' | 'interruptor' | 'efectos';
 
 export interface OpcionDeCampo {
   etiqueta: string;
@@ -28,8 +28,7 @@ export interface CampoDeReceta {
 export interface Receta {
   nombre: string;
   ayuda: string;
-  /** Las de requisito no van en ningún grupo: se eligen dentro de un campo. */
-  grupo?: string;
+  grupo: string;
   campos: CampoDeReceta[];
 }
 
@@ -42,8 +41,6 @@ export interface Plantilla {
 export interface DatosDeRecetas {
   grupos: { clave: string; titulo: string; ayuda: string }[];
   recetas: Receta[];
-  /** Lo que se puede pedir en un campo de tipo «requisito» («Solo si…»). */
-  requisitos: Receta[];
   plantillas: Plantilla[];
 }
 
@@ -54,13 +51,6 @@ const txt = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 const dentro = (v: unknown): Json[] => (Array.isArray(v) ? v : []);
 /** Un valor de una lista de opciones (un enum en la app): vale si es un texto. */
 const opc = (v: unknown): string | null => (typeof v === 'string' && v ? v : null);
-/** Un número mayor que cero, o null (_positivo en la app). */
-const pos = (v: unknown): number | null => {
-  const n = ent(v);
-  return n != null && n > 0 ? n : null;
-};
-/** Un requisito ya montado (el JSON de requisitoAJson), o null. */
-const req = (v: unknown): Json | null => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Json) : null);
 
 /** Quita lo que no se escribe: null, undefined y false. Igual que los `if` de efectoAJson. */
 function limpio(j: Json): Json {
@@ -79,11 +69,8 @@ export function construir(receta: string, d: Json): Json | null {
       const die = ent(d['die']);
       if (amount == null || amount <= 0 || die == null) return null;
       const element = opc(d['element']) ?? 'neutral';
-      const tambien = ent(d['tambienDie']);
       return limpio({
         tipo: 'Damage', amount, die, element: element === 'neutral' ? null : element, autoHit: d['autoHit'] === true,
-        tambien: tambien == null ? null
-          : [{ attacks: 1, die: tambien, element: opc(d['tambienElement']) ?? 'neutral' }],
       });
     }
     case 'Condición al objetivo': {
@@ -94,18 +81,15 @@ export function construir(receta: string, d: Json): Json | null {
     case 'Condición a ti': {
       const name = txt(d['name']);
       if (!name) return null;
-      return limpio({
-        tipo: 'AppliesCondition', name, turns: ent(d['turns']), toSelf: true, sinSalvacion: d['sinSalvacion'] === true,
-      });
+      return limpio({ tipo: 'AppliesCondition', name, turns: ent(d['turns']), toSelf: true });
     }
     case 'Escudo': {
       const cuanto = ent(d['cuanto']);
       if (cuanto == null || cuanto <= 0) return null;
-      const comun = { tipo: 'GanaEscudo', cuanto, escala: opc(d['escala']), enTuSiguienteTurno: d['enTuSiguienteTurno'] === true };
       switch (txt(d['aQuien'])) {
-        case 'tuyos': return limpio({ ...comun, paraAliados: true });
-        case 'objetivo': return limpio({ ...comun, aQuien: 'elObjetivo' });
-        default: return limpio(comun);
+        case 'tuyos': return { tipo: 'GanaEscudo', cuanto, paraAliados: true };
+        case 'objetivo': return { tipo: 'GanaEscudo', cuanto, aQuien: 'elObjetivo' };
+        default: return { tipo: 'GanaEscudo', cuanto };
       }
     }
     case 'Curar o recuperar': {
@@ -196,7 +180,6 @@ export function construir(receta: string, d: Json): Json | null {
         esReaccion: d['esReaccion'] === true,
         conQue: opc(d['conQue']),
         unaVezPor: opc(d['unaVezPor']),
-        soloSi: req(d['soloSi']),
       });
     }
     case 'Ventaja o desventaja': {
@@ -264,7 +247,7 @@ export function construir(receta: string, d: Json): Json | null {
       const veces = ent(d['veces']) ?? 2;
       return limpio({ tipo: 'MultiplicaEsteGolpe', veces: veces === 2 ? null : veces });
     }
-    case 'Pierde todo su 🛡️': return limpio({ tipo: 'PierdeTodoSuEscudo', aTi: d['aTi'] === true });
+    case 'Pierde todo su 🛡️': return { tipo: 'PierdeTodoSuEscudo' };
     case 'Mata en el acto': return { tipo: 'MataAlInstante' };
     case 'Caes inconsciente': return { tipo: 'CaesInconsciente' };
     case 'Nadie se cura a tu lado': {
@@ -283,8 +266,7 @@ export function construir(receta: string, d: Json): Json | null {
     }
     case 'Tope de daño por golpe': {
       const cuanto = ent(d['cuanto']);
-      return cuanto == null || cuanto < 1 ? null
-        : limpio({ tipo: 'TopeDeDanoPorGolpe', cuanto, salvoEnArea: d['salvoEnArea'] === true });
+      return cuanto == null || cuanto < 1 ? null : { tipo: 'TopeDeDanoPorGolpe', cuanto };
     }
     case 'Protege tu último ❤️': return { tipo: 'ProtegeTuUltimoCorazon' };
     case 'Se usa como habilidad': {
@@ -335,214 +317,6 @@ export function construir(receta: string, d: Json): Json | null {
       return porQue ? { tipo: 'Manual', porQue } : null;
     }
     default:
-      return construirDelMotor(receta, d);
-  }
-}
-
-/** Las piezas que entiende el motor desde la 5ª Temporada (_recetasDelMotor en la app). */
-function construirDelMotor(receta: string, d: Json): Json | null {
-  switch (receta) {
-    case 'Solo si…': {
-      const requisito = req(d['requisito']);
-      const then = dentro(d['then']);
-      const otherwise = dentro(d['otherwise']);
-      if (!requisito || (!then.length && !otherwise.length)) return null;
-      return limpio({
-        tipo: 'SiSeCumple', requisito, then: then.length ? then : null, otherwise: otherwise.length ? otherwise : null,
-      });
-    }
-    case 'Te queda puesto un rato': {
-      const hace = dentro(d['hace']);
-      const turnos = pos(d['turnos']);
-      if (!hace.length || turnos == null) return null;
-      return limpio({ tipo: 'TeQuedaPuesto', hace, turnos: turnos === 1 ? null : turnos });
-    }
-    case 'Ataque de oportunidad':
-      return limpio({ tipo: 'AtaqueDeOportunidad', conQue: opc(d['conQue']), aOtro: d['aOtro'] === true });
-    case 'Le cortas la acción': return { tipo: 'CortaLaAccion' };
-    case 'Mientras sufra una condición': {
-      const condicion = txt(d['condicion']);
-      const hace = dentro(d['hace']);
-      return condicion && hace.length ? { tipo: 'MientrasSufra', condicion, hace } : null;
-    }
-    case 'Daño fijo': {
-      const cuanto = pos(d['cuanto']);
-      if (cuanto == null) return null;
-      const element = opc(d['element']) ?? 'neutral';
-      return limpio({
-        tipo: 'DanoFijo', cuanto, escala: opc(d['escala']), element: element === 'neutral' ? null : element,
-      });
-    }
-    case 'Golpea varias veces': {
-      const escala = opc(d['escala']);
-      if (escala) return { tipo: 'AtacasVariasVeces', veces: 1, escala };
-      const veces = ent(d['veces']);
-      return veces == null || veces < 2 ? null : { tipo: 'AtacasVariasVeces', veces };
-    }
-    case 'Ataques separados': {
-      const veces = ent(d['veces']);
-      if (veces == null || veces < 2) return null;
-      return limpio({
-        tipo: 'AtaquesSeparados', veces, aDistintos: d['aDistintos'] === true, siSeReparten: pos(d['siSeReparten']),
-      });
-    }
-    case 'Este golpe no hace daño': return { tipo: 'SinDano' };
-    case 'Baja su ❤️ máxima': {
-      const cuanto = pos(d['cuanto']);
-      return cuanto == null ? null : { tipo: 'BajaLaVidaMaxima', cuanto };
-    }
-    case 'Alarga sus condiciones': {
-      const turnos = pos(d['turnos']);
-      if (turnos == null) return null;
-      const cuales = opc(d['cuales']) ?? 'todas';
-      return limpio({
-        tipo: 'AlargaLasCondiciones', turnos, cuales: cuales === 'todas' ? null : cuales, aTi: d['aTi'] === true,
-      });
-    }
-    case 'Quita condiciones':
-      return limpio({
-        tipo: 'QuitaSusCondiciones', cuales: opc(d['cuales']) ?? 'perjudiciales', aTi: d['aTi'] === true,
-      });
-    case 'Cambia sus condiciones':
-      return limpio({
-        tipo: 'ConvierteSusCondiciones', cuales: opc(d['cuales']) ?? 'perjudiciales', cuantas: pos(d['cuantas']),
-      });
-    case 'Tira la mezcla': {
-      const cuantos = ent(d['cuantos']) ?? 2;
-      return limpio({ tipo: 'TiraLaMezcla', cuantos: cuantos === 2 ? null : cuantos });
-    }
-    case 'Según la mezcla': {
-      const armonica = dentro(d['armonica']);
-      const disonante = dentro(d['disonante']);
-      const dominante = dentro(d['dominante']);
-      if (!armonica.length && !disonante.length && !dominante.length) return null;
-      return { tipo: 'SegunLaMezcla', armonica, disonante, dominante };
-    }
-    case 'Daño de la mezcla': {
-      const die = ent(d['die']);
-      if (die == null) return null;
-      return limpio({
-        tipo: 'DanoDeLaMezcla', die, soloDominante: d['soloDominante'] === true, escala: opc(d['escala']),
-      });
-    }
-    case 'También a otro aliado': return { tipo: 'TambienAOtroAliado' };
-    case 'Vuelve a como estaba': return { tipo: 'VuelveAComoEstaba' };
-    case 'Sintonía de la mezcla': {
-      const cuanto = pos(d['cuanto']);
-      if (cuanto == null) return null;
-      const aQuien = opc(d['aQuien']) ?? 'quienLaUsa';
-      return limpio({
-        tipo: 'SintoniaDeLaMezcla', cuanto, soloDominante: d['soloDominante'] === true,
-        aQuien: aQuien === 'quienLaUsa' ? null : aQuien, paraAliados: d['paraAliados'] === true,
-      });
-    }
-    case 'Repites la tirada':
-      return limpio({ tipo: 'RepitesLaTirada', unaVezPor: opc(d['unaVezPor']) });
-    case 'Esquivas un ataque':
-      return { tipo: 'EsquivasUnAtaque', unaVezPor: opc(d['unaVezPor']) ?? 'ronda' };
-    case 'Aciertas sin tirar':
-      return limpio({ tipo: 'AciertaSinTirar', soloCon: opc(d['soloCon']), unaVezPor: opc(d['unaVezPor']) ?? 'combate' });
-    case 'Mínimo en crítico': {
-      const minimo = pos(d['minimo']);
-      return minimo == null ? null : limpio({ tipo: 'MinimoEnCritico', minimo, soloCon: opc(d['soloCon']) });
-    }
-    case 'Recibes la mitad':
-      return limpio({ tipo: 'DivideElDano', soloCon: opc(d['soloCon']), nada: d['nada'] === true });
-    case 'No te pueden mover': return { tipo: 'NoTePuedenMover' };
-    case 'Tu magia cuesta menos': {
-      const mana = pos(d['mana']) ?? 0;
-      const acciones = pos(d['acciones']) ?? 0;
-      const multiplica = ent(d['multiplicaElDano']) ?? 1;
-      const sinMana = d['sinMana'] === true;
-      if (mana === 0 && acciones === 0 && multiplica <= 1 && !sinMana) return null;
-      const multiplicaElDano = multiplica < 1 ? 1 : multiplica;
-      return limpio({
-        tipo: 'RebajaLaMagia',
-        mana: mana || null,
-        sinMana,
-        acciones: acciones || null,
-        multiplicaElDano: multiplicaElDano === 1 ? null : multiplicaElDano,
-        unaVezPor: opc(d['unaVezPor']),
-        laPrimeraDelCombate: d['laPrimeraDelCombate'] === true,
-        soloLaQueYaUsaste: d['soloLaQueYaUsaste'] === true,
-        siEmpiezasConMana: pos(d['siEmpiezasConMana']),
-      });
-    }
-    case 'Su magia cuesta más': {
-      const mana = pos(d['mana']);
-      const pies = pos(d['pies']);
-      return mana == null || pies == null ? null : { tipo: 'EncareceLaMagia', mana, pies };
-    }
-    case 'Tus áreas no cogen a los tuyos':
-      return limpio({ tipo: 'TusAreasNoCogenALosTuyos', soloCon: opc(d['soloCon']) });
-    case 'Ignoras resistencias':
-      return limpio({ tipo: 'IgnoraResistencias', soloCon: opc(d['soloCon']) });
-    case 'Ventaja contra la magia':
-      return { tipo: 'VentajaEnSalvacion', contra: [], contraLaMagia: true };
-    case 'Ventaja al imponer':
-      return limpio({ tipo: 'VentajaAlImponer', soloConMagia: d['soloConMagia'] === true });
-    default:
-      return null;
-  }
-}
-
-/**
- * El requisito que da una receta de requisito con esos datos, como lo
- * escribe la app (requisitoAJson), o null si faltan datos.
- */
-export function construirRequisito(receta: string, d: Json): Json | null {
-  switch (receta) {
-    case 'Hay alguien cerca': {
-      const pies = pos(d['pies']);
-      if (pies == null) return null;
-      const minimo = pos(d['minimo']) ?? 1;
-      const bando = opc(d['bando']) ?? 'elMismo';
-      const alrededorDe = opc(d['alrededorDe']) ?? 'ti';
-      return limpio({
-        tipo: 'HayCerca', pies, bando: bando === 'elMismo' ? null : bando, nombre: txt(d['nombre']) || null,
-        minimo: minimo === 1 ? null : minimo, alrededorDe: alrededorDe === 'ti' ? null : alrededorDe,
-      });
-    }
-    case 'Lleva una condición': {
-      const condicion = txt(d['condicion']);
-      if (!condicion) return null;
-      const alrededorDe = opc(d['alrededorDe']) ?? 'ti';
-      return limpio({ tipo: 'Lleva', condicion, alrededorDe: alrededorDe === 'ti' ? null : alrededorDe });
-    }
-    case 'El objetivo está a': {
-      const masDe = pos(d['masDe']);
-      const hasta = pos(d['hasta']);
-      if (masDe == null && hasta == null) return null;
-      return limpio({ tipo: 'ElObjetivoEstaA', masDe, hasta, sinMapa: d['sinMapa'] === true });
-    }
-    case 'El objetivo se llama': {
-      const nombre = txt(d['nombre']);
-      return nombre ? { tipo: 'ElObjetivoSeLlama', nombre } : null;
-    }
-    case 'Sigue en pie': {
-      const nombres = txt(d['nombres']).split(',').map((n) => n.trim()).filter((n) => n);
-      return nombres.length ? { tipo: 'SigueEnPie', nombres } : null;
-    }
-    case 'Lo que llevas este turno': {
-      const r = limpio({
-        tipo: 'LlevasEsteTurno',
-        golpesAlObjetivo: pos(d['golpesAlObjetivo']),
-        ataquesAlObjetivo: pos(d['ataquesAlObjetivo']),
-        pies: pos(d['pies']),
-        habilidades: pos(d['habilidades']),
-        magicas: pos(d['magicas']),
-        sinHaberAtacado: d['sinHaberAtacado'] === true,
-      });
-      return Object.keys(r).length > 1 ? r : null;
-    }
-    case 'El aliado está a': {
-      const hasta = pos(d['hasta']);
-      return hasta == null ? null : { tipo: 'ElAliadoEstaA', hasta };
-    }
-    case 'El objetivo es tu presa': return { tipo: 'ElObjetivoEsTuPresa' };
-    case 'Dentro de tu aura': return { tipo: 'DentroDeTuAura' };
-    case 'No te han hecho daño': return { tipo: 'NoTeHanHechoDano' };
-    default:
       return null;
   }
 }
@@ -556,26 +330,15 @@ function leer(e: Json): { receta: string; valores: Json } | null {
   const sola = (l: unknown) => (Array.isArray(l) && l.length === 1 ? l[0] : undefined);
   switch (e['tipo']) {
     case 'Damage':
-      return {
-        receta: 'Daño',
-        valores: {
-          amount: e['amount'], die: e['die'], element: o(e['element'], 'neutral'), autoHit: !!e['autoHit'],
-          ...(Array.isArray(e['tambien']) && e['tambien'].length
-            ? { tambienDie: e['tambien'][0]['die'], tambienElement: o(e['tambien'][0]['element'], 'neutral') }
-            : {}),
-        },
-      };
+      return { receta: 'Daño', valores: { amount: e['amount'], die: e['die'], element: o(e['element'], 'neutral'), autoHit: !!e['autoHit'] } };
     case 'AppliesCondition':
       return e['toSelf']
-        ? { receta: 'Condición a ti', valores: { name: e['name'], turns: o(e['turns']), sinSalvacion: !!e['sinSalvacion'] } }
+        ? { receta: 'Condición a ti', valores: { name: e['name'], turns: o(e['turns']) } }
         : { receta: 'Condición al objetivo', valores: { name: e['name'], turns: o(e['turns']), onDamage: !!e['onDamage'] } };
     case 'GanaEscudo':
       return {
         receta: 'Escudo',
-        valores: {
-          cuanto: e['cuanto'], aQuien: e['paraAliados'] ? 'tuyos' : e['aQuien'] === 'elObjetivo' ? 'objetivo' : 'yo',
-          escala: o(e['escala']), enTuSiguienteTurno: !!e['enTuSiguienteTurno'],
-        },
+        valores: { cuanto: e['cuanto'], aQuien: e['paraAliados'] ? 'tuyos' : e['aQuien'] === 'elObjetivo' ? 'objetivo' : 'yo' },
       };
     case 'Recupera':
       return {
@@ -619,7 +382,7 @@ function leer(e: Json): { receta: string; valores: Json } | null {
         valores: {
           cuando: e['cuando'], hace: o(e['hace'], []), repite: !!e['repite'],
           hastaElFinalDelCombate: !!e['hastaElFinalDelCombate'], esReaccion: !!e['esReaccion'],
-          unaVezPor: o(e['unaVezPor']), contra: o(e['contra']), conQue: o(e['conQue']), soloSi: o(e['soloSi']),
+          unaVezPor: o(e['unaVezPor']), contra: o(e['contra']), conQue: o(e['conQue']),
         },
       };
     case 'RollWith':
@@ -650,7 +413,6 @@ function leer(e: Json): { receta: string; valores: Json } | null {
     case 'Inmune':
       return sola(e['condiciones']) === undefined ? null : { receta: 'Inmunidad', valores: { name: sola(e['condiciones']) } };
     case 'VentajaEnSalvacion':
-      if (e['contraLaMagia']) return { receta: 'Ventaja contra la magia', valores: {} };
       return sola(e['contra']) === undefined ? null
         : { receta: 'Ventaja contra una condición', valores: { name: sola(e['contra']) } };
     case 'ReduceElDano':
@@ -663,7 +425,7 @@ function leer(e: Json): { receta: string; valores: Json } | null {
       };
     case 'MultiplicaEsteGolpe':
       return { receta: 'Este golpe hace más daño', valores: { veces: o(e['veces'], 2) } };
-    case 'PierdeTodoSuEscudo': return { receta: 'Pierde todo su 🛡️', valores: { aTi: !!e['aTi'] } };
+    case 'PierdeTodoSuEscudo': return { receta: 'Pierde todo su 🛡️', valores: {} };
     case 'MataAlInstante': return { receta: 'Mata en el acto', valores: {} };
     case 'CaesInconsciente': return { receta: 'Caes inconsciente', valores: {} };
     case 'NadieSeCuraCerca':
@@ -674,7 +436,7 @@ function leer(e: Json): { receta: string; valores: Json } | null {
     case 'TopeDeVidaPorGolpe':
       return { receta: 'Tope de ❤️ por golpe', valores: { corazones: e['corazones'] } };
     case 'TopeDeDanoPorGolpe':
-      return { receta: 'Tope de daño por golpe', valores: { cuanto: e['cuanto'], salvoEnArea: !!e['salvoEnArea'] } };
+      return { receta: 'Tope de daño por golpe', valores: { cuanto: e['cuanto'] } };
     case 'ProtegeTuUltimoCorazon': return { receta: 'Protege tu último ❤️', valores: {} };
     case 'SeUsa':
       return {
@@ -700,132 +462,6 @@ function leer(e: Json): { receta: string; valores: Json } | null {
       };
     case 'Manual':
       return { receta: 'A mano', valores: { porQue: e['porQue'] } };
-    case 'SiSeCumple':
-      return {
-        receta: 'Solo si…',
-        valores: { requisito: e['requisito'], then: o(e['then'], []), otherwise: o(e['otherwise'], []) },
-      };
-    case 'TeQuedaPuesto':
-      return { receta: 'Te queda puesto un rato', valores: { hace: o(e['hace'], []), turnos: o(e['turnos'], 1) } };
-    case 'MientrasSufra':
-      return { receta: 'Mientras sufra una condición', valores: { condicion: e['condicion'], hace: o(e['hace'], []) } };
-    case 'DanoFijo':
-      return {
-        receta: 'Daño fijo',
-        valores: { cuanto: e['cuanto'], escala: o(e['escala']), element: o(e['element'], 'neutral') },
-      };
-    case 'AtacasVariasVeces':
-      return { receta: 'Golpea varias veces', valores: { veces: o(e['veces'], 1), escala: o(e['escala']) } };
-    case 'AtaquesSeparados':
-      return {
-        receta: 'Ataques separados',
-        valores: { veces: e['veces'], aDistintos: !!e['aDistintos'], siSeReparten: o(e['siSeReparten']) },
-      };
-    case 'AtaqueDeOportunidad':
-      return { receta: 'Ataque de oportunidad', valores: { conQue: o(e['conQue']), aOtro: !!e['aOtro'] } };
-    case 'CortaLaAccion': return { receta: 'Le cortas la acción', valores: {} };
-    case 'SinDano': return { receta: 'Este golpe no hace daño', valores: {} };
-    case 'BajaLaVidaMaxima': return { receta: 'Baja su ❤️ máxima', valores: { cuanto: e['cuanto'] } };
-    case 'AlargaLasCondiciones':
-      return {
-        receta: 'Alarga sus condiciones',
-        valores: { turnos: e['turnos'], cuales: o(e['cuales'], 'todas'), aTi: !!e['aTi'] },
-      };
-    case 'QuitaSusCondiciones':
-      return { receta: 'Quita condiciones', valores: { cuales: o(e['cuales'], 'perjudiciales'), aTi: !!e['aTi'] } };
-    case 'ConvierteSusCondiciones':
-      return {
-        receta: 'Cambia sus condiciones',
-        valores: { cuales: o(e['cuales'], 'perjudiciales'), cuantas: o(e['cuantas']) },
-      };
-    case 'TambienAOtroAliado': return { receta: 'También a otro aliado', valores: {} };
-    case 'VuelveAComoEstaba': return { receta: 'Vuelve a como estaba', valores: {} };
-    case 'RepitesLaTirada': return { receta: 'Repites la tirada', valores: { unaVezPor: o(e['unaVezPor']) } };
-    case 'EsquivasUnAtaque': return { receta: 'Esquivas un ataque', valores: { unaVezPor: o(e['unaVezPor'], 'ronda') } };
-    case 'AciertaSinTirar':
-      return {
-        receta: 'Aciertas sin tirar',
-        valores: { soloCon: o(e['soloCon']), unaVezPor: o(e['unaVezPor'], 'combate') },
-      };
-    case 'MinimoEnCritico':
-      return { receta: 'Mínimo en crítico', valores: { minimo: e['minimo'], soloCon: o(e['soloCon']) } };
-    case 'DivideElDano':
-      return { receta: 'Recibes la mitad', valores: { soloCon: o(e['soloCon']), nada: !!e['nada'] } };
-    case 'NoTePuedenMover': return { receta: 'No te pueden mover', valores: {} };
-    case 'RebajaLaMagia':
-      return {
-        receta: 'Tu magia cuesta menos',
-        valores: {
-          mana: o(e['mana'], 0), sinMana: !!e['sinMana'], acciones: o(e['acciones'], 0),
-          multiplicaElDano: o(e['multiplicaElDano'], 1), unaVezPor: o(e['unaVezPor']),
-          laPrimeraDelCombate: !!e['laPrimeraDelCombate'], soloLaQueYaUsaste: !!e['soloLaQueYaUsaste'],
-          siEmpiezasConMana: o(e['siEmpiezasConMana']),
-        },
-      };
-    case 'EncareceLaMagia':
-      return { receta: 'Su magia cuesta más', valores: { mana: e['mana'], pies: e['pies'] } };
-    case 'TusAreasNoCogenALosTuyos':
-      return { receta: 'Tus áreas no cogen a los tuyos', valores: { soloCon: o(e['soloCon']) } };
-    case 'IgnoraResistencias':
-      return { receta: 'Ignoras resistencias', valores: { soloCon: o(e['soloCon']) } };
-    case 'VentajaAlImponer':
-      return { receta: 'Ventaja al imponer', valores: { soloConMagia: !!e['soloConMagia'] } };
-    case 'TiraLaMezcla': return { receta: 'Tira la mezcla', valores: { cuantos: o(e['cuantos'], 2) } };
-    case 'SegunLaMezcla':
-      return {
-        receta: 'Según la mezcla',
-        valores: { armonica: o(e['armonica'], []), disonante: o(e['disonante'], []), dominante: o(e['dominante'], []) },
-      };
-    case 'DanoDeLaMezcla':
-      return {
-        receta: 'Daño de la mezcla',
-        valores: { die: e['die'], soloDominante: !!e['soloDominante'], escala: o(e['escala']) },
-      };
-    case 'SintoniaDeLaMezcla':
-      return {
-        receta: 'Sintonía de la mezcla',
-        valores: {
-          cuanto: e['cuanto'], soloDominante: !!e['soloDominante'], aQuien: o(e['aQuien'], 'quienLaUsa'),
-          paraAliados: !!e['paraAliados'],
-        },
-      };
-    default:
-      return null;
-  }
-}
-
-/** Los datos del formulario que dieron el requisito [r], con su receta (_leerRequisito en la app). */
-export function leerRequisito(r: Json): { receta: string; valores: Json } | null {
-  switch (r['tipo']) {
-    case 'HayCerca':
-      return {
-        receta: 'Hay alguien cerca',
-        valores: {
-          pies: r['pies'], bando: o(r['bando'], 'elMismo'), nombre: o(r['nombre']), minimo: o(r['minimo'], 1),
-          alrededorDe: o(r['alrededorDe'], 'ti'),
-        },
-      };
-    case 'Lleva':
-      return { receta: 'Lleva una condición', valores: { condicion: r['condicion'], alrededorDe: o(r['alrededorDe'], 'ti') } };
-    case 'ElObjetivoEstaA':
-      return { receta: 'El objetivo está a', valores: { masDe: o(r['masDe']), hasta: o(r['hasta']), sinMapa: !!r['sinMapa'] } };
-    case 'ElObjetivoSeLlama':
-      return { receta: 'El objetivo se llama', valores: { nombre: r['nombre'] } };
-    case 'SigueEnPie':
-      return { receta: 'Sigue en pie', valores: { nombres: (r['nombres'] ?? []).join(', ') } };
-    case 'LlevasEsteTurno':
-      return {
-        receta: 'Lo que llevas este turno',
-        valores: {
-          golpesAlObjetivo: o(r['golpesAlObjetivo']), ataquesAlObjetivo: o(r['ataquesAlObjetivo']), pies: o(r['pies']),
-          habilidades: o(r['habilidades']), magicas: o(r['magicas']), sinHaberAtacado: !!r['sinHaberAtacado'],
-        },
-      };
-    case 'ElAliadoEstaA':
-      return { receta: 'El aliado está a', valores: { hasta: r['hasta'] } };
-    case 'ElObjetivoEsTuPresa': return { receta: 'El objetivo es tu presa', valores: {} };
-    case 'DentroDeTuAura': return { receta: 'Dentro de tu aura', valores: {} };
-    case 'NoTeHanHechoDano': return { receta: 'No te han hecho daño', valores: {} };
     default:
       return null;
   }
@@ -844,17 +480,6 @@ export function mismoJson(a: unknown, b: unknown): boolean {
 /** Los valores con que arranca el formulario de una receta. */
 export function porDefectoDe(receta: Receta): Json {
   return Object.fromEntries(receta.campos.map((c) => [c.clave, c.porDefecto ?? null]));
-}
-
-/** Como paraEditar, para un requisito: su receta y sus datos, si vuelve igual. */
-export function paraEditarRequisito(r: Json, requisitos: Receta[]): { receta: Receta; valores: Json } | null {
-  const leido = leerRequisito(r);
-  if (!leido) return null;
-  const receta = requisitos.find((x) => x.nombre === leido.receta);
-  if (!receta) return null;
-  const valores = { ...porDefectoDe(receta), ...leido.valores };
-  const otraVez = construirRequisito(receta.nombre, valores);
-  return otraVez && mismoJson(otraVez, r) ? { receta, valores } : null;
 }
 
 /**
