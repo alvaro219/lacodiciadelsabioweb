@@ -7,6 +7,7 @@ import {
   Procedencia, contenidoDe, descargaDe, hayVersionNueva, laTienes, publicacionesQueTienes,
 } from '../../utils/community-import';
 import type { Copia } from '../../utils/my-creations';
+import { ORDENES, OrdenDeLaComunidad } from '../../utils/community-search';
 import {
   SocialPost, SocialComment, CreationType, CreationFamily,
   CREATION_FAMILIES, CREATION_TYPES, CREATION_TYPE_INFO, nombreDe
@@ -47,18 +48,17 @@ export class Creaciones implements OnInit {
   protected readonly activeFamily = signal<CreationFamily | null>(null);
   protected readonly activeTipo = signal<CreationType | null>(null);
 
+  // La búsqueda la hace el servidor (título, autor o etiqueta), así que
+  // encuentra también lo que aún no se ha cargado. Espera a que se deje de
+  // escribir para no preguntar en cada letra.
   protected readonly searchQuery = signal('');
-  protected readonly filteredPosts = computed(() => {
-    const q = this.searchQuery().toLowerCase().trim();
-    if (!q) return this.posts();
-    return this.posts().filter(p => {
-      const inTitle = p.title.toLowerCase().includes(q);
-      const inDesc  = (p.description ?? '').toLowerCase().includes(q);
-      const tag = q.startsWith('#') ? q.slice(1) : q;
-      const inTags  = (p.tags ?? []).some(t => t.toLowerCase().includes(tag));
-      return inTitle || inDesc || inTags;
-    });
-  });
+  private searchTimer: ReturnType<typeof setTimeout> | null = null;
+  protected readonly filteredPosts = computed(() => this.posts());
+
+  // Qué va primero, y si solo se enseña lo que ya tienes descargado.
+  protected readonly ordenes = ORDENES;
+  protected readonly orden = signal<OrdenDeLaComunidad>('recientes');
+  protected readonly soloDescargados = signal(false);
 
   protected readonly detailPost = signal<SocialPost | null>(null);
   protected readonly downloadedPost = signal<SocialPost | null>(null);
@@ -139,7 +139,12 @@ export class Creaciones implements OnInit {
   private async cargarMiCopia() {
     try {
       const leida = await this.copias.leer();
+      const antes = this.tuyas();
       this.miCopia.set(leida?.creaciones ?? {});
+      // Viendo solo las descargadas, la lista depende de cuáles son.
+      const ahora = this.tuyas();
+      const cambian = antes.size !== ahora.size || [...ahora].some(id => !antes.has(id));
+      if (this.soloDescargados() && cambian) void this.loadPosts(true);
     } catch {
       // Sin la copia solo se pierde la marca; añadir sigue funcionando.
     }
@@ -186,8 +191,14 @@ export class Creaciones implements OnInit {
     }
   }
 
+  /** Cuál es la última carga pedida: la respuesta de una anterior se tira. */
+  private cargaActual = 0;
+
   async loadPosts(reset = false) {
-    if (this.postsLoading()) return;
+    // Seguir cargando espera a que acabe lo que se esté cargando; cambiar la
+    // búsqueda, el orden o el filtro no, porque lo de antes ya no vale.
+    if (this.postsLoading() && !reset) return;
+    const carga = ++this.cargaActual;
 
     if (reset) {
       this.currentPage.set(0);
@@ -204,8 +215,12 @@ export class Creaciones implements OnInit {
       const tipo = this.activeTipo();
       const newPosts = await this.social.getPosts(
         this.currentPage(), 12,
-        tipo ? [tipo] : this.activeFamily()?.types
+        tipo ? [tipo] : this.activeFamily()?.types,
+        this.searchQuery(),
+        this.orden(),
+        this.soloDescargados() ? this.tuyas() : undefined,
       );
+      if (carga !== this.cargaActual) return;
       if (reset) {
         this.posts.set(newPosts);
       } else {
@@ -214,11 +229,14 @@ export class Creaciones implements OnInit {
       this.hasMorePosts.set(newPosts.length === 12);
       this.currentPage.update(p => p + 1);
     } catch (err) {
+      if (carga !== this.cargaActual) return;
       console.error('Error loading posts:', err);
       this.postsError.set('Error al cargar las creaciones. Pulsa "Reintentar".');
     } finally {
-      this.postsLoading.set(false);
-      this.clearLoadTimeout();
+      if (carga === this.cargaActual) {
+        this.postsLoading.set(false);
+        this.clearLoadTimeout();
+      }
     }
   }
 
@@ -230,6 +248,31 @@ export class Creaciones implements OnInit {
   async setFamilyFilter(family: CreationFamily | null) {
     this.activeFamily.set(family);
     this.activeTipo.set(null);
+    await this.loadPosts(true);
+  }
+
+  onSearch(texto: string) {
+    this.searchQuery.set(texto);
+    if (this.searchTimer) clearTimeout(this.searchTimer);
+    this.searchTimer = setTimeout(() => {
+      this.searchTimer = null;
+      void this.loadPosts(true);
+    }, texto ? 350 : 0);
+  }
+
+  async setOrden(orden: OrdenDeLaComunidad) {
+    if (orden === this.orden()) return;
+    this.orden.set(orden);
+    await this.loadPosts(true);
+  }
+
+  /** Lo descargado está en tu copia de la nube, así que hace falta sesión. */
+  async toggleSoloDescargados() {
+    if (!this.currentUser()) {
+      this.showLoginForm.set(true);
+      return;
+    }
+    this.soloDescargados.update(v => !v);
     await this.loadPosts(true);
   }
 

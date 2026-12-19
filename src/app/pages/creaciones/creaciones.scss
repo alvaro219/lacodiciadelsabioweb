@@ -60,6 +60,17 @@
   padding-bottom: var(--space-md);
   border-bottom: 1px solid rgba(255,255,255,0.05);
 
+  // El orden, debajo del buscador: más pequeño, como los tipos.
+  &--orden {
+    margin-top: calc(-1 * var(--space-sm));
+    border-bottom: none;
+
+    .crea-filter-btn {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.8rem;
+    }
+  }
+
   // La segunda fila: los tipos de la familia elegida.
   &--sub {
     margin-top: calc(-1 * var(--space-md));

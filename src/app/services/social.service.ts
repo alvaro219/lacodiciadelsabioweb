@@ -3,6 +3,7 @@ import { SupabaseService } from './supabase.service';
 import {
   SocialPost, SocialComment, SocialReport, AppUser, CreationType, CREATION_TYPE_INFO
 } from '../models/social.model';
+import { OrdenDeLaComunidad, columnaDeOrden, filtroDeBusqueda } from '../utils/community-search';
 import { compressImage } from '../utils/image.utils';
 
 @Injectable({
@@ -144,22 +145,35 @@ export class SocialService {
     this.currentUser.set(null);
   }
 
-  /** Las publicaciones, de las más nuevas a las más viejas. Con tipos, solo las de esos tipos. */
-  async getPosts(page = 0, limit = 12, tipos?: CreationType[], query?: string): Promise<SocialPost[]> {
+  /**
+   * Las publicaciones, en el [orden] pedido y, a igualdad, de la más nueva a
+   * la más vieja. Con tipos, solo las de esos tipos; con [query], las que lo
+   * llevan en el título, el autor o una etiqueta; con [soloEstas], solo esas
+   * (las que tienes descargadas), y si no hay ninguna no se pregunta.
+   */
+  async getPosts(
+    page = 0, limit = 12, tipos?: CreationType[], query?: string,
+    orden: OrdenDeLaComunidad = 'recientes', soloEstas?: Set<string>,
+  ): Promise<SocialPost[]> {
+    if (soloEstas && soloEstas.size === 0) return [];
     const userId = this.currentUser()?.id;
     const from = page * limit;
     const to = from + limit - 1;
 
     // Always use anonClient for reading posts — bypasses auth lock completely
-    let q = this.supabase.anonClient
+    let q: any = this.supabase.anonClient
       .from('social_posts')
-      .select('*, social_comments(id)')
-      .order('created_at', { ascending: false })
-      .range(from, to);
+      .select('*, social_comments(id)');
 
-    if (tipos?.length === 1) q = (q as any).eq('creation_type', tipos[0]);
-    else if (tipos?.length) q = (q as any).in('creation_type', tipos);
-    if (query?.trim()) q = (q as any).ilike('title', `%${query.trim()}%`);
+    if (tipos?.length === 1) q = q.eq('creation_type', tipos[0]);
+    else if (tipos?.length) q = q.in('creation_type', tipos);
+    const busqueda = filtroDeBusqueda(query);
+    if (busqueda) q = q.or(busqueda);
+    if (soloEstas) q = q.in('id', [...soloEstas]);
+
+    const columna = columnaDeOrden(orden);
+    if (columna) q = q.order(columna, { ascending: false });
+    q = q.order('created_at', { ascending: false }).range(from, to);
 
     const { data, error } = await q;
     if (error) throw error;

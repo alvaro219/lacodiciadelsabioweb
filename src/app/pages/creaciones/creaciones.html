@@ -50,13 +50,23 @@
       <input
         class="crea-search__input"
         type="text"
-        placeholder="Buscar por nombre o #hashtag..."
+        placeholder="Buscar por nombre, autor o #etiqueta..."
         [ngModel]="searchQuery()"
-        (ngModelChange)="searchQuery.set($event)"
+        (ngModelChange)="onSearch($event)"
         name="social-search" />
       @if (searchQuery()) {
-        <button class="crea-search__clear" (click)="searchQuery.set('')" title="Limpiar">✕</button>
+        <button class="crea-search__clear" (click)="onSearch('')" title="Limpiar">✕</button>
       }
+    </div>
+
+    <!-- ORDEN Y DESCARGADOS: se combinan con cualquier tipo y entre sí -->
+    <div class="crea-filters crea-filters--orden">
+      @for (o of ordenes; track o.id) {
+        <button class="crea-filter-btn" [class.active]="orden() === o.id" (click)="setOrden(o.id)">{{ o.nombre }}</button>
+      }
+      <button class="crea-filter-btn" [class.active]="soloDescargados()" (click)="toggleSoloDescargados()">
+        ⬇️ Descargados
+      </button>
     </div>
 
     @if (!currentUser() && !authLoading()) {
@@ -87,8 +97,16 @@
     @if (!postsLoading() && !postsError() && filteredPosts().length === 0) {
       <div class="crea-empty">
         <span class="crea-empty__icon">🎨</span>
-        <h3>Aún no hay creaciones compartidas</h3>
-        <p>Comparte personajes, razas, clases o subclases desde la app para que aparezcan aquí.</p>
+        @if (soloDescargados()) {
+          <h3>Aún no has descargado nada de aquí</h3>
+          <p>Lo que añadas a tus creaciones desde la Comunidad aparecerá en este filtro.</p>
+        } @else if (searchQuery().trim()) {
+          <h3>No hay creaciones con «{{ searchQuery().trim() }}»</h3>
+          <p>Prueba con otro nombre, un autor o una #etiqueta entera.</p>
+        } @else {
+          <h3>Aún no hay creaciones compartidas</h3>
+          <p>Comparte personajes, razas, clases o subclases desde la app para que aparezcan aquí.</p>
+        }
       </div>
     }
 
