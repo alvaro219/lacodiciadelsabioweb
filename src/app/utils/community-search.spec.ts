@@ -8,30 +8,16 @@ describe('la búsqueda de la Comunidad', () => {
     expect(filtroDeBusqueda('#')).toBeNull();
   });
 
-  it('busca en el título, el autor y las etiquetas', () => {
+  it('busca un trozo del título, del autor o de una etiqueta', () => {
     const filtro = filtroDeBusqueda('Arobruliz')!;
     expect(filtro).toContain('title.ilike.*Arobruliz*');
     expect(filtro).toContain('username.ilike.*Arobruliz*');
-    expect(filtro).toContain('tags.ov.{');
+    expect(filtro).toContain('tags_text.ilike.*Arobruliz*');
   });
 
-  it('la etiqueta se prueba como la escribe la gente, sin el #', () => {
-    const filtro = filtroDeBusqueda('#melee')!;
-    expect(filtro).toContain('"melee"');
-    expect(filtro).toContain('"Melee"');
-    expect(filtro).toContain('"MELEE"');
-    expect(filtro).not.toContain('#');
-  });
-
-  it('las de varias palabras, con mayúscula en cada una', () => {
-    expect(filtroDeBusqueda('daño explosivo')).toContain('"Daño Explosivo"');
-  });
-
-  it('da lo mismo que la app', () => {
+  it('da lo mismo que la app, y el # sobra', () => {
     // El mismo resultado que filtroDeBusqueda en social_service.dart.
-    expect(filtroDeBusqueda('#melee')).toBe(
-      'title.ilike.*melee*,username.ilike.*melee*,tags.ov.{"melee","MELEE","Melee"}',
-    );
+    expect(filtroDeBusqueda('#mele')).toBe('title.ilike.*mele*,username.ilike.*mele*,tags_text.ilike.*mele*');
   });
 
   it('lo que rompería el filtro se quita', () => {
