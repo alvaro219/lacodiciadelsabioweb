@@ -6,7 +6,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "comun",
-    "precio": 50,
+    "precio": 60,
     "propiedades": [
       "Pesada",
       "Colosal"
@@ -24,7 +24,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "raro",
-    "precio": 270,
+    "precio": 300,
     "propiedades": [
       "Pesada",
       "Colosal"
@@ -43,7 +43,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "epico",
-    "precio": 750,
+    "precio": 700,
     "propiedades": [
       "Colosal"
     ],
@@ -86,7 +86,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "comun",
-    "precio": 50,
+    "precio": 60,
     "propiedades": [],
     "etiquetas": [
       "impactar +1"
@@ -101,7 +101,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "raro",
-    "precio": 270,
+    "precio": 290,
     "propiedades": [],
     "etiquetas": [
       "impactar +1",
@@ -117,7 +117,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "epico",
-    "precio": 750,
+    "precio": 800,
     "propiedades": [],
     "etiquetas": [
       "+1d4 Aire",
@@ -134,7 +134,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "legendario",
-    "precio": 2500,
+    "precio": 2750,
     "propiedades": [],
     "etiquetas": [
       "+1d6 Fuego",
@@ -270,7 +270,7 @@
     "modificador": "Percepción",
     "dosManos": true,
     "rareza": "epico",
-    "precio": 750,
+    "precio": 850,
     "propiedades": [
       "A distancia"
     ],
@@ -289,7 +289,7 @@
     "modificador": "Percepción",
     "dosManos": true,
     "rareza": "legendario",
-    "precio": 2500,
+    "precio": 2350,
     "propiedades": [
       "A distancia",
       "Precisa"
@@ -349,7 +349,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "epico",
-    "precio": 750,
+    "precio": 800,
     "propiedades": [
       "Alcance"
     ],
@@ -368,7 +368,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "legendario",
-    "precio": 2500,
+    "precio": 2750,
     "propiedades": [
       "Alcance"
     ],
@@ -393,7 +393,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "comun",
-    "precio": 25,
+    "precio": 30,
     "propiedades": [],
     "etiquetas": [
       "impactar +1"
@@ -408,7 +408,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 145,
     "propiedades": [],
     "etiquetas": [
       "impactar +1",
@@ -424,7 +424,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 425,
     "propiedades": [
       "Encadenante"
     ],
@@ -443,7 +443,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1300,
     "propiedades": [
       "Motivante"
     ],
@@ -467,7 +467,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "comun",
-    "precio": 25,
+    "precio": 30,
     "propiedades": [],
     "etiquetas": [
       "impactar +1"
@@ -482,7 +482,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 145,
     "propiedades": [],
     "etiquetas": [
       "impactar +1",
@@ -498,7 +498,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 325,
     "propiedades": [
       "Purificadora"
     ],
@@ -539,7 +539,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "comun",
-    "precio": 25,
+    "precio": 30,
     "propiedades": [],
     "etiquetas": [
       "impactar +1"
@@ -554,7 +554,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 145,
     "propiedades": [],
     "etiquetas": [
       "impactar +1",
@@ -570,7 +570,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 350,
     "propiedades": [
       "Sangrante"
     ],
@@ -588,7 +588,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1325,
     "propiedades": [],
     "etiquetas": [
       "+1d6 Tiempo",
@@ -611,7 +611,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "comun",
-    "precio": 25,
+    "precio": 30,
     "propiedades": [],
     "etiquetas": [
       "impactar +1"
@@ -626,7 +626,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 145,
     "propiedades": [],
     "etiquetas": [
       "impactar +1",
@@ -642,7 +642,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 325,
     "propiedades": [
       "Contundente"
     ],
@@ -660,7 +660,7 @@
     "modificador": "Fuerza",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1350,
     "propiedades": [],
     "etiquetas": [
       "impactar +1",
@@ -682,7 +682,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "comun",
-    "precio": 25,
+    "precio": 30,
     "propiedades": [
       "Flujo"
     ],
@@ -699,7 +699,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 140,
     "propiedades": [
       "Flujo"
     ],
@@ -717,7 +717,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 350,
     "propiedades": [
       "Flujo",
       "Alentadora"
@@ -736,7 +736,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1150,
     "propiedades": [
       "Flujo"
     ],
@@ -777,7 +777,7 @@
     "modificador": "Percepción",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 130,
     "propiedades": [
       "A distancia"
     ],
@@ -795,7 +795,7 @@
     "modificador": "Percepción",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 425,
     "propiedades": [
       "A distancia",
       "Precisa"
@@ -815,7 +815,7 @@
     "modificador": "Percepción",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1350,
     "propiedades": [
       "A distancia",
       "Amplia",
@@ -863,7 +863,7 @@
     "modificador": "Percepción",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 130,
     "propiedades": [
       "A distancia"
     ],
@@ -900,7 +900,7 @@
     "modificador": "Percepción",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1275,
     "propiedades": [
       "A distancia",
       "Incisiva"
@@ -942,7 +942,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 130,
     "propiedades": [
       "Ágil"
     ],
@@ -960,7 +960,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 400,
     "propiedades": [
       "Ágil",
       "Ladrona"
@@ -980,7 +980,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1200,
     "propiedades": [
       "Ágil"
     ],
@@ -1021,7 +1021,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 130,
     "propiedades": [
       "Precisa"
     ],
@@ -1039,7 +1039,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 400,
     "propiedades": [
       "Precisa",
       "Contundente"
@@ -1059,7 +1059,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1275,
     "propiedades": [
       "Precisa"
     ],
@@ -1101,7 +1101,7 @@
     "modificador": "Carisma",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 130,
     "propiedades": [
       "Alentadora"
     ],
@@ -1119,7 +1119,7 @@
     "modificador": "Carisma",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 400,
     "propiedades": [
       "Alentadora",
       "Debilitante"
@@ -1163,7 +1163,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "comun",
-    "precio": 50,
+    "precio": 60,
     "propiedades": [
       "Contundente"
     ],
@@ -1180,7 +1180,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "raro",
-    "precio": 270,
+    "precio": 290,
     "propiedades": [
       "Contundente"
     ],
@@ -1198,7 +1198,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "epico",
-    "precio": 750,
+    "precio": 950,
     "propiedades": [
       "Contundente"
     ],
@@ -1218,7 +1218,7 @@
     "modificador": "Fuerza",
     "dosManos": true,
     "rareza": "legendario",
-    "precio": 2500,
+    "precio": 2350,
     "propiedades": [
       "Contundente",
       "Motivante",
@@ -1244,7 +1244,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "comun",
-    "precio": 25,
+    "precio": 20,
     "propiedades": [
       "Flujo"
     ],
@@ -1261,7 +1261,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 120,
     "propiedades": [
       "Flujo"
     ],
@@ -1279,7 +1279,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 350,
     "propiedades": [
       "Flujo"
     ],
@@ -1298,7 +1298,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1175,
     "propiedades": [
       "Flujo"
     ],
@@ -1322,7 +1322,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "comun",
-    "precio": 25,
+    "precio": 20,
     "propiedades": [
       "Flujo"
     ],
@@ -1339,7 +1339,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 120,
     "propiedades": [
       "Flujo"
     ],
@@ -1377,7 +1377,7 @@
     "modificador": "Inteligencia",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1325,
     "propiedades": [
       "Flujo"
     ],
@@ -1419,7 +1419,7 @@
     "modificador": "Constitución",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 125,
     "propiedades": [
       "Defensora"
     ],
@@ -1437,7 +1437,7 @@
     "modificador": "Constitución",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 425,
     "propiedades": [
       "Defensora",
       "Resguardante",
@@ -1457,7 +1457,7 @@
     "modificador": "Constitución",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1200,
     "propiedades": [
       "Defensora"
     ],
@@ -1498,7 +1498,7 @@
     "modificador": "Constitución",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 125,
     "propiedades": [
       "Resguardante"
     ],
@@ -1516,7 +1516,7 @@
     "modificador": "Constitución",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 400,
     "propiedades": [
       "Resguardante"
     ],
@@ -1540,7 +1540,7 @@
     "modificador": "Constitución",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1225,
     "propiedades": [
       "Resguardante"
     ],
@@ -1564,7 +1564,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "comun",
-    "precio": 25,
+    "precio": 30,
     "propiedades": [
       "A distancia",
       "Debilitante",
@@ -1583,7 +1583,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "raro",
-    "precio": 135,
+    "precio": 150,
     "propiedades": [
       "A distancia",
       "Debilitante",
@@ -1603,7 +1603,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "epico",
-    "precio": 375,
+    "precio": 500,
     "propiedades": [
       "A distancia",
       "Debilitante",
@@ -1626,7 +1626,7 @@
     "modificador": "Destreza",
     "dosManos": false,
     "rareza": "legendario",
-    "precio": 1250,
+    "precio": 1300,
     "propiedades": [
       "A distancia",
       "Debilitante",

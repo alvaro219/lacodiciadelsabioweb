@@ -413,8 +413,8 @@
       "valor": "epico",
       "nombre": "Épico",
       "color": "#9C27B0",
-      "precioMin": 350,
-      "precioMax": 400,
+      "precioMin": 250,
+      "precioMax": 500,
       "elemento": true,
       "loQueLleva": {
         "unaMano": "+1 a impactar, +1 al daño, y una propiedad o daño elemental.",
@@ -426,8 +426,8 @@
       "valor": "legendario",
       "nombre": "Legendario",
       "color": "#FF9800",
-      "precioMin": 1000,
-      "precioMax": 1500,
+      "precioMin": 1125,
+      "precioMax": 1375,
       "elemento": true,
       "loQueLleva": {
         "unaMano": "+1 a impactar, +1 al daño, una propiedad, y daño elemental, una habilidad o una pasiva.",
