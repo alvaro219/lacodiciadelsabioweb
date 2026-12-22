@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Title, Meta } from '@angular/platform-browser';
 import { GAME_STATS } from '../data/stats.data';
+import { recortarDescripcion } from '../utils/recortar-descripcion';
 
 const SITE_NAME = 'La Codicia del Sabio';
 const BASE_URL = 'https://alvaro219.github.io/lacodiciadelsabioweb';
@@ -26,7 +27,7 @@ export class SeoService {
     const url = `${BASE_URL}/novedades/${opts.slug}`;
     this.set({
       title: `${opts.title} — ${SITE_NAME}`,
-      description: opts.description.slice(0, 155),
+      description: recortarDescripcion(opts.description),
       url,
       image: opts.image ?? DEFAULT_IMAGE
     });
@@ -36,7 +37,7 @@ export class SeoService {
   setPage(opts: { title: string; description: string; path: string; image?: string | null }) {
     this.set({
       title: `${opts.title} — ${SITE_NAME}`,
-      description: opts.description.slice(0, 155),
+      description: recortarDescripcion(opts.description),
       url: `${BASE_URL}${opts.path}`,
       image: opts.image ? `${BASE_URL}/${opts.image}` : DEFAULT_IMAGE,
     });
