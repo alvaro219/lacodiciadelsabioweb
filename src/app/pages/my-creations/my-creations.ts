@@ -31,9 +31,9 @@ export class MyCreations {
   protected readonly pestana = signal<'creadas' | 'publicadas'>('creadas');
 
   /**
-   * La web deja crear desde antes de que salga la app que sincroniza (la 1.3.0, el 25/12/2026).
-   * Hasta entonces la app de Google Play sube su copia entera y pisaría lo hecho aquí: se avisa.
-   * Se deja unos días más, lo que tarda la gente en actualizar.
+   * La app que sincroniza es la 1.3.0 (25/12/2026). Las anteriores ya no pueden guardar en la nube
+   * (creator_backups_solo_apps_nuevas.sql): se avisa de que hay que actualizar unos días, lo que
+   * tarda la gente en hacerlo.
    */
   protected readonly antesDeLaAppQueSincroniza = () => Date.now() < Date.UTC(2027, 0, 8);
 
