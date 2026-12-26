@@ -1,0 +1,74 @@
+<section class="page-hero">
+  <div class="page-hero__art pixel-art" style="background-image: url('assets/game/backgrounds/background 13.webp')"></div>
+  <div class="container">
+    <a routerLink="/" class="page-hero__back">← Volver al inicio</a>
+    <div class="page-hero__header">
+      <span class="page-hero__icon">📖</span>
+      <div>
+        <h1 class="page-hero__title">¿Qué es <span class="gradient-text">La Codicia del Sabio</span>?</h1>
+        <p class="page-hero__subtitle">Un sistema de rol de mesa de fantasía propio, con su mundo, sus reglas y una app gratuita para jugarlo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section que-es">
+  <div class="container que-es__texto">
+    <p class="que-es__respuesta">
+      <strong>La Codicia del Sabio</strong> es un <strong>sistema de rol de mesa de fantasía propio</strong>, ambientado en
+      el mundo de Magna. No es una adaptación de otro juego: tiene sus propias clases, razas, reglas de combate y
+      campañas. Se juega con su <strong>app gratuita para Android</strong>, que hace de ficha de personaje, de mesa de
+      combate y de biblioteca de campañas.
+    </p>
+    <p>
+      El nombre viene de su campaña principal, <em>La Codicia del Sabio</em>, que se cuenta por capítulos, uno por
+      temporada, y de las <a routerLink="/mundo/lore/sabio_1">Cartas del Sabio</a>, los escritos que recorren el lore del mundo.
+    </p>
+
+    <h2>Qué trae</h2>
+    <ul class="que-es__cifras">
+      <li><strong>{{ stats.clases }}</strong> clases con <strong>{{ stats.subclases }}</strong> subclases</li>
+      <li><strong>{{ stats.razas }}</strong> razas con <strong>{{ stats.subrazas }}</strong> subrazas</li>
+      <li><strong>{{ stats.campanas }}</strong> campañas y oneshots escritos</li>
+      <li><strong>{{ stats.enemigos }}</strong> enemigos en el bestiario</li>
+      <li><strong>{{ stats.armas }}</strong> armas y <strong>{{ stats.accesorios }}</strong> accesorios</li>
+      <li><strong>{{ stats.paises }}</strong> países y más de <strong>30</strong> relatos de lore</li>
+    </ul>
+
+    <h2>¿Trae campañas escritas o hay que inventarlas?</h2>
+    <p>
+      Trae <strong>{{ stats.campanas }} campañas y oneshots escritos</strong>, listos para jugar: historia por secciones,
+      encuentros con sus enemigos, glosario de PNJs y posibles finales. Los capítulos forman la campaña larga
+      <em>La Codicia del Sabio</em>, que avanza un capítulo por temporada. Si prefieres lo tuyo, puedes crear tus propias
+      campañas, razas, clases, armas, enemigos o condiciones, y compartirlas en la <a routerLink="/creaciones">comunidad</a>.
+      Echa un vistazo a las <a routerLink="/campanas">campañas</a>.
+    </p>
+
+    <h2>Cómo se juega</h2>
+    <ul>
+      <li><strong>En la mesa:</strong> cada jugador lleva su ficha en el móvil y tira los dados desde ella.</li>
+      <li><strong>En red:</strong> con el Tablero Entrelazado, cada uno desde su móvil y todos en la misma sala; el
+        combate se calcula solo (ataques, daño, elementos y condiciones).</li>
+      <li><strong>En solitario:</strong> las Historias en Solitario se juegan sin Director. La primera,
+        <em>La Diligencia en la Nieve</em>, es gratuita.</li>
+    </ul>
+    <p>Las reglas están en las <a routerLink="/mecanicas">mecánicas</a> y en los <a routerLink="/manuales">manuales</a> del Jugador y del Máster.</p>
+
+    <h2>Una temporada cada trimestre</h2>
+    <p>
+      El juego crece por temporadas: cada tres meses llega un capítulo nuevo de la campaña, oneshots, clases, razas y
+      funciones para la app. Ya van {{ stats.temporadas }} temporadas. Lo último está en las <a routerLink="/novedades">novedades</a>.
+    </p>
+
+    <h2>¿Es gratis?</h2>
+    <p>
+      Sí. La app es gratuita. <strong>Premium es un pago único</strong>, sin suscripción: quita los límites (personajes,
+      enemigos, combates y partidas guardadas) y abre las campañas premium.
+    </p>
+
+    <div class="que-es__acciones">
+      <a [href]="playStore" target="_blank" rel="noopener" class="btn btn--primary btn--lg">Descargar en Google Play</a>
+      <a href="https://discord.gg/Zdw2gBvXR2" target="_blank" rel="noopener" class="btn btn--outline btn--lg">Únete al Discord</a>
+    </div>
+  </div>
+</section>

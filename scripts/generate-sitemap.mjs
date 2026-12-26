@@ -25,6 +25,7 @@ const BASE_URL = 'https://alvaro219.github.io/lacodiciadelsabioweb';
 
 const STATIC_ROUTES = [
   { url: '', changefreq: 'weekly', priority: '1.0' },
+  { url: '/que-es', changefreq: 'monthly', priority: '0.9' },
   { url: '/novedades', changefreq: 'daily', priority: '0.9' },
   { url: '/campanas', changefreq: 'monthly', priority: '0.8' },
   { url: '/mundo', changefreq: 'monthly', priority: '0.8' },

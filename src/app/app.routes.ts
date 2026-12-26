@@ -16,6 +16,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/race-detail/race-detail').then(m => m.RaceDetail)
   },
   {
+    path: 'que-es',
+    title: '¿Qué es La Codicia del Sabio?',
+    loadComponent: () => import('./pages/que-es/que-es').then(m => m.QueEs)
+  },
+  {
     path: 'condiciones',
     title: 'Condiciones — La Codicia del Sabio',
     loadComponent: () => import('./pages/conditions/conditions').then(m => m.Conditions)

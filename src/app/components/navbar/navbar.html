@@ -40,6 +40,7 @@
           Juego <span class="arrow" [class.open]="openDropdown() === 'juego'">▾</span>
         </button>
         <div class="navbar__dropdown-menu" [class.open]="openDropdown() === 'juego'">
+          <a routerLink="/que-es" routerLinkActive="active" (click)="closeMenu()">❓ ¿Qué es?</a>
           <a routerLink="/mecanicas" routerLinkActive="active" (click)="closeMenu()">⚙️ Mecánicas</a>
           <a routerLink="/manuales" routerLinkActive="active" (click)="closeMenu()">📖 Manuales</a>
           <a routerLink="/condiciones" routerLinkActive="active" (click)="closeMenu()">⚗️ Condiciones</a>

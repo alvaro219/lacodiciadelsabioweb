@@ -1,0 +1,53 @@
+.que-es__texto {
+  max-width: 760px;
+
+  h2 {
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  p,
+  li {
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+  }
+
+  li + li {
+    margin-top: var(--space-xs);
+  }
+}
+
+.que-es__respuesta {
+  font-size: 1.1rem;
+  color: var(--color-text-primary) !important;
+}
+
+.que-es__cifras {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+
+  li {
+    margin: 0 !important;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-bg-medium);
+    border-radius: 10px;
+  }
+
+  @media (max-width: 500px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.que-es__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
